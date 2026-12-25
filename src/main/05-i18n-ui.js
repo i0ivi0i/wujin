@@ -328,11 +328,11 @@
 			};
 		}
 	};
-	var hasDocument = typeof document < "u", quickAssets = hasDocument ? JSON.parse({{CANVAS_STRING:quick}}) : {}, _f = false;
+	var hasDocument = typeof document < "u", quickAssets = hasDocument ? JSON.parse(/*{{CANVAS_STRING:quick}}*/ "") : {}, _f = false;
 	function isQuickAsset(t) {
 		if (!quickAssets[t] && !_f && hasDocument && document.readyState !== "loading") {
 			let e = document.getElementById("sprites");
-			e && (function(){try{Object.assign(quickAssets, {{CANVAS_DATA:sprites}})}catch(_){} _f = true})();
+			e && (function(){try{Object.assign(quickAssets, /*{{CANVAS_DATA:sprites}}*/ {})}catch(_){} _f = true})();
 		}
 		return quickAssets[t];
 	}
@@ -924,7 +924,7 @@
 			this.formation = [];
 			this.visible = [];
 			i && (this.rig = i);
-			let a = {{CANVAS_STRING:railArt}};
+			let a = /*{{CANVAS_STRING:railArt}}*/ "";
 			if (a) {
 				let l = JSON.parse(a), h = (f) => (l[f].startsWith("/") || l[f].startsWith("assets/") || /\.(?:jpe?g|png)$/i.test(l[f])) ? l[f] : "data:image/webp;base64," + l[f];
 				this.vistas.src = h(0);
@@ -2059,7 +2059,7 @@
 					type: "configure",
 					locale: currentLang,
 					canvas: h,
-					art: {{CANVAS_STRING:railArt}},
+					art: /*{{CANVAS_STRING:railArt}}*/ "",
 					w: innerWidth,
 					h: innerHeight,
 					dpi: devicePixelRatio,

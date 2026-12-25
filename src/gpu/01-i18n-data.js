@@ -1,6 +1,4 @@
 /* ===== 《无尽公路》gpu 模块组：构建时按序拼接（build.py），共享同一IIFE作用域 ===== */
-"use strict";
-(() => {
 	var supportedLangs = [
 		"zh-CN",
 		"zh-TW",

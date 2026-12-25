@@ -11,7 +11,8 @@ import shutil
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "src"
 DOUYIN = ROOT / "platform" / "douyin"
-JSON_SLOT = re.compile(r"\{\{(ASSET_DATA|CANVAS_(?:DATA|STRING)):(quick|sprites|railArt)\}\}")
+HTML_JSON_SLOT = re.compile(r'"\{\{(ASSET_DATA):(quick|sprites|railArt)\}\}"')
+SCRIPT_JSON_SLOT = re.compile(r'/\*\{\{(CANVAS_(?:DATA|STRING)):(quick|sprites|railArt)\}\}\*/ (?:""|\{\})')
 
 
 def read(path):
@@ -22,6 +23,10 @@ def scripts(directory):
     return "\n".join(read(path) for path in sorted(directory.glob("[0-9][0-9]-*.js")))
 
 
+def scoped_scripts(directory):
+    return '"use strict";\n(() => {\n' + scripts(directory).rstrip("\n") + "\n})();\n\n"
+
+
 def game_script():
     data = {name: read(SOURCE / "data" / f"{name}.json") for name in ("quick", "sprites", "railArt")}
 
@@ -29,22 +34,22 @@ def game_script():
         asset = data[match[2]]
         return json.dumps(asset, ensure_ascii=False) if match[1] == "CANVAS_STRING" else asset
 
-    gpu = "var __gpuMain = (__host) => {\n" + scripts(SOURCE / "gpu") + "\n};\n"
+    gpu = "var __gpuMain = (__host) => {\n" + scoped_scripts(SOURCE / "gpu") + "\n};\n"
     renderer = gpu + read(SOURCE / "gpu" / "renderer-host.js")
-    main = scripts(SOURCE / "main")
-    for slot, code in (("{{SHARED_CODE}}", scripts(SOURCE / "shared")), ("{{RENDERER_HOST}}", renderer)):
+    main = scoped_scripts(SOURCE / "main")
+    for slot, code in (("/*{{SHARED_CODE}}*/", scripts(SOURCE / "shared")), ("/*{{RENDERER_HOST}}*/", renderer)):
         if main.count(slot) != 1:
             raise ValueError(f"The game script must have exactly one {slot}")
         main = main.replace(slot, code)
-    return JSON_SLOT.sub(asset_json, main), asset_json
+    return SCRIPT_JSON_SLOT.sub(asset_json, main), asset_json
 
 
 def site_html(main, asset_json, mobile):
     html = read(SOURCE / "template.html")
     replacements = {
-        "{{STYLE}}": read(SOURCE / "style.css"),
+        "/*{{STYLE}}*/": read(SOURCE / "style.css"),
         "{{GAME_VERSION}}": read(ROOT / "VERSION").strip(),
-        "{{MAIN_JS}}": main,
+        "/*{{MAIN_JS}}*/": main,
         "{{HOST_SDK}}": '<script src="douyin-interact-bridge-sdk.js"></script>' if mobile else '<script src="browser.js"></script>',
         "{{HOST_ENTRY}}": '<script type="module" src="main.js"></script>' if mobile else "",
     }
@@ -52,7 +57,7 @@ def site_html(main, asset_json, mobile):
         if html.count(slot) != 1:
             raise ValueError(f"Expected exactly one {slot} in src/template.html")
         html = html.replace(slot, content)
-    return JSON_SLOT.sub(asset_json, html)
+    return HTML_JSON_SLOT.sub(asset_json, html)
 
 
 def build(target, output_root, main, asset_json):

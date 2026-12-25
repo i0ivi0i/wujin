@@ -268,11 +268,11 @@
 		for (let t of buildSlots) i[t] > i[e] && (e = t);
 		return e;
 	}
-	var wu = typeof document < "u", Mu = wu ? JSON.parse({{CANVAS_STRING:quick}}) : {}, Gg = false;
+	var wu = typeof document < "u", Mu = wu ? JSON.parse(/*{{CANVAS_STRING:quick}}*/ "") : {}, Gg = false;
 	function Wg(i) {
 		if (!Mu[i] && !Gg && wu && document.readyState !== "loading") {
 			let e = document.getElementById("sprites");
-			e && (function(){try{Object.assign(Mu, {{CANVAS_DATA:sprites}})}catch(_){} Gg = true})();
+			e && (function(){try{Object.assign(Mu, /*{{CANVAS_DATA:sprites}}*/ {})}catch(_){} Gg = true})();
 		}
 		return Mu[i];
 	}

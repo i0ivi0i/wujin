@@ -1604,5 +1604,3 @@
 			startGame();
 		});
 	} else startGame();
-})();
-

@@ -4379,4 +4379,4 @@
 			this.active() || this.stop();
 		}
 	};
-{{RENDERER_HOST}}
+/*{{RENDERER_HOST}}*/

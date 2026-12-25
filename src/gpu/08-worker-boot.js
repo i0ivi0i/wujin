@@ -250,5 +250,3 @@
 		}
 	}
 	hostScript ? hostScript.draw = _b : self.onmessage = (i) => _b(i.data);
-})();
-
