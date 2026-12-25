@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="game-version" content="{{GAME_VERSION}}">
+<title>无尽公路 · ENDLESS ROAD</title><meta name="theme-color" content="#0c2138">
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+<style>{{STYLE}}</style><!-- Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+<meta name="openplay-orientation" content="portrait">
+{{HOST_SDK}}
+<script src="vendor/three160.js"></script>
+<script>
+window.__localFetch=function(){return Promise.resolve({ok:false,status:404,headers:{get:function(){return null}},json:function(){return Promise.resolve({})},text:function(){return Promise.resolve("")}})};
+
+window.__erOffCanvas=(function(){
+ var claimed=false,pool=[],started=Date.now(),TARGET=20;
+ function raw(){var c=null;
+  try{if(window.dy&&dy.createCanvas){if(!claimed){claimed=true;dy.createCanvas();}c=dy.createCanvas();}}catch(e){c=null}
+  if(!c){try{c=document.createElement("canvas")}catch(e){}}
+  return c;}
+ function acquire(w,h){var c=pool.pop()||raw();
+  if(c){if(w&&c.width!==w)c.width=w;if(h&&c.height!==h)c.height=h;}
+  return c;}
+ function release(c){if(c&&pool.length<TARGET+8){
+  try{var x=c.getContext("2d");if(x){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);}}catch(e){}
+  pool.push(c);}}
+ function ready(){return pool.length>=TARGET||Date.now()-started>700;}
+ (function warm(){if(pool.length>=TARGET)return;
+  for(var i=0;i<4&&pool.length<TARGET;i++){var c=raw();if(c)pool.push(c);}
+  if(pool.length<TARGET)requestAnimationFrame(warm);})();
+ return {acquire:acquire,release:release,ready:ready,poolSize:function(){return pool.length;}};
+})();
+window.__erCanvas=function(w,h){return window.__erOffCanvas.acquire(w,h);};
+window.__erReleaseCanvas=function(c){window.__erOffCanvas.release(c);};
+window.__erPoolReady=function(){return window.__erOffCanvas.ready();};
+window.__erLoadImage=function(src){return new Promise(function(res,rej){
+ var im=null;try{if(window.dy&&dy.createImage)im=dy.createImage();}catch(e){}
+ if(!im)im=new Image();
+ im.onload=function(){res(im);};
+ im.onerror=function(e){rej(e||new Error("image load failed: "+src));};
+ im.src=src;});};
+window.__erClip=function(c){try{c.clip();}catch(e){}};
+window.__erMark=function(n){};
+window.__erIsDisabled=function(el){try{return !!(el&&(el.disabled||(el.dataset&&el.dataset.erDisabled==="1")));}catch(e){return false;}};
+window.__erSetDisabled=function(el,v){try{if(el&&el.dataset)el.dataset.erDisabled=v?"1":"";if(el)el.disabled=!!v;}catch(e){}return !!v;};
+window.__erLocks=function(){try{return navigator.locks;}catch(e){return undefined;}};
+window.__erDeviceMemory=function(){try{return navigator.deviceMemory||0;}catch(e){return 0;}};
+window.__erInsertHTML=function(el,pos,html){try{el.innerHTML+=html;}catch(e){}};
+window.__erTreeWalker=function(root){var stack=[root],cur=null;
+ return {nextNode:function(){while(stack.length){var n=stack.pop();
+  if(n!==root&&n.nodeType===3)return n;
+  var ch=n.childNodes||[];for(var i=ch.length-1;i>=0;i--)stack.push(ch[i]);}
+  return null;}};};
+/* ===== 容器过滤API统一安全层（2026-12-25 全量审计后收口，不再打地鼠）=====
+ * 容器返回的假元素带 tagName 却过滤成员（firstElementChild/disabled/clip 等
+ * 读出 undefined），旧 byId 以 tagName 放行真元素 -> .textContent 崩。
+ * 现统一：真元素安全代理（读穿透真值、写影子状态保读回、过滤成员给安全默认），
+ * canvas 原样返回（仅补缺失 dataset/style/classList），缺失元素给全属性桩。
+ * 覆盖审计清单：textContent/innerHTML/classList/className/dataset/style/hidden/
+ * disabled/value/children/childNodes/first|last(Element)Child/parentElement/
+ * next|previousSibling/append/prepend/remove/replaceChildren/insertAdjacent
+ * querySelector(All)/closest/matches/contains/cloneNode/get|set|remove|hasAttribute/
+ * add|removeEventListener/dispatchEvent/click/focus/blur/getBoundingClientRect/
+ * offset|client|scroll 尺寸/isConnected/tagName/nodeType/src/href/complete/
+ * naturalWidth/animate/setPointerCapture/showModal/close 等全部 DOM 成员。 */
+window.__erSafeEl=(function(){
+ var cache=new WeakMap(),idCache={},seq=0,safeSet=new WeakSet(),rawMap=new WeakMap();
+ var NUM={scrollTop:0,scrollLeft:0,scrollHeight:0,scrollWidth:0,clientWidth:0,clientHeight:0,clientTop:0,clientLeft:0,offsetWidth:0,offsetHeight:0,offsetTop:0,offsetLeft:0,naturalWidth:0,naturalHeight:0,width:0,height:0,videoWidth:0,videoHeight:0,selectionStart:0,selectionEnd:0,tabIndex:-1,nodeType:1,childElementCount:0,selectedIndex:0,currentTime:0,duration:0,volume:1,playbackRate:1,readyState:0,networkState:0};
+ var STR={textContent:"",innerHTML:"",outerHTML:"",className:"",id:"",title:"",value:"",src:"",href:"",alt:"",name:"",type:"",placeholder:"",tagName:"DIV",nodeName:"DIV",localName:"div",namespaceURI:"",baseURI:"",lang:"",dir:"",role:"",download:"",rel:"",target:"",method:"",action:"",accept:"",pattern:"",autocomplete:"",inputMode:"",crossOrigin:"",loading:"",decoding:"",slot:"",contentEditable:"false",poster:"",preload:"",kind:"",label:"",srclang:"",media:"",sizes:"",srcset:"",usemap:"",coords:"",shape:"",cite:"",datetime:"",open:"",wrap:"",rows:"",cols:"",min:"",max:"",step:"",list:"",formAction:"",formMethod:"",formTarget:"",formEnctype:"",accessKey:"",draggable:"",spellcheck:"",autocapitalize:"",ariaLabel:"",ariaHidden:"",ariaChecked:"",ariaSelected:"",ariaExpanded:"",ariaPressed:"",ariaDisabled:"",ariaValueNow:"",ariaValueMin:"",ariaValueMax:"",ariaValueText:"",ariaOrientation:"",ariaLive:"",ariaAtomic:"",ariaBusy:"",ariaControls:"",ariaDescribedBy:"",ariaLabelledBy:"",ariaOwns:"",ariaFlowTo:"",ariaKeyShortcuts:"",ariaRoleDescription:"",ariaPlaceholder:"",ariaRequired:"",ariaReadOnly:"",ariaInvalid:"",ariaMultiLine:"",ariaMultiSelectable:"",ariaSort:"",ariaLevel:"",ariaPosInSet:"",ariaSetSize:"",ariaColCount:"",ariaRowCount:"",ariaColIndex:"",ariaRowIndex:"",ariaColSpan:"",ariaRowSpan:"",ariaCurrent:"",ariaDetails:"",ariaErrorMessage:"",ariaHasPopup:"",ariaModal:"",ariaAutoComplete:"",ariaRelevant:"",ariaRoledescription:""};
+ var BOOL={hidden:true,disabled:false,checked:false,selected:false,readOnly:false,required:false,multiple:false,open:false,isConnected:false,complete:false,muted:false,loop:false,autoplay:false,controls:false,paused:true,ended:false,seeking:false,isContentEditable:false,inert:false,autofocus:false,noValidate:false,willValidate:false,defaultChecked:false,defaultSelected:false,indeterminate:false,playsInline:false,disablePictureInPicture:false,disableRemotePlayback:false,preservesPitch:true};
+ function rawOf(x){try{return rawMap.get(x)||x;}catch(e){return x;}}
+ function isCanvas(el){try{return !!el&&el.tagName==="CANVAS";}catch(e){return false;}}
+ function augmentCanvas(el){
+  try{if(!el.dataset)el.dataset={};}catch(e){}
+  try{if(!el.style)el.style={setProperty:function(){},removeProperty:function(){},getPropertyValue:function(){return "";}};}catch(e){}
+  try{if(!el.classList)el.classList={add:function(){},remove:function(){},toggle:function(){return false;},contains:function(){return false;}};}catch(e){}
+  try{if(el.hidden===undefined)el.hidden=false;}catch(e){}
+  var attrs={};
+  try{if(typeof el.setAttribute!=="function")el.setAttribute=function(n,v){attrs[n]=String(v);};}catch(e){}
+  try{if(typeof el.getAttribute!=="function")el.getAttribute=function(n){return n in attrs?attrs[n]:null;};}catch(e){}
+  try{if(typeof el.removeAttribute!=="function")el.removeAttribute=function(n){delete attrs[n];};}catch(e){}
+  try{if(typeof el.hasAttribute!=="function")el.hasAttribute=function(n){return n in attrs;};}catch(e){}
+  try{if(typeof el.addEventListener!=="function")el.addEventListener=function(){};}catch(e){}
+  try{if(typeof el.removeEventListener!=="function")el.removeEventListener=function(){};}catch(e){}
+  try{if(typeof el.getBoundingClientRect!=="function")el.getBoundingClientRect=function(){return{x:0,y:0,width:el.width||0,height:el.height||0,top:0,left:0,right:el.width||0,bottom:el.height||0};};}catch(e){}
+  return el;
+ }
+ function makeState(raw,key){
+  return {raw:raw||null,key:key||("el"+(++seq)),shadow:{},attrs:{},dataset:{},style:{},classes:null,
+   childFirst:null,childLast:null,parent:null,qs:{},handlers:{}};
+ }
+ function classSet(st){
+  if(st.classes)return st.classes;
+  var s=new Set();
+  try{var cn=st.shadow.className!=null?st.shadow.className:(st.raw?st.raw.className:"");
+   if(typeof cn==="string")cn.split(/\s+/).forEach(function(c){if(c)s.add(c);});}catch(e){}
+  st.classes=s;return s;
+ }
+ function syncClassName(st){st.shadow.className=Array.from(classSet(st)).join(" ");
+  try{if(st.raw)st.raw.className=st.shadow.className;}catch(e){}}
+ function datasetProxy(st){
+  if(st._ds)return st._ds;
+  st._ds=new Proxy(st.dataset,{
+   get:function(o,p){if(typeof p==="symbol")return undefined;
+    if(p in o)return o[p];
+    try{if(st.raw&&st.raw.dataset&&st.raw.dataset[p]!==undefined)return st.raw.dataset[p];}catch(e){}
+    return undefined;},
+   set:function(o,p,v){o[p]=v;try{if(st.raw&&st.raw.dataset)st.raw.dataset[p]=v;}catch(e){}return true;},
+   deleteProperty:function(o,p){delete o[p];try{if(st.raw&&st.raw.dataset)delete st.raw.dataset[p];}catch(e){}return true;}
+  });return st._ds;
+ }
+ function styleProxy(st){
+  if(st._style)return st._style;
+  var base={setProperty:function(k,v){st.style[k]=String(v);try{if(st.raw&&st.raw.style&&st.raw.style.setProperty)st.raw.style.setProperty(k,v);}catch(e){}},
+   getPropertyValue:function(k){if(k in st.style)return st.style[k];
+    try{if(st.raw&&st.raw.style&&st.raw.style.getPropertyValue)return st.raw.style.getPropertyValue(k)||"";}catch(e){}return "";},
+   removeProperty:function(k){var v=st.style[k]||"";delete st.style[k];
+    try{if(st.raw&&st.raw.style&&st.raw.style.removeProperty)st.raw.style.removeProperty(k);}catch(e){}return v;},
+   getPropertyPriority:function(){return "";},item:function(){return "";},length:0,cssText:""};
+  st._style=new Proxy(base,{
+   get:function(o,p){if(typeof p==="symbol")return undefined;
+    if(p in o)return o[p];
+    if(p in st.style)return st.style[p];
+    try{if(st.raw&&st.raw.style&&typeof st.raw.style[p]==="string")return st.raw.style[p];}catch(e){}
+    return "";},
+   set:function(o,p,v){if(p==="cssText"){o.cssText=String(v||"");}else st.style[p]=v;
+    try{if(st.raw&&st.raw.style)st.raw.style[p]=v;}catch(e){}return true;}
+  });return st._style;
+ }
+ function classListProxy(st){
+  if(st._cl)return st._cl;
+  var api={
+   add:function(){var s=classSet(st);for(var i=0;i<arguments.length;i++)if(arguments[i])s.add(String(arguments[i]));syncClassName(st);},
+   remove:function(){var s=classSet(st);for(var i=0;i<arguments.length;i++)s.delete(String(arguments[i]));syncClassName(st);},
+   toggle:function(c,force){var s=classSet(st),on=force!==undefined?!!force:!s.has(String(c));
+    if(on)s.add(String(c));else s.delete(String(c));syncClassName(st);return on;},
+   contains:function(c){return classSet(st).has(String(c));},
+   replace:function(a,b){var s=classSet(st);if(!s.has(String(a)))return false;s.delete(String(a));s.add(String(b));syncClassName(st);return true;},
+   item:function(i){return Array.from(classSet(st))[i]||null;},
+   forEach:function(fn){classSet(st).forEach(fn);},
+   keys:function(){return classSet(st).keys();},values:function(){return classSet(st).values();},
+   entries:function(){return classSet(st).entries();}
+  };
+  Object.defineProperty(api,"length",{get:function(){return classSet(st).size;}});
+  Object.defineProperty(api,"value",{get:function(){return Array.from(classSet(st)).join(" ");},
+   set:function(v){st.classes=new Set(String(v||"").split(/\s+/).filter(Boolean));syncClassName(st);}});
+  api[Symbol.iterator]=function(){return classSet(st)[Symbol.iterator]();};
+  st._cl=api;return api;
+ }
+ function childStub(st,which){
+  if(which==="first"&&st.childFirst)return st.childFirst;
+  if(which==="last"&&st.childLast)return st.childLast;
+  var c=wrap(null,st.key+":"+which);
+  if(which==="first")st.childFirst=c;else st.childLast=c;
+  return c;
+ }
+ function parentStub(st){
+  if(st.parent)return st.parent;
+  var p=wrap(null,st.key+":parent",true);st.parent=p;return p;
+ }
+ function wrapList(list){
+  var out=[];
+  try{if(list)for(var i=0;i<list.length;i++)out.push(wrap(list[i]));}catch(e){}
+  return out;
+ }
+ function matchSelf(st,sel){
+  var s=String(sel||"").trim(),raw=st.raw;
+  try{
+   if(s==="button")return !!((raw&&raw.tagName==="BUTTON")||(raw&&raw.dataset&&raw.dataset.action)||st.dataset.action);
+   if(s[0]==="#")return (st.shadow.id||(raw&&raw.id))===s.slice(1);
+   if(s[0]===".")return classSet(st).has(s.slice(1));
+   var m=s.match(/^\[([\w-]+)(?:=["']?([^"\]]*)["']?)?\]$/);
+   if(m){var v=st.attrs[m[1]];
+     if(v===undefined&&m[1].indexOf("data-")===0){var dk=m[1].slice(5).replace(/-([a-z])/g,function(_,c){return c.toUpperCase();});
+       v=st.dataset[dk];try{if(v===undefined&&raw&&raw.dataset)v=raw.dataset[dk];}catch(e){}}
+     return m[2]===undefined?v!==undefined&&v!==null:String(v)===m[2];}
+   if(/^[a-zA-Z][\w-]*$/.test(s))return !!raw&&raw.tagName===s.toUpperCase();
+  }catch(e){}
+  return false;
+ }
+ function method(st,p,proxy){
+  var raw=st.raw;
+  function callRaw(){try{if(raw&&typeof raw[p]==="function")
+   return raw[p].apply(raw,Array.prototype.map.call(arguments,rawOf));}catch(e){}return undefined;}
+  switch(p){
+   case "addEventListener":return function(t,fn,o){st.handlers[t]=fn;
+     try{if(raw&&raw.addEventListener)raw.addEventListener(t,fn,o);}catch(e){}};
+   case "removeEventListener":return function(t,fn,o){delete st.handlers[t];
+     try{if(raw&&raw.removeEventListener)raw.removeEventListener(t,fn,o);}catch(e){}};
+   case "dispatchEvent":return function(ev){var r=callRaw(ev);
+     if(r===undefined){var h=st.handlers[ev&&ev.type];if(h)try{h(ev);}catch(e){}
+      var oh=st.shadow["on"+(ev&&ev.type)];if(typeof oh==="function")try{oh(ev);}catch(e){}return true;}
+     return r;};
+   case "click":return function(){
+     // 原生 click() 成功时也返回 undefined，只派发一次画布代理的点击。
+     var h=st.handlers.click||st.shadow.onclick;
+     if(typeof h!=="function")return callRaw();
+     try{h({target:proxy,currentTarget:proxy,preventDefault:function(){},stopPropagation:function(){}});}catch(e){}};
+   case "focus":case "blur":case "select":case "scrollIntoView":case "scrollTo":
+   case "scrollBy":case "scroll":case "load":case "submit":case "reset":
+   case "setCustomValidity":case "setSelectionRange":case "setRangeText":
+   case "setPointerCapture":case "releasePointerCapture":
+    return function(){callRaw.apply(null,arguments);};
+   case "hasPointerCapture":return function(){return !!callRaw.apply(null,arguments);};
+   case "querySelector":return function(sel){var r;
+     try{r=raw&&raw.querySelector?raw.querySelector(sel):null;}catch(e){r=null;}
+     if(r)return wrap(r);
+     var s=String(sel||"").trim();
+     if(s==="b")return childStub(st,"first");
+     if(s==="i")return childStub(st,"last");
+     if(!st.qs[s])st.qs[s]=wrap(null,st.key+":qs:"+s);
+     return st.qs[s];};
+   case "querySelectorAll":return function(sel){var r;
+     try{r=raw&&raw.querySelectorAll?raw.querySelectorAll(sel):null;}catch(e){r=null;}
+     return wrapList(r);};
+   case "closest":return function(sel){var r;
+     try{r=raw&&raw.closest?raw.closest(sel):null;}catch(e){r=null;}
+     if(r)return wrap(r);
+     return matchSelf(st,sel)?proxy:null;};
+   case "matches":case "webkitMatchesSelector":return function(sel){
+     try{if(raw&&raw.matches)return !!raw.matches(sel);}catch(e){}
+     return matchSelf(st,sel);};
+   case "contains":return function(other){try{return !!(raw&&raw.contains&&raw.contains(rawOf(other)));}catch(e){return false;}};
+   case "getAttribute":return function(n){if(n in st.attrs)return st.attrs[n];
+     try{if(raw&&raw.getAttribute){var v=raw.getAttribute(n);if(v!==undefined)return v;}}catch(e){}
+     return null;};
+   case "setAttribute":return function(n,v){st.attrs[n]=String(v);
+     if(n==="class"){st.classes=new Set(String(v).split(/\s+/).filter(Boolean));st.shadow.className=String(v);}
+     if(n==="id")st.shadow.id=String(v);
+     try{if(raw&&raw.setAttribute)raw.setAttribute(n,v);}catch(e){}};
+   case "removeAttribute":return function(n){delete st.attrs[n];
+     try{if(raw&&raw.removeAttribute)raw.removeAttribute(n);}catch(e){}};
+   case "hasAttribute":return function(n){if(n in st.attrs)return true;
+     try{return !!(raw&&raw.hasAttribute&&raw.hasAttribute(n));}catch(e){return false;}};
+   case "toggleAttribute":return function(n,force){var has=method(st,"hasAttribute",proxy)(n);
+     var on=force!==undefined?!!force:!has;
+     if(on)method(st,"setAttribute",proxy)(n,"");else method(st,"removeAttribute",proxy)(n);
+     return on;};
+   case "getAttributeNames":return function(){return Object.keys(st.attrs);};
+   case "append":case "prepend":case "before":case "after":case "replaceWith":
+   case "replaceChildren":case "remove":case "insertAdjacentHTML":
+   case "insertAdjacentElement":case "insertAdjacentText":
+    return function(){callRaw.apply(null,arguments);};
+   case "appendChild":case "insertBefore":case "replaceChild":case "removeChild":
+    return function(c){var r=callRaw.apply(null,arguments);return r!==undefined?wrap(r):c;};
+   case "cloneNode":return function(deep){var r=callRaw(deep);return r?wrap(r):wrap(null,st.key+":clone");};
+   case "getBoundingClientRect":return function(){var r=callRaw();
+     if(r&&typeof r.width==="number")return r;
+     return {x:0,y:0,width:0,height:0,top:0,left:0,right:0,bottom:0};};
+   case "getClientRects":return function(){var r=callRaw();return r&&r.length!==undefined?r:[];};
+   case "animate":return function(){var r=callRaw.apply(null,arguments);
+     if(r)return r;
+     return {finished:Promise.resolve(),cancel:function(){},finish:function(){},
+      play:function(){},pause:function(){},reverse:function(){},addEventListener:function(){},
+      removeEventListener:function(){},onfinish:null,oncancel:null,currentTime:0,
+      startTime:0,playbackRate:1,playState:"finished",effect:null,timeline:null,id:""};};
+   case "getAnimations":return function(){return [];};
+   case "showModal":case "show":return function(){st.shadow.open=true;callRaw();};
+   case "close":return function(){st.shadow.open=false;callRaw.apply(null,arguments);};
+   case "requestFullscreen":case "webkitRequestFullscreen":case "requestPointerLock":
+    return function(){try{var r=callRaw.apply(null,arguments);
+     return r&&r.catch?r:Promise.resolve();}catch(e){return Promise.resolve();}};
+   case "play":return function(){try{var r=callRaw();
+     return r&&r.catch?r:Promise.resolve();}catch(e){return Promise.resolve();}};
+   case "pause":return function(){callRaw();};
+   case "checkValidity":case "reportValidity":return function(){return true;};
+   case "toDataURL":return function(){var r=callRaw.apply(null,arguments);return typeof r==="string"?r:"";};
+   case "toBlob":return function(cb){var r=callRaw.apply(null,arguments);
+     if(r===undefined&&typeof cb==="function")try{cb(null);}catch(e){}};
+   case "getContext":return function(){return callRaw.apply(null,arguments)||null;};
+   case "decode":return function(){try{var r=callRaw();
+     return r&&r.catch?r:Promise.resolve();}catch(e){return Promise.resolve();}};
+   case "insertAdjacentHTML":return function(pos,html){
+     try{if(raw)raw.innerHTML=(pos==="afterbegin"?html+(raw.innerHTML||""):(raw.innerHTML||"")+html);}catch(e){}
+     st.shadow.innerHTML=(pos==="afterbegin"?html+(st.shadow.innerHTML||""):(st.shadow.innerHTML||"")+html);};
+   default:return function(){var r=callRaw.apply(null,arguments);
+     return r===undefined?proxy:(r&&typeof r==="object"&&r.tagName?wrap(r):r);};
+  }
+ }
+ function wrap(raw,key,isParent){
+  if(raw&&safeSet.has(raw))return raw;
+  if(isCanvas(raw))return augmentCanvas(raw);
+  if(raw&&cache.has(raw))return cache.get(raw);
+  if(!raw&&key&&idCache[key])return idCache[key];
+  var st=makeState(raw,key);
+  var proxy=new Proxy({},{
+   get:function(o,p){
+    if(typeof p==="symbol"){
+     if(p===Symbol.toPrimitive)return function(){return "";};
+     if(p===Symbol.iterator)return function(){return [][Symbol.iterator]();};
+     return undefined;
+    }
+    if(p==="dataset")return datasetProxy(st);
+    if(p==="style")return styleProxy(st);
+    if(p==="classList")return classListProxy(st);
+    if(p==="className"){
+     if(st.classes)return Array.from(st.classes).join(" ");
+     if("className" in st.shadow)return st.shadow.className;
+     try{if(raw&&typeof raw.className==="string")return raw.className;}catch(e){}
+     return "";
+    }
+    if(p==="firstElementChild"||p==="firstChild"){
+     var fc=null;try{fc=raw?raw[p]:null;}catch(e){}
+     return fc?wrap(fc):childStub(st,"first");
+    }
+    if(p==="lastElementChild"||p==="lastChild"){
+     var lc=null;try{lc=raw?raw[p]:null;}catch(e){}
+     return lc?wrap(lc):childStub(st,"last");
+    }
+    if(p==="children"||p==="childNodes"){
+     var list=null;try{list=raw?raw[p]:null;}catch(e){}
+     return wrapList(list);
+    }
+    if(p==="parentElement"||p==="parentNode"){
+     var par=null;try{par=raw?raw[p]:null;}catch(e){}
+     if(par)return wrap(par);
+     return isParent?null:parentStub(st);
+    }
+    if(p==="nextSibling"||p==="previousSibling"||p==="nextElementSibling"||p==="previousElementSibling"){
+     var sib=null;try{sib=raw?raw[p]:null;}catch(e){}
+     return sib?wrap(sib):null;
+    }
+    if(p==="ownerDocument"){try{return document;}catch(e){return null;}}
+    if(p==="shadowRoot"||p==="assignedSlot"||p==="form"||p==="list"||p==="labels"||p==="control")return null;
+    if(p==="validity")return {valid:true,valueMissing:false,typeMismatch:false,patternMismatch:false,tooLong:false,tooShort:false,rangeUnderflow:false,rangeOverflow:false,stepMismatch:false,badInput:false,customError:false};
+    if(p==="files"||p==="options"||p==="selectedOptions"||p==="attributes")return [];
+    if(p in st.shadow)return st.shadow[p];
+    var v;try{v=raw?raw[p]:undefined;}catch(e){v=undefined;}
+    if(typeof v==="function")return method(st,p,proxy);
+    if(v!==undefined&&v!==null)return (v&&typeof v==="object"&&v.tagName)?wrap(v):v;
+    if(v===null&&!(p in STR)&&!(p in NUM)&&!(p in BOOL))return null;
+    if(p in NUM)return NUM[p];
+    if(p in STR)return STR[p]==null?null:STR[p];
+    if(p in BOOL)return BOOL[p];
+    if(/^on[a-z]+$/.test(p))return null;
+    return method(st,p,proxy);
+   },
+   set:function(o,p,v){
+    if(typeof p==="symbol")return true;
+    if(p==="className"){st.shadow.className=String(v||"");
+     st.classes=new Set(String(v||"").split(/\s+/).filter(Boolean));}
+    else if(p==="dataset"&&v&&typeof v==="object"){for(var k in v)st.dataset[k]=v[k];}
+    else if(p==="style"&&typeof v==="string"){st.style.cssText=v;}
+    else st.shadow[p]=v;
+    try{if(raw)raw[p]=v;}catch(e){}
+    return true;
+   },
+   has:function(o,p){return true;},
+   deleteProperty:function(o,p){delete st.shadow[p];delete st.attrs[p];return true;}
+  });
+  safeSet.add(proxy);rawMap.set(proxy,raw);
+  if(raw)cache.set(raw,proxy);
+  if(!raw&&key)idCache[key]=proxy;
+  return proxy;
+ }
+ return wrap;
+})();
+window.__erById=function(id){
+ var el=null;try{el=document.getElementById(id);}catch(e){}
+ return window.__erSafeEl(el,"id:"+id);
+};
+window.__erQuery=function(sel){
+ var el=null;try{el=document.querySelector(sel);}catch(e){}
+ return window.__erSafeEl(el,"qs:"+sel);
+};
+window.__erQueryAll=function(sel){
+ var list=null;try{list=document.querySelectorAll(sel);}catch(e){}
+ var out=[];try{if(list)for(var i=0;i<list.length;i++)out.push(window.__erSafeEl(list[i]));}catch(e){}
+ return out;
+};
+window.__erCreate=function(tag){
+ var el=null;try{el=document.createElement(tag);}catch(e){}
+ return window.__erSafeEl(el);
+};
+window.__erStubEl=window.__erSafeEl(null,"id:__stub");
+/* AudioParam 安全包装：容器过滤 cancelScheduledValues/setValueAtTime 等，
+ * 缺失时以 value 直写等价降级（浏览器真机有原生方法则原样调用）。 */
+window.__erParam=(function(){var safeParams=new WeakSet();
+return function(param){
+ if(!param||safeParams.has(param))return param;
+ var shadow={value:0};
+ try{if(typeof param.value==="number")shadow.value=param.value;}catch(e){}
+ function call(name,args,fallback){
+  try{if(typeof param[name]==="function")return param[name].apply(param,args);}catch(e){}
+  if(fallback)fallback();
+ }
+ var proxy=new Proxy({},{
+  get:function(o,p){
+   if(p==="value"){try{if(typeof param.value==="number")return param.value;}catch(e){}return shadow.value;}
+   if(p==="defaultValue"){try{if(typeof param.defaultValue==="number")return param.defaultValue;}catch(e){}return shadow.value;}
+   if(p==="minValue"){try{if(typeof param.minValue==="number")return param.minValue;}catch(e){}return -3.4028235e38;}
+   if(p==="maxValue"){try{if(typeof param.maxValue==="number")return param.maxValue;}catch(e){}return 3.4028235e38;}
+   if(p==="automationRate"){try{return param.automationRate||"a-rate";}catch(e){return "a-rate";}}
+   switch(p){
+    case "cancelScheduledValues":case "cancelAndHoldAtTime":
+     return function(t){call(p,[t]);};
+    case "setValueAtTime":case "linearRampToValueAtTime":
+    case "exponentialRampToValueAtTime":case "setTargetAtTime":
+     return function(v,t){shadow.value=v;call(p,arguments,function(){try{param.value=v;}catch(e){}});return proxy;};
+    case "setValueCurveAtTime":
+     return function(curve,t,dur){var v=curve&&curve.length?curve[curve.length-1]:shadow.value;
+      shadow.value=v;call(p,arguments,function(){try{param.value=v;}catch(e){}});return proxy;};
+    default:return function(){return call(p,arguments);};
+   }
+  },
+  set:function(o,p,v){if(p==="value")shadow.value=v;
+   try{param[p]=v;}catch(e){}return true;}
+ });
+ safeParams.add(proxy);
+ return proxy;
+};})();
+if(typeof window.matchMedia!=="function"){window.matchMedia=function(q){return{matches:String(q).indexOf("coarse")>=0,media:String(q),addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return true;}};};}
+window.__erDecode=function(img){try{if(img&&typeof img.decode==="function")return img.decode();}catch(e){}return Promise.resolve();};
+window.__dyStore=(function(){
+ if(window.__erLocalStorage)return window.__erLocalStorage;
+ var m={},dirty=false,loaded=false,timer=null;
+ function flush(){if(!loaded||!dirty||!window.dy||!dy.saveArchive)return;dirty=false;try{dy.saveArchive(JSON.stringify(m))}catch(e){}}
+ if(window.dy&&dy.loadArchive){dy.loadArchive().then(function(r){try{if(r&&r.ok&&r.exist&&r.data){var d=typeof r.data==="string"?JSON.parse(r.data):r.data;for(var k in d)if(!(k in m))m[k]=d[k]}}catch(e){}loaded=true;flush()}).catch(function(){loaded=true})}else loaded=true;
+ return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v);dirty=true;clearTimeout(timer);timer=setTimeout(flush,3000)},removeItem:function(k){delete m[k];dirty=true;clearTimeout(timer);timer=setTimeout(flush,3000)},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}})();
+</script>
+</head>
+<body>
+<div id="hangar"><img fetchpriority="high" decoding="async" class="poster" alt="" src="assets/cover-835e07450db7.jpg"><div class="coverMist"></div><div id="cinders"></div></div><canvas id="world" aria-hidden="true"></canvas>
+<script id="quick" type="application/json">{{ASSET_DATA:quick}}</script>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol viewBox="0 0 24 24" id="i-star"><path d="M12 1 15.6 8.1 23.6 9.1 17.8 14.7 19.3 22.7 12 18.9 4.7 22.7 6.2 14.7.4 9.1 8.4 8.1Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-angle"><path d="M1 3H7L14 12 7 21H1L8 12ZM11 3H17L24 12 17 21H11L18 12Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pause"><rect x="4" y="3" width="6.4" height="18" rx="1.2"/><rect x="14" y="3" width="6.4" height="18" rx="1.2"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-settings"><path fill-rule="evenodd" d="M9 1H15L15.69 4.3 18 5.5 21 4.6 24 10 21 12 21 14 23 16.5 20 21 16.7 19.8 15 20.7 14.5 23H9.5L9 20.7 7 19.8 4 21 1 16.5 3 14 3 11.5 0 10 3 4.6 6 5.5 8.3 4.3ZM12 7.4A4.6 4.6 0 1 0 12 16.6A4.6 4.6 0 0 0 12 7.4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-audio"><path d="M2 8H7L13 3V21L7 16H2Z"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19" fill="none" stroke="currentColor" stroke-width="2.58" stroke-linecap="round"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-mute"><path d="M2 8H7L13 3V21L7 16H2Z"/><path d="M16 9 22 15M22 9 16 15" fill="none" stroke="currentColor" stroke-width="2.58" stroke-linecap="round"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-map"><path d="M1 5 7 2V19L1 22ZM9 2 15 5V22L9 19ZM17 5 23 2V19L17 22Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-shield"><path d="M12 1C14 3 18 4 22 4V12Q21 20 12 23Q3 20 2 12V4Q8 4 12 1M12 5V18Q18 15 18 11V7Z" fill-rule="evenodd"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-close"><path d="M5 2 12 9 19 2 22 5 15 12 22 19 19 22 12 15 5 22 2 19 9 12 2 5Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-wing"><path d="M10 3 12 1 14 3 15 8 23 14 23 17 14 14 14 18 18 21 18 23 12 21 6 23 6 21 10 18 10 14 1 17 1 14 9 8Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-plus"><path d="M9 2H15V9H22V15H15V22H9V15H2V9H9Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-lock"><path d="M5 10V8a7 7 0 0 1 14 0v2h2v13H3V10Zm3 0h8V8a4 4 0 0 0-8 0Zm3 4v5h2v-5Z" fill-rule="evenodd"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-stock"><path d="M1 8 4 2 7 8V19H1ZM9 8 12 2 15 8V19H9ZM17 8 20 2 23 8V19H17ZM1 20H7V23H1ZM9 20H15V23H9ZM17 20H23V23H17Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-squad"><path d="M8 4H16V12H8ZM1 7H6V13H1ZM18 7H23V13H18ZM0 14H6V20H0ZM18 14H24V20H18ZM7 13H17V22H7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-expand"><path d="M2 2H10V5H5V10H2ZM22 2V10H19V5H14V2ZM22 22H14V19H19V14H22ZM2 22V14H5V19H10V22Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-bolt"><path d="M14 0 2 14H10L9 24 22 9H14Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-drag"><path d="M0 12 7 5V10H17V5L24 12 17 19V14H7V19Z"/></symbol>
+<linearGradient id="airfoil" x1=".27" x2=".83" y2=".8"><stop stop-color="#fff"/><stop offset=".58" stop-color="#fcfdff"/><stop offset="1" stop-color="#9bdeff"/></linearGradient>
+<symbol viewBox="0 0 48 48" id="jet-action"><path fill="#081b38" d="m22 4 2-2 3 3 3 13 16 11v6l-16-4-1 5 7 6v4l-12-3-12 3v-4l7-6-1-5-16 4v-6l16-11z" stroke="#0b1a37" stroke-width="2" stroke-linejoin="round"/><path fill="url(#airfoil)" d="M24 2q4 2 5 16l16 11v4l-16-5-1 9 6 5v2l-10-3-10 3v-2l6-5-1-9-16 5v-4l16-11Q21 4 24 2"/><path fill="#76bcff" d="m25 5 4 16 14 10-16-6-2 13z"/><path fill="#174575" d="M22 16q2-7 4 0v6l-2-2-2 2z"/><path fill="#ffcf49" d="m19 21-1 5-9 3zm10 0 10 8-9-3z"/><path stroke="#fff" d="m20 40-2 5m10-5 2 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="em-gun"><path d="m1 11 9-9h7l-8 9 8 10h-7zm10 0 9-9h3l-7 9 7 10h-3z" transform="rotate(180 12 12)"/></symbol>
+<symbol viewBox="0 0 24 24" id="em-troop"><path d="M7 2h10l3 4v10l-8 5-8-5V6zm-1 7 1 4h10l1-4z" fill-rule="evenodd"/><path d="M1 8h2v8H1zm20 0h2v8h-2z"/></symbol>
+<symbol viewBox="0 0 24 24" id="em-mech"><path d="M2 4l5 2 5-4 5 4 5-2-2 13-8 6-8-6zm3 5 2 4h4v-2zm14 0-6 2v2h4zm-9 7 2 3 2-3z" fill-rule="evenodd"/></symbol>
+<symbol viewBox="0 0 24 24" id="em-pet"><circle cx="4" cy="10" r="2.6"/><circle cx="9" cy="5.5" r="2.6"/><circle cx="15" cy="5.5" r="2.6"/><circle cx="20" cy="10" r="2.6"/><path d="M5 17q7-14 14 0 1 6-7 3-8 3-7-3"/></symbol>
+<symbol viewBox="0 0 24 24" id="em-side"><path d="M1 5 10 10 11 22 6 17 4 10zm22 0-9 5-1 12 5-5 2-7zM8 4l4-3 4 3-4 4z"/></symbol>
+<symbol viewBox="0 0 24 24" id="em-support"><path d="M10 3 12 1 14 3 15 8 23 14 23 17 14 14 14 18 18 21 18 23 12 21 6 23 6 21 10 18 10 14 1 17 1 14 9 8Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="em-life"><path d="M12 5Q6-2 1 6L1 12 12 23 23 12V6Q18-2 12 5zm-2 2h4v3h3v4h-3v3h-4v-3H7v-4h3z" fill-rule="evenodd"/></symbol>
+</defs></svg>
+<canvas id="scene" aria-label="三维战场，横移小队穿过选择门。"></canvas><canvas id="ink" aria-hidden="true"></canvas><canvas id="uicv" aria-hidden="true"></canvas>
+<div id="vignette"></div>
+<div class="chrome">
+<section id="entry">
+<button class="profile bezel" id="commander" aria-label="输入昵称"><img id="pilot" alt=""><span><strong id="callsign" data-raw>输入昵称</strong><small><svg class="glyph"><use href="#i-star"/></svg><b id="stars">0</b> 积分</small></span></button>
+<div class="homeDeck">
+<div class="wordmark"><div class="callout"><i></i><span>ENDLESS ROAD</span><i></i></div><div id="logo" data-raw role="img" aria-label="无尽公路"><span data-t="无尽">无尽</span><span data-t="公路">公路</span></div></div>
+
+<div class="actions">
+<button class="tile-button" id="archives"><span><img id="homegun" alt=""></span><b id="resumeLabel">战斗记录</b></button>
+<div class="deploy"><button class="go" id="play"><b class="goIcon"></b><span id="startText">开始游戏</span><svg class="glyph"><use href="#i-angle"/></svg></button><div class="mission-tag"><span id="homeLocation">无尽战线</span><span id="homeStars"></span></div></div>
+<button class="tile-button" id="growth"><span><img id="homerival" alt=""></span><b>基地强化</b></button>
+</div>
+<div id="help"><svg class="glyph"><use href="#i-drag"/></svg><span id="tutorial">按住左右拖动选门　·　自动射击</span></div>
+<aside id="maintenanceNotice" role="status" aria-live="polite" hidden>
+ <div><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 9v6h3l2 6h4l-2-6h1l8 4V5l-8 4H2Zm18-1a6 6 0 0 1 0 8l-1.3-1.5a4 4 0 0 0 0-5Z"/></svg>排行榜维护公告</strong><b>请勿清除浏览器数据</b></div>
+ <p>维护期间，成绩暂存在本机。<span id="resumeTime">明早 8 点后</span>，<br>用原浏览器重新打开游戏，成绩会自动补传。</p>
+</aside>
+<button id="leaderboard" aria-label="战斗记录" aria-describedby="boardNote" aria-haspopup="dialog">
+ <span class="rankHead"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 9H3Q3 25 15 25M32 9H41Q41 25 29 25" fill="none" stroke="#ffb82d" stroke-width="4" stroke-linejoin="round"/><path d="M10 5H34Q34 26 24 28V34L32 36V40H12V36L20 34V28Q10 26 10 5Z" fill="#ffb922" stroke="#a85609" stroke-width="1.7"/><path d="M12 7H32Q31 22 22 26Q14 24 12 7" fill="#ffe473"/><path d="M22 9L24 14L30 14L25 18L27 23L22 20L17 23L19 18L14 14L20 14Z" fill="#cc6a10"/><path d="M10 5H34M14 37H30" stroke="#fff5c0" stroke-width="2.6"/></svg><b>战斗记录</b><em></em></span>
+ <span id="leaders" data-raw hidden></span>
+ <span id="boardNote" role="status">
+  <svg viewBox="0 0 144 60" aria-hidden="true">
+   <defs><linearGradient id="rankGold" x2="0" y2="1"><stop stop-color="#fffad4"/><stop offset=".48" stop-color="#ffcf4a"/><stop offset=".5" stop-color="#f99418"/><stop offset="1" stop-color="#ffc627"/></linearGradient></defs>
+   <path fill="url(#rankGold)" d="M2 12h42l3 8H10zm11 12h34l2 7H22zm13 11h23l1 7H35zm116-23h-42l-3 8h37zm-11 12H97l-2 7h27zm-13 11H95l-1 7h15z"/>
+   <path fill="#124681" d="M72 2 99 14 94 41 72 57 50 41 45 14Z" stroke="url(#rankGold)" stroke-width="3"/>
+   <path fill="#09244c" d="M72 6 95 16 91 39 72 52Z"/>
+   <use href="#i-star" x="55" y="10" width="34" height="34" fill="url(#rankGold)"/>
+  </svg>
+   <span><b id="rankStatus">最高分 0</b><small id="rankHint"></small></span>
+ </span>
+  <span class="rankFoot">查看战斗记录<svg class="glyph"><use href="#i-angle"/></svg></span>
+</button>
+</div>
+</section>
+<div id="tools">
+<label id="language" class="bezel" title="Language" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.85"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.05" ry="9.4"/><path d="M3.4 8.4h17.2M3.4 15.6h17.2"/></svg></label>
+<button class="bezel mapbtn" id="map" aria-label="玩法"><svg class="glyph"><use href="#i-map"/></svg><span>玩法</span></button>
+<button class="bezel" id="sound" aria-label="声音"><svg class="glyph"><use id="soundIcon" href="#i-audio"/></svg></button>
+<button class="bezel" id="settings" aria-label="设置"><svg class="glyph"><use href="#i-settings"/></svg></button>
+<button class="bezel" id="pause" aria-label="暂停" hidden><svg class="glyph"><use href="#i-pause"/></svg></button>
+</div>
+<section id="match" class="combat" hidden>
+<div id="pathDock" hidden></div>
+<div id="job" hidden><b id="jobTitle"></b><span id="jobGoal"></span><i id="jobBar"></i></div>
+<div id="railDock" hidden><div id="specTitle"></div><div id="tacticText"></div></div>
+<div id="status">
+<div class="amount"><img id="crewArt" alt=""><b id="lifeChange" aria-hidden="true"></b><div id="vitals"><div id="hearts"><i id="hpTrail"></i><i id="lifeBar"></i><b id="lifeNumber">100 / 100</b></div><b id="men"></b></div></div>
+<div class="defense"><svg class="glyph"><use href="#i-shield"/></svg><div id="shieldBar"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div id="troopRank" hidden></div>
+</div>
+<div id="objective"><div class="row"><span id="where">0 m</span><span id="zoneName">苍港高架</span><em id="doors">首领 ×0</em></div>
+<div class="roadRule"></div>
+<div id="front"><div id="flankLeft"><b></b><i></i></div><div id="bounty"><b></b><i></i></div><div id="flankRight"><b></b><i></i></div></div></div>
+<div id="boss" hidden><img id="bossArt" alt=""><span id="bossName"></span><div><i id="bossHP"></i></div><b id="remaining"></b></div>
+<div id="points"><svg class="glyph" aria-hidden="true"><use href="#i-star"/></svg><b id="score">0</b><span>分</span></div>
+<div id="combo"><strong id="chain">5</strong><i>连击</i><em id="multi">×1</em><div><u id="comboBar"></u></div></div>
+
+<div id="fieldStats"></div><div id="rig"><div id="insight" hidden></div><div id="weapon"><b id="gunLv" hidden></b><img id="gunArt" alt=""><span><strong id="gun">蓝隼步枪</strong><small><svg class="glyph"><use href="#i-stock"/></svg><b id="rounds">×1</b><span id="bullets">标准弹</span></small></span></div><div id="belt"><div class="itembar" id="gear-troop" hidden><img id="gear-art-troop" decoding="async" alt=""><small id="gear-title-troop"></small><b id="gear-rank-troop" hidden></b></div><div class="itembar" id="gear-ammo" hidden><img id="gear-art-ammo" decoding="async" alt=""><small id="gear-title-ammo"></small><b id="gear-rank-ammo" hidden></b></div><div class="itembar" id="gear-side" hidden><img id="gear-art-side" decoding="async" alt=""><small id="gear-title-side"></small><b id="gear-rank-side" hidden></b></div><div class="itembar" id="gear-suit" hidden><img id="gear-art-suit" decoding="async" alt=""><small id="gear-title-suit"></small><b id="gear-rank-suit" hidden></b></div><div class="itembar" id="gear-pet" hidden><img id="gear-art-pet" decoding="async" alt=""><small id="gear-title-pet"></small><b id="gear-rank-pet" hidden></b></div></div></div>
+<button id="skill" aria-label="释放火力支援"><span><svg class="glyph"><use href="#jet-action"/></svg><b id="streak">0%</b></span><em id="fireText">支援</em></button>
+<div id="chase" hidden></div><div id="hint" hidden><i id="hintIcon" aria-hidden="true"></i><span id="hintCopy"></span><b id="hintClock"></b></div>
+</section>
+</div>
+<div id="curtain" hidden><div id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+<div class="modalTitle"><div><small id="sub"></small><h1 id="popupTitle"></h1></div><button class="bezel" id="close" aria-label="关闭"><svg class="glyph"><use href="#i-close"/></svg></button></div>
+<div id="body"></div></div></div>
+<div id="boot"><div>ENDLESS ROAD</div><b>无尽公路</b><i></i></div>
+<script id="instrument-code" type="text/x-gatefront">/* douyin: synth worker removed; audio baked to audio/*.mp3, played via AudioLayer */</script>
+<script src="ui-canvas.js"></script>
+<script src="overlay.js"></script>
+{{HOST_ENTRY}}
+<script>{{MAIN_JS}}</script>
+<script id="railArt" type="application/json">{{ASSET_DATA:railArt}}</script><script id="gpu-code" type="text/x-gatefront"></script><script>document.dispatchEvent(new Event("gf-code"))</script><script id="sprites" type="application
