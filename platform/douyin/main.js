@@ -17,13 +17,17 @@ async function enterDetailScene() {
 
 window.__ER_SCENES = { current: feed.scene, feed, detail: null };
 
-// Feed 首屏就绪：唯一来源。首屏 Canvas 合成层随 index 同步加载，load 后再报就绪。
+// Feed 首屏就绪：唯一来源。绝不等 window load/云存档（发布容器 load 可能永不触发，
+// 宿主会一直显示加载中）；首帧画出即报，1.5s 兜底，二者先到为准、只报一次。
 const ready = dy.deferFeedReady();
-window.addEventListener("load", () => {
-  Promise.resolve(window.__erArchiveReady).then(() => {
-    setTimeout(() => { try { ready(); } catch (e) {} }, 900);
-  });
-}, { once: true });
+let readySent = false;
+function sendReady() {
+  if (readySent) return;
+  readySent = true;
+  try { ready(); } catch (e) {}
+}
+requestAnimationFrame(() => requestAnimationFrame(sendReady));
+setTimeout(sendReady, 1500);
 
 if (window.dy && typeof dy.onLifecycleChange === "function") {
   dy.onLifecycleChange((info) => {
