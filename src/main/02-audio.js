@@ -90,89 +90,89 @@ var AudioLayer = (() => {
 
   function allKeys() {
     var keys = [];
-    INSTRUMENTS.forEach((n) => keys.push('instrument/' + n));
-    AMBIENCE.forEach((n) => keys.push('ambience/' + n));
+    INSTRUMENTS.forEach((INSTRUMENTS2) => keys.push('instrument/' + INSTRUMENTS2));
+    AMBIENCE.forEach((AMBIENCE2) => keys.push('ambience/' + AMBIENCE2));
     keys.push('ambience/sortie-right', 'ambience/flyover-right');
-    CONTACT.forEach((n) => { for (var v = 0; v < 4; v++) keys.push('contact/' + n + '/' + v); });
-    Object.keys(CAPTAIN_REPS).forEach((n) => { for (var v = 0; v < 4; v++) keys.push('captain/' + n + '/' + v); });
-    ACCENTS.forEach((n) => keys.push('accent/' + n));
+    CONTACT.forEach((CONTACT2) => { for (var allKeysNumericValue = 0; allKeysNumericValue < 4; allKeysNumericValue++) keys.push('contact/' + CONTACT2 + '/' + allKeysNumericValue); });
+    Object.keys(CAPTAIN_REPS).forEach((allKeysItem) => { for (var allKeysNumericValue = 0; allKeysNumericValue < 4; allKeysNumericValue++) keys.push('captain/' + allKeysItem + '/' + allKeysNumericValue); });
+    ACCENTS.forEach((ACCENTS2) => keys.push('accent/' + ACCENTS2));
     keys.push('theme');
-    Object.keys(GUN_PROFILES).forEach((g) => { for (var v = 0; v < 5; v++) keys.push('stem/' + g + '/' + v); });
+    Object.keys(GUN_PROFILES).forEach((allKeysItem) => { for (var allKeysNumericValue = 0; allKeysNumericValue < 5; allKeysNumericValue++) keys.push('stem/' + allKeysItem + '/' + allKeysNumericValue); });
     return keys;
   }
-  function keyToFile(key) {
-    var entry = state.manifest && state.manifest.clips && state.manifest.clips[key];
+  function keyToFile(keyToFile2) {
+    var entry = state.manifest && state.manifest.clips && state.manifest.clips[keyToFile2];
     if (entry && entry.file) return entry.file;
-    return key.replace(/\//g, '-') + '.mp3'; // 命名约定与烘焙脚本一致
+    return keyToFile2.replace(/\//g, '-') + '.mp3'; // 命名约定与烘焙脚本一致
   }
-  function fetchArrayBuffer(url) {
-    if (state.loadArrayBuffer) return state.loadArrayBuffer(url);
-    return fetch(url).then((r) => {
-      if (!r.ok) throw new Error('audio fetch ' + r.status + ' ' + url);
-      return r.arrayBuffer();
+  function fetchArrayBuffer(fetchArrayBuffer2) {
+    if (state.loadArrayBuffer) return state.loadArrayBuffer(fetchArrayBuffer2);
+    return fetch(fetchArrayBuffer2).then((resolvedValue) => {
+      if (!resolvedValue.ok) throw new Error('audio fetch ' + resolvedValue.status + ' ' + fetchArrayBuffer2);
+      return resolvedValue.arrayBuffer();
     });
   }
   function loadManifest() {
     if (state.manifest) return Promise.resolve(state.manifest);
     if (!state.manifestPromise) {
       state.manifestPromise = fetchArrayBuffer(state.baseUrl + 'manifest.json')
-        .then((ab) => { state.manifest = JSON.parse(new TextDecoder().decode(ab)); return state.manifest; })
+        .then((resolvedValue) => { state.manifest = JSON.parse(new TextDecoder().decode(resolvedValue)); return state.manifest; })
         .catch(() => { state.manifest = { clips: {} }; return state.manifest; }); // 清单缺失走命名约定
     }
     return state.manifestPromise;
   }
-  function decode(ab) {
+  function decode(decode2) {
     return new Promise((resolve, reject) => {
       var done = false;
-      var ok = (buf) => { if (!done) { done = true; resolve(buf); } };
-      var bad = (e) => { if (!done) { done = true; reject(e); } };
+      var decodeHandler = (decode2) => { if (!done) { done = true; resolve(decode2); } };
+      var decodeHandler2 = (decode2) => { if (!done) { done = true; reject(decode2); } };
       try {
-        var p = state.ctx.decodeAudioData(ab.slice(0), ok, bad); // 兼容回调式与 Promise 式
-        if (p && p.then) p.then(ok, bad);
-      } catch (e) { bad(e); }
+        var decodeAudioDataResult = state.ctx.decodeAudioData(decode2.slice(0), decodeHandler, decodeHandler2); // 兼容回调式与 Promise 式
+        if (decodeAudioDataResult && decodeAudioDataResult.then) decodeAudioDataResult.then(decodeHandler, decodeHandler2);
+      } catch (decodeEntry) { decodeHandler2(decodeEntry); }
     });
   }
-  function ensure(key) {
-    if (state.buffers.has(key)) return Promise.resolve(state.buffers.get(key));
-    if (state.pending.has(key)) return state.pending.get(key);
+  function ensure(ensure2) {
+    if (state.buffers.has(ensure2)) return Promise.resolve(state.buffers.get(ensure2));
+    if (state.pending.has(ensure2)) return state.pending.get(ensure2);
     if (!state.ctx) return Promise.reject(new Error('AudioLayer.init(ctx) not called'));
-    var job = loadManifest()
-      .then(() => fetchArrayBuffer(state.baseUrl + keyToFile(key)))
+    var catchResult = loadManifest()
+      .then(() => fetchArrayBuffer(state.baseUrl + keyToFile(ensure2)))
       .then(decode)
-      .then((buf) => { state.buffers.set(key, buf); state.pending.delete(key); return buf; })
-      .catch((e) => { state.pending.delete(key); throw e; });
-    state.pending.set(key, job);
-    return job;
+      .then((resolvedValue) => { state.buffers.set(ensure2, resolvedValue); state.pending.delete(ensure2); return resolvedValue; })
+      .catch((error) => { state.pending.delete(ensure2); throw error; });
+    state.pending.set(ensure2, catchResult);
+    return catchResult;
   }
-  function bufferFor(key) { // 同步取缓冲; 未就绪触发异步加载并返回 null (本次静音)
-    var buf = state.buffers.get(key);
-    if (!buf && state.ctx) ensure(key).catch(() => {});
-    return buf || null;
+  function bufferFor(bufferFor2) { // 同步取缓冲; 未就绪触发异步加载并返回 null (本次静音)
+    var bufferForValue = state.buffers.get(bufferFor2);
+    if (!bufferForValue && state.ctx) ensure(bufferFor2).catch(() => {});
+    return bufferForValue || null;
   }
   function preload(categories) {
     var cats = categories || ['instrument', 'stem', 'contact', 'ambience', 'captain', 'accent', 'theme'];
-    var keys = allKeys().filter((k) => cats.indexOf(k.split('/')[0]) >= 0);
+    var keys = allKeys().filter((preloadItem) => cats.indexOf(preloadItem.split('/')[0]) >= 0);
     /* 手机卡死修复: 290 条 MP3 不再 8 路齐发抢主线程; 战斗必需音优先,
        2 路 + 每条间隔 30ms 分帧解码, 其余靠 bufferFor 懒加载兜底 */
     var prio = { stem: 0, contact: 1, theme: 2, accent: 3, ambience: 4, captain: 5, instrument: 6 };
-    keys.sort((a, b) => (prio[a.split('/')[0]] ?? 9) - (prio[b.split('/')[0]] ?? 9));
-    var loaded = 0, failed = [], i = 0;
+    keys.sort((leftItem, rightItem) => (prio[leftItem.split('/')[0]] ?? 9) - (prio[rightItem.split('/')[0]] ?? 9));
+    var loaded = 0, failed = [], preloadConstantValue = 0;
     function worker() {
-      if (i >= keys.length) return Promise.resolve();
-      var key = keys[i++];
-      return ensure(key).then(() => { loaded++; }, () => { failed.push(key); })
-        .then(() => new Promise((r) => setTimeout(r, 30))).then(worker);
+      if (preloadConstantValue >= keys.length) return Promise.resolve();
+      var localValue = keys[preloadConstantValue++];
+      return ensure(localValue).then(() => { loaded++; }, () => { failed.push(localValue); })
+        .then(() => new Promise((resolvePromise) => setTimeout(resolvePromise, 30))).then(worker);
     }
     var lanes = [];
     /* 先让战斗首帧出画, 1.5s 后再开始解码, 防点开始即卡死 */
-    return new Promise((r) => setTimeout(r, 1500)).then(() => {
-      for (var w = 0; w < Math.min(2, keys.length); w++) lanes.push(worker());
+    return new Promise((resolvePromise) => setTimeout(resolvePromise, 1500)).then(() => {
+      for (var preloadConstantValue = 0; preloadConstantValue < Math.min(2, keys.length); preloadConstantValue++) lanes.push(worker());
       return Promise.all(lanes);
     }).then(() => ({ loaded: loaded, failed: failed, total: keys.length }));
   }
-  function init(ctx, opts) {
+  function init(init2, opts) {
     opts = opts || {};
-    state.ctx = ctx;
+    state.ctx = init2;
     if (opts.baseUrl) state.baseUrl = opts.baseUrl;
     if (opts.loadArrayBuffer) state.loadArrayBuffer = opts.loadArrayBuffer;
     if (opts.panMode) state.panMode = opts.panMode;
@@ -183,265 +183,265 @@ var AudioLayer = (() => {
   }
 
   // ---- 母线 (原 ao.create 的 Gain 部分; EQ 已烘, 压缩去掉) ----
-  function createMasterChain(ctx, settings, mobile) {
+  function createMasterChain(masterChain, settings, mobile) {
     settings = settings || {};
-    var master = ctx.createGain();
+    var master = masterChain.createGain();
     window.__erParam(master.gain).value = mobile ? 0.53 : 0.44;
-    master.connect(ctx.destination);
-    var mix = ctx.createGain(); mix.connect(master);
-    var ambience = ctx.createGain();
+    master.connect(masterChain.destination);
+    var createGainResult = masterChain.createGain(); createGainResult.connect(master);
+    var ambience = masterChain.createGain();
     window.__erParam(ambience.gain).value = settings.sfx ? (mobile ? 0.102 : 0.15) : 0;
-    ambience.connect(mix);
-    var shots = ctx.createGain();
+    ambience.connect(createGainResult);
+    var shots = masterChain.createGain();
     window.__erParam(shots.gain).value = settings.gunGain != null ? settings.gunGain : 0.75;
-    shots.connect(mix);
-    var impacts = ctx.createGain();
+    shots.connect(createGainResult);
+    var impacts = masterChain.createGain();
     window.__erParam(impacts.gain).value = settings.hitGain != null ? settings.hitGain : 0.85;
-    impacts.connect(mix);
-    var launchesBus = ctx.createGain(); launchesBus.connect(shots);
-    return { master: master, mix: mix, ambience: ambience, shots: shots, impacts: impacts, launchesBus: launchesBus };
+    impacts.connect(createGainResult);
+    var launchesBus = masterChain.createGain(); launchesBus.connect(shots);
+    return { master: master, mix: createGainResult, ambience: ambience, shots: shots, impacts: impacts, launchesBus: launchesBus };
   }
-  function levels(ctx, dests, settings, mobile) { // 原 ao.levels 的 sfx 部分
-    if (!ctx || !dests.shots) return;
-    var t = ctx.currentTime;
+  function levels(levels2, dests, settings, mobile) { // 原 ao.levels 的 sfx 部分
+    if (!levels2 || !dests.shots) return;
+    var currentTime = levels2.currentTime;
     if (dests.ambience) window.__erParam(dests.ambience.gain).value = settings.sfx ? (mobile ? 0.102 : 0.15) : 0;
     [[dests.shots.gain, settings.gunGain != null ? settings.gunGain : 0.75],
      [dests.impacts.gain, settings.hitGain != null ? settings.hitGain : 0.85]].forEach((pair) => {
-      window.__erParam(pair[0]).cancelScheduledValues(t);
-      window.__erParam(pair[0]).setValueAtTime(pair[0].value, t);
-      window.__erParam(pair[0]).linearRampToValueAtTime(pair[1], t + 0.018);
+      window.__erParam(pair[0]).cancelScheduledValues(currentTime);
+      window.__erParam(pair[0]).setValueAtTime(pair[0].value, currentTime);
+      window.__erParam(pair[0]).linearRampToValueAtTime(pair[1], currentTime + 0.018);
     });
   }
 
   // ---- 池化播放: BufferSource 本身一次性不可复用, 池化的是 Gain 节点与声部槽位 ----
   function acquireGain() {
-    var g = state.gainPool.pop() || state.ctx.createGain();
-    window.__erParam(g.gain).cancelScheduledValues(state.ctx.currentTime);
-    window.__erParam(g.gain).value = 1;
-    return g;
+    var acquireGainFallbackValue = state.gainPool.pop() || state.ctx.createGain();
+    window.__erParam(acquireGainFallbackValue.gain).cancelScheduledValues(state.ctx.currentTime);
+    window.__erParam(acquireGainFallbackValue.gain).value = 1;
+    return acquireGainFallbackValue;
   }
-  function releaseGain(g) {
-    try { g.disconnect(); } catch (e) {}
-    if (state.gainPool.length < 96) state.gainPool.push(g);
+  function releaseGain(releaseGain2) {
+    try { releaseGain2.disconnect(); } catch (releaseGainEntry) {}
+    if (state.gainPool.length < 96) state.gainPool.push(releaseGain2);
   }
   function stealIfNeeded(priority) {
     if (state.voices.size < state.maxVoices) return;
     var victim = null;
-    state.voices.forEach((v) => {
-      if (v.priority > priority) return;
-      if (!victim || v.priority < victim.priority || (v.priority === victim.priority && v.seq < victim.seq)) victim = v;
+    state.voices.forEach((voice) => {
+      if (voice.priority > priority) return;
+      if (!victim || voice.priority < victim.priority || (voice.priority === victim.priority && voice.seq < victim.seq)) victim = voice;
     });
     if (victim) victim.stop();
   }
-  function panGains(pan) { // 等功率律, 与原 StereoPanner 一致
-    var a = (Math.max(-1, Math.min(1, pan)) + 1) * Math.PI / 4;
-    return [Math.cos(a), Math.sin(a)];
+  function panGains(panGains2) { // 等功率律, 与原 StereoPanner 一致
+    var panGainsRatio = (Math.max(-1, Math.min(1, panGains2)) + 1) * Math.PI / 4;
+    return [Math.cos(panGainsRatio), Math.sin(panGainsRatio)];
   }
   // opts: {dest,gain,pan,panEnd,panDur,when,rate,offset,duration,priority,
   //        fadeIn,holdUntil,fadeOutAt} 时间均为 ctx 时间轴秒
   function playBuffer(buffer, opts) {
     if (!buffer || !state.ctx) return null;
     opts = opts || {};
-    var ctx = state.ctx;
-    var when = Math.max(ctx.currentTime, (opts.when != null ? opts.when : ctx.currentTime) - state.encoderDelay);
+    var stateContext = state.ctx;
+    var when = Math.max(stateContext.currentTime, (opts.when != null ? opts.when : stateContext.currentTime) - state.encoderDelay);
     var priority = opts.priority || 0;
     stealIfNeeded(priority);
-    var src = ctx.createBufferSource();
-    src.buffer = buffer;
-    window.__erParam(src.playbackRate).value = opts.rate || 1;
+    var createBufferSourceResult = stateContext.createBufferSource();
+    createBufferSourceResult.buffer = buffer;
+    window.__erParam(createBufferSourceResult.playbackRate).value = opts.rate || 1;
     var main = acquireGain();
     var gain = opts.gain != null ? opts.gain : 1;
-    var g = main.gain;
+    var gain2 = main.gain;
     if (opts.fadeIn || opts.fadeOutAt) {
-      window.__erParam(g).setValueAtTime(opts.fadeIn ? 0 : gain, when);
-      if (opts.fadeIn) window.__erParam(g).linearRampToValueAtTime(gain, when + opts.fadeIn);
+      window.__erParam(gain2).setValueAtTime(opts.fadeIn ? 0 : gain, when);
+      if (opts.fadeIn) window.__erParam(gain2).linearRampToValueAtTime(gain, when + opts.fadeIn);
       if (opts.fadeOutAt) {
         var hold = Math.max(when + (opts.fadeIn || 0), opts.holdUntil != null ? opts.holdUntil : opts.fadeOutAt);
-        window.__erParam(g).setValueAtTime(gain, hold);
-        window.__erParam(g).linearRampToValueAtTime(0, Math.max(hold + 0.001, opts.fadeOutAt));
+        window.__erParam(gain2).setValueAtTime(gain, hold);
+        window.__erParam(gain2).linearRampToValueAtTime(0, Math.max(hold + 0.001, opts.fadeOutAt));
       }
-    } else window.__erParam(g).setValueAtTime(gain, when);
-    src.connect(main);
+    } else window.__erParam(gain2).setValueAtTime(gain, when);
+    createBufferSourceResult.connect(main);
     var nodes = [main];
-    var pan = opts.pan || 0, sweep = opts.panEnd != null && opts.panEnd !== pan;
-    if (state.panMode === 'merger' && (pan !== 0 || sweep) && ctx.createChannelMerger) {
-      var merger = ctx.createChannelMerger(2);
-      var gL = acquireGain(), gR = acquireGain();
-      nodes.push(gL, gR);
-      if (buffer.numberOfChannels > 1 && ctx.createChannelSplitter) {
-        var splitter = ctx.createChannelSplitter(2);
+    var playBufferFallbackValue = opts.pan || 0, sweep = opts.panEnd != null && opts.panEnd !== playBufferFallbackValue;
+    if (state.panMode === 'merger' && (playBufferFallbackValue !== 0 || sweep) && stateContext.createChannelMerger) {
+      var merger = stateContext.createChannelMerger(2);
+      var acquireGainResult = acquireGain(), acquireGainResult2 = acquireGain();
+      nodes.push(acquireGainResult, acquireGainResult2);
+      if (buffer.numberOfChannels > 1 && stateContext.createChannelSplitter) {
+        var splitter = stateContext.createChannelSplitter(2);
         main.connect(splitter);
-        splitter.connect(gL, 0); splitter.connect(gR, 1);
+        splitter.connect(acquireGainResult, 0); splitter.connect(acquireGainResult2, 1);
         nodes.push(splitter);
-      } else { main.connect(gL); main.connect(gR); }
-      gL.connect(merger, 0, 0); gR.connect(merger, 0, 1);
+      } else { main.connect(acquireGainResult); main.connect(acquireGainResult2); }
+      acquireGainResult.connect(merger, 0, 0); acquireGainResult2.connect(merger, 0, 1);
       merger.connect(opts.dest);
       nodes.push(merger);
       if (sweep) {
-        var dur = opts.panDur || 1.35, N = 33;
-        var curveL = new Float32Array(N), curveR = new Float32Array(N);
-        for (var i = 0; i < N; i++) {
-          var pair = panGains(pan + (opts.panEnd - pan) * i / (N - 1));
-          curveL[i] = pair[0]; curveR[i] = pair[1];
+        var playBufferFallbackValue2 = opts.panDur || 1.35, playBufferNumericValue = 33;
+        var curveL = new Float32Array(playBufferNumericValue), curveR = new Float32Array(playBufferNumericValue);
+        for (var playBufferNumericValue2 = 0; playBufferNumericValue2 < playBufferNumericValue; playBufferNumericValue2++) {
+          var pair = panGains(playBufferFallbackValue + (opts.panEnd - playBufferFallbackValue) * playBufferNumericValue2 / (playBufferNumericValue - 1));
+          curveL[playBufferNumericValue2] = pair[0]; curveR[playBufferNumericValue2] = pair[1];
         }
-        window.__erParam(gL.gain).setValueCurveAtTime(curveL, when, dur);
-        window.__erParam(gR.gain).setValueCurveAtTime(curveR, when, dur);
+        window.__erParam(acquireGainResult.gain).setValueCurveAtTime(curveL, when, playBufferFallbackValue2);
+        window.__erParam(acquireGainResult2.gain).setValueCurveAtTime(curveR, when, playBufferFallbackValue2);
       } else {
-        var pair2 = panGains(pan);
-        window.__erParam(gL.gain).setValueAtTime(pair2[0], when);
-        window.__erParam(gR.gain).setValueAtTime(pair2[1], when);
+        var pair2 = panGains(playBufferFallbackValue);
+        window.__erParam(acquireGainResult.gain).setValueAtTime(pair2[0], when);
+        window.__erParam(acquireGainResult2.gain).setValueAtTime(pair2[1], when);
       }
     } else {
       main.connect(opts.dest);
     }
     var handle = {
       seq: state.seq++, priority: priority, _onended: null, _stopped: false,
-      stop: function (at) {
+      stop: function (stop) {
         if (handle._stopped) return;
         handle._stopped = true;
-        try { src.stop(at != null ? at : ctx.currentTime); } catch (e) {}
+        try { createBufferSourceResult.stop(stop != null ? stop : stateContext.currentTime); } catch (stopEntry) {}
       },
     };
     Object.defineProperty(handle, 'onended', {
       get: function () { return handle._onended; },
-      set: function (fn) { handle._onended = fn; },
+      set: function (callback) { handle._onended = callback; },
     });
-    src.onended = function () {
+    createBufferSourceResult.onended = function () {
       state.voices.delete(handle);
-      nodes.forEach((n) => { if (n.gain) releaseGain(n); else { try { n.disconnect(); } catch (e) {} } });
+      nodes.forEach((node) => { if (node.gain) releaseGain(node); else { try { node.disconnect(); } catch (onendedEntry) {} } });
       if (handle._onended) handle._onended({ target: handle });
     };
     state.voices.add(handle);
-    if (opts.duration) src.start(when, opts.offset || 0, opts.duration);
-    else src.start(when, opts.offset || 0);
-    if (opts.stopAt) { try { src.stop(opts.stopAt); } catch (e) {} }
+    if (opts.duration) createBufferSourceResult.start(when, opts.offset || 0, opts.duration);
+    else createBufferSourceResult.start(when, opts.offset || 0);
+    if (opts.stopAt) { try { createBufferSourceResult.stop(opts.stopAt); } catch (playBufferEntry) {} }
     return handle;
   }
 
   // ---- 原 ao.send 语义: dests 含 mix/ambience/impacts/launchesBus/mobile ----
-  function sendClip(ctx, dests, clip, gain, pan, when, ambience, launches, impacts, opts) {
-    if (!ctx || !clip) return null;
+  function sendClip(sendClip2, dests, clip, gain, sendClip3, when, ambience, launches, impacts, opts) {
+    if (!sendClip2 || !clip) return null;
     opts = opts || {};
-    if (clip.kind === 'shot') return sendShot(ctx, dests, clip, gain, when);
-    var t = Math.max(when || 0, ctx.currentTime);
+    if (clip.kind === 'shot') return sendShot(sendClip2, dests, clip, gain, when);
+    var sendClipComputedValue = Math.max(when || 0, sendClip2.currentTime);
     if (launches) {
-      return playBuffer(clip, { dest: dests.launchesBus, gain: gain, when: t, rate: opts.rate, priority: 1 });
+      return playBuffer(clip, { dest: dests.launchesBus, gain: gain, when: sendClipComputedValue, rate: opts.rate, priority: 1 });
     }
     if (ambience) { // 风声等: 声像从 pan 扫到 -pan, 1.35s (原 send 的 n&&i 分支)
       return playBuffer(clip, {
-        dest: dests.ambience, gain: gain, when: t, rate: opts.rate,
-        pan: pan || 0, panEnd: pan ? -pan : null, panDur: 1.35,
+        dest: dests.ambience, gain: gain, when: sendClipComputedValue, rate: opts.rate,
+        pan: sendClip3 || 0, panEnd: sendClip3 ? -sendClip3 : null, panDur: 1.35,
       });
     }
     // 原 place(): 声像量化到 1/12 步进 (移动端更粗), 有声像时增益 xSQRT2 补偿
     var steps = dests.mobile ? 7 : 12;
-    var q = Math.round(Math.max(-0.32, Math.min(0.32, pan || 0)) * steps);
+    var sendClipComputedValue2 = Math.round(Math.max(-0.32, Math.min(0.32, sendClip3 || 0)) * steps);
     var dest = impacts ? dests.impacts : dests.mix;
     return playBuffer(clip, {
-      dest: dest, gain: gain * (q ? Math.SQRT2 : 1), when: t, rate: opts.rate,
-      pan: q ? q / 12 : 0, priority: opts.priority || 0,
+      dest: dest, gain: gain * (sendClipComputedValue2 ? Math.SQRT2 : 1), when: sendClipComputedValue, rate: opts.rate,
+      pan: sendClipComputedValue2 ? sendClipComputedValue2 / 12 : 0, priority: opts.priority || 0,
     });
   }
 
   // ---- shot 分解混音 (原 AudioEngine.shot 的 PCM 混音拆成多源同播) ----
-  function sendShot(ctx, dests, desc, gain, when) {
-    var t = Math.max(when || 0, ctx.currentTime);
+  function sendShot(sendShot2, dests, desc, gain, when) {
+    var sendShotComputedValue = Math.max(when || 0, sendShot2.currentTime);
     var profile = GUN_PROFILES[desc.gun] || GUN_PROFILES.rifle;
     var stem = bufferFor('stem/' + desc.gun + '/' + desc.variant);
     if (!stem) return null;
-    var gap = desc.gap;
-    var c = gap < 0.056 ? 76 : gap < 0.09 ? 114 : gap < 0.125 ? 157 : gap < 0.18 ? 213 : 410; // 原截断档位(ms)
-    var fast = c <= 114;
-    var bus = acquireGain(); // shot 总线: 淡入 + 按射速截断淡出 (原 M/S 包络近似)
-    bus.connect(dests.launchesBus);
-    var bg = bus.gain;
+    var sendShotValue = desc.gap;
+    var sendShotChosenValue = sendShotValue < 0.056 ? 76 : sendShotValue < 0.09 ? 114 : sendShotValue < 0.125 ? 157 : sendShotValue < 0.18 ? 213 : 410; // 原截断档位(ms)
+    var fast = sendShotChosenValue <= 114;
+    var acquireGainResult = acquireGain(); // shot 总线: 淡入 + 按射速截断淡出 (原 M/S 包络近似)
+    acquireGainResult.connect(dests.launchesBus);
+    var gain2 = acquireGainResult.gain;
     var fadeIn = desc.gun === 'nova' ? 0.005 : 0.0019;
-    window.__erParam(bg).setValueAtTime(0, t);
-    window.__erParam(bg).linearRampToValueAtTime(gain, t + fadeIn);
-    if (c < 410) {
-      window.__erParam(bg).setValueAtTime(gain, t + c * 0.00065);
-      window.__erParam(bg).linearRampToValueAtTime(0, t + c / 1000);
+    window.__erParam(gain2).setValueAtTime(0, sendShotComputedValue);
+    window.__erParam(gain2).linearRampToValueAtTime(gain, sendShotComputedValue + fadeIn);
+    if (sendShotChosenValue < 410) {
+      window.__erParam(gain2).setValueAtTime(gain, sendShotComputedValue + sendShotChosenValue * 0.00065);
+      window.__erParam(gain2).linearRampToValueAtTime(0, sendShotComputedValue + sendShotChosenValue / 1000);
     }
     var handles = [];
-    var push = (h) => { if (h) handles.push(h); };
-    push(playBuffer(stem, { dest: bus, gain: 1, when: t, priority: 1 }));
+    var push = (push2) => { if (push2) handles.push(push2); };
+    push(playBuffer(stem, { dest: acquireGainResult, gain: 1, when: sendShotComputedValue, priority: 1 }));
     if (desc.rounds > profile.pellets) { // 多弹丸 7ms 回声
-      push(playBuffer(stem, { dest: bus, gain: 0.145, when: t + 0.007, priority: 1 }));
+      push(playBuffer(stem, { dest: acquireGainResult, gain: 0.145, when: sendShotComputedValue + 0.007, priority: 1 }));
     }
     // 弹药涂层: 每种 2bit 等级, 延迟 1220/speed ms, 增益按原 coatings() 公式
-    var levelsArr = AMMO.map((_, i) => (desc.ammoMix >> i * 2) & 3);
+    var levelsArr = AMMO.map((AMMO2, sendShotIndex) => (desc.ammoMix >> sendShotIndex * 2) & 3);
     var maxLv = Math.max.apply(null, levelsArr.concat([1]));
     var norm = 0;
-    levelsArr.forEach((o) => { if (o) norm += Math.pow(1 + (o - 1) * 0.25, 2); });
+    levelsArr.forEach((levelsArr2) => { if (levelsArr2) norm += Math.pow(1 + (levelsArr2 - 1) * 0.25, 2); });
     if (norm > 0) {
-      var coatGain = c === 76 ? 0.18 : fast ? 0.26 : 0.33; // 原 B
+      var coatGain = sendShotChosenValue === 76 ? 0.18 : fast ? 0.26 : 0.33; // 原 B
       var delayMs = Math.round(1220 / profile.speed) + (fast ? (desc.variant * 19 % 131) / 24 : 0);
-      AMMO.forEach((ammo, i) => {
-        var o = levelsArr[i];
-        if (!o) return;
-        var buf = bufferFor('ambience/' + ammo);
-        if (!buf) return;
-        var h = (1 + (maxLv - 1) * 0.092) * (1 + (o - 1) * 0.25) / Math.sqrt(norm);
-        push(playBuffer(buf, { dest: bus, gain: coatGain * h, when: t + delayMs / 1000, priority: 1 }));
+      AMMO.forEach((ammo, sendShotIndex) => {
+        var levelsArr2 = levelsArr[sendShotIndex];
+        if (!levelsArr2) return;
+        var bufferForResult = bufferFor('ambience/' + ammo);
+        if (!bufferForResult) return;
+        var sendShotRatio = (1 + (maxLv - 1) * 0.092) * (1 + (levelsArr2 - 1) * 0.25) / Math.sqrt(norm);
+        push(playBuffer(bufferForResult, { dest: acquireGainResult, gain: coatGain * sendShotRatio, when: sendShotComputedValue + delayMs / 1000, priority: 1 }));
       });
     }
     if (desc.linked && GUN_PROFILES[desc.linked]) { // 副枪 7ms
-      var sub = bufferFor('stem/' + desc.linked + '/0');
-      if (sub) push(playBuffer(sub, {
-        dest: bus, gain: (fast ? 0.23 : 0.32) * (desc.linked === 'nova' ? 0.71 : 1),
-        when: t + 0.007, priority: 1,
+      var bufferForResult = bufferFor('stem/' + desc.linked + '/0');
+      if (bufferForResult) push(playBuffer(bufferForResult, {
+        dest: acquireGainResult, gain: (fast ? 0.23 : 0.32) * (desc.linked === 'nova' ? 0.71 : 1),
+        when: sendShotComputedValue + 0.007, priority: 1,
       }));
     }
     // 回声抽头 19/36/49ms (36ms 为负增益, 与原 PCM 一致), 不经截断包络
     [[0.019, fast ? 0.044 : 0.097], [0.036, -(fast ? 0.032 : 0.085)], [0.049, fast ? 0.028 : 0.056]]
-      .forEach((tap) => push(playBuffer(stem, {
-        dest: dests.launchesBus, gain: gain * tap[1], when: t + tap[0], priority: 1,
+      .forEach((sendShotItem) => push(playBuffer(stem, {
+        dest: dests.launchesBus, gain: gain * sendShotItem[1], when: sendShotComputedValue + sendShotItem[0], priority: 1,
       })));
     var primary = handles[0];
     var group = {
       _onended: null,
-      stop: function () { handles.forEach((h) => h.stop()); },
+      stop: function () { handles.forEach((handle) => handle.stop()); },
     };
     Object.defineProperty(group, 'onended', {
       get: function () { return group._onended; },
-      set: function (fn) { group._onended = fn; }, // 主 stem 的 onended 包装会回调它
+      set: function (callback) { group._onended = callback; }, // 主 stem 的 onended 包装会回调它
     });
     // bus 在主 stem 结束后回收 (涂层/副枪同量级时长, 延迟回收 0.6s 兜底)
     if (primary) {
       var prev = primary.onended;
-      primary.onended = function (e) {
-        setTimeout(() => releaseGain(bus), 600);
-        if (prev) prev(e);
-        if (group._onended && group._onended !== prev) group._onended(e);
+      primary.onended = function (event) {
+        setTimeout(() => releaseGain(acquireGainResult), 600);
+        if (prev) prev(event);
+        if (group._onended && group._onended !== prev) group._onended(event);
       };
     }
     return group;
   }
   function AudioEngine() {}
   AudioEngine.prototype.clear = function () {};
-  AudioEngine.prototype.shot = function (ctx, gun, variant, rank, rounds, gap, ammoMix, linked) {
+  AudioEngine.prototype.shot = function (shot, shot2, variant, rank, rounds, shot3, ammoMix, linked) {
     // rank(威力档) 原只微调滤波扫频, 分解混音下忽略; 其余参数全保留
     return {
-      kind: 'shot', gun: GUN_PROFILES[gun] ? gun : 'rifle',
+      kind: 'shot', gun: GUN_PROFILES[shot2] ? shot2 : 'rifle',
       variant: Math.abs(variant | 0) % 5, rank: rank, rounds: rounds,
-      gap: gap, ammoMix: ammoMix || 0, linked: linked || '',
+      gap: shot3, ammoMix: ammoMix || 0, linked: linked || '',
     };
   };
 
   // ---- 音序器乐器声部 (原 no.voice 函数体替换, 含烘焙缩放补偿) ----
   function midiNoteFor(name) { return name === 'bass' || name === 'drive' ? 40 : name === 'pad' ? 57 : 64; }
-  function playInstrument(name, when, midi, gain, dur, dest, rhythm) {
-    var buf = bufferFor('instrument/' + name);
-    if (!buf) return null;
-    var g = gain;
-    if ((name === 'kick' || name === 'tom' || name === 'bass' || name === 'drive') && rhythm) g *= rhythm;
+  function playInstrument(name, when, midi, gain, playInstrument2, dest, rhythm) {
+    var bufferForResult = bufferFor('instrument/' + name);
+    if (!bufferForResult) return null;
+    var gainValue = gain;
+    if ((name === 'kick' || name === 'tom' || name === 'bass' || name === 'drive') && rhythm) gainValue *= rhythm;
     var rate = midi ? Math.pow(2, (midi - midiNoteFor(name)) / 12) : 1;
-    var f = Math.min(dur, buf.duration / rate);
+    var playInstrumentComputedValue = Math.min(playInstrument2, bufferForResult.duration / rate);
     var tail = name === 'pad' ? 0.31 : midi ? 0.067 : 0.012;
-    var end = when + f;
-    return playBuffer(buf, {
-      dest: dest, gain: g * INSTRUMENT_COMP, when: when, rate: rate, priority: 2,
-      holdUntil: end - Math.min(f * 0.46, tail), fadeOutAt: end, stopAt: end + 0.002,
+    var playInstrumentTotal = when + playInstrumentComputedValue;
+    return playBuffer(bufferForResult, {
+      dest: dest, gain: gainValue * INSTRUMENT_COMP, when: when, rate: rate, priority: 2,
+      holdUntil: playInstrumentTotal - Math.min(playInstrumentComputedValue * 0.46, tail), fadeOutAt: playInstrumentTotal, stopAt: playInstrumentTotal + 0.002,
     });
   }
 
@@ -450,35 +450,35 @@ var AudioLayer = (() => {
   function detailClip(name, right) { return bufferFor('ambience/' + name + (right ? '-right' : '')); }
   function contactClip(name, variant) { return bufferFor('contact/' + name + '/' + (Math.abs(variant | 0) % 4)); }
   function accentClip(name) { return bufferFor('accent/' + (ACCENTS.indexOf(name) >= 0 ? name : 'burst')); }
-  function captainClip(type, s, variant) {
+  function captainClip(type, captainClip2, variant) {
     var reps = CAPTAIN_REPS[type] || CAPTAIN_REPS.launch;
-    var idx = 0, best = Infinity;
-    reps.forEach((rep, i) => {
-      var d = Math.abs((s || 0) - rep);
-      if (d < best) { best = d; idx = i; }
+    var captainClipNumericValue = 0, best = Infinity;
+    reps.forEach((localValue, captainClipIndex) => {
+      var captainClipComputedValue = Math.abs((captainClip2 || 0) - localValue);
+      if (captainClipComputedValue < best) { best = captainClipComputedValue; captainClipNumericValue = captainClipIndex; }
     });
     return {
-      buffer: bufferFor('captain/' + type + '/' + idx),
+      buffer: bufferFor('captain/' + type + '/' + captainClipNumericValue),
       rate: [1, 0.98, 1.02, 1.01][Math.abs(variant | 0) % 4], // 变体种子差异的音高抖动近似
-      key: 'captain/' + type + '/' + idx, rep: reps[idx],
+      key: 'captain/' + type + '/' + captainClipNumericValue, rep: reps[captainClipNumericValue],
     };
   }
-  function theme(ctx, dests, freqs, step, gain) {
-    var buf = bufferFor('theme');
-    if (!buf) return null;
+  function theme(theme2, dests, freqs, step, gain) {
+    var bufferForResult = bufferFor('theme');
+    if (!bufferForResult) return null;
     var rate = freqs && freqs[0] ? freqs[0] / 440 : 1; // 烘焙为 [440,554.37,659.25] 步进.14
-    return playBuffer(buf, {
+    return playBuffer(bufferForResult, {
       dest: dests.mix, gain: (gain != null ? gain : 0.067) / THEME_BAKED_GAIN,
-      when: ctx.currentTime, rate: rate,
+      when: theme2.currentTime, rate: rate,
     });
   }
-  function note(ctx, dests, freq, gain, dur, delay) { // theme clip 单音近似
-    var buf = bufferFor('theme');
-    if (!buf) return null;
-    var t = ctx.currentTime + (delay || 0);
-    return playBuffer(buf, {
-      dest: dests.mix, gain: gain / THEME_BAKED_GAIN, when: t,
-      rate: freq / 440, duration: dur, fadeOutAt: t + dur, holdUntil: t + dur * 0.62,
+  function note(note2, dests, freq, gain, note3, delay) { // theme clip 单音近似
+    var bufferForResult = bufferFor('theme');
+    if (!bufferForResult) return null;
+    var noteTotal = note2.currentTime + (delay || 0);
+    return playBuffer(bufferForResult, {
+      dest: dests.mix, gain: gain / THEME_BAKED_GAIN, when: noteTotal,
+      rate: freq / 440, duration: note3, fadeOutAt: noteTotal + note3, holdUntil: noteTotal + note3 * 0.62,
     });
   }
   function warm() { return preload(['contact', 'ambience', 'stem']); }
@@ -517,20 +517,20 @@ var instrumentDurations = {
   drive: 0.96, strings: 2.7, brass: 1.25,
 };
 function midiNoteFor(name) { return AudioLayer.midiNoteFor(name); }
-function sparkleArpeggio(ctx, name) { return AudioLayer.instrumentClip(name); }
-function playCue(ctx, key) {
-  if (key.indexOf(':') >= 0) {
-    var parts = key.split(':');
+function sparkleArpeggio(sparkleArpeggio2, name) { return AudioLayer.instrumentClip(name); }
+function playCue(playCue2, playCue3) {
+  if (playCue3.indexOf(':') >= 0) {
+    var parts = playCue3.split(':');
     return AudioLayer.contactClip(parts[0], Number(parts[1]) || 0);
   }
-  return AudioLayer.bufferFor('ambience/' + key);
+  return AudioLayer.bufferFor('ambience/' + playCue3);
 }
-function renderWeaponBuffer(ctx, name, right) { return AudioLayer.detailClip(name, right); }
+function renderWeaponBuffer(weaponBuffer, name, right) { return AudioLayer.detailClip(name, right); }
 var AudioEngine = AudioLayer.AudioEngine;
-function ch(ctx, dest, isShots) { return dest; } // EQ 已烘进 clip / 已去掉
-function _u(ctx, name) { return AudioLayer.accentClip(name); }
-function td(ctx, name, variant) { return AudioLayer.contactClip(name, variant); }
-function $u(ctx, type, s, variant) { return AudioLayer.captainClip(type, s, variant).buffer; }
+function destHelper(context, dest, isShots) { return dest; } // EQ 已烘进 clip / 已去掉
+function accentClipHelper(context, name) { return AudioLayer.accentClip(name); }
+function contactClipHelper(context, name, variant) { return AudioLayer.contactClip(name, variant); }
+function bufferHelper(context, type, state, variant) { return AudioLayer.captainClip(type, state, variant).buffer; }
 function playSfx(profile) { return AudioLayer.playSfx(profile); }
 function unlockAudio() { return AudioLayer.unlockAudio(); }
 

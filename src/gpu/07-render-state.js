@@ -1,7 +1,7 @@
 	/* ===== 渲染状态与帧数据解码 ===== */
-	function xb() {
+	function dataObjectHelper32() {
 		return {
-			...Dn(),
+			...handler13(),
 			saves: [],
 			credits: 0,
 			earned: 0,
@@ -25,7 +25,7 @@
 			assist: true
 		};
 	}
-	var yR = new Nf(), gb = [
+	var gameClass2 = new GameClass40(), items138 = [
 		"grunt",
 		"tank",
 		"skitter",
@@ -37,7 +37,7 @@
 		"boss",
 		"node"
 	];
-	var yw = [
+	var items139 = [
 		"ray",
 		"rush",
 		"frost",
@@ -51,23 +51,23 @@
 		"vortex",
 		"sweep"
 	];
-	function bb(i, e, t, n, s) {
-		s.length = t;
-		for (let r = 0; r < t; r++) {
-			let a = s[r] = n[r] ?? (n[r] = {
+	function helperFunction116(index, entry, timeValue, count, items68) {
+		items68.length = timeValue;
+		for (let constantValue17 = 0; constantValue17 < timeValue; constantValue17++) {
+			let fallbackValue = items68[constantValue17] = count[constantValue17] ?? (count[constantValue17] = {
 				next: 0,
 				hits: 0,
 				damage: 0
 			});
-			a.kind = yw[i[e++]];
-			a.weight = i[e++];
-			a.color = i[e++];
-			a.x = i[e++];
-			a.d = i[e++];
-			a.tx = i[e++];
-			a.td = i[e++];
-			a.r = i[e++];
-			a.t = i[e++];
-			a.duration = i[e++];
+			fallbackValue.kind = items139[index[entry++]];
+			fallbackValue.weight = index[entry++];
+			fallbackValue.color = index[entry++];
+			fallbackValue.x = index[entry++];
+			fallbackValue.d = index[entry++];
+			fallbackValue.tx = index[entry++];
+			fallbackValue.td = index[entry++];
+			fallbackValue.r = index[entry++];
+			fallbackValue.t = index[entry++];
+			fallbackValue.duration = index[entry++];
 		}
 	}

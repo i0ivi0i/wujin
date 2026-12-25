@@ -1,51 +1,51 @@
 	/* Three.js r160 符号桥接、场景图集与材质。 */
-const {PCFSoftShadowMap:Mh,BackSide:Ti,DoubleSide:Bi,NormalBlending:Ns,AdditiveBlending:Ai,RepeatWrapping:Ja,ClampToEdgeWrapping:fs,LinearFilter:qi,SRGBColorSpace:di,DynamicDrawUsage:Dl,Vector2:ot,Quaternion:sn,Vector3:z,Matrix3:nt,Texture:ci,Vector4:Ft,Box3:Fn,Matrix4:At,Euler:xn,Color:De,MeshBasicMaterial:zt,Float32BufferAttribute:Rt,BufferGeometry:yi,Mesh:Mt,BoxGeometry:gn,ShaderMaterial:wt,PerspectiveCamera:Di,Group:Bn,Fog:pl,Scene:Yr,InterleavedBufferAttribute:io,InstancedBufferAttribute:Kr,InstancedMesh:ml,Frustum:pr,CanvasTexture:xl,CylinderGeometry:Os,ConeGeometry:vl,IcosahedronGeometry:mr,OctahedronGeometry:_l,PlaneGeometry:Ct,RingGeometry:no,SphereGeometry:Zn,TorusGeometry:Zr,MeshStandardMaterial:Ml,HemisphereLight:Tl,OrthographicCamera:$r,DirectionalLight:so,InstancedBufferGeometry:ro,InstancedInterleavedBuffer:Al,WebGLRenderer:vf}=window.__T160;
-	var Hm = { value: new ci() }, _f = { value: new ci() }, aa = { value: 0 }, mo = { value: 0 }, Bl = { value: 0 }, Qn = Array.from({ length: 3 }, () => ({
-		map: new ci(),
+const {PCFSoftShadowMap:threeNamespace,BackSide:threeNamespace2,DoubleSide:threeNamespace3,NormalBlending:threeNamespace4,AdditiveBlending:threeNamespace5,RepeatWrapping:threeNamespace6,ClampToEdgeWrapping:threeNamespace7,LinearFilter:threeNamespace8,SRGBColorSpace:threeNamespace9,DynamicDrawUsage:threeNamespace10,Vector2:threeNamespace11,Quaternion:threeNamespace12,Vector3:threeNamespace13,Matrix3:threeNamespace14,Texture:threeNamespace15,Vector4:threeNamespace16,Box3:threeNamespace17,Matrix4:threeNamespace18,Euler:threeNamespace19,Color:threeNamespace20,MeshBasicMaterial:threeNamespace21,Float32BufferAttribute:threeNamespace22,BufferGeometry:threeNamespace23,Mesh:threeNamespace24,BoxGeometry:threeNamespace25,ShaderMaterial:threeNamespace26,PerspectiveCamera:threeNamespace27,Group:threeNamespace28,Fog:threeNamespace29,Scene:threeNamespace30,InterleavedBufferAttribute:threeNamespace31,InstancedBufferAttribute:threeNamespace32,InstancedMesh:threeNamespace33,Frustum:threeNamespace34,CanvasTexture:threeNamespace35,CylinderGeometry:threeNamespace36,ConeGeometry:threeNamespace37,IcosahedronGeometry:threeNamespace38,OctahedronGeometry:threeNamespace39,PlaneGeometry:threeNamespace40,RingGeometry:threeNamespace41,SphereGeometry:threeNamespace42,TorusGeometry:threeNamespace43,MeshStandardMaterial:threeNamespace44,HemisphereLight:threeNamespace45,OrthographicCamera:threeNamespace46,DirectionalLight:threeNamespace47,InstancedBufferGeometry:threeNamespace48,InstancedInterleavedBuffer:threeNamespace49,WebGLRenderer:threeNamespace50}=window.__T160;
+	var dataObject27 = { value: new threeNamespace15() }, dataObject28 = { value: new threeNamespace15() }, dataObject29 = { value: 0 }, dataObject30 = { value: 0 }, dataObject31 = { value: 0 }, items68 = Array.from({ length: 3 }, () => ({
+		map: new threeNamespace15(),
 		ready: false
 	}));
-	async function Vm(i, e) {
-		let t = JSON.parse(i);
-		async function n(r, a) {
-			let src = (r.startsWith("/") || r.startsWith("assets/") || r.startsWith("data:") || /\.(?:jpe?g|png)$/i.test(r)) ? r : "data:image/png;base64," + r;
-			let c = await window.__erLoadImage(src), l = new ci(c);
-			l.colorSpace = di;
-			l.flipY = false;
-			l.anisotropy = a === 1 ? Math.min(4, e.capabilities.getMaxAnisotropy()) : 1;
-			a >= 2 && (l.generateMipmaps = false, l.minFilter = qi);
-			l.needsUpdate = true;
-			e.initTexture(l);
-			a === 0 ? (Hm.value = l, aa.value = 1) : a === 1 ? (_f.value = l, mo.value = 1) : (Qn[a - 2].map = l, Qn[a - 2].ready = true);
+	async function helperFunction47(index, entry) {
+		let parsedData = JSON.parse(index);
+		async function helperFunction47(text, numericValue22) {
+			let chosenValue = (text.startsWith("/") || text.startsWith("assets/") || text.startsWith("data:") || /\.(?:jpe?g|png)$/i.test(text)) ? text : "data:image/png;base64," + text;
+			let __erLoadImageResult = await window.__erLoadImage(chosenValue), texture = new threeNamespace15(__erLoadImageResult);
+			texture.colorSpace = threeNamespace9;
+			texture.flipY = false;
+			texture.anisotropy = numericValue22 === 1 ? Math.min(4, entry.capabilities.getMaxAnisotropy()) : 1;
+			numericValue22 >= 2 && (texture.generateMipmaps = false, texture.minFilter = threeNamespace8);
+			texture.needsUpdate = true;
+			entry.initTexture(texture);
+			numericValue22 === 0 ? (dataObject27.value = texture, dataObject29.value = 1) : numericValue22 === 1 ? (dataObject28.value = texture, dataObject30.value = 1) : (items68[numericValue22 - 2].map = texture, items68[numericValue22 - 2].ready = true);
 		}
-		let s = async (r) => {
-			let a = t[r];
-			if (a) {
-				for (let o = 0; o < 3; o++) try {
-					await n(a, r);
+		let handler37 = async (radius) => {
+			let item = parsedData[radius];
+			if (item) {
+				for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) try {
+					await helperFunction47(item, radius);
 					return;
 				} catch {
-					o < 2 && await new Promise((c) => setTimeout(c, o ? 1200 : 360));
+					numericValue22 < 2 && await new Promise((resolvePromise) => setTimeout(resolvePromise, numericValue22 ? 1200 : 360));
 				}
-				console.warn("Atlas unavailable", r);
+				console.warn("Atlas unavailable", radius);
 			}
 		};
-		await Promise.all([s(1), s(2)]);
+		await Promise.all([handler37(1), handler37(2)]);
 		await Promise.all([
-			s(0),
-			s(3),
-			s(4)
+			handler37(0),
+			handler37(3),
+			handler37(4)
 		]);
 	}
-	function Gm() {
-		let i = new wt({
+	function meshHelper() {
+		let shaderMaterial = new threeNamespace26({
 			uniforms: {
-				skyArt: Hm,
-				hasSkies: aa,
-				routeLight: Bl,
-				land: { value: Qn[0].map },
-				lastLand: { value: Qn[0].map },
-				tile: { value: new ot() },
-				lastTile: { value: new ot() },
+				skyArt: dataObject27,
+				hasSkies: dataObject29,
+				routeLight: dataObject31,
+				land: { value: items68[0].map },
+				lastLand: { value: items68[0].map },
+				tile: { value: new threeNamespace11() },
+				lastTile: { value: new threeNamespace11() },
 				expanse: { value: 0 },
 				blend: { value: 1 },
 				oldRail: { value: 0 },
@@ -54,7 +54,7 @@ const {PCFSoftShadowMap:Mh,BackSide:Ti,DoubleSide:Bi,NormalBlending:Ns,AdditiveB
 				tick: { value: 0 },
 				drift: { value: 0 },
 				roll: { value: 0 },
-				haze: { value: new De() }
+				haze: { value: new threeNamespace20() }
 			},
 			depthWrite: false,
 			vertexShader: `
@@ -135,17 +135,17 @@ const {PCFSoftShadowMap:Mh,BackSide:Ti,DoubleSide:Bi,NormalBlending:Ns,AdditiveB
      gl_FragColor=vec4(c,1.);
      #include <colorspace_fragment>
    }`
-		}), e = new Mt(new Ct(2, 2), i);
-		return e.frustumCulled = false, e.renderOrder = 10, e;
+		}), mesh = new threeNamespace24(new threeNamespace40(2, 2), shaderMaterial);
+		return mesh.frustumCulled = false, mesh.renderOrder = 10, mesh;
 	}
-	function Mf(i = false) {
-		return new wt({
+	function shaderMaterialHelper(index = false) {
+		return new threeNamespace26({
 			uniforms: {
-				steelArt: _f,
-				hasPlates: mo,
-				routeLight: Bl
+				steelArt: dataObject28,
+				hasPlates: dataObject30,
+				routeLight: dataObject31
 			},
-			defines: i ? { WALL: 1 } : {},
+			defines: index ? { WALL: 1 } : {},
 			vertexShader: `
    varying vec3 world;
    varying vec2 st;
@@ -191,28 +191,28 @@ const {PCFSoftShadowMap:Mh,BackSide:Ti,DoubleSide:Bi,NormalBlending:Ns,AdditiveB
    }`
 		});
 	}
-	var ht = {
-		sunTint: { value: new De(16771005) },
-		skyTint: { value: new De(7128831) },
-		airTint: { value: new De(11065845) },
-		sunDir: { value: new z(-.67, .74, -.57).normalize() },
+	var dataObject32 = {
+		sunTint: { value: new threeNamespace20(16771005) },
+		skyTint: { value: new threeNamespace20(7128831) },
+		airTint: { value: new threeNamespace20(11065845) },
+		sunDir: { value: new threeNamespace13(-.67, .74, -.57).normalize() },
 		phase: { value: 0 },
 		night: { value: 0 },
 		urban: { value: 1 },
 		upright: { value: 0 },
-		decals: { value: new De(16758568) },
+		decals: { value: new threeNamespace20(16758568) },
 		metal: { value: 0 },
 		roadZ: { value: 0 },
 		gateZ: { value: 0 },
-		gateA: { value: new De(1560574) },
-		gateB: { value: new De(4718511) },
+		gateA: { value: new threeNamespace20(1560574) },
+		gateB: { value: new threeNamespace20(4718511) },
 		gateOn: { value: 0 },
 		heroX: { value: 0 },
 		surge: { value: 0 },
 		jetZ: { value: 0 },
 		bossHeat: { value: 0 },
-		pulse: { value: new z(0, 0, 0) }
-	}, V5 = `
+		pulse: { value: new threeNamespace13(0, 0, 0) }
+	}, textValue13 = `
 uniform float upright;
 varying vec3 wpos;
 varying vec3 local;
@@ -240,7 +240,7 @@ void main(){
   float baseDepth=gl_Position.w+viewMatrix[1].z*wpos.y;
   gl_Position.x*=mix(1.,clamp(gl_Position.w/max(.1,baseDepth),.53,1.62),upright);
  #endif
-}`, G5 = `
+}`, replaceResult = `
 varying vec3 wpos;
 varying vec3 local;
 varying vec3 surface;
@@ -334,26 +334,26 @@ void main(){
  gl_FragColor=vec4(max(vec3(.003),colorBase),1.);
  #include <colorspace_fragment>
 }`.replace("smoothstep(5.5,0.,abs(wpos.x-heroX))", "(1.-smoothstep(0.,5.5,abs(wpos.x-heroX)))");
-	function Nn(i = false) {
-		return new wt({
-			uniforms: ht,
-			vertexShader: V5,
-			fragmentShader: G5,
+	function shaderMaterialHelper2(index = false) {
+		return new threeNamespace26({
+			uniforms: dataObject32,
+			vertexShader: textValue13,
+			fragmentShader: replaceResult,
 			vertexColors: true,
-			defines: i ? { ARCHITECTURE: 1 } : {}
+			defines: index ? { ARCHITECTURE: 1 } : {}
 		});
 	}
-	function Wm(i, e) {
-		let t = {
-			...ht,
-			steelArt: _f,
-			hasPlates: mo,
-			road: { value: i },
+	function shaderMaterialHelper3(index, entry) {
+		let dataObject27 = {
+			...dataObject32,
+			steelArt: dataObject28,
+			hasPlates: dataObject30,
+			road: { value: index },
 			mask: { value: null },
-			matrix: { value: e.shadow.matrix },
+			matrix: { value: entry.shadow.matrix },
 			shade: { value: 0 }
-		}, n = new wt({
-			uniforms: t,
+		}, shaderMaterial = new threeNamespace26({
+			uniforms: dataObject27,
 			vertexShader: `
    uniform mat4 matrix;
    varying vec3 gfPos;
@@ -433,275 +433,275 @@ void main(){
     #include <colorspace_fragment>
    }`
 		});
-		return n.onBeforeRender = (s) => {
-			t.mask.value = e.shadow.map?.texture ?? null;
-			t.shade.value = s.shadowMap.enabled && t.mask.value ? 1 : 0;
-		}, n;
+		return shaderMaterial.onBeforeRender = (event) => {
+			dataObject27.mask.value = entry.shadow.map?.texture ?? null;
+			dataObject27.shade.value = event.shadowMap.enabled && dataObject27.mask.value ? 1 : 0;
+		}, shaderMaterial;
 	}
-	function qm(i) {
-		let e = [], t = [], n = [], s = Math.min(.47, i), r = (l, h) => l & 1 << h ? 1 : -1;
-		for (let l = 0; l < 8; l++) for (let h = 0; h < 3; h++) for (let f = 0; f < 3; f++) e.push(r(l, f) * (h === f ? .5 : .5 - s)), t.push(r(l, f) * (f === h ? 1 : 0));
-		function a(l, h, f) {
-			let u = l * 3, d = h * 3, m = f * 3, g = e[d] - e[u], x = e[d + 1] - e[u + 1], p = e[d + 2] - e[u + 2], y = e[m] - e[u], v = e[m + 1] - e[u + 1], b = e[m + 2] - e[u + 2];
-			(x * b - p * v) * e[u] + (p * y - g * b) * e[u + 1] + (g * v - x * y) * e[u + 2] < 0 ? n.push(l, f, h) : n.push(l, h, f);
+	function bufferGeometryHelper(index) {
+		let items68 = [], items69 = [], items70 = [], computedValue = Math.min(.47, index), handler37 = (lengthValue, numericValue22) => lengthValue & 1 << numericValue22 ? 1 : -1;
+		for (let numericValue24 = 0; numericValue24 < 8; numericValue24++) for (let numericValue23 = 0; numericValue23 < 3; numericValue23++) for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) items68.push(handler37(numericValue24, numericValue22) * (numericValue23 === numericValue22 ? .5 : .5 - computedValue)), items69.push(handler37(numericValue24, numericValue22) * (numericValue22 === numericValue23 ? 1 : 0));
+		function helperFunction47(numericValue22, numericValue23, numericValue24) {
+			let product3 = numericValue22 * 3, product5 = numericValue23 * 3, product6 = numericValue24 * 3, difference = items68[product5] - items68[product3], difference2 = items68[product5 + 1] - items68[product3 + 1], difference3 = items68[product5 + 2] - items68[product3 + 2], difference4 = items68[product6] - items68[product3], difference5 = items68[product6 + 1] - items68[product3 + 1], difference6 = items68[product6 + 2] - items68[product3 + 2];
+			(difference2 * difference6 - difference3 * difference5) * items68[product3] + (difference3 * difference4 - difference * difference6) * items68[product3 + 1] + (difference * difference5 - difference2 * difference4) * items68[product3 + 2] < 0 ? items70.push(numericValue22, numericValue24, numericValue23) : items70.push(numericValue22, numericValue23, numericValue24);
 		}
-		let o = (l, h, f, u) => {
-			a(l, h, f);
-			a(l, f, u);
+		let handler38 = (lengthValue, height, factor, uCoord) => {
+			helperFunction47(lengthValue, height, factor);
+			helperFunction47(lengthValue, factor, uCoord);
 		};
-		for (let l = 0; l < 8; l++) {
-			a(l * 3, l * 3 + 1, l * 3 + 2);
-			for (let h = 0; h < 3; h++) if (!(l & 1 << h)) {
-				let f = l | 1 << h, u = (h + 1) % 3, d = (h + 2) % 3;
-				o(l * 3 + u, f * 3 + u, f * 3 + d, l * 3 + d);
+		for (let numericValue23 = 0; numericValue23 < 8; numericValue23++) {
+			helperFunction47(numericValue23 * 3, numericValue23 * 3 + 1, numericValue23 * 3 + 2);
+			for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) if (!(numericValue23 & 1 << numericValue22)) {
+				let computedValue = numericValue23 | 1 << numericValue22, remainder = (numericValue22 + 1) % 3, remainder2 = (numericValue22 + 2) % 3;
+				handler38(numericValue23 * 3 + remainder, computedValue * 3 + remainder, computedValue * 3 + remainder2, numericValue23 * 3 + remainder2);
 			}
 		}
-		for (let l = 0; l < 3; l++) for (let h of [0, 1]) {
-			let f = h << l, u = 1 << (l + 1) % 3, d = 1 << (l + 2) % 3;
-			o(f * 3 + l, (f | u) * 3 + l, (f | u | d) * 3 + l, (f | d) * 3 + l);
+		for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) for (let item of [0, 1]) {
+			let computedValue = item << numericValue22, computedValue2 = 1 << (numericValue22 + 1) % 3, computedValue3 = 1 << (numericValue22 + 2) % 3;
+			handler38(computedValue * 3 + numericValue22, (computedValue | computedValue2) * 3 + numericValue22, (computedValue | computedValue2 | computedValue3) * 3 + numericValue22, (computedValue | computedValue3) * 3 + numericValue22);
 		}
-		let c = new yi();
-		return c.setAttribute("position", new Rt(e, 3)), c.setAttribute("normal", new Rt(t, 3)), c.setIndex(n), c;
+		let bufferGeometry = new threeNamespace23();
+		return bufferGeometry.setAttribute("position", new threeNamespace22(items68, 3)), bufferGeometry.setAttribute("normal", new threeNamespace22(items69, 3)), bufferGeometry.setIndex(items70), bufferGeometry;
 	}
-	var Ui = new z(), vn = new z(), wf = new xn(), Ul = new sn(), yr = new z(), Xm = new nt(), Ni = new At(), sp = new At(), Ws = new De(), Jm = new z(0, 1, 0), _r = new z(), Mr = new z(), jm = new Map(), Fl = (i, e) => {
-		let t = jm.get(i);
-		return t || (t = e(), jm.set(i, t)), t;
-	}, xo = [
+	var vector3 = new threeNamespace13(), vector32 = new threeNamespace13(), euler = new threeNamespace19(), quaternion = new threeNamespace12(), vector33 = new threeNamespace13(), matrix3 = new threeNamespace14(), matrix4 = new threeNamespace18(), matrix42 = new threeNamespace18(), color = new threeNamespace20(), vector34 = new threeNamespace13(0, 1, 0), vector35 = new threeNamespace13(), vector36 = new threeNamespace13(), localValue15 = new Map(), handler37 = (index, callback) => {
+		let timeValue = localValue15.get(index);
+		return timeValue || (timeValue = callback(), localValue15.set(index, timeValue)), timeValue;
+	}, items69 = [
 		0,
 		0,
 		0
-	], W = class {
-		constructor(e = false, t = .022) {
-			this.crowd = e;
-			this.minimumBevel = t;
+	], MeshBuilder = class {
+		constructor(entry = false, timeValue = .022) {
+			this.crowd = entry;
+			this.minimumBevel = timeValue;
 			this.vertices = [];
 			this.normals = [];
 			this.rgb = [];
 			this.indices = [];
 		}
-		place(e, t, n) {
-			let s = e.getAttribute("position"), r = e.getAttribute("normal"), a = this.vertices.length / 3;
-			Xm.getNormalMatrix(Ni);
-			Ws.setHex(t);
-			for (let c = 0; c < s.count; c++) {
-				Ui.fromBufferAttribute(s, c).applyMatrix4(Ni);
-				vn.fromBufferAttribute(r, c).applyNormalMatrix(Xm);
-				this.vertices.push(Ui.x, Ui.y, Ui.z);
-				this.normals.push(vn.x, vn.y, vn.z);
-				let l = n * (.948 + .055 * vn.y + .021 * vn.x);
-				this.rgb.push(Ws.r * l, Ws.g * l, Ws.b * l);
+		place(place, place2, place3) {
+			let getAttributeResult = place.getAttribute("position"), getAttributeResult2 = place.getAttribute("normal"), placeRatio = this.vertices.length / 3;
+			matrix3.getNormalMatrix(matrix4);
+			color.setHex(place2);
+			for (let placeConstantValue = 0; placeConstantValue < getAttributeResult.count; placeConstantValue++) {
+				vector3.fromBufferAttribute(getAttributeResult, placeConstantValue).applyMatrix4(matrix4);
+				vector32.fromBufferAttribute(getAttributeResult2, placeConstantValue).applyNormalMatrix(matrix3);
+				this.vertices.push(vector3.x, vector3.y, vector3.z);
+				this.normals.push(vector32.x, vector32.y, vector32.z);
+				let placeProduct = place3 * (.948 + .055 * vector32.y + .021 * vector32.x);
+				this.rgb.push(color.r * placeProduct, color.g * placeProduct, color.b * placeProduct);
 			}
-			let o = e.index;
-			for (let c = 0; c < (o ? o.count : s.count); c++) this.indices.push(a + (o ? o.getX(c) : c));
+			let placeIndex = place.index;
+			for (let placeConstantValue = 0; placeConstantValue < (placeIndex ? placeIndex.count : getAttributeResult.count); placeConstantValue++) this.indices.push(placeRatio + (placeIndex ? placeIndex.getX(placeConstantValue) : placeConstantValue));
 		}
-		part(e, t, n, s, r, a) {
-			return Ni.compose(Ui.set(...t), Ul.setFromEuler(wf.set(...r, "YXZ")), yr.set(...n)), this.place(e, s, a), this;
+		part(part, part2, part3, part4, part5, part6) {
+			return matrix4.compose(vector3.set(...part2), quaternion.setFromEuler(euler.set(...part5, "YXZ")), vector33.set(...part3)), this.place(part, part4, part6), this;
 		}
-		box(e, t, n, s = 0, r = xo, a = 1) {
-			this.crowd && s * Math.min(...t) < this.minimumBevel && (s = 0);
-			let o = Fl("b" + s, () => s ? qm(s) : new gn());
-			return this.part(o, e, t, n, r, a);
+		box(entry, timeValue, count, numericValue22 = 0, radius = items69, alphaValue = 1) {
+			this.crowd && numericValue22 * Math.min(...timeValue) < this.minimumBevel && (numericValue22 = 0);
+			let options = handler37("b" + numericValue22, () => numericValue22 ? bufferGeometryHelper(numericValue22) : new threeNamespace25());
+			return this.part(options, entry, timeValue, count, radius, alphaValue);
 		}
-		ball(e, t, n, s = xo, r = 1, a = 10) {
-			return this.part(Fl("s" + a, () => new Zn(1, a, Math.ceil(a * .68))), e, t, n, s, r);
+		ball(ball, ball2, ball3, ball4 = items69, ball5 = 1, ball6 = 10) {
+			return this.part(handler37("s" + ball6, () => new threeNamespace42(1, ball6, Math.ceil(ball6 * .68))), ball, ball2, ball3, ball4, ball5);
 		}
-		tube(e, t, n, s, r = xo, a = t, o = 10, c = 1) {
-			this.crowd && t < .2 && (o = Math.min(o, 7));
-			let l = Math.round(a / t * 1e3) / 1e3;
-			return this.part(Fl("c" + l + ":" + o, () => new Os(l, 1, 1, o, 1, false)), e, [
-				t,
-				n,
-				t
-			], s, r, c);
+		tube(tube, tube2, tube3, tube4, tube5 = items69, tube6 = tube2, tube7 = 10, tube8 = 1) {
+			this.crowd && tube2 < .2 && (tube7 = Math.min(tube7, 7));
+			let tubeRatio = Math.round(tube6 / tube2 * 1e3) / 1e3;
+			return this.part(handler37("c" + tubeRatio + ":" + tube7, () => new threeNamespace36(tubeRatio, 1, 1, tube7, 1, false)), tube, [
+				tube2,
+				tube3,
+				tube2
+			], tube4, tube5, tube8);
 		}
-		bar(e, t, n, s, r = n, a = 8, o = 1) {
-			Mr.set(...e);
-			_r.set(...t);
-			Ui.subVectors(_r, Mr);
-			yr.set(n, Ui.length(), n);
-			Ul.setFromUnitVectors(Jm, Ui.normalize());
-			Ni.compose(Mr.lerp(_r, .5), Ul, yr);
-			let c = Math.round(r / n * 1e3) / 1e3;
-			return this.place(Fl("c" + c + ":" + a, () => new Os(c, 1, 1, a)), s, o), this;
+		bar(entry, timeValue, numericValue22, state, numericValue23 = numericValue22, numericValue24 = 8, options = 1) {
+			vector36.set(...entry);
+			vector35.set(...timeValue);
+			vector3.subVectors(vector35, vector36);
+			vector33.set(numericValue22, vector3.length(), numericValue22);
+			quaternion.setFromUnitVectors(vector34, vector3.normalize());
+			matrix4.compose(vector36.lerp(vector35, .5), quaternion, vector33);
+			let ratio = Math.round(numericValue23 / numericValue22 * 1e3) / 1e3;
+			return this.place(handler37("c" + ratio + ":" + numericValue24, () => new threeNamespace36(ratio, 1, 1, numericValue24)), state, options), this;
 		}
-		hoop(e, t, n, s, r = xo, a = 1, o = 18) {
-			let c = Math.round(n / t * 1e3) / 1e3;
-			return this.part(Fl("h" + c + ":" + o, () => new Zr(1, c, 5, o)), e, [
-				t,
-				t,
-				t
-			], s, r, a);
+		hoop(hoop, hoop2, hoop3, hoop4, hoop5 = items69, hoop6 = 1, hoop7 = 18) {
+			let hoopRatio = Math.round(hoop3 / hoop2 * 1e3) / 1e3;
+			return this.part(handler37("h" + hoopRatio + ":" + hoop7, () => new threeNamespace43(1, hoopRatio, 5, hoop7)), hoop, [
+				hoop2,
+				hoop2,
+				hoop2
+			], hoop4, hoop5, hoop6);
 		}
-		fin(e, t, n = [
+		fin(items68, timeValue, count = [
 			0,
 			.08,
 			0
-		], s = 1) {
-			let r = e.length, a = e.map((l) => l.map((h, f) => h + n[f])), o = (l, h, f) => {
-				let u = this.vertices.length / 3;
-				vn.crossVectors(Mr.set(...h).sub(Ui.set(...l)), _r.set(...f).sub(Ui)).normalize();
-				Ws.setHex(t).multiplyScalar(s * (.965 + .082 * vn.y));
-				this.vertices.push(...l, ...h, ...f);
-				for (let d = 0; d < 3; d++) this.normals.push(vn.x, vn.y, vn.z), this.rgb.push(Ws.r, Ws.g, Ws.b);
-				this.indices.push(u, u + 1, u + 2);
+		], numericValue22 = 1) {
+			let localValue15 = items68.length, items69 = items68.map((item) => item.map((item, index) => item + count[index])), handler37 = (lengthValue, height, factor) => {
+				let ratio = this.vertices.length / 3;
+				vector32.crossVectors(vector36.set(...height).sub(vector3.set(...lengthValue)), vector35.set(...factor).sub(vector3)).normalize();
+				color.setHex(timeValue).multiplyScalar(numericValue22 * (.965 + .082 * vector32.y));
+				this.vertices.push(...lengthValue, ...height, ...factor);
+				for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) this.normals.push(vector32.x, vector32.y, vector32.z), this.rgb.push(color.r, color.g, color.b);
+				this.indices.push(ratio, ratio + 1, ratio + 2);
 			};
-			vn.crossVectors(Mr.set(...e[1]).sub(Ui.set(...e[0])), _r.set(...e[2]).sub(Ui));
-			let c = e.slice();
-			vn.dot(Ui.set(...n)) < 0 && (c.reverse(), a.reverse());
-			for (let l = 1; l < r - 1; l++) o(c[0], c[l + 1], c[l]), o(a[0], a[l], a[l + 1]);
-			for (let l = 0; l < r; l++) {
-				let h = (l + 1) % r;
-				o(c[l], c[h], a[h]);
-				o(a[l], c[l], a[h]);
+			vector32.crossVectors(vector36.set(...items68[1]).sub(vector3.set(...items68[0])), vector35.set(...items68[2]).sub(vector3));
+			let items70 = items68.slice();
+			vector32.dot(vector3.set(...count)) < 0 && (items70.reverse(), items69.reverse());
+			for (let numericValue22 = 1; numericValue22 < localValue15 - 1; numericValue22++) handler37(items70[0], items70[numericValue22 + 1], items70[numericValue22]), handler37(items69[0], items69[numericValue22], items69[numericValue22 + 1]);
+			for (let numericValue22 = 0; numericValue22 < localValue15; numericValue22++) {
+				let remainder = (numericValue22 + 1) % localValue15;
+				handler37(items70[numericValue22], items70[remainder], items69[remainder]);
+				handler37(items69[numericValue22], items70[numericValue22], items69[remainder]);
 			}
 			return this;
 		}
-		add(e, t = xo, n = xo, s = [
+		add(entry, timeValue = items69, count = items69, state = [
 			1,
 			1,
 			1
 		]) {
-			let r = e.getAttribute("color"), a = this.rgb.length;
-			this.part(e, t, s, 16777215, n, 1);
-			for (let o = 0; o < r.count; o++) this.rgb[a + 3 * o] = r.getX(o), this.rgb[a + 3 * o + 1] = r.getY(o), this.rgb[a + 3 * o + 2] = r.getZ(o);
+			let getAttributeResult = entry.getAttribute("color"), localValue15 = this.rgb.length;
+			this.part(entry, timeValue, state, 16777215, count, 1);
+			for (let numericValue22 = 0; numericValue22 < getAttributeResult.count; numericValue22++) this.rgb[localValue15 + 3 * numericValue22] = getAttributeResult.getX(numericValue22), this.rgb[localValue15 + 3 * numericValue22 + 1] = getAttributeResult.getY(numericValue22), this.rgb[localValue15 + 3 * numericValue22 + 2] = getAttributeResult.getZ(numericValue22);
 			return this;
 		}
 		done() {
-			let e = new yi();
-			for (let [t, n] of [
+			let bufferGeometry = new threeNamespace23();
+			for (let [doneItem, doneItem2] of [
 				["position", this.vertices],
 				["normal", this.normals],
 				["color", this.rgb]
-			]) e.setAttribute(t, new Rt(n, 3));
-			return e.setIndex(this.indices), e.computeBoundingSphere(), e;
+			]) bufferGeometry.setAttribute(doneItem, new threeNamespace22(doneItem2, 3));
+			return bufferGeometry.setIndex(this.indices), bufferGeometry.computeBoundingSphere(), bufferGeometry;
 		}
-	}, oa = (i, e = 1, t = false) => new zt({
-		color: i,
-		transparent: e < 1 || t,
-		opacity: e,
-		blending: t ? Ai : Ns,
-		depthWrite: e === 1 && !t,
+	}, handler38 = (index, numericValue22 = 1, timeValue = false) => new threeNamespace21({
+		color: index,
+		transparent: numericValue22 < 1 || timeValue,
+		opacity: numericValue22,
+		blending: timeValue ? threeNamespace5 : threeNamespace4,
+		depthWrite: numericValue22 === 1 && !timeValue,
 		toneMapped: false
-	}), Ym = Nn(), Km = Nn(true), Zm = new zt({ vertexColors: true });
-	function W5(i, e, t) {
-		let n = e.elements, { h: s, c: r } = t, a = n[12] + r.x * n[0] + r.y * n[4] + r.z * n[8], o = n[13] + r.x * n[1] + r.y * n[5] + r.z * n[9], c = n[14] + r.x * n[2] + r.y * n[6] + r.z * n[10];
-		for (let l = 0; l < 6; l++) {
-			let h = i.planes[l], f = h.normal, u = f.x * a + f.y * o + f.z * c + h.constant;
-			if (u >= 0) continue;
-			let d = s.x * Math.abs(f.x * n[0] + f.y * n[1] + f.z * n[2]) + s.y * Math.abs(f.x * n[4] + f.y * n[5] + f.z * n[6]) + s.z * Math.abs(f.x * n[8] + f.y * n[9] + f.z * n[10]);
-			if (u + d < -.05) return true;
+	}), shaderMaterialHelper2Result = shaderMaterialHelper2(), shaderMaterialHelper2Result2 = shaderMaterialHelper2(true), meshBasicMaterial = new threeNamespace21({ vertexColors: true });
+	function flagHelper3(index, entry, timeValue) {
+		let elements = entry.elements, { h: timeValueValue, c: timeValueValue2 } = timeValue, total4 = elements[12] + timeValueValue2.x * elements[0] + timeValueValue2.y * elements[4] + timeValueValue2.z * elements[8], total5 = elements[13] + timeValueValue2.x * elements[1] + timeValueValue2.y * elements[5] + timeValueValue2.z * elements[9], total6 = elements[14] + timeValueValue2.x * elements[2] + timeValueValue2.y * elements[6] + timeValueValue2.z * elements[10];
+		for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) {
+			let plane = index.planes[numericValue22], normal = plane.normal, total2 = normal.x * total4 + normal.y * total5 + normal.z * total6 + plane.constant;
+			if (total2 >= 0) continue;
+			let total3 = timeValueValue.x * Math.abs(normal.x * elements[0] + normal.y * elements[1] + normal.z * elements[2]) + timeValueValue.y * Math.abs(normal.x * elements[4] + normal.y * elements[5] + normal.z * elements[6]) + timeValueValue.z * Math.abs(normal.x * elements[8] + normal.y * elements[9] + normal.z * elements[10]);
+			if (total2 + total3 < -.05) return true;
 		}
 		return false;
 	}
-	var rp = new Map();
-	function q5(i) {
-		let e = rp.get(i);
-		if (e) return e;
-		if (rp.size >= 256) return Ws.setHex(i);
-		let t = new De().setHex(i);
-		return rp.set(i, t), t;
+	var localValue16 = new Map();
+	function setHexResultHelper(index) {
+		let entry = localValue16.get(index);
+		if (entry) return entry;
+		if (localValue16.size >= 256) return color.setHex(index);
+		let setHexResult = new threeNamespace20().setHex(index);
+		return localValue16.set(index, setHexResult), setHexResult;
 	}
-	var wr = class {
-		constructor(e, t = false) {
-			this.root = e;
-			this.background = t;
+	var GameClass34 = class {
+		constructor(entry, timeValue = false) {
+			this.root = entry;
+			this.background = timeValue;
 			this.bins = new Map();
 			this.active = [];
 		}
-		define(e, t, n = 16, s = true, r = true, a = true, o = false) {
-			let c = new ml(t, typeof s == "boolean" ? s ? this.background ? Km : Ym : Zm : s, n);
-			c.count = 0;
-			c.visible = false;
-			c.castShadow = r;
-			c.receiveShadow = a;
-			c.name = e;
-			c.frustumCulled = false;
-			o || c.instanceMatrix.setUsage(Dl);
-			let l;
-			if (this.background && !r && !o) {
-				t.boundingBox || t.computeBoundingBox();
-				let h = t.boundingBox;
-				l = {
-					c: h.getCenter(new z()),
-					h: h.getSize(new z()).multiplyScalar(.5)
+		define(define, define2, define3 = 16, define4 = true, define5 = true, define6 = true, define7 = false) {
+			let instancedMesh = new threeNamespace33(define2, typeof define4 == "boolean" ? define4 ? this.background ? shaderMaterialHelper2Result2 : shaderMaterialHelper2Result : meshBasicMaterial : define4, define3);
+			instancedMesh.count = 0;
+			instancedMesh.visible = false;
+			instancedMesh.castShadow = define5;
+			instancedMesh.receiveShadow = define6;
+			instancedMesh.name = define;
+			instancedMesh.frustumCulled = false;
+			define7 || instancedMesh.instanceMatrix.setUsage(threeNamespace10);
+			let lengthValue;
+			if (this.background && !define5 && !define7) {
+				define2.boundingBox || define2.computeBoundingBox();
+				let boundingBox = define2.boundingBox;
+				lengthValue = {
+					c: boundingBox.getCenter(new threeNamespace13()),
+					h: boundingBox.getSize(new threeNamespace13()).multiplyScalar(.5)
 				};
 			}
-			return this.root.add(c), this.bins.set(e, {
-				mesh: c,
-				limit: n,
+			return this.root.add(instancedMesh), this.bins.set(define, {
+				mesh: instancedMesh,
+				limit: define3,
 				used: 0,
-				static: o,
-				bounds: l
-			}), c;
+				static: define7,
+				bounds: lengthValue
+			}), instancedMesh;
 		}
-		start(e) {
-			this.view = e;
-			let t = 0;
-			for (let n of this.active) {
-				if (n.static) {
-					this.active[t++] = n;
+		start(start) {
+			this.view = start;
+			let startConstantValue = 0;
+			for (let active of this.active) {
+				if (active.static) {
+					this.active[startConstantValue++] = active;
 					continue;
 				}
-				n.used = 0;
-				n.mesh.visible = false;
-				n.mesh.count = 0;
+				active.used = 0;
+				active.mesh.visible = false;
+				active.mesh.count = 0;
 			}
-			this.active.length = t;
+			this.active.length = startConstantValue;
 		}
-		push(e, t, n) {
-			let s = this.bins.get(e);
-			if (!s) {
-				this.missing?.has(e) || ((this.missing ??= new Set()).add(e), console.warn("Missing scene geometry", e));
+		push(push, push2, push3) {
+			let pushState = this.bins.get(push);
+			if (!pushState) {
+				this.missing?.has(push) || ((this.missing ??= new Set()).add(push), console.warn("Missing scene geometry", push));
 				return;
 			}
-			if (s.used >= s.limit || this.view && s.bounds && W5(this.view, t, s.bounds)) return;
-			s.used || this.active.push(s);
-			let r = s.used++;
-			if (s.mesh.setMatrixAt(r, t), n !== undefined) {
-				let a = s.tones ?? (s.tones = new Int32Array(s.limit).fill(-1));
-				a[r] !== n && (s.mesh.setColorAt(r, q5(n)), a[r] = n, s.changed = true);
+			if (pushState.used >= pushState.limit || this.view && pushState.bounds && flagHelper3(this.view, push2, pushState.bounds)) return;
+			pushState.used || this.active.push(pushState);
+			let counterValue = pushState.used++;
+			if (pushState.mesh.setMatrixAt(counterValue, push2), push3 !== undefined) {
+				let pushFallbackValue = pushState.tones ?? (pushState.tones = new Int32Array(pushState.limit).fill(-1));
+				pushFallbackValue[counterValue] !== push3 && (pushState.mesh.setColorAt(counterValue, setHexResultHelper(push3)), pushFallbackValue[counterValue] = push3, pushState.changed = true);
 			}
 		}
-		at(e, t, n, s, r = 1, a = r, o = r, c = 0, l = 0, h = 0, f) {
-			!l && !c && !h ? Ni.makeScale(r, a, o).setPosition(t, n, s) : Ni.makeRotationFromEuler(wf.set(l, c, h, "YXZ")).scale(yr.set(r, a, o)).setPosition(t, n, s);
-			this.push(e, Ni, f);
+		at(entry, timeValue, count, state, radius = 1, alphaValue = radius, options = radius, colorValue = 0, lengthValue = 0, height = 0, factor) {
+			!lengthValue && !colorValue && !height ? matrix4.makeScale(radius, alphaValue, options).setPosition(timeValue, count, state) : matrix4.makeRotationFromEuler(euler.set(lengthValue, colorValue, height, "YXZ")).scale(vector33.set(radius, alphaValue, options)).setPosition(timeValue, count, state);
+			this.push(entry, matrix4, factor);
 		}
-		origin(e, t, n, s = 1, r = 0, a = 0, o = 0) {
-			sp.makeRotationFromEuler(wf.set(a, r, o, "YXZ")).setPosition(e, t, n);
-			s !== 1 && sp.scale(yr.setScalar(s));
+		origin(origin, origin2, origin3, origin4 = 1, origin5 = 0, origin6 = 0, origin7 = 0) {
+			matrix42.makeRotationFromEuler(euler.set(origin6, origin5, origin7, "YXZ")).setPosition(origin, origin2, origin3);
+			origin4 !== 1 && matrix42.scale(vector33.setScalar(origin4));
 		}
-		child(e, t, n, s, r = 0, a = 0, o = 0, c = 1, l) {
-			!r && !o ? a ? Ni.makeRotationX(a) : Ni.identity() : Ni.makeRotationFromEuler(wf.set(a, r, o, "YXZ"));
-			Ni.setPosition(t, n, s);
-			c !== 1 && Ni.scale(yr.setScalar(c));
-			Ni.premultiply(sp);
-			this.push(e, Ni, l);
+		child(child, child2, child3, child4, child5 = 0, child6 = 0, child7 = 0, child8 = 1, child9) {
+			!child5 && !child7 ? child6 ? matrix4.makeRotationX(child6) : matrix4.identity() : matrix4.makeRotationFromEuler(euler.set(child6, child5, child7, "YXZ"));
+			matrix4.setPosition(child2, child3, child4);
+			child8 !== 1 && matrix4.scale(vector33.setScalar(child8));
+			matrix4.premultiply(matrix42);
+			this.push(child, matrix4, child9);
 		}
-		segment(e, t, n, s, r, a, o, c, l) {
-			Mr.set(t, n, s);
-			_r.set(r, a, o);
-			Ui.subVectors(_r, Mr);
-			yr.set(c, Math.max(.001, Ui.length()), c);
-			Ul.setFromUnitVectors(Jm, Ui.normalize());
-			Ni.compose(Mr.lerp(_r, .5), Ul, yr);
-			this.push(e, Ni, l);
+		segment(segment, segment2, segment3, segment4, segment5, segment6, segment7, segment8, segment9) {
+			vector36.set(segment2, segment3, segment4);
+			vector35.set(segment5, segment6, segment7);
+			vector3.subVectors(vector35, vector36);
+			vector33.set(segment8, Math.max(.001, vector3.length()), segment8);
+			quaternion.setFromUnitVectors(vector34, vector3.normalize());
+			matrix4.compose(vector36.lerp(vector35, .5), quaternion, vector33);
+			this.push(segment, matrix4, segment9);
 		}
 		end() {
-			for (let e of this.active) {
-				let { mesh: t, used: n } = e;
-				t.visible = n > 0;
-				t.count = n;
-				n && (!e.static || !t.instanceMatrix.version) && (t.instanceMatrix.clearUpdateRanges(), t.instanceMatrix.addUpdateRange(0, n * 16), t.instanceMatrix.needsUpdate = true, e.changed && t.instanceColor && (t.instanceColor.clearUpdateRanges(), t.instanceColor.addUpdateRange(0, n * 3), t.instanceColor.needsUpdate = true, e.changed = false));
+			for (let active of this.active) {
+				let { mesh: timeValue, used: count } = active;
+				timeValue.visible = count > 0;
+				timeValue.count = count;
+				count && (!active.static || !timeValue.instanceMatrix.version) && (timeValue.instanceMatrix.clearUpdateRanges(), timeValue.instanceMatrix.addUpdateRange(0, count * 16), timeValue.instanceMatrix.needsUpdate = true, active.changed && timeValue.instanceColor && (timeValue.instanceColor.clearUpdateRanges(), timeValue.instanceColor.addUpdateRange(0, count * 3), timeValue.instanceColor.needsUpdate = true, active.changed = false));
 			}
 		}
 		dispose() {
-			this.bins.forEach((e) => {
-				if (this.root.remove(e.mesh), e.mesh.geometry.dispose(), e.mesh.dispose(), e.mesh.material !== Ym && e.mesh.material !== Zm && e.mesh.material !== Km) {
-					let t = e.mesh.material;
-					Array.isArray(t) || (t instanceof zt && t.map?.dispose(), t.dispose());
+			this.bins.forEach((localValue15) => {
+				if (this.root.remove(localValue15.mesh), localValue15.mesh.geometry.dispose(), localValue15.mesh.dispose(), localValue15.mesh.material !== shaderMaterialHelper2Result && localValue15.mesh.material !== meshBasicMaterial && localValue15.mesh.material !== shaderMaterialHelper2Result2) {
+					let material = localValue15.mesh.material;
+					Array.isArray(material) || (material instanceof threeNamespace21 && material.map?.dispose(), material.dispose());
 				}
 			});
 			this.bins.clear();
 			this.active.length = 0;
 		}
-	}, Be = Math.PI / 2, ue = 1055280, ee = 3557474, se = 1911361, Oe = 10138063, ae = 15463679, la = 1472237, zn = 1267141, rn = 51711, Le = 8518399, qe = 16735250, te = 16760078, Xt = 15608101, xi = 12065069, $m = 16747571, ji = 11039743, Nl = 10092337;
+	}, ratio2 = Math.PI / 2, constantValue17 = 1055280, constantValue18 = 3557474, constantValue19 = 1911361, constantValue20 = 10138063, constantValue21 = 15463679, constantValue22 = 1472237, constantValue23 = 1267141, constantValue24 = 51711, constantValue25 = 8518399, constantValue26 = 16735250, constantValue27 = 16760078, constantValue28 = 15608101, constantValue29 = 12065069, constantValue30 = 16747571, constantValue31 = 11039743, constantValue32 = 10092337;

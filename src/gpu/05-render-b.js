@@ -1,5 +1,5 @@
 	/* ===== 模块 gpu/05-render-b.js：渲染：场景/材质/特效 ===== */
-	var colorWarm = 16764495, colorMid = 7012307, colorCool = 6678271, colorDark = 13404671, colorLight = 16750140, sidesLR6 = [-1, 1], tM = [
+	var colorWarm = 16764495, colorMid = 7012307, colorCool = 6678271, colorDark = 13404671, colorLight = 16750140, sidesLR6 = [-1, 1], items116 = [
 		["wedge", 4],
 		["watch", 5],
 		["magnet", 4],
@@ -11,7 +11,7 @@
 		["arcdisc", 6],
 		["strafe", 5],
 		["thunder", 6]
-	], fu = class {
+	], GameClass47 = class {
 		constructor() {
 			this.fields = [];
 			this.active = [];
@@ -40,164 +40,164 @@
 			this.signatureAt = emptyBuildLevels();
 			this.lastImpact = 0;
 		}
-		collect(e) {
+		collect(collect) {
 			this.pendingCore = true;
-			this.say(e, e.coreCount === 2 ? "星核 ×2 · 免费刷新" : "星核反攻 ×" + e.coreCount, "#ffe597", 1.5);
+			this.say(collect, collect.coreCount === 2 ? "星核 ×2 · 免费刷新" : "星核反攻 ×" + collect.coreCount, "#ffe597", 1.5);
 		}
-		priority(e) {
-			if (e.round <= 5) {
+		priority(priority) {
+			if (priority.round <= 5) {
 				this.partner = undefined;
 				return;
 			}
-			if (e.mastery.link) {
-				this.partner = e.mastery.link;
+			if (priority.mastery.link) {
+				this.partner = priority.mastery.link;
 				return;
 			}
-			let t = e.focus, n = 0;
+			let focus = priority.focus, priorityConstantValue = 0;
 			this.partner = undefined;
-			for (let s of this.active) {
-				let r = s.a === t ? s.b : s.b === t ? s.a : undefined;
-				r && e.marks[r] > n && (n = e.marks[r], this.partner = s);
+			for (let active of this.active) {
+				let priorityChosenValue = active.a === focus ? active.b : active.b === focus ? active.a : undefined;
+				priorityChosenValue && priority.marks[priorityChosenValue] > priorityConstantValue && (priorityConstantValue = priority.marks[priorityChosenValue], this.partner = active);
 			}
 		}
-		crown(e, t, n = false) {
-			let s = e.focus, r = e.round - 1, a = t.x, o = t.d, c = parseInt(Rr[s].color.slice(1), 16);
-			if (s === "troop" && !e.soldiers) return;
-			let l = r >= 15, h = r >= 100 ? 1 + .16 * (1 + Math.floor((r - 100) / 10)) : 1, f = this.punch(e) * e.mastery.strength[s] * (42 + 8 * e.levels[s]) * h * (n ? .52 : 1);
-			switch (this.weight = 3, l && (e.crownTime = 1.22, e.crownX = a, e.crownD = o), n || this.say(e, ng[s][l ? 1 : 0], Rr[s].color, 1.27), s) {
+		crown(crown, crown2, crown3 = false) {
+			let focus = crown.focus, crownDifference = crown.round - 1, crown2XCoord = crown2.x, crown2Distance = crown2.d, parseIntResult = parseInt(dataObject41[focus].color.slice(1), 16);
+			if (focus === "troop" && !crown.soldiers) return;
+			let crownConditionFlag2 = crownDifference >= 15, crownChosenValue = crownDifference >= 100 ? 1 + .16 * (1 + Math.floor((crownDifference - 100) / 10)) : 1, crownProduct = this.punch(crown) * crown.mastery.strength[focus] * (42 + 8 * crown.levels[focus]) * crownChosenValue * (crown3 ? .52 : 1);
+			switch (this.weight = 3, crownConditionFlag2 && (crown.crownTime = 1.22, crown.crownX = crown2XCoord, crown.crownD = crown2Distance), crown3 || this.say(crown, dataObject42[focus][crownConditionFlag2 ? 1 : 0], dataObject41[focus].color, 1.27), focus) {
 				case "gun":
-					for (let u of sidesLR6) this.line("ray", e.x + u, 2.95, a, o, .45, f, c);
-					if (l) for (let u = 0; u < 4; u++) this.line("ray", e.x, 3, a, 28, 1.05, f * .85, c, u * .12);
+					for (let sidesLR62 of sidesLR6) this.line("ray", crown.x + sidesLR62, 2.95, crown2XCoord, crown2Distance, .45, crownProduct, parseIntResult);
+					if (crownConditionFlag2) for (let crownNumericValue = 0; crownNumericValue < 4; crownNumericValue++) this.line("ray", crown.x, 3, crown2XCoord, 28, 1.05, crownProduct * .85, parseIntResult, crownNumericValue * .12);
 					break;
 				case "troop":
-					this.wing(a, o, f, c);
-					l && (this.wing(-a, o + 3, f, colorCool, "rush", .26), this.line("rush", 0, 3, 0, 27, 1.3, f, c, .43));
+					this.wing(crown2XCoord, crown2Distance, crownProduct, parseIntResult);
+					crownConditionFlag2 && (this.wing(-crown2XCoord, crown2Distance + 3, crownProduct, colorCool, "rush", .26), this.line("rush", 0, 3, 0, 27, 1.3, crownProduct, parseIntResult, .43));
 					break;
 				case "mech":
-					for (let u of sidesLR6) this.zone("quake", a + u * 1.5, o, 3.34, f, c);
-					l && this.zone("quake", e.x, 6.5, 6.36, f, c, .21, .64, 3);
+					for (let sidesLR62 of sidesLR6) this.zone("quake", crown2XCoord + sidesLR62 * 1.5, crown2Distance, 3.34, crownProduct, parseIntResult);
+					crownConditionFlag2 && this.zone("quake", crown.x, 6.5, 6.36, crownProduct, parseIntResult, .21, .64, 3);
 					break;
 				case "pet":
-					this.zone("fall", a, o, 4.56, f, c);
-					l && (this.zone("flame", a, o, 5.08, f * .74, colorLight, .15, 1, 4), this.fork(a, o + 3, 3, f, c));
+					this.zone("fall", crown2XCoord, crown2Distance, 4.56, crownProduct, parseIntResult);
+					crownConditionFlag2 && (this.zone("flame", crown2XCoord, crown2Distance, 5.08, crownProduct * .74, colorLight, .15, 1, 4), this.fork(crown2XCoord, crown2Distance + 3, 3, crownProduct, parseIntResult));
 					break;
 				case "side":
-					for (let u of sidesLR6) this.zone("moon", a + u * 1.56, o, 2.62, f * .56, c, 0, .99, 4);
-					l && this.wing(-a, o, f, c, "ray", .12);
+					for (let sidesLR62 of sidesLR6) this.zone("moon", crown2XCoord + sidesLR62 * 1.56, crown2Distance, 2.62, crownProduct * .56, parseIntResult, 0, .99, 4);
+					crownConditionFlag2 && this.wing(-crown2XCoord, crown2Distance, crownProduct, parseIntResult, "ray", .12);
 					break;
 				case "support":
-					this.line("sweep", -6, o, 6, o, 1.89, f, c);
-					l && (this.line("sweep", 6, o + 4, -6, o + 4, 1.83, f, colorCool, .16), this.zone("fall", a, o, 4, f * 2, c, .27));
+					this.line("sweep", -6, crown2Distance, 6, crown2Distance, 1.89, crownProduct, parseIntResult);
+					crownConditionFlag2 && (this.line("sweep", 6, crown2Distance + 4, -6, crown2Distance + 4, 1.83, crownProduct, colorCool, .16), this.zone("fall", crown2XCoord, crown2Distance, 4, crownProduct * 2, parseIntResult, .27));
 					break;
 				case "life": {
-					let u = e.hp > e.maxHP * .68;
-					this.zone("quake", a, o, l ? 7.4 : 4.85, f + e.maxHP * (u ? 1.82 : .7), c, 0, .61, l ? 3 : 1);
+					let crownConditionFlag = crown.hp > crown.maxHP * .68;
+					this.zone("quake", crown2XCoord, crown2Distance, crownConditionFlag2 ? 7.4 : 4.85, crownProduct + crown.maxHP * (crownConditionFlag ? 1.82 : .7), parseIntResult, 0, .61, crownConditionFlag2 ? 3 : 1);
 					break;
 				}
 			}
-			r >= 20 && !n && this.zone(s === "life" ? "quake" : s === "pet" ? "flame" : "storm", a, o, 6.75, f * 1.28, c, .37, .78, 3);
-			r >= 100 && !n && this.line("ray", e.x, 3, a, 30, 2.1, f * 2, colorWarm, .37);
+			crownDifference >= 20 && !crown3 && this.zone(focus === "life" ? "quake" : focus === "pet" ? "flame" : "storm", crown2XCoord, crown2Distance, 6.75, crownProduct * 1.28, parseIntResult, .37, .78, 3);
+			crownDifference >= 100 && !crown3 && this.line("ray", crown.x, 3, crown2XCoord, 30, 2.1, crownProduct * 2, colorWarm, .37);
 			this.weight = 0;
 		}
-		salvo(e, t, n) {
-			let s = maxFn3(1, e.skill(t.key)), r = t.chapter, a = t.path, o = parseInt(Rr[a].color.slice(1), 16), c = n.x, l = clamp(n.d, 6, 24), h = (1 + .18 * (s - 1)) * (.77 + .085 * Math.sqrt(e.marks[a])) * this.core(e) * 38 * e.mastery.strength[a];
-			switch (this.weight = 3, e.stats.specials++, r) {
+		salvo(salvo, event, salvo2) {
+			let maxFn3Result = maxFn3(1, salvo.skill(event.key)), chapter = event.chapter, path = event.path, parseIntResult = parseInt(dataObject41[path].color.slice(1), 16), salvo2XCoord = salvo2.x, clampedValue2 = clamp(salvo2.d, 6, 24), salvoProduct = (1 + .18 * (maxFn3Result - 1)) * (.77 + .085 * Math.sqrt(salvo.marks[path])) * this.core(salvo) * 38 * salvo.mastery.strength[path];
+			switch (this.weight = 3, salvo.stats.specials++, chapter) {
 				case 0:
-					this.fork(e.x, l, 3, h, o);
-					this.line("sweep", -6, l, 6, l, .75, h, o, .14);
+					this.fork(salvo.x, clampedValue2, 3, salvoProduct, parseIntResult);
+					this.line("sweep", -6, clampedValue2, 6, clampedValue2, .75, salvoProduct, parseIntResult, .14);
 					break;
 				case 1:
-					this.zone("vortex", c, l, 4, h * .5, o, 0, .83, 3);
-					this.zone("quake", c, l, 5, h, o, .74);
+					this.zone("vortex", salvo2XCoord, clampedValue2, 4, salvoProduct * .5, parseIntResult, 0, .83, 3);
+					this.zone("quake", salvo2XCoord, clampedValue2, 5, salvoProduct, parseIntResult, .74);
 					break;
 				case 2:
-					for (let f = -1; f <= 1; f++) this.zone("storm", c + 3 * f, l, 2.74, h * .55, o, (f + 1) * .11, .82, 3);
-					this.wing(c, l, h * .77, colorWarm, "bolt", .2);
+					for (let salvoComputedValue = -1; salvoComputedValue <= 1; salvoComputedValue++) this.zone("storm", salvo2XCoord + 3 * salvoComputedValue, clampedValue2, 2.74, salvoProduct * .55, parseIntResult, (salvoComputedValue + 1) * .11, .82, 3);
+					this.wing(salvo2XCoord, clampedValue2, salvoProduct * .77, colorWarm, "bolt", .2);
 					break;
 				case 3:
-					for (let f of sidesLR6) this.line("wall", 6 * f, l - 3, -6 * f, l + 3, 1.64, h, o, f > 0 ? 0 : .28);
+					for (let sidesLR62 of sidesLR6) this.line("wall", 6 * sidesLR62, clampedValue2 - 3, -6 * sidesLR62, clampedValue2 + 3, 1.64, salvoProduct, parseIntResult, sidesLR62 > 0 ? 0 : .28);
 					break;
 				case 4:
-					for (let f = 0; f < 5; f++) {
-						let u = clamp(c + 4 * Math.sin(f * 2.7), -5.4, 5.4), d = l + 3 * Math.sin(f * 1.43);
-						this.zone("fall", u, d, 2.5, h * .84, colorLight, .1 * f);
-						this.zone("flame", u, d, 2.12, h * .22, o, .1 * f + .09, .63, 3);
+					for (let salvoNumericValue = 0; salvoNumericValue < 5; salvoNumericValue++) {
+						let clampedValue = clamp(salvo2XCoord + 4 * Math.sin(salvoNumericValue * 2.7), -5.4, 5.4), salvoTotal = clampedValue2 + 3 * Math.sin(salvoNumericValue * 1.43);
+						this.zone("fall", clampedValue, salvoTotal, 2.5, salvoProduct * .84, colorLight, .1 * salvoNumericValue);
+						this.zone("flame", clampedValue, salvoTotal, 2.12, salvoProduct * .22, parseIntResult, .1 * salvoNumericValue + .09, .63, 3);
 					}
 					break;
 				case 5:
-					this.wing(c, l, h, o);
-					this.line("rush", c, 3, c, 26, 1.84, h * 1.27, colorWarm, .2);
+					this.wing(salvo2XCoord, clampedValue2, salvoProduct, parseIntResult);
+					this.line("rush", salvo2XCoord, 3, salvo2XCoord, 26, 1.84, salvoProduct * 1.27, colorWarm, .2);
 					break;
 				case 6:
-					for (let f = -1; f <= 1; f++) this.zone("moon", c + f * 3, l, 2.81, h * .54, o, hu(f) * .16, .72, 3);
-					this.zone("quake", c, l, 4, h, colorWarm, .62);
+					for (let salvoComputedValue = -1; salvoComputedValue <= 1; salvoComputedValue++) this.zone("moon", salvo2XCoord + salvoComputedValue * 3, clampedValue2, 2.81, salvoProduct * .54, parseIntResult, math78(salvoComputedValue) * .16, .72, 3);
+					this.zone("quake", salvo2XCoord, clampedValue2, 4, salvoProduct, colorWarm, .62);
 					break;
 				case 7:
-					for (let f = 0; f < 3; f++) this.line("sweep", -6.5, l + (f - 1) * 4, 6.5, l + (f - 1) * 4, 2.41, h * 1.33, o, f * .17);
+					for (let salvoNumericValue = 0; salvoNumericValue < 3; salvoNumericValue++) this.line("sweep", -6.5, clampedValue2 + (salvoNumericValue - 1) * 4, 6.5, clampedValue2 + (salvoNumericValue - 1) * 4, 2.41, salvoProduct * 1.33, parseIntResult, salvoNumericValue * .17);
 					break;
 				case 8:
-					for (let f of sidesLR6) this.line("ray", e.x, 2.7, 5.6 * f, l, .84, h, o), this.line("ray", 5.6 * f, l, 0, 26, 1.03, h, o, .16);
-					this.line("ray", c, 3, c, 27, .88, h * 1.4, colorWarm, .32);
+					for (let sidesLR62 of sidesLR6) this.line("ray", salvo.x, 2.7, 5.6 * sidesLR62, clampedValue2, .84, salvoProduct, parseIntResult), this.line("ray", 5.6 * sidesLR62, clampedValue2, 0, 26, 1.03, salvoProduct, parseIntResult, .16);
+					this.line("ray", salvo2XCoord, 3, salvo2XCoord, 27, .88, salvoProduct * 1.4, colorWarm, .32);
 					break;
 				case 9:
-					this.zone("fall", c, l, 4, h, 16772488);
-					this.wing(c, l, h, o, "ray", .08);
-					for (let f = -1; f <= 1; f++) this.zone("storm", f * 4, l, 2.87, h * .49, o, .23, .86, 3);
+					this.zone("fall", salvo2XCoord, clampedValue2, 4, salvoProduct, 16772488);
+					this.wing(salvo2XCoord, clampedValue2, salvoProduct, parseIntResult, "ray", .08);
+					for (let salvoComputedValue = -1; salvoComputedValue <= 1; salvoComputedValue++) this.zone("storm", salvoComputedValue * 4, clampedValue2, 2.87, salvoProduct * .49, parseIntResult, .23, .86, 3);
 			}
-			switch (a) {
+			switch (path) {
 				case "gun":
-					this.line("ray", e.x, 2, c, 22, .58, h, o, .18);
+					this.line("ray", salvo.x, 2, salvo2XCoord, 22, .58, salvoProduct, parseIntResult, .18);
 					break;
 				case "troop":
-					this.wing(c, l, h * .68, o, "rush", .09);
+					this.wing(salvo2XCoord, clampedValue2, salvoProduct * .68, parseIntResult, "rush", .09);
 					break;
 				case "pet":
-					this.zone("frost", c, l, 3.87, h * .7, o, .08);
+					this.zone("frost", salvo2XCoord, clampedValue2, 3.87, salvoProduct * .7, parseIntResult, .08);
 					break;
 				case "mech":
-					this.zone("quake", e.x, 6, 5.7, h * 1.3, o);
+					this.zone("quake", salvo.x, 6, 5.7, salvoProduct * 1.3, parseIntResult);
 					break;
 				case "side":
-					for (let f of sidesLR6) this.zone("moon", c + f * 1.6, l, 2.21, h * .56, o, .12);
+					for (let sidesLR62 of sidesLR6) this.zone("moon", salvo2XCoord + sidesLR62 * 1.6, clampedValue2, 2.21, salvoProduct * .56, parseIntResult, .12);
 					break;
 				case "support":
-					e.charge(9);
+					salvo.charge(9);
 					break;
 				case "life":
-					e.heal(6);
-					this.zone("quake", c, l, 3.4, h + e.maxHP * .24, o, .11);
+					salvo.heal(6);
+					this.zone("quake", salvo2XCoord, clampedValue2, 3.4, salvoProduct + salvo.maxHP * .24, parseIntResult, .11);
 					break;
 			}
-			s >= 2 && this.line("bolt", -6, l, 6, l, 1.26, h * .94, o, .46);
-			s >= 3 && this.zone("quake", c, l, 4, h * 1.12, colorWarm, .67);
+			maxFn3Result >= 2 && this.line("bolt", -6, clampedValue2, 6, clampedValue2, 1.26, salvoProduct * .94, parseIntResult, .46);
+			maxFn3Result >= 3 && this.zone("quake", salvo2XCoord, clampedValue2, 4, salvoProduct * 1.12, colorWarm, .67);
 			this.weight = 0;
-			!e.warning && e.t >= this.noticeUntil && this.say(e, t.name, Rr[a].color, 1.19);
+			!salvo.warning && salvo.t >= this.noticeUntil && this.say(salvo, event.name, dataObject41[path].color, 1.19);
 		}
-		core(e) {
-			let t = e.round - 1;
-			return this.punch(e) + .31 * t * t + .041 * t * t * t;
+		core(core) {
+			let coreDifference = core.round - 1;
+			return this.punch(core) + .31 * coreDifference * coreDifference + .041 * coreDifference * coreDifference * coreDifference;
 		}
-		spill(e) {
-			this.zone("quake", e.x, 9, 5.1, e.maxHP * .39 + this.core(e) * 8, colorMid);
+		spill(spill) {
+			this.zone("quake", spill.x, 9, 5.1, spill.maxHP * .39 + this.core(spill) * 8, colorMid);
 		}
-		onBounty(e) {
-			let t = e.skill("marrow"), n = e.skill("packmark");
-			if (t) {
-				let s = 2 + t;
-				e.maxHP += s;
-				e.heal(s + (t === 3 ? Math.ceil(e.maxHP * .01) : 0));
-				t >= 2 && this.spill(e);
+		onBounty(bounty) {
+			let skillResult = bounty.skill("marrow"), skillResult2 = bounty.skill("packmark");
+			if (skillResult) {
+				let bountyTotal = 2 + skillResult;
+				bounty.maxHP += bountyTotal;
+				bounty.heal(bountyTotal + (skillResult === 3 ? Math.ceil(bounty.maxHP * .01) : 0));
+				skillResult >= 2 && this.spill(bounty);
 			}
-			if (n) {
-				for (let s = 0; s < n; s++) this.wing(e.x, 12 + s * 3, this.core(e) * 29, colorMid, "rush", s * .123);
-				n >= 2 && this.zone("frost", e.x, 10, 5, this.core(e) * 21, colorCool);
-				n >= 3 && e.heal(15);
+			if (skillResult2) {
+				for (let bountyNumericValue = 0; bountyNumericValue < skillResult2; bountyNumericValue++) this.wing(bounty.x, 12 + bountyNumericValue * 3, this.core(bounty) * 29, colorMid, "rush", bountyNumericValue * .123);
+				skillResult2 >= 2 && this.zone("frost", bounty.x, 10, 5, this.core(bounty) * 21, colorCool);
+				skillResult2 >= 3 && bounty.heal(15);
 			}
 		}
-		air(e) {
-			let t = e.mastery;
-			if (e.round >= 6 && t.link?.id === "rain" && t.pair > .32 && !e.boss) {
-				let l = Math.min(1.48, e.maxHP / (180 + e.round * 49)), h = this.core(e) * (16 + 21 * l) * (1 + t.pair);
+		air(entry) {
+			let mastery = entry.mastery;
+			if (entry.round >= 6 && mastery.link?.id === "rain" && mastery.pair > .32 && !entry.boss) {
+				let computedValue = Math.min(1.48, entry.maxHP / (180 + entry.round * 49)), product3 = this.core(entry) * (16 + 21 * computedValue) * (1 + mastery.pair);
 				this.fields.push({
 					weight: 2,
 					kind: "wall",
@@ -211,38 +211,38 @@
 					duration: 2.78,
 					next: 0,
 					hits: 8,
-					damage: h
+					damage: product3
 				});
-				e.fx("pulse", 0, 8.76, 1.03, 2, 4980690, "life");
+				entry.fx("pulse", 0, 8.76, 1.03, 2, 4980690, "life");
 			}
-			let n = this.aimed(e, true);
-			n && this.special(e, "support", n);
-			let s = e.skill("orbital");
-			if (!s) return;
-			let r = this.aimed(e, true), a = r?.x ?? e.x, o = r?.d ?? 14, c = this.core(e) * 26;
-			if (this.zone("fall", a, o, 3, c * 1.5, colorWarm), s >= 2) for (let l of sidesLR6) this.zone("fall", a + 3.36 * l, o, 2.77, c, colorCool, .18);
-			if (s === 3) for (let l = -1; l <= 1; l++) this.zone("flame", a + l * 3.36, o, 2.55, c * .5, colorLight, .35, .93, 4);
+			let aimedResult = this.aimed(entry, true);
+			aimedResult && this.special(entry, "support", aimedResult);
+			let skillResult = entry.skill("orbital");
+			if (!skillResult) return;
+			let aimedResult2 = this.aimed(entry, true), fallbackValue = aimedResult2?.x ?? entry.x, fallbackValue2 = aimedResult2?.d ?? 14, product3 = this.core(entry) * 26;
+			if (this.zone("fall", fallbackValue, fallbackValue2, 3, product3 * 1.5, colorWarm), skillResult >= 2) for (let sidesLR62 of sidesLR6) this.zone("fall", fallbackValue + 3.36 * sidesLR62, fallbackValue2, 2.77, product3, colorCool, .18);
+			if (skillResult === 3) for (let computedValue = -1; computedValue <= 1; computedValue++) this.zone("flame", fallbackValue + computedValue * 3.36, fallbackValue2, 2.55, product3 * .5, colorLight, .35, .93, 4);
 		}
-		timedGifts(e, t) {
-			let n = e.t, s = this.core(e), r = t.x, a = t.d, o = e.skill("well"), c = e.skill("cyclone"), l = e.skill("saturn");
-			l && e.hazards.length && n >= (this.timers.saturn || 0) && (this.timers.saturn = n + 6 - l, e.intercept(l), this.line(l === 1 ? "ray" : "bolt", e.x, 2, r, a, 1.48, s * 19 * l, colorWarm), l === 3 && this.zone("storm", r, a, 4, s * 16, colorCool, 0, .83, 3));
-			o && n >= (this.timers.well || 0) && (this.timers.well = n + 7 - o, this.zone("vortex", r, a, 3.64, s * 9, colorDark, 0, 1.12, 5), o >= 2 && this.zone("quake", r, a, 4.3, s * 28, colorDark, 1), o === 3 && (this.zone("vortex", -r, a, 3.7, s * 9, colorCool, 0, 1.12, 5), this.line("sweep", -6, a, 6, a, 1.7, s * 39, colorCool, 1)));
-			c && n >= (this.timers.cyclone || 0) && (this.timers.cyclone = n + 7 - c, this.wing(r, a, s * 22, colorCool, "rush"), c >= 2 && this.line("wall", -6, a, 6, a, 1.8, s * 22, colorCool, .17), c === 3 && (e.intercept(), this.wing(r, a + 3, s * 25, colorWarm, "rush", .29)));
+		timedGifts(timedGifts, timedGifts2) {
+			let timedGiftsTimeValue = timedGifts.t, coreResult = this.core(timedGifts), timedGifts2XCoord = timedGifts2.x, timedGifts2Distance = timedGifts2.d, skillResult = timedGifts.skill("well"), skillResult2 = timedGifts.skill("cyclone"), skillResult3 = timedGifts.skill("saturn");
+			skillResult3 && timedGifts.hazards.length && timedGiftsTimeValue >= (this.timers.saturn || 0) && (this.timers.saturn = timedGiftsTimeValue + 6 - skillResult3, timedGifts.intercept(skillResult3), this.line(skillResult3 === 1 ? "ray" : "bolt", timedGifts.x, 2, timedGifts2XCoord, timedGifts2Distance, 1.48, coreResult * 19 * skillResult3, colorWarm), skillResult3 === 3 && this.zone("storm", timedGifts2XCoord, timedGifts2Distance, 4, coreResult * 16, colorCool, 0, .83, 3));
+			skillResult && timedGiftsTimeValue >= (this.timers.well || 0) && (this.timers.well = timedGiftsTimeValue + 7 - skillResult, this.zone("vortex", timedGifts2XCoord, timedGifts2Distance, 3.64, coreResult * 9, colorDark, 0, 1.12, 5), skillResult >= 2 && this.zone("quake", timedGifts2XCoord, timedGifts2Distance, 4.3, coreResult * 28, colorDark, 1), skillResult === 3 && (this.zone("vortex", -timedGifts2XCoord, timedGifts2Distance, 3.7, coreResult * 9, colorCool, 0, 1.12, 5), this.line("sweep", -6, timedGifts2Distance, 6, timedGifts2Distance, 1.7, coreResult * 39, colorCool, 1)));
+			skillResult2 && timedGiftsTimeValue >= (this.timers.cyclone || 0) && (this.timers.cyclone = timedGiftsTimeValue + 7 - skillResult2, this.wing(timedGifts2XCoord, timedGifts2Distance, coreResult * 22, colorCool, "rush"), skillResult2 >= 2 && this.line("wall", -6, timedGifts2Distance, 6, timedGifts2Distance, 1.8, coreResult * 22, colorCool, .17), skillResult2 === 3 && (timedGifts.intercept(), this.wing(timedGifts2XCoord, timedGifts2Distance + 3, coreResult * 25, colorWarm, "rush", .29)));
 		}
-		changed(e) {
-			this.active = Pp(e.levels);
-			this.priority(e);
-			for (let t of buildSlots) e.levels[t] >= 3 && !this.evolved.includes(t) && (this.evolved.push(t), this.timers[t] = e.t + .24);
+		changed(changed) {
+			this.active = itemsHelper9(changed.levels);
+			this.priority(changed);
+			for (let buildSlot of buildSlots) changed.levels[buildSlot] >= 3 && !this.evolved.includes(buildSlot) && (this.evolved.push(buildSlot), this.timers[buildSlot] = changed.t + .24);
 		}
-		reset(e) {
+		reset(reset) {
 			this.signatureAt = emptyBuildLevels();
-			this.lastImpact = e.x;
+			this.lastImpact = reset.x;
 			this.nextCrown = 2;
 			this.fields = [];
 			this.notice = "";
 			this.noticeUntil = 0;
-			this.active = Pp(e.levels);
-			this.priority(e);
+			this.active = itemsHelper9(reset.levels);
+			this.priority(reset);
 			this.rotation = 0;
 			this.nextCombo = 1.9;
 			this.checkAt = 0;
@@ -250,107 +250,107 @@
 			this.timers = {};
 			this.reserve = this.medical = this.dashing = this.grounded = false;
 			this.dashReady = this.petShots = 0;
-			this.evolved = buildSlots.filter((t) => e.levels[t] >= 3);
-			this.arsenal = Object.keys(e.skills).map((t) => talentByKey[t]).filter((t) => t.chapter !== undefined).reverse();
+			this.evolved = buildSlots.filter((buildSlot) => reset.levels[buildSlot] >= 3);
+			this.arsenal = Object.keys(reset.skills).map((resetItem) => talentByKey[resetItem]).filter((resetItem) => resetItem.chapter !== undefined).reverse();
 			this.pendingCore = false;
 			this.artIndex = 0;
 			this.nextArt = 1.15;
-			this.periodic = tM.filter(([t]) => e.skill(t));
-			this.periodic.forEach(([t, n], s) => this.timers[t] = .54 + n * .14 + s * .18);
-			this.evolved.forEach((t, n) => this.timers[t] = 1.04 + n * .46);
+			this.periodic = items116.filter(([sourceItems]) => reset.skill(sourceItems));
+			this.periodic.forEach(([sourceItems, sourceItems2], resetIndex) => this.timers[sourceItems] = .54 + sourceItems2 * .14 + resetIndex * .18);
+			this.evolved.forEach((evolved, resetIndex) => this.timers[evolved] = 1.04 + resetIndex * .46);
 		}
-		say(e, t, n, s) {
-			this.notice = t;
-			this.noticeColor = n;
-			this.noticeUntil = e.t + s;
+		say(entry, timeValue, count, numericValue22) {
+			this.notice = timeValue;
+			this.noticeColor = count;
+			this.noticeUntil = entry.t + numericValue22;
 		}
-		zone(e, t, n, s, r, a, o = 0, c = .48, l = 1) {
+		zone(zone, zone2, zone3, zone4, zone5, zone6, zone7 = 0, zone8 = .48, zone9 = 1) {
 			this.fields.push({
 				weight: this.weight,
-				kind: e,
-				x: t,
-				d: n,
-				tx: t,
-				td: n,
-				r: s,
-				color: a,
-				t: -o,
-				duration: c,
+				kind: zone,
+				x: zone2,
+				d: zone3,
+				tx: zone2,
+				td: zone3,
+				r: zone4,
+				color: zone6,
+				t: -zone7,
+				duration: zone8,
 				next: 0,
-				hits: l,
-				damage: r
+				hits: zone9,
+				damage: zone5
 			});
 		}
-		line(e, t, n, s, r, a, o, c, l = 0) {
+		line(line, line2, line3, line4, line5, line6, line7, line8, line9 = 0) {
 			this.fields.push({
 				weight: this.weight,
-				kind: e,
-				x: t,
-				d: n,
-				tx: s,
-				td: r,
-				r: a,
-				color: c,
-				t: -l,
-				duration: e === "ray" ? this.weight > 0 ? .48 : .31 : this.weight > 0 ? .55 : .43,
+				kind: line,
+				x: line2,
+				d: line3,
+				tx: line4,
+				td: line5,
+				r: line6,
+				color: line8,
+				t: -line9,
+				duration: line === "ray" ? this.weight > 0 ? .48 : .31 : this.weight > 0 ? .55 : .43,
 				next: 0,
 				hits: 1,
-				damage: o
+				damage: line7
 			});
 		}
-		fork(e, t, n, s, r, a = 0) {
-			for (let o = 0; o < n; o++) {
-				let c = (o / (n - 1) - .5) * 2;
-				this.line("ray", e, 3, clamp(e + c * 6.2, -6.4, 6.4), maxFn3(14, t + 3), .38, s, r, a + o * .023);
+		fork(fork, fork2, fork3, fork4, fork5, fork6 = 0) {
+			for (let forkNumericValue = 0; forkNumericValue < fork3; forkNumericValue++) {
+				let forkProduct = (forkNumericValue / (fork3 - 1) - .5) * 2;
+				this.line("ray", fork, 3, clamp(fork + forkProduct * 6.2, -6.4, 6.4), maxFn3(14, fork2 + 3), .38, fork4, fork5, fork6 + forkNumericValue * .023);
 			}
 		}
-		wing(e, t, n, s, r = "rush", a = 0) {
-			for (let o of sidesLR6) this.line(r, o * 5.8, 3.2, e, t, .86, n, s, a);
+		wing(wing, wing2, wing3, wing4, wing5 = "rush", wing6 = 0) {
+			for (let sidesLR62 of sidesLR6) this.line(wing5, sidesLR62 * 5.8, 3.2, wing, wing2, .86, wing3, wing4, wing6);
 		}
-		tactical(e, t, n, s, r) {
-			let a = t.x, o = clamp(t.d, 6, 23), c = o0[n], l = this.core(e) * (98 + Math.sqrt(s) * 26) * (r ? 1.35 : 1);
-			switch (this.weight = 3, n) {
+		tactical(tactical, tactical2, tactical3, tactical4, tactical5) {
+			let tactical2XCoord = tactical2.x, clampedValue = clamp(tactical2.d, 6, 23), tacticalItem = items112[tactical3], tacticalProduct = this.core(tactical) * (98 + Math.sqrt(tactical4) * 26) * (tactical5 ? 1.35 : 1);
+			switch (this.weight = 3, tactical3) {
 				case 0:
-					this.wing(a, o, l * .65, c, "rush");
+					this.wing(tactical2XCoord, clampedValue, tacticalProduct * .65, tacticalItem, "rush");
 					break;
 				case 1:
-					this.line("ray", e.x, 2, a, Math.min(o + 5, 28), .99, l * 1.4, c);
+					this.line("ray", tactical.x, 2, tactical2XCoord, Math.min(clampedValue + 5, 28), .99, tacticalProduct * 1.4, tacticalItem);
 					break;
 				case 2:
-					this.zone("quake", a, o, 4.1, l * .68, c, .04, .58, 2);
+					this.zone("quake", tactical2XCoord, clampedValue, 4.1, tacticalProduct * .68, tacticalItem, .04, .58, 2);
 					break;
 				case 3:
-					this.line("bolt", e.x, 2.6, a, o, 1.31, l, c);
-					e.charge(8);
+					this.line("bolt", tactical.x, 2.6, tactical2XCoord, clampedValue, 1.31, tacticalProduct, tacticalItem);
+					tactical.charge(8);
 					break;
 				case 4:
-					this.zone("frost", a, o, 4.33, l, c);
+					this.zone("frost", tactical2XCoord, clampedValue, 4.33, tacticalProduct, tacticalItem);
 					break;
 				case 5:
-					this.zone("flame", a, o, 4.2, l * .86, c, .04, .76, 2);
+					this.zone("flame", tactical2XCoord, clampedValue, 4.2, tacticalProduct * .86, tacticalItem, .04, .76, 2);
 					break;
 				case 6:
-					this.zone("vortex", a, o, 4.6, l * .49, c, 0, .88, 3);
+					this.zone("vortex", tactical2XCoord, clampedValue, 4.6, tacticalProduct * .49, tacticalItem, 0, .88, 3);
 					break;
 				case 7:
-					this.line("wall", -5.2, o, 5.2, o, 1.83, l, c);
+					this.line("wall", -5.2, clampedValue, 5.2, clampedValue, 1.83, tacticalProduct, tacticalItem);
 					break;
 				case 8:
-					this.zone("storm", a, o, 4.9, l * .55, c, .02, .78, 3);
+					this.zone("storm", tactical2XCoord, clampedValue, 4.9, tacticalProduct * .55, tacticalItem, .02, .78, 3);
 					break;
 			}
-			s >= 3 && this.zone("moon", a, o, 3.6, l * .39, c, .21);
-			r && e.late.tier >= 5 && e.charge(9);
-			r && e.late.tier >= 7 && this.line("sweep", -6, o, 6, o, 2.2, l * .88, colorWarm, .15);
+			tactical4 >= 3 && this.zone("moon", tactical2XCoord, clampedValue, 3.6, tacticalProduct * .39, tacticalItem, .21);
+			tactical5 && tactical.late.tier >= 5 && tactical.charge(9);
+			tactical5 && tactical.late.tier >= 7 && this.line("sweep", -6, clampedValue, 6, clampedValue, 2.2, tacticalProduct * .88, colorWarm, .15);
 			this.weight = 0;
-			let h = r ? e.late.tier >= 7 ? "天顶 · " : "联动 · " : "";
-			this.say(e, h + cu(n, s), "#" + c.toString(16), 1.25);
+			let tacticalChosenValue = tactical5 ? tactical.late.tier >= 7 ? "天顶 · " : "联动 · " : "";
+			this.say(tactical, tacticalChosenValue + totalHelper16(tactical3, tactical4), "#" + tacticalItem.toString(16), 1.25);
 		}
-		special(e, t, n) {
-			let s = e.mastery, r = s.signature(t);
-			if (!r || e.round < 3 || e.t < this.signatureAt[t] || e.bossGuard > 0 || !e.live || n.hp <= 0 || t === "troop" && !e.soldiers) return;
-			let a = s.main === t, o = n.x, c = clamp(n.d, 3.1, 27), l = og[t], h = r >= 3, f = this.core(e) * (4 + 3.2 * r) * s.strength[t] * (a ? 1 : .55), u = (a ? 1 : 1.78) * (1.2 - .069 * r);
-			switch (this.signatureAt[t] = e.t + u * {
+		special(event, special, special2) {
+			let mastery = event.mastery, signatureResult = mastery.signature(special);
+			if (!signatureResult || event.round < 3 || event.t < this.signatureAt[special] || event.bossGuard > 0 || !event.live || special2.hp <= 0 || special === "troop" && !event.soldiers) return;
+			let specialConditionFlag = mastery.main === special, special2XCoord = special2.x, clampedValue = clamp(special2.d, 3.1, 27), specialItem = dataObject43[special], specialConditionFlag2 = signatureResult >= 3, specialProduct = this.core(event) * (4 + 3.2 * signatureResult) * mastery.strength[special] * (specialConditionFlag ? 1 : .55), specialProduct2 = (specialConditionFlag ? 1 : 1.78) * (1.2 - .069 * signatureResult);
+			switch (this.signatureAt[special] = event.t + specialProduct2 * {
 				gun: 1.06,
 				troop: 2.09,
 				mech: 1.34,
@@ -358,359 +358,359 @@
 				side: 1.45,
 				support: 2.54,
 				life: 2
-			}[t], this.weight = a ? h ? 2 : 1 : 0, t) {
+			}[special], this.weight = specialConditionFlag ? specialConditionFlag2 ? 2 : 1 : 0, special) {
 				case "gun":
-					this.line("ray", e.x, 2.52, o, Math.min(e.engagement, c + 4), .48 + .082 * r, f * .63, e.gun.tint);
-					h && this.line("ray", e.x, 2.4, o, c, .44, f * .24, 16773074, .095);
+					this.line("ray", event.x, 2.52, special2XCoord, Math.min(event.engagement, clampedValue + 4), .48 + .082 * signatureResult, specialProduct * .63, event.gun.tint);
+					specialConditionFlag2 && this.line("ray", event.x, 2.4, special2XCoord, clampedValue, .44, specialProduct * .24, 16773074, .095);
 					break;
 				case "troop":
-					this.wing(o, c, f * (.28 + .008 * e.soldiers), l);
-					h && this.line("rush", -o, 3.1, o, c + 3, .82, f * .4, 16766816, .24);
+					this.wing(special2XCoord, clampedValue, specialProduct * (.28 + .008 * event.soldiers), specialItem);
+					specialConditionFlag2 && this.line("rush", -special2XCoord, 3.1, special2XCoord, clampedValue + 3, .82, specialProduct * .4, 16766816, .24);
 					break;
 				case "mech":
-					this.line("rush", e.x, 3, o, c + 3, 1.06, f, l);
-					this.zone("quake", o, c + 2, 2 + .41 * r, f, l, .16);
-					h && this.zone("quake", o * .6, c + 6, 3.5, f * .78, colorWarm, .3);
+					this.line("rush", event.x, 3, special2XCoord, clampedValue + 3, 1.06, specialProduct, specialItem);
+					this.zone("quake", special2XCoord, clampedValue + 2, 2 + .41 * signatureResult, specialProduct, specialItem, .16);
+					specialConditionFlag2 && this.zone("quake", special2XCoord * .6, clampedValue + 6, 3.5, specialProduct * .78, colorWarm, .3);
 					break;
 				case "pet": {
-					let d = e.target(o < 0 ? 4 : -4, 4) ?? n, m = e.petPosition();
-					this.line("rush", m.x, m.d, o, c, 1.4, f * 1.34, l);
-					this.line("rush", o, c, d.x, d.d + 1, 1.8, f * 1.46, l, .16);
-					h && this.zone("flame", d.x, d.d, 3.2, f * .5, colorLight, .28, .64, 2);
+					let specialFallbackValue = event.target(special2XCoord < 0 ? 4 : -4, 4) ?? special2, petPositionResult = event.petPosition();
+					this.line("rush", petPositionResult.x, petPositionResult.d, special2XCoord, clampedValue, 1.4, specialProduct * 1.34, specialItem);
+					this.line("rush", special2XCoord, clampedValue, specialFallbackValue.x, specialFallbackValue.d + 1, 1.8, specialProduct * 1.46, specialItem, .16);
+					specialConditionFlag2 && this.zone("flame", specialFallbackValue.x, specialFallbackValue.d, 3.2, specialProduct * .5, colorLight, .28, .64, 2);
 					break;
 				}
 				case "side":
-					for (let d of sidesLR6) this.line("bolt", d * 5.26, 3.4, -d * 3.2, c + 2, 1.03, f * .74, l);
-					this.zone("moon", o, c, h ? 4.1 : 2.81, f, l, .19, .63, 2);
-					h && this.line("sweep", -5.32, c, 5.32, c, 1.45, f, l, .36);
+					for (let sidesLR62 of sidesLR6) this.line("bolt", sidesLR62 * 5.26, 3.4, -sidesLR62 * 3.2, clampedValue + 2, 1.03, specialProduct * .74, specialItem);
+					this.zone("moon", special2XCoord, clampedValue, specialConditionFlag2 ? 4.1 : 2.81, specialProduct, specialItem, .19, .63, 2);
+					specialConditionFlag2 && this.line("sweep", -5.32, clampedValue, 5.32, clampedValue, 1.45, specialProduct, specialItem, .36);
 					break;
 				case "support":
-					this.line("sweep", o < 0 ? 6 : -6, c, 0, c, 3.37, f * 3.3, l, .26);
-					this.zone("fall", o, c, 4.79, f * 4.66, 16761438, .5);
-					h && this.zone("storm", -o, c + 3, 4.34, f * 2.12, l, .71, .68, 2);
+					this.line("sweep", special2XCoord < 0 ? 6 : -6, clampedValue, 0, clampedValue, 3.37, specialProduct * 3.3, specialItem, .26);
+					this.zone("fall", special2XCoord, clampedValue, 4.79, specialProduct * 4.66, 16761438, .5);
+					specialConditionFlag2 && this.zone("storm", -special2XCoord, clampedValue + 3, 4.34, specialProduct * 2.12, specialItem, .71, .68, 2);
 					break;
 				case "life": {
-					let d = e.hp >= e.maxHP * .65, m = f * (2.37 + Math.min(2.4, e.maxHP / (240 + e.round * 32))) + e.maxHP * .36;
-					this.zone("quake", o, c, d ? 5.3 : 3.93, m, l, .05, .62, 2);
-					h && this.zone("vortex", e.x, 6.5, 4.61, m * .44, l, .26, .74, 2);
-					d || e.heal(Math.min(28, Math.ceil(e.maxHP * .018)));
+					let specialConditionFlag = event.hp >= event.maxHP * .65, specialTotal = specialProduct * (2.37 + Math.min(2.4, event.maxHP / (240 + event.round * 32))) + event.maxHP * .36;
+					this.zone("quake", special2XCoord, clampedValue, specialConditionFlag ? 5.3 : 3.93, specialTotal, specialItem, .05, .62, 2);
+					specialConditionFlag2 && this.zone("vortex", event.x, 6.5, 4.61, specialTotal * .44, specialItem, .26, .74, 2);
+					specialConditionFlag || event.heal(Math.min(28, Math.ceil(event.maxHP * .018)));
 					break;
 				}
 			}
-			a && !e.warning && e.fx("pulse", o, c, 1, r, l, t);
+			specialConditionFlag && !event.warning && event.fx("pulse", special2XCoord, clampedValue, 1, signatureResult, specialItem, special);
 			this.weight = 0;
 		}
-		punch(e) {
-			return (.77 + (e.power - 1) * .24) * (1 + e.rounds * .093) * (1 + (e.round - 1) * .2);
+		punch(punch) {
+			return (.77 + (punch.power - 1) * .24) * (1 + punch.rounds * .093) * (1 + (punch.round - 1) * .2);
 		}
-		aimed(e, t = false) {
-			if (t) {
-				let n = e.enemies.find((r) => r.kind === "node" && r.hp > 0);
-				if (n) return n;
-				if (e.boss) return e.boss;
-				let s = e.enemies.find((r) => r.elite && r.hp > 0 && r.d < 24);
-				if (s) return s;
+		aimed(event, aimed = false) {
+			if (aimed) {
+				let foundItem = event.enemies.find((enemy) => enemy.kind === "node" && enemy.hp > 0);
+				if (foundItem) return foundItem;
+				if (event.boss) return event.boss;
+				let foundItem2 = event.enemies.find((enemy) => enemy.elite && enemy.hp > 0 && enemy.d < 24);
+				if (foundItem2) return foundItem2;
 			}
-			return e.target(e.x, 12);
+			return event.target(event.x, 12);
 		}
-		detonate(e, t) {
-			let n = t.kind === "frost" || t.kind === "wall" || t.kind === "vortex", s = (r) => {
-				r.hp <= 0 || r.kind === "block" || r.d < 0 || !eM(t, r) || (n && (r.cold = maxFn3(r.cold, 1.26)), t.kind === "flame" && (r.burn = maxFn3(r.burn, 1.47)), t.kind === "storm" && (r.cold = maxFn3(r.cold, .31)), e.hit(r, t.damage, false), e.stats.fieldHits++);
+		detonate(detonate2, detonate3) {
+			let detonateFallbackValue = detonate3.kind === "frost" || detonate3.kind === "wall" || detonate3.kind === "vortex", detonateHandler = (detonate) => {
+				detonate.hp <= 0 || detonate.kind === "block" || detonate.d < 0 || !conditionFlagHelper2(detonate3, detonate) || (detonateFallbackValue && (detonate.cold = maxFn3(detonate.cold, 1.26)), detonate3.kind === "flame" && (detonate.burn = maxFn3(detonate.burn, 1.47)), detonate3.kind === "storm" && (detonate.cold = maxFn3(detonate.cold, .31)), detonate2.hit(detonate, detonate3.damage, false), detonate2.stats.fieldHits++);
 			};
-			for (let r of e.enemies) s(r);
-			e.boss && s(e.boss);
+			for (let enemy of detonate2.enemies) detonateHandler(enemy);
+			detonate2.boss && detonateHandler(detonate2.boss);
 		}
-		tick(e) {
-			if (e.t >= this.checkAt && (this.checkAt = e.t + .053, this.check(e)), !this.fields.length) return;
-			let t = 0;
-			for (let n = 0; n < this.fields.length && e.live; n++) {
-				let s = this.fields[n];
-				s.t += simStep;
-				s.t >= s.next && s.next < s.duration - 1e-4 && (s.next += s.duration / s.hits, this.detonate(e, s));
-				s.t < s.duration && (this.fields[t++] = s);
+		tick(tick) {
+			if (tick.t >= this.checkAt && (this.checkAt = tick.t + .053, this.check(tick)), !this.fields.length) return;
+			let tickConstantValue2 = 0;
+			for (let tickConstantValue = 0; tickConstantValue < this.fields.length && tick.live; tickConstantValue++) {
+				let field = this.fields[tickConstantValue];
+				field.t += simStep;
+				field.t >= field.next && field.next < field.duration - 1e-4 && (field.next += field.duration / field.hits, this.detonate(tick, field));
+				field.t < field.duration && (this.fields[tickConstantValue2++] = field);
 			}
-			this.fields.length = t;
+			this.fields.length = tickConstantValue2;
 		}
-		check(e) {
-			let t = e.t;
-			if (hu(e.steer.v) > 14 && (this.dashing = true), this.dashing && hu(e.steer.v) < 2.1 && (this.dashing = false, t >= this.dashReady)) {
-				e.skill("brake") && this.zone("frost", e.x, 5, 3.55, this.punch(e) * 15 * e.skill("brake"), colorCool);
-				e.skill("ram") && this.line("rush", e.x, 2, e.x, 18, 1.42, this.punch(e) * 19 * e.skill("ram"), colorDark);
-				let s = e.skill("skate");
-				if (s) {
-					for (let r = 0; r < s; r++) this.wing(e.x, 9 + r * 4, this.core(e) * 17, colorCool, "ray", r * .14);
-					s > 1 && this.zone("frost", e.x, 9, 3.4, this.core(e) * 13, colorCool);
-					s === 3 && this.line("ray", e.x, 2, e.x, 26, 1.36, this.core(e) * 32, colorMid, .2);
+		check(check) {
+			let checkTimeValue = check.t;
+			if (math78(check.steer.v) > 14 && (this.dashing = true), this.dashing && math78(check.steer.v) < 2.1 && (this.dashing = false, checkTimeValue >= this.dashReady)) {
+				check.skill("brake") && this.zone("frost", check.x, 5, 3.55, this.punch(check) * 15 * check.skill("brake"), colorCool);
+				check.skill("ram") && this.line("rush", check.x, 2, check.x, 18, 1.42, this.punch(check) * 19 * check.skill("ram"), colorDark);
+				let skillResult = check.skill("skate");
+				if (skillResult) {
+					for (let checkNumericValue = 0; checkNumericValue < skillResult; checkNumericValue++) this.wing(check.x, 9 + checkNumericValue * 4, this.core(check) * 17, colorCool, "ray", checkNumericValue * .14);
+					skillResult > 1 && this.zone("frost", check.x, 9, 3.4, this.core(check) * 13, colorCool);
+					skillResult === 3 && this.line("ray", check.x, 2, check.x, 26, 1.36, this.core(check) * 32, colorMid, .2);
 				}
-				this.dashReady = t + 1.05;
+				this.dashReady = checkTimeValue + 1.05;
 			}
-			if (this.timers.escort <= t && e.hazards.length && (e.intercept(e.skill("escort")), this.timers.escort = t + 5), t < this.lock || e.bossGuard > .01) return;
-			let n = this.aimed(e, true);
-			if (!(!n || n.d > 29)) {
-				if (e.t >= this.signatureAt.life && e.mastery.signature("life") && this.special(e, "life", n), this.pendingCore) {
+			if (this.timers.escort <= checkTimeValue && check.hazards.length && (check.intercept(check.skill("escort")), this.timers.escort = checkTimeValue + 5), checkTimeValue < this.lock || check.bossGuard > .01) return;
+			let aimedResult = this.aimed(check, true);
+			if (!(!aimedResult || aimedResult.d > 29)) {
+				if (check.t >= this.signatureAt.life && check.mastery.signature("life") && this.special(check, "life", aimedResult), this.pendingCore) {
 					this.pendingCore = false;
-					let s = talentByKey["relic" + e.route.invader + "_" + buildSlots.indexOf(e.focus)];
-					this.salvo(e, s, n);
-					this.lock = t + .22;
+					let talentByKey2 = talentByKey["relic" + check.route.invader + "_" + buildSlots.indexOf(check.focus)];
+					this.salvo(check, talentByKey2, aimedResult);
+					this.lock = checkTimeValue + .22;
 					return;
 				}
-				if (e.round > 10 && t >= this.nextCrown) {
-					this.crown(e, n);
-					this.nextCrown = t + (e.round > 50 && !this.partner ? 3.35 : e.round > 15 ? 4.8 : 6.2);
-					this.lock = t + .23;
+				if (check.round > 10 && checkTimeValue >= this.nextCrown) {
+					this.crown(check, aimedResult);
+					this.nextCrown = checkTimeValue + (check.round > 50 && !this.partner ? 3.35 : check.round > 15 ? 4.8 : 6.2);
+					this.lock = checkTimeValue + .23;
 					return;
 				}
-				if (this.timedGifts(e, n), this.arsenal.length && t >= this.nextArt) {
-					this.salvo(e, this.arsenal[this.artIndex++ % this.arsenal.length], n);
-					this.nextArt = t + maxFn3(1.32, 4.4 / Math.sqrt(this.arsenal.length));
-					this.lock = t + .18;
+				if (this.timedGifts(check, aimedResult), this.arsenal.length && checkTimeValue >= this.nextArt) {
+					this.salvo(check, this.arsenal[this.artIndex++ % this.arsenal.length], aimedResult);
+					this.nextArt = checkTimeValue + maxFn3(1.32, 4.4 / Math.sqrt(this.arsenal.length));
+					this.lock = checkTimeValue + .18;
 					return;
 				}
-				if (e.boss && e.skill("anchor") && !this.grounded && (this.grounded = true, this.zone("quake", n.x, n.d, 5.6, this.punch(e) * 72 * e.skill("anchor"), colorWarm)), this.active.length && t >= this.nextCombo) {
-					let s = this.rotation++, r = !!this.partner && (e.mastery.link ? s % 4 !== 3 : s % 2 === 0), a = r ? this.partner : this.active[(this.partner ? s >> 1 : s) % this.active.length];
-					(a.a !== "troop" && a.b !== "troop" || e.soldiers) && this.fuse(e, a, n);
-					r && e.round > 50 && this.crown(e, n, true);
-					this.nextCombo = t + (e.mastery.link ? 3.86 - 1.31 * e.mastery.pair : maxFn3(3.88, 4.98 - .21 * this.active.length));
-					this.lock = t + .32;
+				if (check.boss && check.skill("anchor") && !this.grounded && (this.grounded = true, this.zone("quake", aimedResult.x, aimedResult.d, 5.6, this.punch(check) * 72 * check.skill("anchor"), colorWarm)), this.active.length && checkTimeValue >= this.nextCombo) {
+					let counterValue = this.rotation++, checkFallbackValue = !!this.partner && (check.mastery.link ? counterValue % 4 !== 3 : counterValue % 2 === 0), checkChosenValue = checkFallbackValue ? this.partner : this.active[(this.partner ? counterValue >> 1 : counterValue) % this.active.length];
+					(checkChosenValue.a !== "troop" && checkChosenValue.b !== "troop" || check.soldiers) && this.fuse(check, checkChosenValue, aimedResult);
+					checkFallbackValue && check.round > 50 && this.crown(check, aimedResult, true);
+					this.nextCombo = checkTimeValue + (check.mastery.link ? 3.86 - 1.31 * check.mastery.pair : maxFn3(3.88, 4.98 - .21 * this.active.length));
+					this.lock = checkTimeValue + .32;
 					return;
 				}
-				for (let s of this.evolved) if (this.timers[s] <= t) {
-					if (s === "troop" && !e.soldiers) continue;
-					this.evolve(e, s, n);
-					let r = e.round <= 3 ? 1 : e.mastery.main === s ? .72 : e.mastery.sub === s ? .86 : e.round < 9 ? 1 : 1.85;
-					this.timers[s] = t + (e.levels[s] >= 8 ? 2.86 : e.levels[s] >= 5 ? 3.26 : 3.88) * r;
-					this.lock = t + .23;
+				for (let evolved of this.evolved) if (this.timers[evolved] <= checkTimeValue) {
+					if (evolved === "troop" && !check.soldiers) continue;
+					this.evolve(check, evolved, aimedResult);
+					let checkChosenValue = check.round <= 3 ? 1 : check.mastery.main === evolved ? .72 : check.mastery.sub === evolved ? .86 : check.round < 9 ? 1 : 1.85;
+					this.timers[evolved] = checkTimeValue + (check.levels[evolved] >= 8 ? 2.86 : check.levels[evolved] >= 5 ? 3.26 : 3.88) * checkChosenValue;
+					this.lock = checkTimeValue + .23;
 					return;
 				}
-				for (let [s, r] of this.periodic) if (s !== "escort" && this.timers[s] <= t) {
-					if (s === "wedge" && !e.soldiers) continue;
-					this.proc(e, s, n);
-					this.timers[s] = t + r;
-					this.lock = t + .13;
+				for (let [periodic, periodic2] of this.periodic) if (periodic !== "escort" && this.timers[periodic] <= checkTimeValue) {
+					if (periodic === "wedge" && !check.soldiers) continue;
+					this.proc(check, periodic, aimedResult);
+					this.timers[periodic] = checkTimeValue + periodic2;
+					this.lock = checkTimeValue + .13;
 					return;
 				}
 			}
 		}
-		proc(e, t, n) {
-			let s = n.x, r = n.d, a = this.punch(e) * e.skill(t) * 12;
-			switch (t) {
+		proc(proc, proc2, proc3) {
+			let proc3XCoord = proc3.x, proc3Distance = proc3.d, procProduct = this.punch(proc) * proc.skill(proc2) * 12;
+			switch (proc2) {
 				case "wedge":
-					this.wing(s, r, a, colorMid);
+					this.wing(proc3XCoord, proc3Distance, procProduct, colorMid);
 					break;
 				case "watch":
-					this.zone("frost", s, r, 3.5, a, colorCool);
+					this.zone("frost", proc3XCoord, proc3Distance, 3.5, procProduct, colorCool);
 					break;
 				case "magnet":
-					this.zone("vortex", s, r, 3.33, a * .62, colorDark, 0, 1.4, 4);
+					this.zone("vortex", proc3XCoord, proc3Distance, 3.33, procProduct * .62, colorDark, 0, 1.4, 4);
 					break;
 				case "hound":
-					this.line("rush", e.x, 2.88, s, r, 1.11, a * 1.66, colorMid);
+					this.line("rush", proc.x, 2.88, proc3XCoord, proc3Distance, 1.11, procProduct * 1.66, colorMid);
 					break;
 				case "pounce":
-					this.wing(s, r, a * 1.45, colorMid);
+					this.wing(proc3XCoord, proc3Distance, procProduct * 1.45, colorMid);
 					break;
 				case "converge":
-					this.wing(s, r, a, colorCool, "ray");
+					this.wing(proc3XCoord, proc3Distance, procProduct, colorCool, "ray");
 					break;
 				case "mine":
-					this.zone("flame", s, r, 2.68, a * .52, colorLight, 0, 1.2, 4);
+					this.zone("flame", proc3XCoord, proc3Distance, 2.68, procProduct * .52, colorLight, 0, 1.2, 4);
 					break;
 				case "arcdisc":
-					for (let o of sidesLR6) this.zone("vortex", s + 1.55 * o, r, 2.48, a * .46, colorCool, 0, .89, 3);
+					for (let sidesLR62 of sidesLR6) this.zone("vortex", proc3XCoord + 1.55 * sidesLR62, proc3Distance, 2.48, procProduct * .46, colorCool, 0, .89, 3);
 					break;
 				case "strafe":
-					this.line("sweep", -6.1, r, 6.1, r, 1.6, a * 1.48, colorMid);
+					this.line("sweep", -6.1, proc3Distance, 6.1, proc3Distance, 1.6, procProduct * 1.48, colorMid);
 					break;
 				case "thunder":
-					this.zone("storm", s, r, 3.92, a * .58, colorDark, 0, 1.12, 4);
+					this.zone("storm", proc3XCoord, proc3Distance, 3.92, procProduct * .58, colorDark, 0, 1.12, 4);
 					break;
 			}
 		}
-		volley(e, t) {
-			let n = e.volley, s = this.punch(e), r = t?.x ?? e.x, a = t?.d ?? 14;
-			t && n % 5 === 0 && this.special(e, "gun", t);
-			t && n % 3 === 0 && e.soldiers && this.special(e, "troop", t);
-			let o = talentTier(e, "gun");
-			if (t && o >= 1 && n % (o >= 4 ? 5 : o >= 2 ? 7 : 9) === 0) {
-				let f = e.gun.tint, u = s * (5 + o * 2.45), d = Math.min(e.engagement, a + 5);
-				switch (e.load.gun) {
+		volley(volley, volley2) {
+			let volley3 = volley.volley, punchResult = this.punch(volley), volleyFallbackValue = volley2?.x ?? volley.x, volleyFallbackValue2 = volley2?.d ?? 14;
+			volley2 && volley3 % 5 === 0 && this.special(volley, "gun", volley2);
+			volley2 && volley3 % 3 === 0 && volley.soldiers && this.special(volley, "troop", volley2);
+			let talentTierResult = talentTier(volley, "gun");
+			if (volley2 && talentTierResult >= 1 && volley3 % (talentTierResult >= 4 ? 5 : talentTierResult >= 2 ? 7 : 9) === 0) {
+				let tint = volley.gun.tint, volleyProduct = punchResult * (5 + talentTierResult * 2.45), volleyComputedValue = Math.min(volley.engagement, volleyFallbackValue2 + 5);
+				switch (volley.load.gun) {
 					case "rail":
 					case "glacier":
-						this.line(e.load.gun === "rail" ? "ray" : "wall", e.x, 2.7, r, d, 1.01, u, f);
-						o >= 4 && this.zone("frost", r, a, 2.37, u * .57, f, .17);
+						this.line(volley.load.gun === "rail" ? "ray" : "wall", volley.x, 2.7, volleyFallbackValue, volleyComputedValue, 1.01, volleyProduct, tint);
+						talentTierResult >= 4 && this.zone("frost", volleyFallbackValue, volleyFallbackValue2, 2.37, volleyProduct * .57, tint, .17);
 						break;
 					case "scatter":
 					case "gatling":
-						this.fork(e.x, a, o >= 4 ? 5 : 3, u * .41, f);
+						this.fork(volley.x, volleyFallbackValue2, talentTierResult >= 4 ? 5 : 3, volleyProduct * .41, tint);
 						break;
 					case "arc":
 					case "prism":
-						for (let m of sidesLR6) this.line(e.load.gun === "arc" ? "bolt" : "ray", e.x + m, 2.75, r - m * 1.6, d, .69, u * .77, f);
-						o >= 4 && this.line("sweep", r - 3.6, a, r + 3.6, a, .85, u * .58, f, .15);
+						for (let sidesLR62 of sidesLR6) this.line(volley.load.gun === "arc" ? "bolt" : "ray", volley.x + sidesLR62, 2.75, volleyFallbackValue - sidesLR62 * 1.6, volleyComputedValue, .69, volleyProduct * .77, tint);
+						talentTierResult >= 4 && this.line("sweep", volleyFallbackValue - 3.6, volleyFallbackValue2, volleyFallbackValue + 3.6, volleyFallbackValue2, .85, volleyProduct * .58, tint, .15);
 						break;
 					case "nova":
 					case "seeker":
-						this.zone(e.load.gun === "nova" ? "flame" : "vortex", r, a, 2.3 + o * .26, u * .57, f, .06, .69, 2);
+						this.zone(volley.load.gun === "nova" ? "flame" : "vortex", volleyFallbackValue, volleyFallbackValue2, 2.3 + talentTierResult * .26, volleyProduct * .57, tint, .06, .69, 2);
 						break;
-					default: this.line("ray", e.x, 3, r, d, .79, u, f);
+					default: this.line("ray", volley.x, 3, volleyFallbackValue, volleyComputedValue, .79, volleyProduct, tint);
 				}
-				o >= 5 && this.zone("fall", r, a, 2.2, u * .66, f, .24);
+				talentTierResult >= 5 && this.zone("fall", volleyFallbackValue, volleyFallbackValue2, 2.2, volleyProduct * .66, tint, .24);
 			}
-			let c = e.skill("trident"), l = e.skill("polarity"), h = e.skill("echoRanks");
-			if (c && n % (5 - c) === 0) {
-				let f = this.core(e) * 9.5;
+			let skillResult = volley.skill("trident"), skillResult2 = volley.skill("polarity"), skillResult3 = volley.skill("echoRanks");
+			if (skillResult && volley3 % (5 - skillResult) === 0) {
+				let volleyProduct = this.core(volley) * 9.5;
 				this.weight = 1;
-				c === 2 ? (this.wing(r, a, f, colorMid, "ray"), this.line("ray", e.x, 2, r, a + 3, .76, f, colorWarm)) : this.fork(e.x, a, c === 3 ? 5 : 2, f, colorWarm);
+				skillResult === 2 ? (this.wing(volleyFallbackValue, volleyFallbackValue2, volleyProduct, colorMid, "ray"), this.line("ray", volley.x, 2, volleyFallbackValue, volleyFallbackValue2 + 3, .76, volleyProduct, colorWarm)) : this.fork(volley.x, volleyFallbackValue2, skillResult === 3 ? 5 : 2, volleyProduct, colorWarm);
 				this.weight = 0;
 			}
-			if (l && n % (6 - l) === 0 && ((l >= 2 || n % 10 === 0) && this.zone("frost", r, a, 2.9, this.core(e) * 9.6, colorCool), (l >= 2 || n % 10 !== 0) && this.zone("flame", r, a, 2.9, this.core(e) * 7, colorLight, .1, .6, 3), l === 3 && this.zone("fall", r, a, 3.8, this.core(e) * 19, colorWarm, .22)), h && e.soldiers && n % (7 - h) === 0) {
-				for (let f = 0; f < h * 2; f++) {
-					let u = 10 * (f + .5) / (h * 2) - 5;
-					this.line("rush", u, 2.93, u, 24, .88, this.core(e) * 16, colorCool, .047 * f);
+			if (skillResult2 && volley3 % (6 - skillResult2) === 0 && ((skillResult2 >= 2 || volley3 % 10 === 0) && this.zone("frost", volleyFallbackValue, volleyFallbackValue2, 2.9, this.core(volley) * 9.6, colorCool), (skillResult2 >= 2 || volley3 % 10 !== 0) && this.zone("flame", volleyFallbackValue, volleyFallbackValue2, 2.9, this.core(volley) * 7, colorLight, .1, .6, 3), skillResult2 === 3 && this.zone("fall", volleyFallbackValue, volleyFallbackValue2, 3.8, this.core(volley) * 19, colorWarm, .22)), skillResult3 && volley.soldiers && volley3 % (7 - skillResult3) === 0) {
+				for (let volleyNumericValue = 0; volleyNumericValue < skillResult3 * 2; volleyNumericValue++) {
+					let volleyDifference = 10 * (volleyNumericValue + .5) / (skillResult3 * 2) - 5;
+					this.line("rush", volleyDifference, 2.93, volleyDifference, 24, .88, this.core(volley) * 16, colorCool, .047 * volleyNumericValue);
 				}
-				h >= 2 && this.zone("frost", r, a, 3.81, this.core(e) * 10, colorMid);
+				skillResult3 >= 2 && this.zone("frost", volleyFallbackValue, volleyFallbackValue2, 3.81, this.core(volley) * 10, colorMid);
 			}
-			if (e.skill("stream") && n % 5 === 0 && this.line("ray", e.x, 2.6, r, a + 2, .61, e.maxHP * .21 * e.skill("stream"), 4718537), e.skill("pin") && n % 4 === 0 && this.line("ray", e.x, 2.36, r, a + 4, .43, s * 12 * e.skill("pin"), colorWarm), e.skill("scatterfire") && n % 6 === 0 && this.fork(e.x, a, 5, s * 5 * e.skill("scatterfire"), colorWarm), e.skill("crossfire") && n % 7 === 0 && this.wing(r, a, s * 10 * e.skill("crossfire"), colorDark, "ray"), e.skill("ember") && n % 5 === 0 && this.zone("flame", r, a, 2.26, s * 3 * e.skill("ember"), colorLight, 0, .84, 3), e.skill("flank") && n % 8 === 0 && this.wing(r, a, s * 13 * e.skill("flank"), colorMid), e.skill("snare") && t && n % 9 === 0 && e.chain(t, s * 15 * e.skill("snare"), 3), e.skill("volley") && e.soldiers && n % 6 === 0) for (let f of [
+			if (volley.skill("stream") && volley3 % 5 === 0 && this.line("ray", volley.x, 2.6, volleyFallbackValue, volleyFallbackValue2 + 2, .61, volley.maxHP * .21 * volley.skill("stream"), 4718537), volley.skill("pin") && volley3 % 4 === 0 && this.line("ray", volley.x, 2.36, volleyFallbackValue, volleyFallbackValue2 + 4, .43, punchResult * 12 * volley.skill("pin"), colorWarm), volley.skill("scatterfire") && volley3 % 6 === 0 && this.fork(volley.x, volleyFallbackValue2, 5, punchResult * 5 * volley.skill("scatterfire"), colorWarm), volley.skill("crossfire") && volley3 % 7 === 0 && this.wing(volleyFallbackValue, volleyFallbackValue2, punchResult * 10 * volley.skill("crossfire"), colorDark, "ray"), volley.skill("ember") && volley3 % 5 === 0 && this.zone("flame", volleyFallbackValue, volleyFallbackValue2, 2.26, punchResult * 3 * volley.skill("ember"), colorLight, 0, .84, 3), volley.skill("flank") && volley3 % 8 === 0 && this.wing(volleyFallbackValue, volleyFallbackValue2, punchResult * 13 * volley.skill("flank"), colorMid), volley.skill("snare") && volley2 && volley3 % 9 === 0 && volley.chain(volley2, punchResult * 15 * volley.skill("snare"), 3), volley.skill("volley") && volley.soldiers && volley3 % 6 === 0) for (let volleyItem of [
 				-1,
 				0,
 				1
-			]) this.line("ray", f * 3.44, 2.6, f * 3.44, 23, .87, s * 13 * e.skill("volley"), colorMid);
+			]) this.line("ray", volleyItem * 3.44, 2.6, volleyItem * 3.44, 23, .87, punchResult * 13 * volley.skill("volley"), colorMid);
 		}
-		onGate(e, t) {
-			if (e.skill("renew") && e.passed % 2 === 0 && e.heal(6 * e.skill("renew")), t && (e.skill("rest") && e.heal(4 * e.skill("rest")), e.skill("cadet") && e.recruit(3 * e.skill("cadet")), e.skill("relay") && e.charge(15 * e.skill("relay")), e.skill("forge") && e.perfect % 3 === 0 && e.addArmor(e.skill("forge")), e.skill("mirror"))) for (let n of sidesLR6) this.line("ray", n * 3, 2.6, n * 3, 26, 1.13, this.punch(e) * 26 * e.skill("mirror"), colorCool);
-			e.skill("battery") && e.charge(e.soldiers * .81 * e.skill("battery"));
-			e.skill("whistle") && (e.petTime = 0, this.line("bolt", -6, 9, 6, 9, 2.93, this.punch(e) * 28 * e.skill("whistle"), colorMid));
+		onGate(gate, gate2) {
+			if (gate.skill("renew") && gate.passed % 2 === 0 && gate.heal(6 * gate.skill("renew")), gate2 && (gate.skill("rest") && gate.heal(4 * gate.skill("rest")), gate.skill("cadet") && gate.recruit(3 * gate.skill("cadet")), gate.skill("relay") && gate.charge(15 * gate.skill("relay")), gate.skill("forge") && gate.perfect % 3 === 0 && gate.addArmor(gate.skill("forge")), gate.skill("mirror"))) for (let sidesLR62 of sidesLR6) this.line("ray", sidesLR62 * 3, 2.6, sidesLR62 * 3, 26, 1.13, this.punch(gate) * 26 * gate.skill("mirror"), colorCool);
+			gate.skill("battery") && gate.charge(gate.soldiers * .81 * gate.skill("battery"));
+			gate.skill("whistle") && (gate.petTime = 0, this.line("bolt", -6, 9, 6, 9, 2.93, this.punch(gate) * 28 * gate.skill("whistle"), colorMid));
 		}
-		onRank(e) {
-			let t = e.skill("standard");
-			if (t && (e.addArmor(1), this.zone("quake", e.x, 7, 3.66 + t, this.core(e) * 24, colorCool), t >= 2 && e.heal(10), t === 3)) {
-				e.overdrive = maxFn3(e.overdrive, 2);
-				for (let n of [
+		onRank(rank) {
+			let skillResult = rank.skill("standard");
+			if (skillResult && (rank.addArmor(1), this.zone("quake", rank.x, 7, 3.66 + skillResult, this.core(rank) * 24, colorCool), skillResult >= 2 && rank.heal(10), skillResult === 3)) {
+				rank.overdrive = maxFn3(rank.overdrive, 2);
+				for (let rankItem of [
 					-4,
 					0,
 					4
-				]) this.line("rush", n, 3, n, 25, 1.2, this.core(e) * 23, colorCool);
+				]) this.line("rush", rankItem, 3, rankItem, 25, 1.2, this.core(rank) * 23, colorCool);
 			}
-			e.skill("march") && this.line("sweep", -6.4, 8, 6.4, 8, 2.47, this.punch(e) * 33 * e.skill("march"), colorWarm);
+			rank.skill("march") && this.line("sweep", -6.4, 8, 6.4, 8, 2.47, this.punch(rank) * 33 * rank.skill("march"), colorWarm);
 		}
-		onHit(e, t, n) {
-			let s = e.skill("mirrorplate"), r = e.skill("ironblood");
-			if (t && s) {
-				e.intercept();
-				for (let a = 0; a < s; a++) this.line("sweep", -6, 6 + 4 * a, 6, 6 + 4 * a, 2.33, this.core(e) * 22, colorCool, a * .14);
-				s >= 2 && e.heal(8);
-				s === 3 && e.shieldsSpent % 2 === 0 && e.addArmor(1);
+		onHit(localValue15, localValue16, localValue17) {
+			let skillResult = localValue15.skill("mirrorplate"), skillResult2 = localValue15.skill("ironblood");
+			if (localValue16 && skillResult) {
+				localValue15.intercept();
+				for (let hitNumericValue = 0; hitNumericValue < skillResult; hitNumericValue++) this.line("sweep", -6, 6 + 4 * hitNumericValue, 6, 6 + 4 * hitNumericValue, 2.33, this.core(localValue15) * 22, colorCool, hitNumericValue * .14);
+				skillResult >= 2 && localValue15.heal(8);
+				skillResult === 3 && localValue15.shieldsSpent % 2 === 0 && localValue15.addArmor(1);
 			}
-			if (!t && r) {
-				for (let a = 0; a < r; a++) this.wing(e.x, 8 + a * 4, (this.core(e) * 18 + e.maxHP * .38) * (r >= 2 ? 2 - e.hp / e.maxHP : 1), colorLight, "bolt", .12 * a);
-				if (r === 3) if (e.rules === 790) e.intercept(1 / 0, (a) => a.d >= 10);
-				else for (let a = e.hazards.length - 1; a >= 0; a--) e.hazards[a].d < 10 && e.hazards.splice(a, 1);
+			if (!localValue16 && skillResult2) {
+				for (let hitNumericValue = 0; hitNumericValue < skillResult2; hitNumericValue++) this.wing(localValue15.x, 8 + hitNumericValue * 4, (this.core(localValue15) * 18 + localValue15.maxHP * .38) * (skillResult2 >= 2 ? 2 - localValue15.hp / localValue15.maxHP : 1), colorLight, "bolt", .12 * hitNumericValue);
+				if (skillResult2 === 3) if (localValue15.rules === 790) localValue15.intercept(1 / 0, (localValue15) => localValue15.d >= 10);
+				else for (let hitDifference = localValue15.hazards.length - 1; hitDifference >= 0; hitDifference--) localValue15.hazards[hitDifference].d < 10 && localValue15.hazards.splice(hitDifference, 1);
 			}
-			e.skill("response") && e.charge(e.skill("response") * 24);
-			t && e.skill("riposte") && this.fork(e.x, 14, 5, this.punch(e) * 27 * e.skill("riposte"), colorDark);
-			n && !this.reserve && e.skill("laststand") && (this.reserve = true, e.recruit(e.skill("laststand") * 4));
+			localValue15.skill("response") && localValue15.charge(localValue15.skill("response") * 24);
+			localValue16 && localValue15.skill("riposte") && this.fork(localValue15.x, 14, 5, this.punch(localValue15) * 27 * localValue15.skill("riposte"), colorDark);
+			localValue17 && !this.reserve && localValue15.skill("laststand") && (this.reserve = true, localValue15.recruit(localValue15.skill("laststand") * 4));
 		}
-		kill(e, t, n) {
-			e.round > 10 && e.kills % 24 === 0 && e.focus === "life" && e.heal(Math.ceil(e.maxHP * .014));
-			e.hiddenGear & 4 && e.kills % 50 === 0 && this.zone("fall", t, n, 3.44, this.punch(e) * 47, colorLight, .08);
-			e.skill("tempo") && e.kills % 20 === 0 && (e.overdrive = maxFn3(e.overdrive, 1.25 + .25 * e.skill("tempo")));
-			e.skill("feast") && e.kills % 80 === 0 && e.heal(8 * e.skill("feast"));
-			e.skill("sap") && e.kills % 30 === 0 && e.heal(4 * e.skill("sap"));
-			e.skill("flare") && e.kills % 35 === 0 && this.zone("fall", t, n, 3.73, this.punch(e) * 40 * e.skill("flare"), colorWarm, .085);
+		kill(kill, kill2, kill3) {
+			kill.round > 10 && kill.kills % 24 === 0 && kill.focus === "life" && kill.heal(Math.ceil(kill.maxHP * .014));
+			kill.hiddenGear & 4 && kill.kills % 50 === 0 && this.zone("fall", kill2, kill3, 3.44, this.punch(kill) * 47, colorLight, .08);
+			kill.skill("tempo") && kill.kills % 20 === 0 && (kill.overdrive = maxFn3(kill.overdrive, 1.25 + .25 * kill.skill("tempo")));
+			kill.skill("feast") && kill.kills % 80 === 0 && kill.heal(8 * kill.skill("feast"));
+			kill.skill("sap") && kill.kills % 30 === 0 && kill.heal(4 * kill.skill("sap"));
+			kill.skill("flare") && kill.kills % 35 === 0 && this.zone("fall", kill2, kill3, 3.73, this.punch(kill) * 40 * kill.skill("flare"), colorWarm, .085);
 		}
-		smash(e, t, n, s) {
-			Math.abs(e.x - this.lastImpact) > 1.18 && (this.special(e, "mech", t), this.lastImpact = e.x);
-			let r = talentTier(e, "mech");
-			if (r >= 2 && e.stats.mech % 2 === 0) {
-				let o = e.stats.mech % 4 ? 1 : -1;
-				this.line("rush", e.x + o * 1.23, 2.52, t.x, t.d + 1.2, .86, s * .37, sectorPalette[r]);
-				r >= 3 && this.zone("quake", t.x, t.d + 2.8, 3.18, s * .42, sectorPalette[r], .18);
-				r >= 4 && this.line("rush", e.x - o * 1.23, 2.52, t.x, t.d + 2, .99, s * .36, sectorPalette[r], .09);
-				r >= 5 && this.zone("vortex", t.x, t.d, 3.52, s * .27, sectorPalette[r], .23, .78, 2);
+		smash(smash, smash2, smash3, smash4) {
+			Math.abs(smash.x - this.lastImpact) > 1.18 && (this.special(smash, "mech", smash2), this.lastImpact = smash.x);
+			let talentTierResult = talentTier(smash, "mech");
+			if (talentTierResult >= 2 && smash.stats.mech % 2 === 0) {
+				let smashChosenValue = smash.stats.mech % 4 ? 1 : -1;
+				this.line("rush", smash.x + smashChosenValue * 1.23, 2.52, smash2.x, smash2.d + 1.2, .86, smash4 * .37, sectorPalette[talentTierResult]);
+				talentTierResult >= 3 && this.zone("quake", smash2.x, smash2.d + 2.8, 3.18, smash4 * .42, sectorPalette[talentTierResult], .18);
+				talentTierResult >= 4 && this.line("rush", smash.x - smashChosenValue * 1.23, 2.52, smash2.x, smash2.d + 2, .99, smash4 * .36, sectorPalette[talentTierResult], .09);
+				talentTierResult >= 5 && this.zone("vortex", smash2.x, smash2.d, 3.52, smash4 * .27, sectorPalette[talentTierResult], .23, .78, 2);
 			}
-			let a = e.skill("piston");
-			if (a) {
-				let o = s * .68 + this.core(e) * 23;
-				if (this.line("rush", e.x - .94, 2, t.x, t.d + 2, 1.4, o, colorDark), a >= 2 && this.line("rush", e.x + .94, 2, t.x, t.d + 4, 1.5, o, colorWarm, .1), a === 3) for (let c = 0; c < 3; c++) this.zone("quake", t.x, t.d + c * 1.6, 2.76, o * .49, colorWarm, .22 + .12 * c);
+			let skillResult = smash.skill("piston");
+			if (skillResult) {
+				let smashTotal = smash4 * .68 + this.core(smash) * 23;
+				if (this.line("rush", smash.x - .94, 2, smash2.x, smash2.d + 2, 1.4, smashTotal, colorDark), skillResult >= 2 && this.line("rush", smash.x + .94, 2, smash2.x, smash2.d + 4, 1.5, smashTotal, colorWarm, .1), skillResult === 3) for (let smashNumericValue = 0; smashNumericValue < 3; smashNumericValue++) this.zone("quake", smash2.x, smash2.d + smashNumericValue * 1.6, 2.76, smashTotal * .49, colorWarm, .22 + .12 * smashNumericValue);
 			}
-			if (e.skill("impact") && e.hit(t, s * .79 * e.skill("impact"), false), e.skill("cryo") && this.zone("frost", t.x, t.d, n, s * .3 * e.skill("cryo"), colorCool), e.skill("seismic") && e.stats.mech % 3 === 0) for (let o = 0; o < 3; o++) this.zone("quake", t.x, maxFn3(3, t.d + (o - 1) * 3), 2.32, s * .62 * e.skill("seismic"), colorDark, o * .08);
+			if (smash.skill("impact") && smash.hit(smash2, smash4 * .79 * smash.skill("impact"), false), smash.skill("cryo") && this.zone("frost", smash2.x, smash2.d, smash3, smash4 * .3 * smash.skill("cryo"), colorCool), smash.skill("seismic") && smash.stats.mech % 3 === 0) for (let smashNumericValue = 0; smashNumericValue < 3; smashNumericValue++) this.zone("quake", smash2.x, maxFn3(3, smash2.d + (smashNumericValue - 1) * 3), 2.32, smash4 * .62 * smash.skill("seismic"), colorDark, smashNumericValue * .08);
 		}
-		pet(e, t) {
+		pet(entry, timeValue) {
 			this.petShots++;
-			this.special(e, "pet", t);
-			let n = talentTier(e, "pet");
-			if (n && this.petShots % (n >= 4 ? 4 : 6) === 0) {
-				let a = e.petPosition(), o = t.x, c = t.d, l = this.punch(e) * (6 + n * 2.7), h = sectorPalette[n];
-				switch (e.load.pet) {
+			this.special(entry, "pet", timeValue);
+			let talentTierResult = talentTier(entry, "pet");
+			if (talentTierResult && this.petShots % (talentTierResult >= 4 ? 4 : 6) === 0) {
+				let petPositionResult = entry.petPosition(), xCoord = timeValue.x, distance = timeValue.d, product3 = this.punch(entry) * (6 + talentTierResult * 2.7), sectorPalette2 = sectorPalette[talentTierResult];
+				switch (entry.load.pet) {
 					case "wolf":
-						this.line("rush", a.x, a.d, o, c + 2, .97, l, h);
+						this.line("rush", petPositionResult.x, petPositionResult.d, xCoord, distance + 2, .97, product3, sectorPalette2);
 						break;
 					case "dragon":
-						this.zone("flame", o, c, 2.67, l * .48, colorLight, 0, .78, 2);
+						this.zone("flame", xCoord, distance, 2.67, product3 * .48, colorLight, 0, .78, 2);
 						break;
 					case "warden":
-						this.line("wall", o - 3, c, o + 3, c, 1.21, l, colorCool);
+						this.line("wall", xCoord - 3, distance, xCoord + 3, distance, 1.21, product3, colorCool);
 						break;
 					case "titan":
-						this.zone("quake", o, c + 2, 3.22, l, colorDark, .13);
+						this.zone("quake", xCoord, distance + 2, 3.22, product3, colorDark, .13);
 						break;
 					case "chopper":
-						this.line("sweep", -5.56, c, 5.56, c, .93, l, colorMid);
+						this.line("sweep", -5.56, distance, 5.56, distance, .93, product3, colorMid);
 						break;
 					case "wisp":
-						this.line("bolt", a.x, a.d, o, c + 2, .81, l, colorCool);
+						this.line("bolt", petPositionResult.x, petPositionResult.d, xCoord, distance + 2, .81, product3, colorCool);
 						break;
 				}
-				n >= 2 && this.line("bolt", a.x, a.d, o, c, .67, l * .58, h, .08);
-				n >= 3 && this.wing(o, c, l * .42, h, e.load.pet === "wolf" ? "rush" : "ray", .18);
-				n >= 5 && this.zone("storm", o, c, 3.6, l * .35, h, .33, .62, 3);
+				talentTierResult >= 2 && this.line("bolt", petPositionResult.x, petPositionResult.d, xCoord, distance, .67, product3 * .58, sectorPalette2, .08);
+				talentTierResult >= 3 && this.wing(xCoord, distance, product3 * .42, sectorPalette2, entry.load.pet === "wolf" ? "rush" : "ray", .18);
+				talentTierResult >= 5 && this.zone("storm", xCoord, distance, 3.6, product3 * .35, sectorPalette2, .33, .62, 3);
 			}
-			let s = e.skill("hatch");
-			if (s && this.petShots % (7 - s) === 0 && (this.fork(e.x, t.d, 3, this.core(e) * 16, colorLight), s >= 2 && this.wing(t.x, t.d, this.core(e) * 23, colorLight, "bolt"), s === 3)) for (let a of [
+			let skillResult = entry.skill("hatch");
+			if (skillResult && this.petShots % (7 - skillResult) === 0 && (this.fork(entry.x, timeValue.d, 3, this.core(entry) * 16, colorLight), skillResult >= 2 && this.wing(timeValue.x, timeValue.d, this.core(entry) * 23, colorLight, "bolt"), skillResult === 3)) for (let item of [
 				-3.5,
 				0,
 				3.5
-			]) this.zone("flame", t.x + a, t.d, 2.4, this.core(e) * 8, colorLight, .2, .88, 3);
-			let r = this.punch(e);
-			e.skill("brood") && this.petShots % 5 === 0 && this.fork(t.x, t.d, 3, r * 14 * e.skill("brood"), colorLight);
-			e.skill("tundra") && this.petShots % 4 === 0 && this.zone("frost", t.x, t.d, 3, r * 8 * e.skill("tundra"), colorCool, 0, .79, 2);
+			]) this.zone("flame", timeValue.x + item, timeValue.d, 2.4, this.core(entry) * 8, colorLight, .2, .88, 3);
+			let punchResult = this.punch(entry);
+			entry.skill("brood") && this.petShots % 5 === 0 && this.fork(timeValue.x, timeValue.d, 3, punchResult * 14 * entry.skill("brood"), colorLight);
+			entry.skill("tundra") && this.petShots % 4 === 0 && this.zone("frost", timeValue.x, timeValue.d, 3, punchResult * 8 * entry.skill("tundra"), colorCool, 0, .79, 2);
 		}
-		side(e, t) {
-			t && this.special(e, "side", t);
-			let n = e.stats.side, s = t?.x ?? e.x, r = t?.d ?? 12, a = this.punch(e), o = talentTier(e, "side");
-			if (o && t && n % (o >= 4 ? 5 : 7) === 0) {
-				let h = a * (4 + o * 2);
-				for (let f of sidesLR6) this.line("ray", e.x + f * 1.9, 2.7, s - f * 1.64, r + 2, .64, h * .56, sectorPalette[o]);
-				o >= 3 && this.zone("moon", s, r, 2.3, h * .32, sectorPalette[o], .1, .72, 3);
-				o >= 5 && this.line("sweep", -5, r, 5, r, 1.1, h * .7, sectorPalette[o], .38);
+		side(side, side2) {
+			side2 && this.special(side, "side", side2);
+			let side3 = side.stats.side, sideFallbackValue = side2?.x ?? side.x, sideFallbackValue2 = side2?.d ?? 12, punchResult = this.punch(side), talentTierResult = talentTier(side, "side");
+			if (talentTierResult && side2 && side3 % (talentTierResult >= 4 ? 5 : 7) === 0) {
+				let sideProduct = punchResult * (4 + talentTierResult * 2);
+				for (let sidesLR62 of sidesLR6) this.line("ray", side.x + sidesLR62 * 1.9, 2.7, sideFallbackValue - sidesLR62 * 1.64, sideFallbackValue2 + 2, .64, sideProduct * .56, sectorPalette[talentTierResult]);
+				talentTierResult >= 3 && this.zone("moon", sideFallbackValue, sideFallbackValue2, 2.3, sideProduct * .32, sectorPalette[talentTierResult], .1, .72, 3);
+				talentTierResult >= 5 && this.line("sweep", -5, sideFallbackValue2, 5, sideFallbackValue2, 1.1, sideProduct * .7, sectorPalette[talentTierResult], .38);
 			}
-			let c = e.skill("eclipse"), l = e.skill("auger");
-			if (t && c && n % (6 - c) === 0) {
-				for (let h = 0; h < c; h++) this.zone("moon", s + (h - (c - 1) / 2) * 3, r, 2.49, this.core(e) * 8, colorWarm, h * .066, .57, 3);
-				c === 3 && this.line("sweep", -6, r, 6, r, 1.2, this.core(e) * 14, colorWarm, .34);
+			let skillResult = side.skill("eclipse"), skillResult2 = side.skill("auger");
+			if (side2 && skillResult && side3 % (6 - skillResult) === 0) {
+				for (let sideNumericValue = 0; sideNumericValue < skillResult; sideNumericValue++) this.zone("moon", sideFallbackValue + (sideNumericValue - (skillResult - 1) / 2) * 3, sideFallbackValue2, 2.49, this.core(side) * 8, colorWarm, sideNumericValue * .066, .57, 3);
+				skillResult === 3 && this.line("sweep", -6, sideFallbackValue2, 6, sideFallbackValue2, 1.2, this.core(side) * 14, colorWarm, .34);
 			}
-			if (t && l && n % (7 - l) === 0) {
-				for (let h of sidesLR6) this.line("ray", e.x + h * 1.8, 2, s - h * 2, 26, .97, this.core(e) * 21, colorDark);
-				l >= 2 && this.line("ray", e.x, 2, s, 26, .9, this.core(e) * 19, colorCool, .08);
-				l === 3 && this.zone("quake", s, r, 3.4, this.core(e) * 22, colorDark, .21);
+			if (side2 && skillResult2 && side3 % (7 - skillResult2) === 0) {
+				for (let sidesLR62 of sidesLR6) this.line("ray", side.x + sidesLR62 * 1.8, 2, sideFallbackValue - sidesLR62 * 2, 26, .97, this.core(side) * 21, colorDark);
+				skillResult2 >= 2 && this.line("ray", side.x, 2, sideFallbackValue, 26, .9, this.core(side) * 19, colorCool, .08);
+				skillResult2 === 3 && this.zone("quake", sideFallbackValue, sideFallbackValue2, 3.4, this.core(side) * 22, colorDark, .21);
 			}
-			e.skill("salvage") && e.charge(.72 * e.skill("salvage"));
-			e.skill("moon") && n % 4 === 0 && this.zone("moon", s, r, 2.82, a * 5 * e.skill("moon"), colorCool, 0, .83, 3);
-			e.skill("prongs") && n % 5 === 0 && this.wing(s, r, a * 13 * e.skill("prongs"), colorDark, "bolt");
-			e.skill("sunder") && n % 6 === 0 && this.line("ray", s, 3, s, 25, 1.03, a * 24 * e.skill("sunder"), colorWarm);
+			side.skill("salvage") && side.charge(.72 * side.skill("salvage"));
+			side.skill("moon") && side3 % 4 === 0 && this.zone("moon", sideFallbackValue, sideFallbackValue2, 2.82, punchResult * 5 * side.skill("moon"), colorCool, 0, .83, 3);
+			side.skill("prongs") && side3 % 5 === 0 && this.wing(sideFallbackValue, sideFallbackValue2, punchResult * 13 * side.skill("prongs"), colorDark, "bolt");
+			side.skill("sunder") && side3 % 6 === 0 && this.line("ray", sideFallbackValue, 3, sideFallbackValue, 25, 1.03, punchResult * 24 * side.skill("sunder"), colorWarm);
 		}
-		support(e) {
-			let t = e.skill("reserves");
-			t && (e.heal(t === 3 ? 24 : 12), t > 1 && (e.addArmor(t - 1), e.charge(20 * (t - 1))), t === 3 && e.airdrop());
-			let n = this.punch(e);
-			if (e.skill("salvo")) for (let s = -1; s <= 1; s++) this.zone("fall", s * 4, 14, 3.4, n * 29 * e.skill("salvo"), colorWarm, (s + 1) * .18);
-			if (e.skill("phoenix")) for (let s of sidesLR6) this.zone("flame", 3 * s, 11, 4.22, n * 14 * e.skill("phoenix"), colorLight, .24, .94, 3);
-			!this.medical && e.skill("medevac") && (this.medical = true, e.heal(14 * e.skill("medevac")));
+		support(support) {
+			let skillResult = support.skill("reserves");
+			skillResult && (support.heal(skillResult === 3 ? 24 : 12), skillResult > 1 && (support.addArmor(skillResult - 1), support.charge(20 * (skillResult - 1))), skillResult === 3 && support.airdrop());
+			let punchResult = this.punch(support);
+			if (support.skill("salvo")) for (let supportComputedValue = -1; supportComputedValue <= 1; supportComputedValue++) this.zone("fall", supportComputedValue * 4, 14, 3.4, punchResult * 29 * support.skill("salvo"), colorWarm, (supportComputedValue + 1) * .18);
+			if (support.skill("phoenix")) for (let sidesLR62 of sidesLR6) this.zone("flame", 3 * sidesLR62, 11, 4.22, punchResult * 14 * support.skill("phoenix"), colorLight, .24, .94, 3);
+			!this.medical && support.skill("medevac") && (this.medical = true, support.heal(14 * support.skill("medevac")));
 		}
-		evolve(e, t, n) {
-			let s = e.levels[t], r = e.forms[t] || 1, a = s >= 8;
-			this.weight = a ? 2 : 1;
-			let o = t === "life" ? Math.sqrt(e.maxHP / 150) : 1, c = n.x, l = n.d, h = e.mastery.strength[t] * ((21 + s * 6) * this.punch(e) + (t === "life" ? o * 25 + s * 8 : t === "gun" || t === "troop" ? 0 : s * 1.22) * this.core(e)), f = Ip(e.forms, t)?.color, u = f ? parseInt(f.slice(1), 16) : [
+		evolve(evolve, evolve2, evolve3) {
+			let level = evolve.levels[evolve2], evolveFallbackValue = evolve.forms[evolve2] || 1, evolveConditionFlag = level >= 8;
+			this.weight = evolveConditionFlag ? 2 : 1;
+			let evolveChosenValue = evolve2 === "life" ? Math.sqrt(evolve.maxHP / 150) : 1, evolve3XCoord = evolve3.x, evolve3Distance = evolve3.d, evolveProduct = evolve.mastery.strength[evolve2] * ((21 + level * 6) * this.punch(evolve) + (evolve2 === "life" ? evolveChosenValue * 25 + level * 8 : evolve2 === "gun" || evolve2 === "troop" ? 0 : level * 1.22) * this.core(evolve)), factor = handler64(evolve.forms, evolve2)?.color, evolveChosenValue2 = factor ? parseInt(factor.slice(1), 16) : [
 				colorWarm,
 				colorMid,
 				colorDark,
@@ -718,200 +718,200 @@
 				colorCool,
 				8892415,
 				5635993
-			][buildSlots.indexOf(t)];
-			if (e.stats.evolutions++, t === "life" && (n.kind === "boss" || n.kind === "node")) {
-				let d = Math.min(1, e.maxHP / (160 + e.round * 54)) * Math.min(1, (s - 2) * .32);
-				e.hit(n, n.max * (n.kind === "node" ? .15 : .058) * d, false);
+			][buildSlots.indexOf(evolve2)];
+			if (evolve.stats.evolutions++, evolve2 === "life" && (evolve3.kind === "boss" || evolve3.kind === "node")) {
+				let evolveProduct = Math.min(1, evolve.maxHP / (160 + evolve.round * 54)) * Math.min(1, (level - 2) * .32);
+				evolve.hit(evolve3, evolve3.max * (evolve3.kind === "node" ? .15 : .058) * evolveProduct, false);
 			}
-			if (s < 5 || !e.forms[t]) switch (t) {
+			if (level < 5 || !evolve.forms[evolve2]) switch (evolve2) {
 				case "life":
-					this.zone("quake", c, l, 3.4, e.maxHP * .33 + h * .57, u);
-					e.heal(2);
+					this.zone("quake", evolve3XCoord, evolve3Distance, 3.4, evolve.maxHP * .33 + evolveProduct * .57, evolveChosenValue2);
+					evolve.heal(2);
 					break;
 				case "gun":
-					this.line("ray", e.x, 2.66, c, l + 4, .7, h, u);
+					this.line("ray", evolve.x, 2.66, evolve3XCoord, evolve3Distance + 4, .7, evolveProduct, evolveChosenValue2);
 					break;
 				case "troop":
-					this.wing(c, l, h * .83, u);
+					this.wing(evolve3XCoord, evolve3Distance, evolveProduct * .83, evolveChosenValue2);
 					break;
 				case "mech":
-					this.zone("quake", c, l, 3.77, h, u);
+					this.zone("quake", evolve3XCoord, evolve3Distance, 3.77, evolveProduct, evolveChosenValue2);
 					break;
 				case "pet":
-					this.line("bolt", c - 3, l - 2, c + 3, l + 2, 1, h, u);
+					this.line("bolt", evolve3XCoord - 3, evolve3Distance - 2, evolve3XCoord + 3, evolve3Distance + 2, 1, evolveProduct, evolveChosenValue2);
 					break;
 				case "side":
-					for (let d of sidesLR6) this.zone("moon", c + d * 1.4, l, 2.2, h * .36, u, 0, .76, 3);
+					for (let sidesLR62 of sidesLR6) this.zone("moon", evolve3XCoord + sidesLR62 * 1.4, evolve3Distance, 2.2, evolveProduct * .36, evolveChosenValue2, 0, .76, 3);
 					break;
 				case "support":
-					this.zone("storm", c, l, 3.1, h * .51, u, 0, 1.03, 3);
+					this.zone("storm", evolve3XCoord, evolve3Distance, 3.1, evolveProduct * .51, evolveChosenValue2, 0, 1.03, 3);
 					break;
 			}
-			else switch (t) {
+			else switch (evolve2) {
 				case "life":
-					if (r === 1) this.zone("quake", c, l, 4.42, e.maxHP * .45 + h * .77, u), e.heal(4), a && (this.zone("quake", c, l + 2, 4.5, e.maxHP * .38 + h, u, .21), e.addArmor(1));
-					else for (let d = 0; d < (a ? 3 : 1); d++) this.zone("quake", c, l, 3.61, (e.maxHP * .36 + h * .75) * (2 - e.hp / e.maxHP), u, d * .14);
+					if (evolveFallbackValue === 1) this.zone("quake", evolve3XCoord, evolve3Distance, 4.42, evolve.maxHP * .45 + evolveProduct * .77, evolveChosenValue2), evolve.heal(4), evolveConditionFlag && (this.zone("quake", evolve3XCoord, evolve3Distance + 2, 4.5, evolve.maxHP * .38 + evolveProduct, evolveChosenValue2, .21), evolve.addArmor(1));
+					else for (let evolveNumericValue = 0; evolveNumericValue < (evolveConditionFlag ? 3 : 1); evolveNumericValue++) this.zone("quake", evolve3XCoord, evolve3Distance, 3.61, (evolve.maxHP * .36 + evolveProduct * .75) * (2 - evolve.hp / evolve.maxHP), evolveChosenValue2, evolveNumericValue * .14);
 					break;
 				case "gun":
-					if (r === 1) {
-						for (let d = a ? -3 : -1; d <= (a ? 3 : 1); d++) this.line("ray", e.x + d * .22, 2.75, clamp(c + d * 1.94, -6.25, 6.25), l + 3, .61, h * .96, u, .03 * hu(d));
-						a && this.line("sweep", -6, l, 6, l, 1.53, h, u, .17);
-					} else for (let d = 0; d < (a ? 5 : 2); d++) {
-						let m = clamp(c + Math.sin(d * 2.6) * 3.4, -5.5, 5.5), g = maxFn3(4, l - d * 1.58);
-						this.zone("fall", m, g, 2.7, h, u, .096 * d);
-						a && this.zone("flame", m, g, 2.7, h * .22, colorLight, .1 + d * .096, .94, 3);
+					if (evolveFallbackValue === 1) {
+						for (let evolveChosenValue = evolveConditionFlag ? -3 : -1; evolveChosenValue <= (evolveConditionFlag ? 3 : 1); evolveChosenValue++) this.line("ray", evolve.x + evolveChosenValue * .22, 2.75, clamp(evolve3XCoord + evolveChosenValue * 1.94, -6.25, 6.25), evolve3Distance + 3, .61, evolveProduct * .96, evolveChosenValue2, .03 * math78(evolveChosenValue));
+						evolveConditionFlag && this.line("sweep", -6, evolve3Distance, 6, evolve3Distance, 1.53, evolveProduct, evolveChosenValue2, .17);
+					} else for (let evolveNumericValue = 0; evolveNumericValue < (evolveConditionFlag ? 5 : 2); evolveNumericValue++) {
+						let clampedValue = clamp(evolve3XCoord + Math.sin(evolveNumericValue * 2.6) * 3.4, -5.5, 5.5), maxFn3Result = maxFn3(4, evolve3Distance - evolveNumericValue * 1.58);
+						this.zone("fall", clampedValue, maxFn3Result, 2.7, evolveProduct, evolveChosenValue2, .096 * evolveNumericValue);
+						evolveConditionFlag && this.zone("flame", clampedValue, maxFn3Result, 2.7, evolveProduct * .22, colorLight, .1 + evolveNumericValue * .096, .94, 3);
 					}
 					break;
 				case "troop":
-					if (r === 1) this.wing(c, l, h, u), a && (this.wing(c, l + 5, h, u, "rush", .13), this.line("rush", e.x, 3, c, 24, 1.69, h * 1.21, colorWarm, .23));
-					else for (let d = 0; d < (a ? 3 : 1); d++) this.line("wall", -6.2, l + 3 * d, 6.2, l + 3 * d, 1.95, h, u, d * .16);
+					if (evolveFallbackValue === 1) this.wing(evolve3XCoord, evolve3Distance, evolveProduct, evolveChosenValue2), evolveConditionFlag && (this.wing(evolve3XCoord, evolve3Distance + 5, evolveProduct, evolveChosenValue2, "rush", .13), this.line("rush", evolve.x, 3, evolve3XCoord, 24, 1.69, evolveProduct * 1.21, colorWarm, .23));
+					else for (let evolveNumericValue = 0; evolveNumericValue < (evolveConditionFlag ? 3 : 1); evolveNumericValue++) this.line("wall", -6.2, evolve3Distance + 3 * evolveNumericValue, 6.2, evolve3Distance + 3 * evolveNumericValue, 1.95, evolveProduct, evolveChosenValue2, evolveNumericValue * .16);
 					break;
 				case "mech":
-					if (r === 1) for (let d = 0; d < (a ? 3 : 1); d++) {
-						let m = clamp(c + (d === 1 ? 3.4 : d === 2 ? -3.4 : 0), -5.8, 5.8);
-						this.zone("storm", m, l, 2.4, h * .7, u, .14 * d, .53, 3);
-						this.line("bolt", m - 3.5, l, m + 3.5, l, 1.23, h * .69, u, .14 * d);
+					if (evolveFallbackValue === 1) for (let evolveNumericValue = 0; evolveNumericValue < (evolveConditionFlag ? 3 : 1); evolveNumericValue++) {
+						let clampedValue = clamp(evolve3XCoord + (evolveNumericValue === 1 ? 3.4 : evolveNumericValue === 2 ? -3.4 : 0), -5.8, 5.8);
+						this.zone("storm", clampedValue, evolve3Distance, 2.4, evolveProduct * .7, evolveChosenValue2, .14 * evolveNumericValue, .53, 3);
+						this.line("bolt", clampedValue - 3.5, evolve3Distance, clampedValue + 3.5, evolve3Distance, 1.23, evolveProduct * .69, evolveChosenValue2, .14 * evolveNumericValue);
 					}
-					else if (a) {
-						this.line("ray", -3.2, l, 3.2, l, 1.4, h, colorCool);
-						for (let d of sidesLR6) this.zone("vortex", 3 * d, l, 3.73, h * .6, u, 0, 1.47, 5);
-					} else this.zone("vortex", c, l, 4.15, h * .5, u, 0, 1.28, 4);
+					else if (evolveConditionFlag) {
+						this.line("ray", -3.2, evolve3Distance, 3.2, evolve3Distance, 1.4, evolveProduct, colorCool);
+						for (let sidesLR62 of sidesLR6) this.zone("vortex", 3 * sidesLR62, evolve3Distance, 3.73, evolveProduct * .6, evolveChosenValue2, 0, 1.47, 5);
+					} else this.zone("vortex", evolve3XCoord, evolve3Distance, 4.15, evolveProduct * .5, evolveChosenValue2, 0, 1.28, 4);
 					break;
 				case "pet":
-					if (r === 1) this.fork(clamp(e.x - 2, -5, 5), l, 3, h, colorLight), a && (this.fork(clamp(e.x + 2, -5, 5), l, 3, h, colorWarm, .15), this.zone("flame", c, l, 3.26, h * .54, u, .14, 1, 4));
-					else if (this.wing(c, l, h, u), a) {
-						for (let d of sidesLR6) this.line("rush", c, l, 4.8 * d, l + 6, 1.26, h, u, .19);
-						this.zone("quake", c, l + 3, 3.66, h, u, .26);
+					if (evolveFallbackValue === 1) this.fork(clamp(evolve.x - 2, -5, 5), evolve3Distance, 3, evolveProduct, colorLight), evolveConditionFlag && (this.fork(clamp(evolve.x + 2, -5, 5), evolve3Distance, 3, evolveProduct, colorWarm, .15), this.zone("flame", evolve3XCoord, evolve3Distance, 3.26, evolveProduct * .54, evolveChosenValue2, .14, 1, 4));
+					else if (this.wing(evolve3XCoord, evolve3Distance, evolveProduct, evolveChosenValue2), evolveConditionFlag) {
+						for (let sidesLR62 of sidesLR6) this.line("rush", evolve3XCoord, evolve3Distance, 4.8 * sidesLR62, evolve3Distance + 6, 1.26, evolveProduct, evolveChosenValue2, .19);
+						this.zone("quake", evolve3XCoord, evolve3Distance + 3, 3.66, evolveProduct, evolveChosenValue2, .26);
 					}
 					break;
 				case "side":
-					if (r === 1) {
-						if (this.zone("moon", c, l, 3.46, h * .55, u, 0, 1.14, 4), a) for (let d of sidesLR6) this.zone("vortex", clamp(c + 3.28 * d, -5.5, 5.5), l, 2.93, h * .53, u, .14, .95, 3);
-					} else this.wing(c, l, h, u, "ray"), a && (this.wing(c, l + 3, h, u, "ray", .18), this.line("ray", c, 3, c, 28, .94, h, 16767045, .26));
+					if (evolveFallbackValue === 1) {
+						if (this.zone("moon", evolve3XCoord, evolve3Distance, 3.46, evolveProduct * .55, evolveChosenValue2, 0, 1.14, 4), evolveConditionFlag) for (let sidesLR62 of sidesLR6) this.zone("vortex", clamp(evolve3XCoord + 3.28 * sidesLR62, -5.5, 5.5), evolve3Distance, 2.93, evolveProduct * .53, evolveChosenValue2, .14, .95, 3);
+					} else this.wing(evolve3XCoord, evolve3Distance, evolveProduct, evolveChosenValue2, "ray"), evolveConditionFlag && (this.wing(evolve3XCoord, evolve3Distance + 3, evolveProduct, evolveChosenValue2, "ray", .18), this.line("ray", evolve3XCoord, 3, evolve3XCoord, 28, .94, evolveProduct, 16767045, .26));
 					break;
 				case "support":
-					if (r === 1) for (let d = 0; d < (a ? 7 : 3); d++) {
-						let m = d ? 4.52 * Math.sin(d * 1.98) : 0;
-						this.zone("fall", clamp(c + m, -5.6, 5.6), maxFn3(4, l + Math.sin(d * 2.51) * 3.5), 2.55, h, u, d * .084);
+					if (evolveFallbackValue === 1) for (let evolveNumericValue = 0; evolveNumericValue < (evolveConditionFlag ? 7 : 3); evolveNumericValue++) {
+						let evolveChosenValue = evolveNumericValue ? 4.52 * Math.sin(evolveNumericValue * 1.98) : 0;
+						this.zone("fall", clamp(evolve3XCoord + evolveChosenValue, -5.6, 5.6), maxFn3(4, evolve3Distance + Math.sin(evolveNumericValue * 2.51) * 3.5), 2.55, evolveProduct, evolveChosenValue2, evolveNumericValue * .084);
 					}
-					else for (let d = 0; d < (a ? 3 : 1); d++) {
-						let m = l + d * 2.8;
-						this.line("sweep", -6.23, m, 6.23, m, 1.82, h, u, d * .17);
-						a && this.zone("storm", c, m, 3.37, h * .34, colorDark, d * .17, .71, 3);
+					else for (let evolveNumericValue = 0; evolveNumericValue < (evolveConditionFlag ? 3 : 1); evolveNumericValue++) {
+						let evolveTotal = evolve3Distance + evolveNumericValue * 2.8;
+						this.line("sweep", -6.23, evolveTotal, 6.23, evolveTotal, 1.82, evolveProduct, evolveChosenValue2, evolveNumericValue * .17);
+						evolveConditionFlag && this.zone("storm", evolve3XCoord, evolveTotal, 3.37, evolveProduct * .34, colorDark, evolveNumericValue * .17, .71, 3);
 					}
 					break;
 			}
 			this.weight = 0;
-			e.t >= this.noticeUntil && t === e.focus && this.say(e, Xf(e.levels, e.forms, t), f || "#ffe494", 1.03);
+			evolve.t >= this.noticeUntil && evolve2 === evolve.focus && this.say(evolve, chosenHelper62(evolve.levels, evolve.forms, evolve2), factor || "#ffe494", 1.03);
 		}
-		fuse(e, t, n) {
-			let s = n.x, r = n.d, a = parseInt(t.color.slice(1), 16), o = (20 + 5 * (e.levels[t.a] + e.levels[t.b])) * this.punch(e) * (e.mastery.link === t ? 1 + e.mastery.pair * (e.mastery.strength[t.a] + e.mastery.strength[t.b]) : 1);
-			switch (this.weight = 3, e.stats.fusions++, t.id) {
+		fuse(fuse, fuse2, fuse3) {
+			let fuse3XCoord = fuse3.x, fuse3Distance = fuse3.d, parseIntResult = parseInt(fuse2.color.slice(1), 16), fuseProduct = (20 + 5 * (fuse.levels[fuse2.a] + fuse.levels[fuse2.b])) * this.punch(fuse) * (fuse.mastery.link === fuse2 ? 1 + fuse.mastery.pair * (fuse.mastery.strength[fuse2.a] + fuse.mastery.strength[fuse2.b]) : 1);
+			switch (this.weight = 3, fuse.stats.fusions++, fuse2.id) {
 				case "vein":
-					this.fork(e.x, r, 3, o + e.maxHP * .13, a);
+					this.fork(fuse.x, fuse3Distance, 3, fuseProduct + fuse.maxHP * .13, parseIntResult);
 					break;
 				case "marching":
-					this.zone("quake", s, r, 3.2, o, a);
-					e.heal(3);
-					e.recruit(2);
+					this.zone("quake", fuse3XCoord, fuse3Distance, 3.2, fuseProduct, parseIntResult);
+					fuse.heal(3);
+					fuse.recruit(2);
 					break;
 				case "briar":
-					this.zone("quake", s, r, 4.7, o, a);
-					this.line("bolt", s - 3, r, s + 3, r, .85, o, a);
-					e.addArmor(1);
+					this.zone("quake", fuse3XCoord, fuse3Distance, 4.7, fuseProduct, parseIntResult);
+					this.line("bolt", fuse3XCoord - 3, fuse3Distance, fuse3XCoord + 3, fuse3Distance, .85, fuseProduct, parseIntResult);
+					fuse.addArmor(1);
 					break;
 				case "leech":
-					this.wing(s, r, o, a);
-					e.heal(5);
+					this.wing(fuse3XCoord, fuse3Distance, fuseProduct, parseIntResult);
+					fuse.heal(5);
 					break;
 				case "petal":
-					this.zone("moon", s, r, 3.7, o * .51, a, 0, .92, 4);
-					e.heal(3);
+					this.zone("moon", fuse3XCoord, fuse3Distance, 3.7, fuseProduct * .51, parseIntResult, 0, .92, 4);
+					fuse.heal(3);
 					break;
 				case "rain":
-					this.zone("fall", s, r, 4, o, a);
-					e.charge(22);
+					this.zone("fall", fuse3XCoord, fuse3Distance, 4, fuseProduct, parseIntResult);
+					fuse.charge(22);
 					break;
 				case "salute":
-					this.fork(e.x, r, 5, o * .66, a);
-					this.wing(s, r, o, colorMid, "rush", .12);
+					this.fork(fuse.x, fuse3Distance, 5, fuseProduct * .66, parseIntResult);
+					this.wing(fuse3XCoord, fuse3Distance, fuseProduct, colorMid, "rush", .12);
 					break;
 				case "railcut":
-					this.line("ray", s, 3, s, 25, .84, o, a);
-					for (let c = 0; c < 3; c++) this.zone("quake", s, maxFn3(4, r + (c - 1) * 3.2), 2.62, o, colorDark, .08 * c);
+					this.line("ray", fuse3XCoord, 3, fuse3XCoord, 25, .84, fuseProduct, parseIntResult);
+					for (let fuseNumericValue = 0; fuseNumericValue < 3; fuseNumericValue++) this.zone("quake", fuse3XCoord, maxFn3(4, fuse3Distance + (fuseNumericValue - 1) * 3.2), 2.62, fuseProduct, colorDark, .08 * fuseNumericValue);
 					break;
 				case "comet":
-					this.line("rush", e.x, 3, s, r, 1.15, o, a);
-					this.fork(s, r + 6, 5, o * .52, colorWarm, .16);
+					this.line("rush", fuse.x, 3, fuse3XCoord, fuse3Distance, 1.15, fuseProduct, parseIntResult);
+					this.fork(fuse3XCoord, fuse3Distance + 6, 5, fuseProduct * .52, colorWarm, .16);
 					break;
 				case "iris":
-					for (let c of [
+					for (let fuseItem of [
 						-5.6,
 						-2.8,
 						2.8,
 						5.6
-					]) this.line("ray", c, 3, s, r, .7, o * .6, a);
-					this.line("ray", s, 3, s, 24, .85, o, colorDark, .21);
-					this.line("ray", -6, r, 6, r, .86, o, colorDark, .21);
+					]) this.line("ray", fuseItem, 3, fuse3XCoord, fuse3Distance, .7, fuseProduct * .6, parseIntResult);
+					this.line("ray", fuse3XCoord, 3, fuse3XCoord, 24, .85, fuseProduct, colorDark, .21);
+					this.line("ray", -6, fuse3Distance, 6, fuse3Distance, .86, fuseProduct, colorDark, .21);
 					break;
 				case "beacon":
-					this.line("ray", e.x, 3, s, r, 1, o * .57, a);
-					this.zone("fall", s, r, 3.43, o * 1.5, colorWarm, .12);
-					this.zone("fall", s, maxFn3(4, r - 2), 3.1, o * 1.34, colorLight, .28);
+					this.line("ray", fuse.x, 3, fuse3XCoord, fuse3Distance, 1, fuseProduct * .57, parseIntResult);
+					this.zone("fall", fuse3XCoord, fuse3Distance, 3.43, fuseProduct * 1.5, colorWarm, .12);
+					this.zone("fall", fuse3XCoord, maxFn3(4, fuse3Distance - 2), 3.1, fuseProduct * 1.34, colorLight, .28);
 					break;
 				case "fort":
-					this.line("wall", -6, r, 6, r, 2, o, a);
-					this.zone("quake", s, r, 4.14, 1.6 * o, colorWarm, .22);
+					this.line("wall", -6, fuse3Distance, 6, fuse3Distance, 2, fuseProduct, parseIntResult);
+					this.zone("quake", fuse3XCoord, fuse3Distance, 4.14, 1.6 * fuseProduct, colorWarm, .22);
 					break;
 				case "hunt":
-					this.wing(s, r, o, a);
-					this.line("rush", 0, 3, s, r + 6, 1.46, o, colorMid, .17);
+					this.wing(fuse3XCoord, fuse3Distance, fuseProduct, parseIntResult);
+					this.line("rush", 0, 3, fuse3XCoord, fuse3Distance + 6, 1.46, fuseProduct, colorMid, .17);
 					break;
 				case "cross":
-					this.wing(s, r, o, a, "ray");
-					this.wing(s, r + 4, o * .85, colorWarm, "ray", .17);
-					e.intercept(1);
+					this.wing(fuse3XCoord, fuse3Distance, fuseProduct, parseIntResult, "ray");
+					this.wing(fuse3XCoord, fuse3Distance + 4, fuseProduct * .85, colorWarm, "ray", .17);
+					fuse.intercept(1);
 					break;
 				case "drop":
-					for (let c of sidesLR6) this.zone("fall", s + c * 2, r, 3.18, 1.22 * o, a, c > 0 ? .21 : 0);
-					e.recruit(2);
+					for (let sidesLR62 of sidesLR6) this.zone("fall", fuse3XCoord + sidesLR62 * 2, fuse3Distance, 3.18, 1.22 * fuseProduct, parseIntResult, sidesLR62 > 0 ? .21 : 0);
+					fuse.recruit(2);
 					break;
 				case "frost":
-					this.line("rush", e.x, 3, s, r, 1.22, o, colorMid);
-					this.zone("frost", s, r, 4, o * .65, a, .118, .91, 4);
+					this.line("rush", fuse.x, 3, fuse3XCoord, fuse3Distance, 1.22, fuseProduct, colorMid);
+					this.zone("frost", fuse3XCoord, fuse3Distance, 4, fuseProduct * .65, parseIntResult, .118, .91, 4);
 					break;
 				case "forgebeam":
-					this.zone("flame", s, r, 2.96, o * .52, colorLight, 0, 1.17, 4);
-					for (let c of sidesLR6) this.line("ray", s + c * .84, 3, s + c * .84, 25, .95, o, a, .13);
+					this.zone("flame", fuse3XCoord, fuse3Distance, 2.96, fuseProduct * .52, colorLight, 0, 1.17, 4);
+					for (let sidesLR62 of sidesLR6) this.line("ray", fuse3XCoord + sidesLR62 * .84, 3, fuse3XCoord + sidesLR62 * .84, 25, .95, fuseProduct, parseIntResult, .13);
 					break;
 				case "dome":
-					this.zone("storm", s, r, 4.6, o * .68, a, 0, .99, 4);
-					e.intercept();
-					e.addArmor(1);
+					this.zone("storm", fuse3XCoord, fuse3Distance, 4.6, fuseProduct * .68, parseIntResult, 0, .99, 4);
+					fuse.intercept();
+					fuse.addArmor(1);
 					break;
 				case "pack":
-					this.zone("moon", s, r, 3.32, o * .47, a, 0, .79, 4);
-					this.wing(s, r, o, colorCool, "rush", .2);
+					this.zone("moon", fuse3XCoord, fuse3Distance, 3.32, fuseProduct * .47, parseIntResult, 0, .79, 4);
+					this.wing(fuse3XCoord, fuse3Distance, fuseProduct, colorCool, "rush", .2);
 					break;
 				case "sunbird":
-					this.zone("fall", s, r, 3.82, o, a);
-					this.fork(s, r + 2, 5, o, colorLight, .15);
+					this.zone("fall", fuse3XCoord, fuse3Distance, 3.82, fuseProduct, parseIntResult);
+					this.fork(fuse3XCoord, fuse3Distance + 2, 5, fuseProduct, colorLight, .15);
 					break;
 				case "orbitfall":
-					this.line("sweep", -6, r, 6, r, 1.83, o, a);
-					for (let c of sidesLR6) this.zone("vortex", 4 * c, r, 3.24, o * .64, colorDark, .12, .87, 3);
+					this.line("sweep", -6, fuse3Distance, 6, fuse3Distance, 1.83, fuseProduct, parseIntResult);
+					for (let sidesLR62 of sidesLR6) this.zone("vortex", 4 * sidesLR62, fuse3Distance, 3.24, fuseProduct * .64, colorDark, .12, .87, 3);
 					break;
 			}
 			this.weight = 0;
-			this.say(e, "连携 · " + t.name, t.color, 1.59);
-			e.fx("fusion", e.x, 2, 1, 1, a, t.name);
+			this.say(fuse, "连携 · " + fuse2.name, fuse2.color, 1.59);
+			fuse.fx("fusion", fuse.x, 2, 1, 1, parseIntResult, fuse2.name);
 		}
 	};
-	var uvRect = new Ft(0, 0, 1, 1), mc = new ot(-1e3, 0), l0 = [
-		new Ft(),
-		new Ft(),
-		new Ft()
-	], xc = Array.from({ length: 5 }, () => new Ft(-1, -1, 0, 0)), Dr = new z(), Lr = { value: 0 }, ug = `
+	var uvRect = new threeNamespace16(0, 0, 1, 1), vector2 = new threeNamespace11(-1e3, 0), items117 = [
+		new threeNamespace16(),
+		new threeNamespace16(),
+		new threeNamespace16()
+	], items118 = Array.from({ length: 5 }, () => new threeNamespace16(-1, -1, 0, 0)), vector311 = new threeNamespace13(), dataObject44 = { value: 0 }, textValue19 = `
  uniform vec4 pilotArea;
  uniform vec4 threatArea[5];
  uniform float unclippedAbove;
@@ -937,45 +937,45 @@
   }
   return value;
  }`;
-	function du(i, e = false) {
-		if (i instanceof wt) {
-			Object.assign(i.uniforms, {
+	function indexHelper(index, entry = false) {
+		if (index instanceof threeNamespace26) {
+			Object.assign(index.uniforms, {
 				pilotArea: { value: uvRect },
-				unclippedAbove: Lr,
-				safeLine: { value: mc },
-				warningArea: { value: l0 },
-				threatArea: { value: xc }
+				unclippedAbove: dataObject44,
+				safeLine: { value: vector2 },
+				warningArea: { value: items117 },
+				threatArea: { value: items118 }
 			});
-			let t = i.fragmentShader.lastIndexOf("}");
-			i.fragmentShader = ug + i.fragmentShader.slice(0, t) + `
- gl_FragColor.a*=readability(` + (e ? "current.x>=6." : "false") + `);
+			let lastIndexOfResult = index.fragmentShader.lastIndexOf("}");
+			index.fragmentShader = textValue19 + index.fragmentShader.slice(0, lastIndexOfResult) + `
+ gl_FragColor.a*=readability(` + (entry ? "current.x>=6." : "false") + `);
 }`;
-		} else i.onBeforeCompile = (t) => {
-			Object.assign(t.uniforms, {
+		} else index.onBeforeCompile = (event) => {
+			Object.assign(event.uniforms, {
 				pilotArea: { value: uvRect },
-				unclippedAbove: Lr,
-				safeLine: { value: mc },
-				warningArea: { value: l0 },
-				threatArea: { value: xc }
+				unclippedAbove: dataObject44,
+				safeLine: { value: vector2 },
+				warningArea: { value: items117 },
+				threatArea: { value: items118 }
 			});
-			t.fragmentShader = ug + t.fragmentShader.replace("#include <opaque_fragment>", `
+			event.fragmentShader = textValue19 + event.fragmentShader.replace("#include <opaque_fragment>", `
        float visibleFx=readability(false);
        if(visibleFx<.15) discard;
        #include <opaque_fragment>
        gl_FragColor.a*=visibleFx;
      `);
 		};
-		return i;
+		return index;
 	}
-	function dg() {
-		let i = Nn();
-		return i.uniforms = {
-			...i.uniforms,
-			threatArea: { value: xc },
-			safeLine: { value: mc },
-			unclippedAbove: Lr
-		}, i.fragmentShader = `uniform vec4 threatArea[5]; uniform vec2 safeLine; uniform float unclippedAbove;
-` + i.fragmentShader.replace("void main(){", `void main(){
+	function indexHelper2() {
+		let index = shaderMaterialHelper2();
+		return index.uniforms = {
+			...index.uniforms,
+			threatArea: { value: items118 },
+			safeLine: { value: vector2 },
+			unclippedAbove: dataObject44
+		}, index.fragmentShader = `uniform vec4 threatArea[5]; uniform vec2 safeLine; uniform float unclippedAbove;
+` + index.fragmentShader.replace("void main(){", `void main(){
    if(safeLine.y>0.&&gl_FragCoord.y<=unclippedAbove){
      for(int j=0;j<5;j++){
        vec4 a=threatArea[j];
@@ -984,142 +984,142 @@
        if(dot(d,d)<a.z*.94)discard;
      }
    }
- `), i;
+ `), index;
 	}
-	function pg() {
-		let i = Nn();
-		return i.uniforms = {
-			...i.uniforms,
+	function indexHelper3() {
+		let index = shaderMaterialHelper2();
+		return index.uniforms = {
+			...index.uniforms,
 			pilotArea: { value: uvRect }
-		}, i.fragmentShader = `uniform vec4 pilotArea;
-` + i.fragmentShader.replace("void main(){", `void main(){
+		}, index.fragmentShader = `uniform vec4 pilotArea;
+` + index.fragmentShader.replace("void main(){", `void main(){
    vec2 xy=(gl_FragCoord.xy-pilotArea.xy)/pilotArea.zw;
    if(dot(xy,xy)<1.16)discard;
- `), i;
+ `), index;
 	}
-	function mg(i) {
-		i.onBeforeCompile = (e) => {
-			e.uniforms.pilotArea = { value: uvRect };
-			e.fragmentShader = `uniform vec4 pilotArea;
-` + e.fragmentShader.replace("#include <opaque_fragment>", `
+	function helperFunction95(index) {
+		index.onBeforeCompile = (event) => {
+			event.uniforms.pilotArea = { value: uvRect };
+			event.fragmentShader = `uniform vec4 pilotArea;
+` + event.fragmentShader.replace("#include <opaque_fragment>", `
      float free=smoothstep(.79,1.18,length((gl_FragCoord.xy-pilotArea.xy)/pilotArea.zw));
      diffuseColor.a*=free;
      #include <opaque_fragment>
    `);
 		};
 	}
-	function xg(i, e, t) {
-		let n = t.width, s = t.height, r = (m, g, x) => (Dr.set(m, g, -x).project(e), Dr.x = (Dr.x + 1) * n * .5, Dr.y = (Dr.y + 1) * s * .5, Dr), a = r(i.x, .05, 0).x, o = Dr.y, c = r(i.x, i.mech ? 3.72 : 3.24, 0).y, l = Math.abs(r(i.x + 1, .06, 0).x - a);
-		uvRect.set(a, (o + c) * .5, Math.max(1, l * (i.mech ? 1.85 : 1.39)), Math.max(1, (c - o) * .72));
-		let h = !!i.warning || !!i.hazards.length || i.enemies.some((m) => m.kind === "block" && m.d < 11 && m.d > 0);
-		mc.set(o, h ? Math.max(s * .032, 8) : 0);
-		Lr.value = Math.max(uvRect.y + uvRect.w * 1.2, o + mc.y * 1.7);
-		let f = 0, u = (m, g, x, p) => {
-			let y = r(m, x, g), v = y.x, b = y.y, _ = Math.max(s * .014, Math.abs(r(m + p, x, g).x - v));
-			xc[f++].set(v, b, _ * _ * .75, _ * _ * 3.78);
-			Lr.value = maxFn5(Lr.value, b + _ * 2);
-		}, d = i.warning?.weapon;
-		if (d) for (let m of d.parts) {
-			if (f >= 5) break;
-			if (!m.gone && !m.decoy) {
-				let g = To(d, m);
-				u(g.x, Js(g.d, g.x, i.x, da(m)), g.y, m.r + .19);
+	function helperFunction96(index, entry, timeValue) {
+		let width = timeValue.width, height = timeValue.height, handler37 = (measure, greenChannel, xCoord) => (vector311.set(measure, greenChannel, -xCoord).project(entry), vector311.x = (vector311.x + 1) * width * .5, vector311.y = (vector311.y + 1) * height * .5, vector311), xCoord = handler37(index.x, .05, 0).x, yCoord2 = vector311.y, yCoord = handler37(index.x, index.mech ? 3.72 : 3.24, 0).y, computedValue = Math.abs(handler37(index.x + 1, .06, 0).x - xCoord);
+		uvRect.set(xCoord, (yCoord2 + yCoord) * .5, Math.max(1, computedValue * (index.mech ? 1.85 : 1.39)), Math.max(1, (yCoord - yCoord2) * .72));
+		let fallbackValue = !!index.warning || !!index.hazards.length || index.enemies.some((enemy) => enemy.kind === "block" && enemy.d < 11 && enemy.d > 0);
+		vector2.set(yCoord2, fallbackValue ? Math.max(height * .032, 8) : 0);
+		dataObject44.value = Math.max(uvRect.y + uvRect.w * 1.2, yCoord2 + vector2.y * 1.7);
+		let numericValue24 = 0, handler38 = (numericValue22, greenChannel, xCoord, numericValue23) => {
+			let yCoord = handler37(numericValue22, xCoord, greenChannel), yCoordXCoord = yCoord.x, yCoordYCoord = yCoord.y, computedValue = Math.max(height * .014, Math.abs(handler37(numericValue22 + numericValue23, xCoord, greenChannel).x - yCoordXCoord));
+			items118[numericValue24++].set(yCoordXCoord, yCoordYCoord, computedValue * computedValue * .75, computedValue * computedValue * 3.78);
+			dataObject44.value = maxFn5(dataObject44.value, yCoordYCoord + computedValue * 2);
+		}, distance = index.warning?.weapon;
+		if (distance) for (let part of distance.parts) {
+			if (numericValue24 >= 5) break;
+			if (!part.gone && !part.decoy) {
+				let greenChannel = dataObjectHelper25(distance, part);
+				handler38(greenChannel.x, totalHelper12(greenChannel.d, greenChannel.x, index.x, handler57(part)), greenChannel.y, part.r + .19);
 			}
 		}
-		for (let m of i.hazards) {
-			if (f >= 5) break;
-			if (m.spd <= 0) continue;
-			let g = So(m);
-			u(g.x, Js(g.d, g.x, i.x, enemyOuterRadius(m)), g.y, m.rad + .09);
+		for (let hazard of index.hazards) {
+			if (numericValue24 >= 5) break;
+			if (hazard.spd <= 0) continue;
+			let greenChannel = dataObjectHelper23(hazard);
+			handler38(greenChannel.x, totalHelper12(greenChannel.d, greenChannel.x, index.x, enemyOuterRadius(hazard)), greenChannel.y, hazard.rad + .09);
 		}
-		for (; f < 5;) xc[f++].set(-999, -999, 0, 1);
-		for (let m = 0; m < 3; m++) {
-			let g = l0[m], x = i.warning?.spots[m];
-			if (x === undefined) {
-				g.set(-999, -999, 1, 1);
+		for (; numericValue24 < 5;) items118[numericValue24++].set(-999, -999, 0, 1);
+		for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
+			let item = items117[numericValue22], xCoord = index.warning?.spots[numericValue22];
+			if (xCoord === undefined) {
+				item.set(-999, -999, 1, 1);
 				continue;
 			}
-			let p = r(x, 0, 0).x, y = r(x, 0, 9).x, v = Dr.y;
-			g.set((p + y) * .5, (v + o) * .5, Math.abs(p - y) * .5 + l * (i.warning.radius + .1), Math.abs(v - o) * .5);
-			Lr.value = maxFn5(Lr.value, g.y + g.w + 12);
+			let xCoord2 = handler37(xCoord, 0, 0).x, xCoord3 = handler37(xCoord, 0, 9).x, yCoord = vector311.y;
+			item.set((xCoord2 + xCoord3) * .5, (yCoord + yCoord2) * .5, Math.abs(xCoord2 - xCoord3) * .5 + computedValue * (index.warning.radius + .1), Math.abs(yCoord - yCoord2) * .5);
+			dataObject44.value = maxFn5(dataObject44.value, item.y + item.w + 12);
 		}
 	}
-	var { cos: cosFn6, sin: sinFn6, max: maxFn5, min: uu } = Math;
-	function gg(i, e, t, n) {
-		let s = i.powers.fields, r = n < .55 || !!i.warning || i.hazards.length > 1, a = i.warning ? 3 : i.hazards.length ? 5 : r ? 8 : 16, o = clamp(n, .18, 1) * (i.warning ? .24 : i.hazards.length ? .32 : r ? .58 : .85);
-		for (let c = 3; c >= 0 && a > 0; c--) for (let l = s.length - 1; l >= 0 && a > 0; l--) {
-			let h = s[l], f = h.t / h.duration;
-			if (h.weight !== c || f < 0 || f >= 1) continue;
-			a--;
-			let u = h.weight >= 2 ? 12645631 : 6670847, d = o * (1 - f * f) * (h.weight >= 2 ? 1 : .7), m = h.x, g = maxFn5(3.4, h.d), x = -g, p = h.tx, y = -maxFn5(3.4, h.td), v = uu(.27, .094 + h.r * .052) * (h.weight && !r ? 1.44 : 1), b = h.r * (.74 + .26 * sinFn6(uu(1, f * 4) * 1.571));
-			if (fg(h.kind)) {
-				let w = uu(1, f * 3.8 + .23), A = h.kind === "rush" || h.kind === "sweep", T = A ? w : 1, M = A ? maxFn5(0, w - .62) : 0, k = m + (p - m) * M, I = x + (y - x) * M, B = h.kind === "bolt" ? 9 : 1;
-				for (let D = 1; D <= B; D++) {
-					let L = M + (T - M) * D / B, F = D === B ? 0 : sinFn6(765 * D + l * 7 + Math.floor(12 * f)) * .62, q = m + (p - m) * L + F, U = x + (y - x) * L + F * .6;
-					t.push(q, 1.14, U, k, 1.03, I, v * (h.kind === "sweep" ? 2 : 1), u, d);
-					k = q;
-					I = U;
+	var { cos: cosFn6, sin: sinFn6, max: maxFn5, min: math79 } = Math;
+	function helperFunction97(index, entry, timeValue, numericValue22) {
+		let fields = index.powers.fields, fallbackValue2 = numericValue22 < .55 || !!index.warning || index.hazards.length > 1, chosenValue = index.warning ? 3 : index.hazards.length ? 5 : fallbackValue2 ? 8 : 16, product7 = clamp(numericValue22, .18, 1) * (index.warning ? .24 : index.hazards.length ? .32 : fallbackValue2 ? .58 : .85);
+		for (let numericValue22 = 3; numericValue22 >= 0 && chosenValue > 0; numericValue22--) for (let difference = fields.length - 1; difference >= 0 && chosenValue > 0; difference--) {
+			let item = fields[difference], ratio2 = item.t / item.duration;
+			if (item.weight !== numericValue22 || ratio2 < 0 || ratio2 >= 1) continue;
+			chosenValue--;
+			let chosenValue5 = item.weight >= 2 ? 12645631 : 6670847, product5 = product7 * (1 - ratio2 * ratio2) * (item.weight >= 2 ? 1 : .7), itemXCoord = item.x, maxFn5Result = maxFn5(3.4, item.d), computedValue = -maxFn5Result, point = item.tx, computedValue2 = -maxFn5(3.4, item.td), product3 = math79(.27, .094 + item.r * .052) * (item.weight && !fallbackValue2 ? 1.44 : 1), product6 = item.r * (.74 + .26 * sinFn6(math79(1, ratio2 * 4) * 1.571));
+			if (handler73(item.kind)) {
+				let width = math79(1, ratio2 * 3.8 + .23), fallbackValue = item.kind === "rush" || item.kind === "sweep", chosenValue2 = fallbackValue ? width : 1, chosenValue3 = fallbackValue ? maxFn5(0, width - .62) : 0, total5 = itemXCoord + (point - itemXCoord) * chosenValue3, total6 = computedValue + (computedValue2 - computedValue) * chosenValue3, chosenValue4 = item.kind === "bolt" ? 9 : 1;
+				for (let numericValue22 = 1; numericValue22 <= chosenValue4; numericValue22++) {
+					let total2 = chosenValue3 + (chosenValue2 - chosenValue3) * numericValue22 / chosenValue4, chosenValue = numericValue22 === chosenValue4 ? 0 : sinFn6(765 * numericValue22 + difference * 7 + Math.floor(12 * ratio2)) * .62, total3 = itemXCoord + (point - itemXCoord) * total2 + chosenValue, total4 = computedValue + (computedValue2 - computedValue) * total2 + chosenValue * .6;
+					timeValue.push(total3, 1.14, total4, total5, 1.03, total6, product3 * (item.kind === "sweep" ? 2 : 1), chosenValue5, product5);
+					total5 = total3;
+					total6 = total4;
 				}
-				if (h.weight && !r && h.kind === "ray") {
-					let D = uu(1, f * 2.2 + .11), L = m + (p - m) * D, F = x + (y - x) * D;
-					t.push(L, 1.16, F, L + (m - p) * .3, 1.14, F + (x - y) * .3, .092, 16777215, d);
-					e.at("spark", L, 1.2, F, .136, .196, .151, f * 9, .39, f * 12, u);
+				if (item.weight && !fallbackValue2 && item.kind === "ray") {
+					let localValue15 = math79(1, ratio2 * 2.2 + .11), total2 = itemXCoord + (point - itemXCoord) * localValue15, total3 = computedValue + (computedValue2 - computedValue) * localValue15;
+					timeValue.push(total2, 1.16, total3, total2 + (itemXCoord - point) * .3, 1.14, total3 + (computedValue - computedValue2) * .3, .092, 16777215, product5);
+					entry.at("spark", total2, 1.2, total3, .136, .196, .151, ratio2 * 9, .39, ratio2 * 12, chosenValue5);
 				}
-				if (h.kind === "wall") {
-					for (let D = 0; D < 8; D++) e.at("spark", m + (p - m) * D / 7, .66, x, .46, 1.69 * sinFn6(Math.PI * f), .51, 0, .12, -.23, u);
-					t.push(p, .21, y, m, .21, x, .21, u, d);
+				if (item.kind === "wall") {
+					for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) entry.at("spark", itemXCoord + (point - itemXCoord) * numericValue22 / 7, .66, computedValue, .46, 1.69 * sinFn6(Math.PI * ratio2), .51, 0, .12, -.23, chosenValue5);
+					timeValue.push(point, .21, computedValue2, itemXCoord, .21, computedValue, .21, chosenValue5, product5);
 				}
-				if (h.kind === "rush" || h.kind === "sweep") for (let D of [-1, 1]) t.push(k, 1.23, I, k + D * .95, .42, I + .87, v, u, d);
-				else if (h.kind === "ray" && !r) for (let D of [-1, 1]) t.push(p + D * .14, 1.01, y, m + D * .14, .99, x, v * .58, u, d * .62);
+				if (item.kind === "rush" || item.kind === "sweep") for (let item of [-1, 1]) timeValue.push(total5, 1.23, total6, total5 + item * .95, .42, total6 + .87, product3, chosenValue5, product5);
+				else if (item.kind === "ray" && !fallbackValue2) for (let item of [-1, 1]) timeValue.push(point + item * .14, 1.01, computedValue2, itemXCoord + item * .14, .99, computedValue, product3 * .58, chosenValue5, product5 * .62);
 				continue;
 			}
-			let _ = h.kind === "vortex" || h.kind === "moon", S = r ? 8 : 14;
-			for (let w = 0; w < S; w++) {
-				let A = w / S * 6.283 + f * (_ ? 7 : 1.4), T = A + (_ ? .68 : .96) * 6.283 / S, M = _ ? .48 + .47 * cosFn6(2 * A + f * 11) : .13;
-				t.push(m + b * cosFn6(T), M, x + b * sinFn6(T), m + b * cosFn6(A), M, x + b * sinFn6(A), .089 + (_ ? .063 : 0), u, d);
+			let fallbackValue = item.kind === "vortex" || item.kind === "moon", chosenValue2 = fallbackValue2 ? 8 : 14;
+			for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
+				let total2 = numericValue22 / chosenValue2 * 6.283 + ratio2 * (fallbackValue ? 7 : 1.4), total3 = total2 + (fallbackValue ? .68 : .96) * 6.283 / chosenValue2, chosenValue = fallbackValue ? .48 + .47 * cosFn6(2 * total2 + ratio2 * 11) : .13;
+				timeValue.push(itemXCoord + product6 * cosFn6(total3), chosenValue, computedValue + product6 * sinFn6(total3), itemXCoord + product6 * cosFn6(total2), chosenValue, computedValue + product6 * sinFn6(total2), .089 + (fallbackValue ? .063 : 0), chosenValue5, product5);
 			}
-			if (h.kind === "fall" || h.kind === "storm") {
-				let w = h.kind === "fall" ? 1 : 3;
-				for (let A = 0; A < w; A++) {
-					let T = 2.094 * A + f * 8, M = m + (w > 1 ? cosFn6(T) * b * .57 : 0), k = x + (w > 1 ? sinFn6(T) * b * .57 : 0), I = h.kind === "storm" ? 4.1 : maxFn5(0, 6.4 * (1 - f * 2.8));
-					if (h.kind === "fall" && h.weight && !r) {
-						let B = maxFn5(.08, I * .84), D = .33 * (1 - f);
-						e.at("spark", M, B, k, D, D * 1.7, D, f * 13, .21, f * 5, u);
-						t.push(M, B, k, M - 1.37, B + 3.15, k - 1.2, .34, u, d);
-						t.push(M, B + .17, k, M - .77, B + 2.05, k - .7, .132, 16774567, d);
+			if (item.kind === "fall" || item.kind === "storm") {
+				let chosenValue2 = item.kind === "fall" ? 1 : 3;
+				for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
+					let total2 = 2.094 * numericValue22 + ratio2 * 8, total3 = itemXCoord + (chosenValue2 > 1 ? cosFn6(total2) * product6 * .57 : 0), total4 = computedValue + (chosenValue2 > 1 ? sinFn6(total2) * product6 * .57 : 0), chosenValue = item.kind === "storm" ? 4.1 : maxFn5(0, 6.4 * (1 - ratio2 * 2.8));
+					if (item.kind === "fall" && item.weight && !fallbackValue2) {
+						let maxFn5Result = maxFn5(.08, chosenValue * .84), product3 = .33 * (1 - ratio2);
+						entry.at("spark", total3, maxFn5Result, total4, product3, product3 * 1.7, product3, ratio2 * 13, .21, ratio2 * 5, chosenValue5);
+						timeValue.push(total3, maxFn5Result, total4, total3 - 1.37, maxFn5Result + 3.15, total4 - 1.2, .34, chosenValue5, product5);
+						timeValue.push(total3, maxFn5Result + .17, total4, total3 - .77, maxFn5Result + 2.05, total4 - .7, .132, 16774567, product5);
 					}
-					I > 0 && t.push(M, .21, k, M + (w > 1 ? sinFn6(f * 31) : .21), I, k - .61, .17, u, d);
+					chosenValue > 0 && timeValue.push(total3, .21, total4, total3 + (chosenValue2 > 1 ? sinFn6(ratio2 * 31) : .21), chosenValue, total4 - .61, .17, chosenValue5, product5);
 				}
-			} else if (_) for (let w = 0; w < 3; w++) {
-				let A = f * 9.4 + w * 2.094;
-				if (h.weight && !r) {
-					let T = m + b * cosFn6(A), M = x + b * sinFn6(A);
-					e.at("spark", T, .92, M, .125, .38, .31, A, .74, A, u);
-					t.push(T, .91, M, m + cosFn6(A - .57) * b, .7, x + sinFn6(A - .57) * b, .16, u, d);
+			} else if (fallbackValue) for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
+				let total4 = ratio2 * 9.4 + numericValue22 * 2.094;
+				if (item.weight && !fallbackValue2) {
+					let total2 = itemXCoord + product6 * cosFn6(total4), total3 = computedValue + product6 * sinFn6(total4);
+					entry.at("spark", total2, .92, total3, .125, .38, .31, total4, .74, total4, chosenValue5);
+					timeValue.push(total2, .91, total3, itemXCoord + cosFn6(total4 - .57) * product6, .7, computedValue + sinFn6(total4 - .57) * product6, .16, chosenValue5, product5);
 				}
-				t.push(m + b * cosFn6(A), 1.1, x + b * sinFn6(A), m + b * .42 * cosFn6(A - .9), .46, x + b * .42 * sinFn6(A - .9), .19, u, d);
+				timeValue.push(itemXCoord + product6 * cosFn6(total4), 1.1, computedValue + product6 * sinFn6(total4), itemXCoord + product6 * .42 * cosFn6(total4 - .9), .46, computedValue + product6 * .42 * sinFn6(total4 - .9), .19, chosenValue5, product5);
 			}
 			else {
-				let w = h.kind === "quake" ? 6 : 4;
-				for (let A = 0; A < w; A++) {
-					let T = 6.283 * A / w, M = m + b * .59 * cosFn6(T), k = x + b * .59 * sinFn6(T);
-					if (h.kind === "quake") t.push(M, .17, k, m, .22, x, .186, u, d);
+				let chosenValue = item.kind === "quake" ? 6 : 4;
+				for (let numericValue22 = 0; numericValue22 < chosenValue; numericValue22++) {
+					let ratio = 6.283 * numericValue22 / chosenValue, total2 = itemXCoord + product6 * .59 * cosFn6(ratio), total3 = computedValue + product6 * .59 * sinFn6(ratio);
+					if (item.kind === "quake") timeValue.push(total2, .17, total3, itemXCoord, .22, computedValue, .186, chosenValue5, product5);
 					else {
-						let I = h.kind === "flame" ? 1.21 + .72 * sinFn6(21 * f + A) : 1.7;
-						t.push(M, .37, k, M + .24, I, k + .35, .22, u, d);
+						let chosenValue = item.kind === "flame" ? 1.21 + .72 * sinFn6(21 * ratio2 + numericValue22) : 1.7;
+						timeValue.push(total2, .37, total3, total2 + .24, chosenValue, total3 + .35, .22, chosenValue5, product5);
 					}
 				}
 			}
 		}
 	}
-	var h0 = [-1, 1], c0 = [
-		Be,
+	var items119 = [-1, 1], items120 = [
+		ratio2,
 		0,
 		0
 	];
-	function iM(i, e) {
-		let t = new W(true, e ? .068 : .022), n = i === 1 ? 1596626 : wn[i][2], s = i === 1 ? 8254975 : wn[i][3], r = i === 4 || i === 6 || i === 8, o = i === 7 ? 16104780 : i === 2 || i === 6 || i === 7 ? Oe : i === 5 ? qe : i >= 3 ? n : Oe, c = i === 7 ? 3354976 : i === 8 ? 1579070 : n;
-		t.box([
+	function meshBuilderHelper7(numericValue22, entry) {
+		let meshBuilder = new MeshBuilder(true, entry ? .068 : .022), chosenValue = numericValue22 === 1 ? 1596626 : items88[numericValue22][2], chosenValue2 = numericValue22 === 1 ? 8254975 : items88[numericValue22][3], fallbackValue = numericValue22 === 4 || numericValue22 === 6 || numericValue22 === 8, chosenValue3 = numericValue22 === 7 ? 16104780 : numericValue22 === 2 || numericValue22 === 6 || numericValue22 === 7 ? constantValue20 : numericValue22 === 5 ? constantValue26 : numericValue22 >= 3 ? chosenValue : constantValue20, chosenValue4 = numericValue22 === 7 ? 3354976 : numericValue22 === 8 ? 1579070 : chosenValue;
+		meshBuilder.box([
 			0,
 			.76,
 			0
@@ -1127,7 +1127,7 @@
 			.49,
 			.34,
 			.41
-		], se, .15).box([
+		], constantValue19, .15).box([
 			0,
 			.97,
 			0
@@ -1135,7 +1135,7 @@
 			.59,
 			.45,
 			.51
-		], n, .15).box([
+		], chosenValue, .15).box([
 			0,
 			.64,
 			.18
@@ -1143,7 +1143,7 @@
 			.48,
 			.16,
 			.18
-		], ue).box([
+		], constantValue17).box([
 			0,
 			1.15,
 			0
@@ -1151,7 +1151,7 @@
 			.61,
 			.16,
 			.53
-		], ue, .1).box([
+		], constantValue17, .1).box([
 			0,
 			1.365,
 			-.065
@@ -1159,7 +1159,7 @@
 			.687,
 			.41,
 			.624
-		], se, .23).box([
+		], constantValue19, .23).box([
 			0,
 			1.43,
 			-.32
@@ -1167,7 +1167,7 @@
 			.69,
 			.17,
 			.21
-		], ue).box([
+		], constantValue17).box([
 			0,
 			1.458,
 			-.4
@@ -1175,7 +1175,7 @@
 			.56,
 			.069,
 			.08
-		], s, 0, [
+		], chosenValue2, 0, [
 			0,
 			0,
 			0
@@ -1184,10 +1184,10 @@
 			1.552,
 			-.044
 		], [
-			r ? .813 : .75,
+			fallbackValue ? .813 : .75,
 			.254,
 			.717
-		], c, .23).box([
+		], chosenValue4, .23).box([
 			0,
 			1.67,
 			-.05
@@ -1195,7 +1195,7 @@
 			.565,
 			.067,
 			.564
-		], c, .1).box([
+		], chosenValue4, .1).box([
 			0,
 			1.393,
 			.256
@@ -1203,7 +1203,7 @@
 			.589,
 			.204,
 			.169
-		], ue, .12).box([
+		], constantValue17, .12).box([
 			0,
 			1.417,
 			.344
@@ -1211,7 +1211,7 @@
 			.41,
 			.049,
 			.048
-		], s, 0, [
+		], chosenValue2, 0, [
 			0,
 			0,
 			0
@@ -1223,7 +1223,7 @@
 			.53,
 			.481,
 			.269
-		], ue, .11).box([
+		], constantValue17, .11).box([
 			0,
 			.98,
 			.445
@@ -1231,7 +1231,7 @@
 			.46,
 			.357,
 			.064
-		], ee).box([
+		], constantValue18).box([
 			0,
 			.779,
 			.461
@@ -1239,12 +1239,12 @@
 			.259,
 			.042,
 			.049
-		], s, 0, [
+		], chosenValue2, 0, [
 			0,
 			0,
 			0
 		], 1.8);
-		i === 1 ? t.box([
+		numericValue22 === 1 ? meshBuilder.box([
 			0,
 			1.666,
 			-.005
@@ -1260,7 +1260,7 @@
 			-.349,
 			1.75,
 			.41
-		], .027, ee, .019, 5).box([
+		], .027, constantValue18, .019, 5).box([
 			-.349,
 			1.75,
 			.41
@@ -1268,7 +1268,7 @@
 			.058,
 			.085,
 			.066
-		], s) : i === 2 || i === 4 ? t.box([
+		], chosenValue2) : numericValue22 === 2 || numericValue22 === 4 ? meshBuilder.box([
 			0,
 			1.703,
 			-.04
@@ -1276,7 +1276,7 @@
 			.238,
 			.047,
 			.57
-		], ue).box([
+		], constantValue17).box([
 			0,
 			1.736,
 			-.05
@@ -1284,11 +1284,11 @@
 			.12,
 			.028,
 			.46
-		], s, 0, [
+		], chosenValue2, 0, [
 			0,
 			0,
 			0
-		], 1.8) : (t.fin([
+		], 1.8) : (meshBuilder.fin([
 			[
 				-.155,
 				1.662,
@@ -1309,728 +1309,728 @@
 				1.74,
 				.35
 			]
-		], s, [
+		], chosenValue2, [
 			0,
 			.043,
 			0
-		], 1.35), i >= 7 && t.tube([
+		], 1.35), numericValue22 >= 7 && meshBuilder.tube([
 			0,
 			1.76,
 			.02
-		], .155, .31, o, [
+		], .155, .31, chosenValue3, [
 			0,
 			0,
 			0
 		], .022, 5, 1.21));
-		for (let l of h0) {
-			let h = l * .397;
-			if (t.box([
-				h,
+		for (let item of items119) {
+			let product3 = item * .397;
+			if (meshBuilder.box([
+				product3,
 				1.002,
 				-.013
 			], [
 				.233,
 				.367,
 				.449
-			], ee, .11, [
+			], constantValue18, .11, [
 				.08,
 				0,
-				-l * .16
+				-item * .16
 			]).box([
-				h,
+				product3,
 				1.135,
 				-.022
 			], [
-				r ? .339 : .277,
+				fallbackValue ? .339 : .277,
 				.23,
 				.514
-			], o, .14, [
+			], chosenValue3, .14, [
 				.05,
 				0,
-				-l * .15
+				-item * .15
 			]).box([
-				h,
+				product3,
 				1.09,
 				.25
 			], [
 				.169,
 				.089,
 				.064
-			], s, 0, [
+			], chosenValue2, 0, [
 				0,
 				0,
 				0
 			], 1.6).box([
-				h,
+				product3,
 				.91,
 				-.216
 			], [
 				.21,
 				.235,
 				.331
-			], ue, .11).box([
-				l * .321,
+			], constantValue17, .11).box([
+				item * .321,
 				1.345,
 				.041
 			], [
 				.155,
 				.22,
 				.316
-			], o, .1), i >= 2 || l > 0) {
-				let f = i >= 4 ? -.56 : -.47;
-				t.box([
-					l * .402,
+			], chosenValue3, .1), numericValue22 >= 2 || item > 0) {
+				let chosenValue = numericValue22 >= 4 ? -.56 : -.47;
+				meshBuilder.box([
+					item * .402,
 					1.05,
-					f
+					chosenValue
 				], [
 					.196,
 					.24,
-					i >= 4 ? 1.27 : .91
-				], se).box([
-					l * .402,
+					numericValue22 >= 4 ? 1.27 : .91
+				], constantValue19).box([
+					item * .402,
 					1.164,
-					f
+					chosenValue
 				], [
 					.122,
 					.071,
 					.656
-				], s, 0, [
+				], chosenValue2, 0, [
 					0,
 					0,
 					0
 				], 1.45).box([
-					l * .402,
+					item * .402,
 					1.05,
-					f - .428
+					chosenValue - .428
 				], [
 					.207,
 					.272,
 					.177
-				], o);
+				], chosenValue3);
 			}
-			if (i === 2 || i === 4 || i >= 6) {
-				let f = i === 4 ? 1.65 : 1.47;
-				t.box([
-					h,
-					f - .17,
+			if (numericValue22 === 2 || numericValue22 === 4 || numericValue22 >= 6) {
+				let chosenValue = numericValue22 === 4 ? 1.65 : 1.47;
+				meshBuilder.box([
+					product3,
+					chosenValue - .17,
 					.295
 				], [
 					.196,
 					.42,
 					.313
-				], ue, .08, [
+				], constantValue17, .08, [
 					.21,
 					0,
 					0
 				]).box([
-					h,
-					f,
+					product3,
+					chosenValue,
 					.31
 				], [
 					.205,
 					.184,
 					.25
-				], o, .08, [
+				], chosenValue3, .08, [
 					.21,
 					0,
 					0
 				]).box([
-					h,
-					f - .021,
+					product3,
+					chosenValue - .021,
 					.45
 				], [
 					.122,
 					.09,
 					.048
-				], s, 0, [
+				], chosenValue2, 0, [
 					.21,
 					0,
 					0
 				], 2);
 			}
-			if (i === 3 || i === 5 || i >= 6) {
-				let f = i === 3 ? 1.83 : i === 6 ? 1.88 : 1.96;
-				t.fin([
+			if (numericValue22 === 3 || numericValue22 === 5 || numericValue22 >= 6) {
+				let chosenValue = numericValue22 === 3 ? 1.83 : numericValue22 === 6 ? 1.88 : 1.96;
+				meshBuilder.fin([
 					[
-						l * .138,
+						item * .138,
 						1.49,
 						.27
 					],
 					[
-						l * .35,
+						item * .35,
 						1.53,
 						.27
 					],
 					[
-						l * .532,
-						f,
+						item * .532,
+						chosenValue,
 						.29
 					],
 					[
-						l * .24,
-						f - .14,
+						item * .24,
+						chosenValue - .14,
 						.27
 					]
-				], o, [
+				], chosenValue3, [
 					0,
 					0,
 					.087
 				], 1.05).bar([
-					l * .23,
+					item * .23,
 					1.59,
 					.372
 				], [
-					l * .49,
-					f - .03,
+					item * .49,
+					chosenValue - .03,
 					.38
-				], .049, s, .012, 4, 1.78);
-				i >= 6 && t.fin([
+				], .049, chosenValue2, .012, 4, 1.78);
+				numericValue22 >= 6 && meshBuilder.fin([
 					[
-						l * .164,
+						item * .164,
 						1.21,
 						.31
 					],
 					[
-						l * .57,
+						item * .57,
 						1.54,
 						.33
 					],
 					[
-						l * .49,
+						item * .49,
 						1.21,
 						.34
 					]
-				], s, [
+				], chosenValue2, [
 					0,
 					0,
 					.071
 				], 1.33);
 			}
-			i >= 4 && (t.box([
-				l * .281,
+			numericValue22 >= 4 && (meshBuilder.box([
+				item * .281,
 				.932,
 				.412
 			], [
 				.113,
 				.406,
 				.199
-			], o, .085).box([
-				l * .281,
+			], chosenValue3, .085).box([
+				item * .281,
 				.725,
 				.412
 			], [
 				.087,
 				.116,
 				.139
-			], s, 0, [
+			], chosenValue2, 0, [
 				0,
 				0,
 				0
-			], 2.04), (i === 5 || i === 7) && t.fin([
+			], 2.04), (numericValue22 === 5 || numericValue22 === 7) && meshBuilder.fin([
 				[
-					l * .043,
+					item * .043,
 					.73,
 					.44
 				],
 				[
-					l * .29,
+					item * .29,
 					.81,
 					.43
 				],
 				[
-					l * .394,
+					item * .394,
 					.34,
 					.77
 				],
 				[
-					l * .13,
+					item * .13,
 					.48,
 					.72
 				]
-			], i === 7 ? 6436010 : 12726100, [
+			], numericValue22 === 7 ? 6436010 : 12726100, [
 				0,
 				.035,
 				0
 			]));
 		}
-		return i >= 3 && t.tube([
+		return numericValue22 >= 3 && meshBuilder.tube([
 			0,
 			1.009,
 			.488
-		], .154, .074, o, c0, .144, 6), t;
+		], .154, .074, chosenValue3, items120, .144, 6), meshBuilder;
 	}
-	function nM(i, e) {
-		let t = sectorPalette[e], n = e >= 4 ? 15707432 : 9415880, s = new W(true), r = new W(true), a = new W(true), o = new W(true), c = new W(true);
-		for (let l of h0) {
-			let h = l * (.58 + .074 * e), f = .74 + .19 * e;
-			(e > 1 || l === 1) && (s.bar([
-				l * .27,
+	function helperFunction98(index, numericValue22) {
+		let sectorPalette2 = sectorPalette[numericValue22], chosenValue = numericValue22 >= 4 ? 15707432 : 9415880, meshBuilder = new MeshBuilder(true), meshBuilder2 = new MeshBuilder(true), meshBuilder3 = new MeshBuilder(true), meshBuilder4 = new MeshBuilder(true), meshBuilder5 = new MeshBuilder(true);
+		for (let item of items119) {
+			let product3 = item * (.58 + .074 * numericValue22), total2 = .74 + .19 * numericValue22;
+			(numericValue22 > 1 || item === 1) && (meshBuilder.bar([
+				item * .27,
 				-.22,
 				.341
 			], [
-				h,
+				product3,
 				.016,
 				.17
-			], .112, se, .139, 6), s.box([
-				h,
+			], .112, constantValue19, .139, 6), meshBuilder.box([
+				product3,
 				.03,
 				-.4
 			], [
 				.213,
 				.282,
-				f
-			], ue, .118).box([
-				h,
+				total2
+			], constantValue17, .118).box([
+				product3,
 				.126,
 				-.334
 			], [
 				.224,
 				.16,
-				f * .87
-			], n, .104).box([
-				h,
+				total2 * .87
+			], chosenValue, .104).box([
+				product3,
 				-.012,
 				.282
 			], [
 				.25,
 				.23,
 				.184
-			], ee, .12), r.box([
-				h,
+			], constantValue18, .12), meshBuilder2.box([
+				product3,
 				.213,
 				-.36
 			], [
 				.124,
 				.055,
-				f * .85
-			], ae, 0, [
+				total2 * .85
+			], constantValue21, 0, [
 				0,
 				0,
 				0
 			], 1.8).box([
-				h,
+				product3,
 				.039,
 				.38
 			], [
 				.17,
 				.1,
 				.071
-			], ae, 0, [
+			], constantValue21, 0, [
 				0,
 				0,
 				0
-			], 2), e > 2 && (s.fin([
+			], 2), numericValue22 > 2 && (meshBuilder.fin([
 				[
-					h,
+					product3,
 					.04,
 					-.72
 				],
 				[
-					h + l * .33,
+					product3 + item * .33,
 					.25,
 					.17
 				],
 				[
-					h,
+					product3,
 					.05,
 					.31
 				]
-			], t, [
+			], sectorPalette2, [
 				0,
 				.09,
 				0
-			]), r.bar([
-				h,
+			]), meshBuilder2.bar([
+				product3,
 				.13,
 				-.67
 			], [
-				h + l * .336,
+				product3 + item * .336,
 				.32,
 				.16
-			], .055, ae, .026, 6, 2.6)), e > 3 && r.box([
-				h + l * .144,
+			], .055, constantValue21, .026, 6, 2.6)), numericValue22 > 3 && meshBuilder2.box([
+				product3 + item * .144,
 				.196,
 				-.39
 			], [
 				.055,
 				.086,
-				f * .73
-			], ae, 0, [
+				total2 * .73
+			], constantValue21, 0, [
 				0,
 				0,
 				0
-			], 2), e > 4 && s.hoop([
-				h,
+			], 2), numericValue22 > 4 && meshBuilder.hoop([
+				product3,
 				.046,
 				-1.18
-			], .219, .049, te, [
+			], .219, .049, constantValue27, [
 				0,
 				0,
 				0
 			], 1.4, 9));
-			let u = .782 * l;
-			if (a.box([
-				u,
+			let product5 = .782 * item;
+			if (meshBuilder3.box([
+				product5,
 				1.21,
 				.233
 			], [
 				.478,
 				.418,
 				.732
-			], t, .12, [
+			], sectorPalette2, .12, [
 				.08,
 				0,
-				-l * .22
+				-item * .22
 			]).box([
-				u,
+				product5,
 				1.101,
 				.609
 			], [
 				.389,
 				.221,
 				.104
-			], ue, .09).box([
-				u,
+			], constantValue17, .09).box([
+				product5,
 				1.123,
 				.663
 			], [
 				.31,
 				.069,
 				.046
-			], Le, 0, [
+			], constantValue25, 0, [
 				0,
 				0,
 				0
-			], 1.94), e >= 2 && a.box([
-				u * 1.19,
+			], 1.94), numericValue22 >= 2 && meshBuilder3.box([
+				product5 * 1.19,
 				.764,
 				.183
 			], [
 				.352,
 				.6,
 				.71
-			], se, .16, [
+			], constantValue19, .16, [
 				-.34,
 				0,
-				l * .12
+				item * .12
 			]).box([
-				u * 1.19,
+				product5 * 1.19,
 				.689,
 				.452
 			], [
 				.382,
 				.35,
 				.36
-			], t, .126).box([
-				u * 1.19,
+			], sectorPalette2, .126).box([
+				product5 * 1.19,
 				.623,
 				.647
 			], [
 				.25,
 				.074,
 				.05
-			], ae), e >= 3 && a.fin([
+			], constantValue21), numericValue22 >= 3 && meshBuilder3.fin([
 				[
-					l * .533,
+					item * .533,
 					1.326,
 					.332
 				],
 				[
-					l * .91,
+					item * .91,
 					1.25,
 					.305
 				],
 				[
-					l * 1.198,
+					item * 1.198,
 					1.88,
 					.297
 				],
 				[
-					l * .735,
+					item * .735,
 					1.69,
 					.287
 				]
-			], n, [
+			], chosenValue, [
 				0,
 				0,
 				.103
 			]).bar([
-				l * .61,
+				item * .61,
 				1.37,
 				.46
 			], [
-				l * 1.14,
+				item * 1.14,
 				1.82,
 				.445
-			], .12, t, .028, 6, 1.4), e >= 4 && a.tube([
-				l * .626,
+			], .12, sectorPalette2, .028, 6, 1.4), numericValue22 >= 4 && meshBuilder3.tube([
+				item * .626,
 				.764,
 				.63
-			], .152, .441, ee, [
+			], .152, .441, constantValue18, [
 				.22,
 				0,
 				0
 			], .183, 8).tube([
-				l * .626,
+				item * .626,
 				.525,
 				.58
-			], .113, .148, Le, [
+			], .113, .148, constantValue25, [
 				.22,
 				0,
 				0
-			], .071, 8, 2.15), o.box([
-				.336 * l,
+			], .071, 8, 2.15), meshBuilder4.box([
+				.336 * item,
 				.11,
 				.1
 			], [
 				.192,
 				.33,
 				.64
-			], t, .12, [
+			], sectorPalette2, .12, [
 				0,
 				0,
-				-l * .24
+				-item * .24
 			]).box([
-				.335 * l,
+				.335 * item,
 				.125,
 				.46
 			], [
 				.121,
 				.149,
 				.117
-			], Le, 0, [
+			], constantValue25, 0, [
 				0,
 				0,
 				0
-			], 1.86), e >= 2 && o.bar([
-				.221 * l,
+			], 1.86), numericValue22 >= 2 && meshBuilder4.bar([
+				.221 * item,
 				.16,
 				-.42
 			], [
-				.42 * l,
+				.42 * item,
 				.642,
 				-.112
-			], .099, n, .008, 5, 1.4), e >= 3) {
-				let d = .81 + e * .069;
-				o.fin([
+			], .099, chosenValue, .008, 5, 1.4), numericValue22 >= 3) {
+				let total2 = .81 + numericValue22 * .069;
+				meshBuilder4.fin([
 					[
-						.2 * l,
+						.2 * item,
 						.144,
 						-.21
 					],
 					[
-						d * l,
+						total2 * item,
 						.633,
 						.703
 					],
 					[
-						.77 * l,
+						.77 * item,
 						.277,
 						.668
 					],
 					[
-						.319 * l,
+						.319 * item,
 						.098,
 						.383
 					]
-				], t, [
+				], sectorPalette2, [
 					0,
 					.095,
 					0
 				], 1.21).bar([
-					l * .31,
+					item * .31,
 					.268,
 					-.108
 				], [
-					l * d,
+					item * total2,
 					.735,
 					.693
-				], .067, n, .008, 5, 1.64);
+				], .067, chosenValue, .008, 5, 1.64);
 			}
-			e >= 4 && o.fin([
+			numericValue22 >= 4 && meshBuilder4.fin([
 				[
-					l * .15,
+					item * .15,
 					.015,
 					.253
 				],
 				[
-					l * .85,
+					item * .85,
 					.23,
 					1.28
 				],
 				[
-					l * .38,
+					item * .38,
 					-.086,
 					.84
 				]
-			], n, [
+			], chosenValue, [
 				0,
 				.083,
 				0
 			]);
-			c.box([
-				l * .192,
+			meshBuilder5.box([
+				item * .192,
 				0,
 				-.08
 			], [
 				.104,
 				.228,
 				.714
-			], t, .12);
-			e > 1 && c.fin([
+			], sectorPalette2, .12);
+			numericValue22 > 1 && meshBuilder5.fin([
 				[
-					l * .1,
+					item * .1,
 					0,
 					-.24
 				],
 				[
-					l * (.32 + e * .042),
+					item * (.32 + numericValue22 * .042),
 					.12,
 					.58
 				],
 				[
-					l * .12,
+					item * .12,
 					.02,
 					.34
 				]
-			], n, [
+			], chosenValue, [
 				0,
 				.07,
 				0
 			]);
 		}
-		e > 2 && a.tube([
+		numericValue22 > 2 && meshBuilder3.tube([
 			0,
 			1.03,
 			.746
-		], .236, .109, t, c0, .242, 8, 1.31).tube([
+		], .236, .109, sectorPalette2, items120, .242, 8, 1.31).tube([
 			0,
 			1.03,
 			.824
-		], .139, .08, Le, c0, .118, 6, 2.1);
-		e === 5 && (a.hoop([
+		], .139, .08, constantValue25, items120, .118, 6, 2.1);
+		numericValue22 === 5 && (meshBuilder3.hoop([
 			0,
 			1.043,
 			.815
-		], .309, .052, ae, [
+		], .309, .052, constantValue21, [
 			0,
 			0,
 			0
-		], 1.52, 10), o.hoop([
+		], 1.52, 10), meshBuilder4.hoop([
 			0,
 			.47,
 			.214
-		], .479, .068, te, [
-			Be,
+		], .479, .068, constantValue27, [
+			ratio2,
 			0,
 			0
 		], 1.8, 10));
-		e > 2 && c.hoop([
+		numericValue22 > 2 && meshBuilder5.hoop([
 			0,
 			0,
 			.32
-		], .362, .041, t, [
+		], .362, .041, sectorPalette2, [
 			0,
 			0,
 			0
 		], 1.6, 10);
-		i.define("rigGun" + e, s.done(), 1, true, false, false);
-		i.define("rigTint" + e, r.done(), 1, true, false, false);
-		i.define("rigMech" + e, a.done(), 1, true, false, false);
-		i.define("rigPet" + e, o.done(), 6, true, false, false);
-		i.define("rigSide" + e, c.done(), 2, true, false, false);
+		index.define("rigGun" + numericValue22, meshBuilder.done(), 1, true, false, false);
+		index.define("rigTint" + numericValue22, meshBuilder2.done(), 1, true, false, false);
+		index.define("rigMech" + numericValue22, meshBuilder3.done(), 1, true, false, false);
+		index.define("rigPet" + numericValue22, meshBuilder4.done(), 6, true, false, false);
+		index.define("rigSide" + numericValue22, meshBuilder5.done(), 2, true, false, false);
 	}
-	function sM(i, e) {
-		let t = new W(true), n = sectorPalette[i], s = i === 5 ? 2893150 : i === 4 ? 7870016 : i === 3 ? 3745906 : 1132167, r = 1.58 + .097 * i;
-		t.fin([
+	function doneHelper33(numericValue23, numericValue24) {
+		let meshBuilder = new MeshBuilder(true), sectorPalette2 = sectorPalette[numericValue23], chosenValue = numericValue23 === 5 ? 2893150 : numericValue23 === 4 ? 7870016 : numericValue23 === 3 ? 3745906 : 1132167, total3 = 1.58 + .097 * numericValue23;
+		meshBuilder.fin([
 			[
-				.06 * e,
+				.06 * numericValue24,
 				.03,
 				-.48
 			],
 			[
-				e * .74,
+				numericValue24 * .74,
 				.21,
 				-.83
 			],
 			[
-				r * e,
+				total3 * numericValue24,
 				.48,
 				-.26
 			],
 			[
-				e * .87,
+				numericValue24 * .87,
 				.3,
 				.48
 			],
 			[
-				e * .31,
+				numericValue24 * .31,
 				.1,
 				.33
 			]
-		], s, [
+		], chosenValue, [
 			0,
 			.105,
 			0
 		]).bar([
-			.08 * e,
+			.08 * numericValue24,
 			.117,
 			-.48
 		], [
-			e * .74,
+			numericValue24 * .74,
 			.314,
 			-.825
-		], .104, n, .087, 6).bar([
-			e * .74,
+		], .104, sectorPalette2, .087, 6).bar([
+			numericValue24 * .74,
 			.314,
 			-.825
 		], [
-			e * r,
+			numericValue24 * total3,
 			.609,
 			-.26
-		], .095, n, .018, 6, 1.42);
-		for (let a = 0; a < i; a++) {
-			let o = r - .302 * a, c = .46 + .11 * a, l = .47 - a * .064;
-			t.fin([
+		], .095, sectorPalette2, .018, 6, 1.42);
+		for (let numericValue22 = 0; numericValue22 < numericValue23; numericValue22++) {
+			let difference = total3 - .302 * numericValue22, total2 = .46 + .11 * numericValue22, difference2 = .47 - numericValue22 * .064;
+			meshBuilder.fin([
 				[
-					e * (o - .43),
-					l,
+					numericValue24 * (difference - .43),
+					difference2,
 					-.31
 				],
 				[
-					e * o,
-					l + .124,
+					numericValue24 * difference,
+					difference2 + .124,
 					-.234
 				],
 				[
-					e * (o - .16),
-					l,
-					c
+					numericValue24 * (difference - .16),
+					difference2,
+					total2
 				],
 				[
-					e * (o - .365),
-					l - .128,
-					c * .58
+					numericValue24 * (difference - .365),
+					difference2 - .128,
+					total2 * .58
 				]
-			], a % 2 ? s : n, [
+			], numericValue22 % 2 ? chosenValue : sectorPalette2, [
 				0,
 				.064,
 				0
 			]).bar([
-				e * (o - .024),
-				l + .196,
+				numericValue24 * (difference - .024),
+				difference2 + .196,
 				-.2
 			], [
-				e * (o - .16),
-				l + .071,
-				c
-			], .04, a % 2 ? n : Le, .009, 5, 1.54);
+				numericValue24 * (difference - .16),
+				difference2 + .071,
+				total2
+			], .04, numericValue22 % 2 ? sectorPalette2 : constantValue25, .009, 5, 1.54);
 		}
-		return t.done();
+		return meshBuilder.done();
 	}
-	function bg(i, e = false) {
-		for (let t = 1; t < wn.length; t++) i.define("corps" + t, iM(t, e).done(), 24, true, true, false);
-		i.define("corpsStripe", new W(true).box([
+	function helperFunction99(index, entry = false) {
+		for (let numericValue22 = 1; numericValue22 < items88.length; numericValue22++) index.define("corps" + numericValue22, meshBuilderHelper7(numericValue22, entry).done(), 24, true, true, false);
+		index.define("corpsStripe", new MeshBuilder(true).box([
 			0,
 			1.804,
 			.03
@@ -2038,7 +2038,7 @@
 			.115,
 			.06,
 			.66
-		], ae, 0, [
+		], constantValue21, 0, [
 			0,
 			0,
 			0
@@ -2050,12 +2050,12 @@
 			.315,
 			.094,
 			.073
-		], ae, 0, [
+		], constantValue21, 0, [
 			0,
 			0,
 			0
 		], 1.68).done(), 24, true, false, false);
-		i.define("corpsMark", new W(true).box([
+		index.define("corpsMark", new MeshBuilder(true).box([
 			0,
 			1.02,
 			.558
@@ -2063,16 +2063,16 @@
 			.183,
 			.167,
 			.06
-		], ae, 0, [
+		], constantValue21, 0, [
 			0,
 			0,
 			.785
 		], 2.08).done(), 24, true, false, false);
-		for (let t = 1; t < sectorPalette.length; t++) if (nM(i, t), t >= 2) for (let n of h0) i.define((n > 0 ? "plumeR" : "plumeL") + t, sM(t, n), 2, true, false, false);
+		for (let numericValue22 = 1; numericValue22 < sectorPalette.length; numericValue22++) if (helperFunction98(index, numericValue22), numericValue22 >= 2) for (let item of items119) index.define((item > 0 ? "plumeR" : "plumeL") + numericValue22, doneHelper33(numericValue22, item), 2, true, false, false);
 	}
 	var sidesLR3 = [-1, 1], { sin: sinFn5, cos: cosFn7 } = Math;
-	function vg(i) {
-		let e = (d, m, g = 4) => i.define(d, m.done(), g, true, false, false), t = new W().box([
+	function helperFunction100(index) {
+		let handler37 = (distance, measure, greenChannel = 4) => index.define(distance, measure.done(), greenChannel, true, false, false), timeValue = new MeshBuilder().box([
 			0,
 			0,
 			0
@@ -2080,7 +2080,7 @@
 			.164,
 			.32,
 			.195
-		], ee, .17).fin([
+		], constantValue18, .17).fin([
 			[
 				-.05,
 				-.06,
@@ -2101,7 +2101,7 @@
 				.49,
 				.103
 			]
-		], rn, [
+		], constantValue24, [
 			0,
 			.077,
 			0
@@ -2121,7 +2121,7 @@
 				.709,
 				.184
 			]
-		], Le, [
+		], constantValue25, [
 			0,
 			.026,
 			0
@@ -2133,16 +2133,16 @@
 			.614,
 			.579,
 			.161
-		], .042, ae, .017, 6);
-		e("crystalR", t, 5);
-		let n = t.done().scale(-1, 1, 1), s = n.index.array;
-		for (let d = 0; d < s.length; d += 3) {
-			let m = s[d];
-			s[d] = s[d + 1];
-			s[d + 1] = m;
+		], .042, constantValue21, .017, 6);
+		handler37("crystalR", timeValue, 5);
+		let scaleResult = timeValue.done().scale(-1, 1, 1), array = scaleResult.index.array;
+		for (let numericValue22 = 0; numericValue22 < array.length; numericValue22 += 3) {
+			let item = array[numericValue22];
+			array[numericValue22] = array[numericValue22 + 1];
+			array[numericValue22 + 1] = item;
 		}
-		i.define("crystalL", n, 5, true, false, false);
-		let r = new W().box([
+		index.define("crystalL", scaleResult, 5, true, false, false);
+		let ballResult = new MeshBuilder().box([
 			0,
 			0,
 			0
@@ -2150,11 +2150,11 @@
 			.41,
 			.36,
 			.46
-		], ue, .17).tube([
+		], constantValue17, .17).tube([
 			0,
 			.124,
 			0
-		], .247, .34, qe, [
+		], .247, .34, constantValue26, [
 			0,
 			0,
 			0
@@ -2162,8 +2162,8 @@
 			0,
 			.16,
 			0
-		], .266, .038, te, [
-			Be,
+		], .266, .038, constantValue27, [
+			ratio2,
 			0,
 			0
 		], 1.86).ball([
@@ -2179,8 +2179,8 @@
 			0,
 			0
 		], 2.02);
-		e("sunCore", r, 6);
-		let a = new W().box([
+		handler37("sunCore", ballResult, 6);
+		let alphaValue = new MeshBuilder().box([
 			0,
 			0,
 			0
@@ -2188,17 +2188,17 @@
 			.263,
 			.373,
 			.254
-		], ee, .12);
-		for (let d of sidesLR3) a.bar([
-			d * .046,
+		], constantValue18, .12);
+		for (let sidesLR32 of sidesLR3) alphaValue.bar([
+			sidesLR32 * .046,
 			.08,
 			0
 		], [
-			d * .091,
+			sidesLR32 * .091,
 			.46,
 			0
-		], .036, ji, .025, 6, 2.21);
-		a.ball([
+		], .036, constantValue31, .025, 6, 2.21);
+		alphaValue.ball([
 			0,
 			.342,
 			0
@@ -2206,51 +2206,51 @@
 			.073,
 			.091,
 			.078
-		], ae, [
+		], constantValue21, [
 			0,
 			0,
 			0
 		], 2);
-		e("fork", a, 6);
-		let o = new W().hoop([
+		handler37("fork", alphaValue, 6);
+		let hoopResult = new MeshBuilder().hoop([
 			0,
 			0,
 			0
-		], .377, .035, rn, [
+		], .377, .035, constantValue24, [
 			0,
 			0,
 			0
 		], 2.22);
-		for (let d = 0; d < 3; d++) {
-			let m = d * 2.094;
-			o.box([
-				.388 * cosFn7(m),
-				.388 * sinFn5(m),
+		for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
+			let product3 = numericValue22 * 2.094;
+			hoopResult.box([
+				.388 * cosFn7(product3),
+				.388 * sinFn5(product3),
 				0
 			], [
 				.126,
 				.282,
 				.122
-			], ae, .16, [
+			], constantValue21, .16, [
 				0,
 				0,
-				m
+				product3
 			]).box([
-				.408 * cosFn7(m),
-				.408 * sinFn5(m),
+				.408 * cosFn7(product3),
+				.408 * sinFn5(product3),
 				.061
 			], [
 				.068,
 				.136,
 				.046
-			], Le, .1, [
+			], constantValue25, .1, [
 				0,
 				0,
-				m
+				product3
 			], 1.94);
 		}
-		e("halo", o, 9);
-		let c = new W().bar([
+		handler37("halo", hoopResult, 9);
+		let colorValue = new MeshBuilder().bar([
 			0,
 			0,
 			0
@@ -2258,7 +2258,7 @@
 			0,
 			.656,
 			0
-		], .023, ae).fin([
+		], .023, constantValue21).fin([
 			[
 				0,
 				.644,
@@ -2284,7 +2284,7 @@
 				.34,
 				0
 			]
-		], f0, [
+		], constantValue72, [
 			0,
 			0,
 			.034
@@ -2296,9 +2296,9 @@
 			.062,
 			.062,
 			.062
-		], te, .16);
-		e("pennant", c, 10);
-		let l = new W().box([
+		], constantValue27, .16);
+		handler37("pennant", colorValue, 10);
+		let lengthValue = new MeshBuilder().box([
 			0,
 			0,
 			0
@@ -2314,7 +2314,7 @@
 			.61,
 			.08,
 			.055
-		], Le, .07, [
+		], constantValue25, .07, [
 			0,
 			0,
 			0
@@ -2326,34 +2326,34 @@
 			.12,
 			.476,
 			.055
-		], Le, .12, [
+		], constantValue25, .12, [
 			0,
 			0,
 			0
 		], 1.4);
-		for (let d of sidesLR3) l.bar([
-			d * .285,
+		for (let sidesLR32 of sidesLR3) lengthValue.bar([
+			sidesLR32 * .285,
 			-.16,
 			.079
 		], [
 			0,
 			-.372,
 			.088
-		], .058, ae, .052, 5);
-		e("iceguard", l, 24);
-		let h = new W().hoop([
+		], .058, constantValue21, .052, 5);
+		handler37("iceguard", lengthValue, 24);
+		let tubeResult = new MeshBuilder().hoop([
 			0,
 			0,
 			0
 		], .289, .047, 9223679, [
-			Be,
+			ratio2,
 			0,
 			0
 		], 1.75).tube([
 			0,
 			0,
 			0
-		], .153, .171, ee, [
+		], .153, .171, constantValue18, [
 			0,
 			0,
 			0
@@ -2361,34 +2361,34 @@
 			0,
 			.111,
 			0
-		], .087, .116, Le, [
+		], .087, .116, constantValue25, [
 			0,
 			0,
 			0
 		], .019, 7, 1.97);
-		for (let d of sidesLR3) h.fin([
+		for (let sidesLR32 of sidesLR3) tubeResult.fin([
 			[
-				d * .073,
+				sidesLR32 * .073,
 				.043,
-				-.09 * d
+				-.09 * sidesLR32
 			],
 			[
-				d * .52,
+				sidesLR32 * .52,
 				.02,
-				-.192 * d
+				-.192 * sidesLR32
 			],
 			[
-				d * .287,
+				sidesLR32 * .287,
 				.03,
-				.081 * d
+				.081 * sidesLR32
 			]
-		], Le, [
+		], constantValue25, [
 			0,
 			.064,
 			0
 		], 1.62);
-		e("crescent", h, 6);
-		let f = new W().box([
+		handler37("crescent", tubeResult, 6);
+		let factor = new MeshBuilder().box([
 			0,
 			0,
 			0
@@ -2396,7 +2396,7 @@
 			.293,
 			.346,
 			.824
-		], ee, .17).box([
+		], constantValue18, .17).box([
 			0,
 			.13,
 			-.062
@@ -2404,7 +2404,7 @@
 			.141,
 			.13,
 			.779
-		], qe, .139).box([
+		], constantValue26, .139).box([
 			0,
 			.015,
 			.434
@@ -2412,34 +2412,34 @@
 			.183,
 			.171,
 			.145
-		], te, .117, [
+		], constantValue27, .117, [
 			0,
 			0,
 			0
 		], 1.95);
-		for (let d of sidesLR3) f.fin([
+		for (let sidesLR32 of sidesLR3) factor.fin([
 			[
-				.091 * d,
+				.091 * sidesLR32,
 				0,
 				-.33
 			],
 			[
-				.359 * d,
+				.359 * sidesLR32,
 				.14,
 				.45
 			],
 			[
-				.116 * d,
+				.116 * sidesLR32,
 				0,
 				.243
 			]
-		], ae, [
+		], constantValue21, [
 			0,
 			.062,
 			0
 		]);
-		e("kite", f, 8);
-		let u = new W().box([
+		handler37("kite", factor, 8);
+		let uCoord = new MeshBuilder().box([
 			0,
 			0,
 			0
@@ -2447,7 +2447,7 @@
 			.34,
 			.212,
 			1.37
-		], ue, .138).box([
+		], constantValue17, .138).box([
 			0,
 			.122,
 			-.238
@@ -2455,55 +2455,55 @@
 			.246,
 			.178,
 			.462
-		], rn, .186);
-		for (let d of sidesLR3) u.fin([
+		], constantValue24, .186);
+		for (let sidesLR32 of sidesLR3) uCoord.fin([
 			[
-				.071 * d,
+				.071 * sidesLR32,
 				0,
 				-.56
 			],
 			[
-				1.08 * d,
+				1.08 * sidesLR32,
 				.16,
 				.36
 			],
 			[
-				.85 * d,
+				.85 * sidesLR32,
 				.095,
 				.521
 			],
 			[
-				.137 * d,
+				.137 * sidesLR32,
 				0,
 				.286
 			]
-		], ae, [
+		], constantValue21, [
 			0,
 			.058,
 			0
 		]).bar([
-			.117 * d,
+			.117 * sidesLR32,
 			.044,
 			-.469
 		], [
-			1.064 * d,
+			1.064 * sidesLR32,
 			.2,
 			.394
 		], .059, 6858492, .036, 6, 1.89).box([
-			d * .154,
+			sidesLR32 * .154,
 			0,
 			.667
 		], [
 			.121,
 			.112,
 			.144
-		], Le, .12, [
+		], constantValue25, .12, [
 			0,
 			0,
 			0
 		], 2.4);
-		e("flyingWing", u, 9);
-		e("talon", new W().bar([
+		handler37("flyingWing", uCoord, 9);
+		handler37("talon", new MeshBuilder().bar([
 			0,
 			0,
 			.24
@@ -2511,74 +2511,74 @@
 			0,
 			.05,
 			-.6
-		], .141, ee, .029, 6).hoop([
+		], .141, constantValue18, .029, 6).hoop([
 			0,
 			.026,
 			-.05
-		], .17, .046, Nl, [
-			Be,
+		], .17, .046, constantValue32, [
+			ratio2,
 			0,
 			0
 		], 2.11), 6);
 	}
-	var f0 = 7798757;
-	function masteryLevel(i, e) {
-		let t = i.mastery, n = Dp(i.levels, i.forms, e);
-		return i.round < 5 || t.main === e ? n : t.sub === e ? Math.min(3, n) : 0;
+	var constantValue72 = 7798757;
+	function masteryLevel(masteryLevel2, masteryLevel3) {
+		let mastery = masteryLevel2.mastery, count = chosenHelper63(masteryLevel2.levels, masteryLevel2.forms, masteryLevel3);
+		return masteryLevel2.round < 5 || mastery.main === masteryLevel3 ? count : mastery.sub === masteryLevel3 ? Math.min(3, count) : 0;
 	}
-	function yg(i, e, t) {
-		let n = e.mastery, s = n.main, r = n.signature(s);
-		if (r < 1 || e.round < 3) return;
-		let a = 1 + .078 * (r - 1), o = r >= 3;
-		for (let c of sidesLR3) {
-			let l = c * .72;
-			s === "gun" ? (i.child("crownBarrel", l, 1.32 + .06 * e.squads[0].kick, -.72, .05 * c, -.039, 0, 1.8 * a), o && i.child("sunCore", l, 1.37, .186, t * c, -.27, c * .21, 1.05)) : s === "troop" && e.soldiers ? (i.child("pennant", l, 1.09, .46, .24 * sinFn5(t * 4.7), .12, -c * .42, 1.42 * a), i.child("iceguard", l, .91, .618, 0, -.25, c * .22, a)) : s === "mech" ? (i.child("fork", l, 1.37, .11, 0, .17, -c * .55, 1.55 * a), i.child("halo", l * 1.32, 1.13, .41, 0, -.5, t * 1.5 * c, 1.18 * a, 15045119)) : s === "pet" ? (i.child("talon", l * 1.35, 1.45 + .08 * cosFn7(t * 3), .69, t * c, .73 * c, 0, 1.82 * a), o && i.child("talon", l * 1.1, 1.08, .53, -t * c, .49, 0, 1.25)) : s === "support" ? i.child("flyingWing", l * 1.21, 1.46, .35, .26 * c, -.38, .51 * c, .88 * a) : s === "side" ? (i.child("crescent", l * 1.52, 1.61 + .055 * sinFn5(t * 4.2), .26, c * t * 4, 0, -c * .41, 1.43 * a), o && i.child("kite", l * 1.49, 1.25, .31, 0, 0, c * .2, 1.16)) : s === "life" && i.child("heart", l * 1.14, 1.26 + .04 * sinFn5(t * 5), .59, 0, -.38, c * .25, .96 * a);
+	function helperFunction101(index, entry, numericValue22) {
+		let mastery = entry.mastery, main = mastery.main, signatureResult = mastery.signature(main);
+		if (signatureResult < 1 || entry.round < 3) return;
+		let total2 = 1 + .078 * (signatureResult - 1), conditionFlag2 = signatureResult >= 3;
+		for (let sidesLR32 of sidesLR3) {
+			let product3 = sidesLR32 * .72;
+			main === "gun" ? (index.child("crownBarrel", product3, 1.32 + .06 * entry.squads[0].kick, -.72, .05 * sidesLR32, -.039, 0, 1.8 * total2), conditionFlag2 && index.child("sunCore", product3, 1.37, .186, numericValue22 * sidesLR32, -.27, sidesLR32 * .21, 1.05)) : main === "troop" && entry.soldiers ? (index.child("pennant", product3, 1.09, .46, .24 * sinFn5(numericValue22 * 4.7), .12, -sidesLR32 * .42, 1.42 * total2), index.child("iceguard", product3, .91, .618, 0, -.25, sidesLR32 * .22, total2)) : main === "mech" ? (index.child("fork", product3, 1.37, .11, 0, .17, -sidesLR32 * .55, 1.55 * total2), index.child("halo", product3 * 1.32, 1.13, .41, 0, -.5, numericValue22 * 1.5 * sidesLR32, 1.18 * total2, 15045119)) : main === "pet" ? (index.child("talon", product3 * 1.35, 1.45 + .08 * cosFn7(numericValue22 * 3), .69, numericValue22 * sidesLR32, .73 * sidesLR32, 0, 1.82 * total2), conditionFlag2 && index.child("talon", product3 * 1.1, 1.08, .53, -numericValue22 * sidesLR32, .49, 0, 1.25)) : main === "support" ? index.child("flyingWing", product3 * 1.21, 1.46, .35, .26 * sidesLR32, -.38, .51 * sidesLR32, .88 * total2) : main === "side" ? (index.child("crescent", product3 * 1.52, 1.61 + .055 * sinFn5(numericValue22 * 4.2), .26, sidesLR32 * numericValue22 * 4, 0, -sidesLR32 * .41, 1.43 * total2), conditionFlag2 && index.child("kite", product3 * 1.49, 1.25, .31, 0, 0, sidesLR32 * .2, 1.16)) : main === "life" && index.child("heart", product3 * 1.14, 1.26 + .04 * sinFn5(numericValue22 * 5), .59, 0, -.38, sidesLR32 * .25, .96 * total2);
 		}
 	}
-	function u0(i, e, t, n, s) {
-		if (t) {
-			let c = Dp(e.levels, e.forms, "troop");
-			c === 1 && (t === 1 || t === 4) && i.child("pennant", .27, 1.11 + s, .26, 0, .22, 0, .69);
-			(c === 2 || c === 4) && (t % 3 === 1 && i.child("pennant", .37, 1.23 + s, .38, .18 * sinFn5(n * 5 + t), .21, .1, c === 4 ? 1.54 : 1.13), c === 4 && t <= 4 && i.child("crescent", -.426, .99 + s, .191, n * 3, 0, .18, .6));
-			(c === 3 || c === 5) && i.child("iceguard", 0, .95 + s, .419, 0, -.29, 0, c === 5 ? 1.05 : .75);
-			c === 5 && t <= 4 && i.child("halo", 0, 1.31 + s, .53, 0, -.55, n * 2, .67);
+	function helperFunction102(index, entry, numericValue22, numericValue23, numericValue24) {
+		if (numericValue22) {
+			let colorValue = chosenHelper63(entry.levels, entry.forms, "troop");
+			colorValue === 1 && (numericValue22 === 1 || numericValue22 === 4) && index.child("pennant", .27, 1.11 + numericValue24, .26, 0, .22, 0, .69);
+			(colorValue === 2 || colorValue === 4) && (numericValue22 % 3 === 1 && index.child("pennant", .37, 1.23 + numericValue24, .38, .18 * sinFn5(numericValue23 * 5 + numericValue22), .21, .1, colorValue === 4 ? 1.54 : 1.13), colorValue === 4 && numericValue22 <= 4 && index.child("crescent", -.426, .99 + numericValue24, .191, numericValue23 * 3, 0, .18, .6));
+			(colorValue === 3 || colorValue === 5) && index.child("iceguard", 0, .95 + numericValue24, .419, 0, -.29, 0, colorValue === 5 ? 1.05 : .75);
+			colorValue === 5 && numericValue22 <= 4 && index.child("halo", 0, 1.31 + numericValue24, .53, 0, -.55, numericValue23 * 2, .67);
 			return;
 		}
-		let r = masteryLevel(e, "gun"), a = masteryLevel(e, "mech"), o = masteryLevel(e, "support");
-		if (o > 1 && (i.child("halo", 0, 1.26 + s, .614, 0, -.64, n * 1.8, o > 3 ? 1.19 : .76), o > 3)) for (let c of sidesLR3) i.child(o === 4 ? "flyingWing" : "talon", c * .62, 1.1 + s, .17, c * .06, 0, c * .27, o === 4 ? .4 : .79);
-		for (let c of sidesLR3) {
-			if (r === 1 && i.child("crystal" + (c > 0 ? "R" : "L"), .38 * c, 1.11 + s, .18, 0, .18, .11 * c, .46), r === 2 || r === 4) for (let l = 0; l < (r === 4 ? 3 : 1); l++) i.child(c > 0 ? "crystalR" : "crystalL", (.41 + .066 * l) * c, 1.11 + s, .247 + l * .086, 0, .2, c * (.095 * sinFn5(n * 4) - l * .37), 1.04 - .145 * l);
-			(r === 3 || r === 5) && (i.child("sunCore", .52 * c, 1.2 + s, .277, n * c, -.31, -.34 * c, r === 5 ? 1.14 : .88), r === 5 && i.child("sunCore", .79 * c, .986 + s, .268, -n * c, -.21, -.81 * c, .68));
-			a === 1 && i.child("fork", .715 * c, 1.37 + s, .024, 0, 0, -.25 * c, .57);
-			(a === 2 || a === 4) && (i.child("fork", .79 * c, 1.31 + s, .138, 0, 0, -.34 * c, 1.26), a === 4 && i.child("fork", .996 * c, 1.18 + s, .014, 0, 0, -.79 * c, .99));
-			(a === 3 || a === 5) && i.child("halo", .858 * c, 1.16 + s, .336, 0, -.58, n * 2.6 * c, .88);
-			a === 5 && i.child("halo", .933 * c, 1.21 + s, .338, 0, -.49, -n * 1.67 * c, 1.39);
+		let masteryLevelResult = masteryLevel(entry, "gun"), masteryLevelResult2 = masteryLevel(entry, "mech"), masteryLevelResult3 = masteryLevel(entry, "support");
+		if (masteryLevelResult3 > 1 && (index.child("halo", 0, 1.26 + numericValue24, .614, 0, -.64, numericValue23 * 1.8, masteryLevelResult3 > 3 ? 1.19 : .76), masteryLevelResult3 > 3)) for (let sidesLR32 of sidesLR3) index.child(masteryLevelResult3 === 4 ? "flyingWing" : "talon", sidesLR32 * .62, 1.1 + numericValue24, .17, sidesLR32 * .06, 0, sidesLR32 * .27, masteryLevelResult3 === 4 ? .4 : .79);
+		for (let sidesLR32 of sidesLR3) {
+			if (masteryLevelResult === 1 && index.child("crystal" + (sidesLR32 > 0 ? "R" : "L"), .38 * sidesLR32, 1.11 + numericValue24, .18, 0, .18, .11 * sidesLR32, .46), masteryLevelResult === 2 || masteryLevelResult === 4) for (let numericValue22 = 0; numericValue22 < (masteryLevelResult === 4 ? 3 : 1); numericValue22++) index.child(sidesLR32 > 0 ? "crystalR" : "crystalL", (.41 + .066 * numericValue22) * sidesLR32, 1.11 + numericValue24, .247 + numericValue22 * .086, 0, .2, sidesLR32 * (.095 * sinFn5(numericValue23 * 4) - numericValue22 * .37), 1.04 - .145 * numericValue22);
+			(masteryLevelResult === 3 || masteryLevelResult === 5) && (index.child("sunCore", .52 * sidesLR32, 1.2 + numericValue24, .277, numericValue23 * sidesLR32, -.31, -.34 * sidesLR32, masteryLevelResult === 5 ? 1.14 : .88), masteryLevelResult === 5 && index.child("sunCore", .79 * sidesLR32, .986 + numericValue24, .268, -numericValue23 * sidesLR32, -.21, -.81 * sidesLR32, .68));
+			masteryLevelResult2 === 1 && index.child("fork", .715 * sidesLR32, 1.37 + numericValue24, .024, 0, 0, -.25 * sidesLR32, .57);
+			(masteryLevelResult2 === 2 || masteryLevelResult2 === 4) && (index.child("fork", .79 * sidesLR32, 1.31 + numericValue24, .138, 0, 0, -.34 * sidesLR32, 1.26), masteryLevelResult2 === 4 && index.child("fork", .996 * sidesLR32, 1.18 + numericValue24, .014, 0, 0, -.79 * sidesLR32, .99));
+			(masteryLevelResult2 === 3 || masteryLevelResult2 === 5) && index.child("halo", .858 * sidesLR32, 1.16 + numericValue24, .336, 0, -.58, numericValue23 * 2.6 * sidesLR32, .88);
+			masteryLevelResult2 === 5 && index.child("halo", .933 * sidesLR32, 1.21 + numericValue24, .338, 0, -.49, -numericValue23 * 1.67 * sidesLR32, 1.39);
 		}
 	}
-	function _g(i, e, t) {
-		let n = masteryLevel(e, "side"), s = masteryLevel(e, "pet"), r = masteryLevel(e, "support");
-		for (let a of sidesLR3) {
-			if (n) {
-				let o = n === 2 || n === 4, c = e.x + a * (1.72 + .12 * sinFn5(t * 3.46));
-				i.at(o ? "crescent" : "kite", c, 1.62 + .17 * cosFn7(t * 3 + a), -.74, n === 1 ? .61 : 1, n === 1 ? .61 : 1, n === 1 ? .61 : 1, o ? t * 4 : a * .13, .12, .21 * a);
-				n > 3 && i.at(o ? "crescent" : "kite", e.x + a * 2.32, 1.75 + .13 * sinFn5(t * 3), -1.23, .88, .88, .88, o ? -t * 5 : a * .21, .14, -.24 * a);
+	function helperFunction103(index, entry, numericValue23) {
+		let masteryLevelResult = masteryLevel(entry, "side"), masteryLevelResult2 = masteryLevel(entry, "pet"), masteryLevelResult3 = masteryLevel(entry, "support");
+		for (let sidesLR32 of sidesLR3) {
+			if (masteryLevelResult) {
+				let fallbackValue = masteryLevelResult === 2 || masteryLevelResult === 4, total2 = entry.x + sidesLR32 * (1.72 + .12 * sinFn5(numericValue23 * 3.46));
+				index.at(fallbackValue ? "crescent" : "kite", total2, 1.62 + .17 * cosFn7(numericValue23 * 3 + sidesLR32), -.74, masteryLevelResult === 1 ? .61 : 1, masteryLevelResult === 1 ? .61 : 1, masteryLevelResult === 1 ? .61 : 1, fallbackValue ? numericValue23 * 4 : sidesLR32 * .13, .12, .21 * sidesLR32);
+				masteryLevelResult > 3 && index.at(fallbackValue ? "crescent" : "kite", entry.x + sidesLR32 * 2.32, 1.75 + .13 * sinFn5(numericValue23 * 3), -1.23, .88, .88, .88, fallbackValue ? -numericValue23 * 5 : sidesLR32 * .21, .14, -.24 * sidesLR32);
 			}
-			if (s === 1 && i.at("talon", e.x + a * 1.94, 2.21 + .22 * cosFn7(t * 3 + a), -2.56, .68, .68, .68, t), r) {
-				let o = r === 2 || r === 4 || r === 1, c = clamp(e.x * .17 + a * (4.8 + .43 * sinFn5(t * 1.8)), -5.6, 5.6), l = r === 1 ? .46 : o ? .76 : .87;
-				(r !== 1 || a === 1) && i.at(o ? "flyingWing" : "drone-ally", c, 3.8 + .25 * sinFn5(t * 2), -5.3 + cosFn7(t * 2), l, l, l, a * .2, .06, .19 * a, o ? 16777215 : f0);
-				r > 3 && i.at(o ? "flyingWing" : "drone-ally", c * .792, 3.68, -6.1, .441, .441, .441, a * .11, .12, -a * .18, o ? 16777215 : f0);
+			if (masteryLevelResult2 === 1 && index.at("talon", entry.x + sidesLR32 * 1.94, 2.21 + .22 * cosFn7(numericValue23 * 3 + sidesLR32), -2.56, .68, .68, .68, numericValue23), masteryLevelResult3) {
+				let fallbackValue = masteryLevelResult3 === 2 || masteryLevelResult3 === 4 || masteryLevelResult3 === 1, clampedValue = clamp(entry.x * .17 + sidesLR32 * (4.8 + .43 * sinFn5(numericValue23 * 1.8)), -5.6, 5.6), chosenValue = masteryLevelResult3 === 1 ? .46 : fallbackValue ? .76 : .87;
+				(masteryLevelResult3 !== 1 || sidesLR32 === 1) && index.at(fallbackValue ? "flyingWing" : "drone-ally", clampedValue, 3.8 + .25 * sinFn5(numericValue23 * 2), -5.3 + cosFn7(numericValue23 * 2), chosenValue, chosenValue, chosenValue, sidesLR32 * .2, .06, .19 * sidesLR32, fallbackValue ? 16777215 : constantValue72);
+				masteryLevelResult3 > 3 && index.at(fallbackValue ? "flyingWing" : "drone-ally", clampedValue * .792, 3.68, -6.1, .441, .441, .441, sidesLR32 * .11, .12, -sidesLR32 * .18, fallbackValue ? 16777215 : constantValue72);
 			}
 		}
-		if (s > 1) {
-			let a = s === 2 || s === 4, o = s > 3 ? a ? 2 : 3 : a ? 1 : 2;
-			for (let c = 0; c < o; c++) {
-				let l = c % 2 === 0 ? -1 : 1, h = clamp(e.x * .19 + l * (c === 2 ? 4.56 : 2.34), -5.6, 5.6), f = -3.86 - c * .749, u = a ? 2.92 + .24 * sinFn5(t * 4 + c) : .088 + .083 * Math.abs(cosFn7(t * 7));
-				if (i.origin(h, u, f, a ? .68 : .79, .13 * l, 0, a ? .16 * sinFn5(t * 3) : 0), i.child(a ? "dragon" : "wolf", 0, 0, 0), a) for (let d of sidesLR3) i.child(d === 1 ? "wing" : "wingL", .086 * d, .076, 0, 0, 0, d * (sinFn5(t * 6 + c) * .616 - .052));
-				else for (let d of sidesLR3) for (let m of [-.342, .327]) i.child("wolfLeg", d * .264, .676, m, 0, .691 * sinFn5(t * 18 + c + (d * m > 0 ? Math.PI : 0)));
+		if (masteryLevelResult2 > 1) {
+			let fallbackValue = masteryLevelResult2 === 2 || masteryLevelResult2 === 4, chosenValue = masteryLevelResult2 > 3 ? fallbackValue ? 2 : 3 : fallbackValue ? 1 : 2;
+			for (let numericValue22 = 0; numericValue22 < chosenValue; numericValue22++) {
+				let chosenValue = numericValue22 % 2 === 0 ? -1 : 1, clampedValue = clamp(entry.x * .19 + chosenValue * (numericValue22 === 2 ? 4.56 : 2.34), -5.6, 5.6), difference = -3.86 - numericValue22 * .749, chosenValue2 = fallbackValue ? 2.92 + .24 * sinFn5(numericValue23 * 4 + numericValue22) : .088 + .083 * Math.abs(cosFn7(numericValue23 * 7));
+				if (index.origin(clampedValue, chosenValue2, difference, fallbackValue ? .68 : .79, .13 * chosenValue, 0, fallbackValue ? .16 * sinFn5(numericValue23 * 3) : 0), index.child(fallbackValue ? "dragon" : "wolf", 0, 0, 0), fallbackValue) for (let sidesLR32 of sidesLR3) index.child(sidesLR32 === 1 ? "wing" : "wingL", .086 * sidesLR32, .076, 0, 0, 0, sidesLR32 * (sinFn5(numericValue23 * 6 + numericValue22) * .616 - .052));
+				else for (let sidesLR32 of sidesLR3) for (let item of [-.342, .327]) index.child("wolfLeg", sidesLR32 * .264, .676, item, 0, .691 * sinFn5(numericValue23 * 18 + numericValue22 + (sidesLR32 * item > 0 ? Math.PI : 0)));
 			}
 		}
 	}
-	var { sin: sinFn8, cos: m0, max: Mg, abs: wg, min: rM } = Math, Br = [-1, 1], aM = [
+	var { sin: sinFn8, cos: math80, max: math81, abs: math82, min: math83 } = Math, items121 = [-1, 1], items122 = [
 		16761105,
 		6610175,
 		4456410,
@@ -2586,20 +2586,20 @@
 		12817407,
 		16738595,
 		4325238
-	], colorH = 529707, colorE = 1319743, oM = 3822191, x0 = 14807807, colorI = 1201863, gc = 402794, colorC = 16757255, pu = 7010047, p0 = [
-		Be,
+	], colorH = 529707, colorE = 1319743, constantValue73 = 3822191, constantValue74 = 14807807, colorI = 1201863, constantValue75 = 402794, colorC = 16757255, constantValue76 = 7010047, items123 = [
+		ratio2,
 		0,
 		0
-	], d0 = [
+	], items124 = [
 		0,
 		0,
-		Be
+		ratio2
 	];
-	function Sg(i, e, t, n) {
-		let s = t ? 16 : 9;
-		i.ball([
+	function helperFunction104(index, numericValue23, timeValue, count) {
+		let chosenValue = timeValue ? 16 : 9;
+		index.ball([
 			0,
-			e,
+			numericValue23,
 			0
 		], [
 			.475,
@@ -2609,83 +2609,83 @@
 			0,
 			0,
 			0
-		], 1, s).tube([
+		], 1, chosenValue).tube([
 			0,
-			e - .103,
+			numericValue23 - .103,
 			0
 		], .437, .167, colorH, [
 			0,
 			0,
 			0
-		], .488, t ? 18 : 10).tube([
+		], .488, timeValue ? 18 : 10).tube([
 			0,
-			e - .022,
+			numericValue23 - .022,
 			0
-		], .486, .065, gc, [
+		], .486, .065, constantValue75, [
 			0,
 			0,
 			0
-		], .483, t ? 18 : 10).box([
+		], .483, timeValue ? 18 : 10).box([
 			0,
-			e - .106,
+			numericValue23 - .106,
 			.467
 		], [
 			.432,
 			.067,
 			.057
-		], pu, .1, [
+		], constantValue76, .1, [
 			0,
 			0,
 			0
 		], 1.52);
-		let r = t ? 12 : 6;
-		for (let a = 0; a < r; a++) {
-			let o = (a + .5) * Math.PI / r;
-			i.box([
+		let chosenValue2 = timeValue ? 12 : 6;
+		for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
+			let ratio = (numericValue22 + .5) * Math.PI / chosenValue2;
+			index.box([
 				0,
-				e + .405 * sinFn8(o),
-				.47 * m0(o)
+				numericValue23 + .405 * sinFn8(ratio),
+				.47 * math80(ratio)
 			], [
-				t ? .183 : .169,
+				timeValue ? .183 : .169,
 				.034,
-				1.54 / r
-			], n, 0, [
-				Be - o,
+				1.54 / chosenValue2
+			], count, 0, [
+				ratio2 - ratio,
 				0,
 				0
 			]);
 		}
-		for (let a of Br) i.tube([
-			a * .446,
-			e - .091,
+		for (let item of items121) index.tube([
+			item * .446,
+			numericValue23 - .091,
 			0
-		], .153, .139, colorC, d0, .159, t ? 10 : 6), t && i.tube([
-			a * .519,
-			e - .091,
+		], .153, .139, colorC, items124, .159, timeValue ? 10 : 6), timeValue && index.tube([
+			item * .519,
+			numericValue23 - .091,
 			0
-		], .105, .045, colorE, d0, .106, 10).tube([
-			a * .547,
-			e - .091,
+		], .105, .045, colorE, items124, .106, 10).tube([
+			item * .547,
+			numericValue23 - .091,
 			0
-		], .065, .045, pu, d0, .066, 8, 1.24).box([
-			a * .283,
-			e + .15,
+		], .065, .045, constantValue76, items124, .066, 8, 1.24).box([
+			item * .283,
+			numericValue23 + .15,
 			.33
 		], [
 			.112,
 			.16,
 			.134
-		], gc, .14, [
+		], constantValue75, .14, [
 			.27,
-			.66 * a,
+			.66 * item,
 			0
 		]).tube([
-			a * .269,
-			e + .146,
+			item * .269,
+			numericValue23 + .146,
 			.393
-		], .043, .042, 13952762, p0, .042, 7).box([
-			a * .146,
-			e + .351,
+		], .043, .042, 13952762, items123, .042, 7).box([
+			item * .146,
+			numericValue23 + .351,
 			.15
 		], [
 			.036,
@@ -2694,12 +2694,12 @@
 		], colorE, .06, [
 			.39,
 			0,
-			-a * .29
+			-item * .29
 		]);
 	}
-	function lM() {
-		let i = new W();
-		i.box([
+	function doneHelper34() {
+		let meshBuilder = new MeshBuilder();
+		meshBuilder.box([
 			0,
 			.647,
 			0
@@ -2747,7 +2747,7 @@
 			.359,
 			.275,
 			.109
-		], gc, .13).box([
+		], constantValue75, .13).box([
 			0,
 			1.092,
 			.433
@@ -2763,21 +2763,21 @@
 			.244,
 			.051,
 			.044
-		], pu, 0, [
+		], constantValue76, 0, [
 			0,
 			0,
 			0
 		], 1.65);
-		for (let e of Br) i.ball([
-			e * .376,
+		for (let item of items121) meshBuilder.ball([
+			item * .376,
 			1.074,
 			.01
 		], [
 			.219,
 			.218,
 			.256
-		], gc).box([
-			e * .409,
+		], constantValue75).box([
+			item * .409,
 			1.124,
 			.026
 		], [
@@ -2785,7 +2785,7 @@
 			.211,
 			.519
 		], colorI, .24).box([
-			e * .493,
+			item * .493,
 			1.134,
 			.026
 		], [
@@ -2793,7 +2793,7 @@
 			.227,
 			.525
 		], colorC, .21).box([
-			e * .451,
+			item * .451,
 			.911,
 			-.077
 		], [
@@ -2805,19 +2805,19 @@
 			0,
 			0
 		]).box([
-			e * .461,
+			item * .461,
 			.842,
 			-.201
 		], [
 			.243,
 			.242,
 			.281
-		], oM, .18, [
+		], constantValue73, .18, [
 			.42,
 			0,
 			0
 		]).box([
-			e * .316,
+			item * .316,
 			.656,
 			0
 		], [
@@ -2825,7 +2825,7 @@
 			.288,
 			.393
 		], colorI, .194).box([
-			e * .338,
+			item * .338,
 			.727,
 			.144
 		], [
@@ -2833,55 +2833,55 @@
 			.083,
 			.12
 		], colorC, .163);
-		return Sg(i, 1.585, true, colorC), i.done();
+		return helperFunction104(meshBuilder, 1.585, true, colorC), meshBuilder.done();
 	}
-	function cM() {
-		let i = new W(), e = (t, n, s) => [
-			t,
-			n,
-			s
+	function doneHelper35() {
+		let meshBuilder = new MeshBuilder(), handler37 = (timeValue, count, state) => [
+			timeValue,
+			count,
+			state
 		];
-		return i.fin([
-			e(.15, 0, 0),
-			e(-.16, .084, -.03),
-			e(-.681, .15, .34),
-			e(-.64, -.042, .52)
+		return meshBuilder.fin([
+			handler37(.15, 0, 0),
+			handler37(-.16, .084, -.03),
+			handler37(-.681, .15, .34),
+			handler37(-.64, -.042, .52)
 		], 15472416, [
 			0,
 			0,
 			.037
 		]).fin([
-			e(-.68, .15, .337),
-			e(-1.114, .075, .68),
-			e(-1.63, .019, .944),
-			e(-1.023, -.14, .814),
-			e(-.64, -.044, .518)
+			handler37(-.68, .15, .337),
+			handler37(-1.114, .075, .68),
+			handler37(-1.63, .019, .944),
+			handler37(-1.023, -.14, .814),
+			handler37(-.64, -.044, .518)
 		], 16724001, [
 			0,
 			0,
 			.036
 		]).fin([
-			e(-.69, .14, .341),
-			e(-1.63, .027, .952),
-			e(-1.06, .02, .72)
+			handler37(-.69, .14, .341),
+			handler37(-1.63, .027, .952),
+			handler37(-1.06, .02, .72)
 		], 16742726, [
 			0,
 			0,
 			.026
 		]).fin([
-			e(-.27, .02, .17),
-			e(-.65, .027, .352),
-			e(-1.12, -.29, .86),
-			e(-.76, -.196, .74)
+			handler37(-.27, .02, .17),
+			handler37(-.65, .027, .352),
+			handler37(-1.12, -.29, .86),
+			handler37(-.76, -.196, .74)
 		], 13503262, [
 			0,
 			0,
 			.021
-		]), i.done();
+		]), meshBuilder.done();
 	}
-	function hM() {
-		let i = new W(true);
-		i.box([
+	function doneHelper36() {
+		let meshBuilder = new MeshBuilder(true);
+		meshBuilder.box([
 			0,
 			.73,
 			0
@@ -2889,7 +2889,7 @@
 			.588,
 			.513,
 			.542
-		], gc, .168).box([
+		], constantValue75, .168).box([
 			0,
 			.76,
 			.284
@@ -2905,7 +2905,7 @@
 			.272,
 			.091,
 			.048
-		], pu).box([
+		], constantValue76).box([
 			0,
 			.504,
 			0
@@ -2914,8 +2914,8 @@
 			.097,
 			.516
 		], colorC);
-		for (let e of Br) i.box([
-			.394 * e,
+		for (let item of items121) meshBuilder.box([
+			.394 * item,
 			.729,
 			.016
 		], [
@@ -2923,7 +2923,7 @@
 			.422,
 			.44
 		], colorI, .21).box([
-			.418 * e,
+			.418 * item,
 			.789,
 			.012
 		], [
@@ -2931,7 +2931,7 @@
 			.21,
 			.47
 		], colorC, .13).box([
-			.418 * e,
+			.418 * item,
 			.574,
 			.012
 		], [
@@ -2939,10 +2939,10 @@
 			.227,
 			.29
 		], colorE);
-		return Sg(i, 1.217, false, x0), i.done();
+		return helperFunction104(meshBuilder, 1.217, false, constantValue74), meshBuilder.done();
 	}
-	function fM() {
-		return new W(true).box([
+	function doneHelper37() {
+		return new MeshBuilder(true).box([
 			0,
 			-.173,
 			0
@@ -2976,38 +2976,38 @@
 			.375
 		], colorH, .151).done();
 	}
-	function uM(i) {
-		let e = new W(true);
-		for (let t of Br) i >= 2 && e.box([
-			t * .43,
+	function doneHelper38(numericValue22) {
+		let meshBuilder = new MeshBuilder(true);
+		for (let item of items121) numericValue22 >= 2 && meshBuilder.box([
+			item * .43,
 			1.035,
 			.222
 		], [
 			.167,
 			.16,
 			.39
-		], x0, .14, [
+		], constantValue74, .14, [
 			-.44,
 			0,
-			t * .32
-		]), i >= 3 && e.fin([
+			item * .32
+		]), numericValue22 >= 3 && meshBuilder.fin([
 			[
-				.38 * t,
+				.38 * item,
 				1.036,
 				.13
 			],
 			[
-				.379 * t,
+				.379 * item,
 				1.244,
 				.089
 			],
 			[
-				.68 * t,
+				.68 * item,
 				1.424,
 				.226
 			],
 			[
-				.55 * t,
+				.55 * item,
 				1.092,
 				.29
 			]
@@ -3015,24 +3015,24 @@
 			0,
 			0,
 			.071
-		]), i >= 4 && e.fin([
+		]), numericValue22 >= 4 && meshBuilder.fin([
 			[
-				.435 * t,
+				.435 * item,
 				.68,
 				.09
 			],
 			[
-				.48 * t,
+				.48 * item,
 				.958,
 				.04
 			],
 			[
-				.789 * t,
+				.789 * item,
 				.98,
 				.413
 			],
 			[
-				.57 * t,
+				.57 * item,
 				.646,
 				.39
 			]
@@ -3041,7 +3041,7 @@
 			0,
 			.085
 		]);
-		return e.box([
+		return meshBuilder.box([
 			0,
 			1.522,
 			.196
@@ -3065,11 +3065,11 @@
 			.49,
 			0,
 			0
-		]), e.done();
+		]), meshBuilder.done();
 	}
-	function dM() {
-		let i = new W(true);
-		i.ball([
+	function doneHelper39() {
+		let meshBuilder = new MeshBuilder(true);
+		meshBuilder.ball([
 			0,
 			.756,
 			0
@@ -3122,8 +3122,8 @@
 			.091,
 			.67
 		], 16741712, .13);
-		for (let e of Br) i.box([
-			e * .258,
+		for (let item of items121) meshBuilder.box([
+			item * .258,
 			.829,
 			.828
 		], [
@@ -3133,9 +3133,9 @@
 		], 8584959, 0, [
 			0,
 			0,
-			e * .252
+			item * .252
 		], 1.84).box([
-			e * .66,
+			item * .66,
 			.872,
 			-.034
 		], [
@@ -3144,22 +3144,22 @@
 			.903
 		], 16594720, .17, [
 			0,
-			-e * .19,
-			e * .18
+			-item * .19,
+			item * .18
 		]).tube([
-			e * .588,
+			item * .588,
 			.758,
 			.5
-		], .115, .243, 3552329, p0, .122, 8).tube([
-			e * .59,
+		], .115, .243, 3552329, items123, .122, 8).tube([
+			item * .59,
 			.773,
 			.65
-		], .062, .059, 16758547, p0, .069, 7, 1.42);
-		return i.done();
+		], .062, .059, 16758547, items123, .069, 7, 1.42);
+		return meshBuilder.done();
 	}
-	function pM() {
-		let i = new W(true);
-		return i.bar([
+	function doneHelper40() {
+		let meshBuilder = new MeshBuilder(true);
+		return meshBuilder.bar([
 			0,
 			0,
 			0
@@ -3195,52 +3195,52 @@
 			.211,
 			.19,
 			.317
-		], 8984093, .083), i.done();
+		], 8984093, .083), meshBuilder.done();
 	}
-	function Tg(i) {
-		let e = (t, n, s) => i.define(t, n, s, true, false, false);
-		e("captain", lM(), 1);
-		e("redSilk", cM(), 1);
-		e("runner", hM(), 24);
-		e("ankle", fM(), 52);
-		for (let t = 1; t <= 4; t++) e("badge" + t, uM(t), 24);
-		e("crawler", dM(), 80);
-		e("walker", pM(), 320);
+	function helperFunction105(index) {
+		let handler37 = (timeValue, count, state) => index.define(timeValue, count, state, true, false, false);
+		handler37("captain", doneHelper34(), 1);
+		handler37("redSilk", doneHelper35(), 1);
+		handler37("runner", doneHelper36(), 24);
+		handler37("ankle", doneHelper37(), 52);
+		for (let numericValue22 = 1; numericValue22 <= 4; numericValue22++) handler37("badge" + numericValue22, doneHelper38(numericValue22), 24);
+		handler37("crawler", doneHelper39(), 80);
+		handler37("walker", doneHelper40(), 320);
 	}
-	function Ag(i, e, t, n, s, r, a) {
-		i.origin(e, .057 * wg(sinFn8(n)), t, r, s * .078, .024 * sinFn8(n), .038 * m0(n));
-		i.child("crawler", 0, 0, 0, 0, 0, 0, 1, a);
-		for (let o of Br) for (let c of Br) {
-			let l = sinFn8(n) * o * c;
-			i.child("walker", o * .514, .61 + .09 * Mg(0, l), c * .336 - .25 * l, o === 1 ? -.386 * c : Math.PI - .386 * c, .18 * l, 0);
+	function helperFunction106(index, entry, timeValue, count, numericValue22, radius, alphaValue) {
+		index.origin(entry, .057 * math82(sinFn8(count)), timeValue, radius, numericValue22 * .078, .024 * sinFn8(count), .038 * math80(count));
+		index.child("crawler", 0, 0, 0, 0, 0, 0, 1, alphaValue);
+		for (let item2 of items121) for (let item of items121) {
+			let product3 = sinFn8(count) * item2 * item;
+			index.child("walker", item2 * .514, .61 + .09 * math81(0, product3), item * .336 - .25 * product3, item2 === 1 ? -.386 * item : Math.PI - .386 * item, .18 * product3, 0);
 		}
 	}
-	function Eg(i, e, t, n, s, r, a) {
-		let o = e.squads[t], c = t === 0, l = wg(sinFn8(r)) * .078, f = e.invincible > 0 && e.invincible < .87 && sinFn8(s * 44) > 0 ? 16751241 : 16777215, u = e.rail.mode, d = e.rail.power, m = l + .058;
-		if (c) i.child("captain", 0, m, -.062, 0, -.064 + o.kick * .041, 0, 1, f), i.child("redSilk", -.106, 1.276 + m, .257, .179 * sinFn8(s * 7) - e.steer.bank * .37, -.126 + .112 * sinFn8(s * 14), .074 * m0(s * 7.3), 1.074), i.child(e.load.gun, .548, 1.13 + m, -.178 + o.kick * .26, -.061, .216 + .18 * o.kick, .027, 1.42);
+	function helperFunction107(index, entry, numericValue22, numericValue23, numericValue24, radius, alphaValue) {
+		let squad = entry.squads[numericValue22], conditionFlag2 = numericValue22 === 0, product3 = math82(sinFn8(radius)) * .078, chosenValue = entry.invincible > 0 && entry.invincible < .87 && sinFn8(numericValue24 * 44) > 0 ? 16751241 : 16777215, mode = entry.rail.mode, power = entry.rail.power, total2 = product3 + .058;
+		if (conditionFlag2) index.child("captain", 0, total2, -.062, 0, -.064 + squad.kick * .041, 0, 1, chosenValue), index.child("redSilk", -.106, 1.276 + total2, .257, .179 * sinFn8(numericValue24 * 7) - entry.steer.bank * .37, -.126 + .112 * sinFn8(numericValue24 * 14), .074 * math80(numericValue24 * 7.3), 1.074), index.child(entry.load.gun, .548, 1.13 + total2, -.178 + squad.kick * .26, -.061, .216 + .18 * squad.kick, .027, 1.42);
 		else {
-			i.child("runner", 0, m, -.025 + o.kick * .04, 0, -.068 + o.kick * .051, 0, 1, f);
-			let g = rM(4, n + (u >= 0 ? d : 0));
-			g && i.child("badge" + g, 0, m, -.025, 0, -.068, 0, 1, u < 0 ? n < 2 ? x0 : wn[n][3] : aM[u]);
-			!a && g >= 2 && i.child("squadKit", t % 2 ? -.705 : 0, m + .31, -.43 + o.kick * .112, 0, 0, 0, .92);
+			index.child("runner", 0, total2, -.025 + squad.kick * .04, 0, -.068 + squad.kick * .051, 0, 1, chosenValue);
+			let greenChannel = math83(4, numericValue23 + (mode >= 0 ? power : 0));
+			greenChannel && index.child("badge" + greenChannel, 0, total2, -.025, 0, -.068, 0, 1, mode < 0 ? numericValue23 < 2 ? constantValue74 : items88[numericValue23][3] : items122[mode]);
+			!alphaValue && greenChannel >= 2 && index.child("squadKit", numericValue22 % 2 ? -.705 : 0, total2 + .31, -.43 + squad.kick * .112, 0, 0, 0, .92);
 		}
-		for (let g of Br) {
-			let x = sinFn8(r) * g * .847;
-			i.child("ankle", .157 * g, .531 + m + Mg(0, x) * .032, -.008, 0, x - .147, 0, c ? 1.12 : .96);
+		for (let item of items121) {
+			let product3 = sinFn8(radius) * item * .847;
+			index.child("ankle", .157 * item, .531 + total2 + math81(0, product3) * .032, -.008, 0, product3 - .147, 0, conditionFlag2 ? 1.12 : .96);
 		}
 	}
-	var { sin: sinFn, cos: cosFn4, abs: absFn5, max: Lg } = Math, sidesLR = [-1, 1], upAxis = [
-		Be,
+	var { sin: sinFn, cos: cosFn4, abs: absFn5, max: math84 } = Math, sidesLR = [-1, 1], upAxis = [
+		ratio2,
 		0,
 		0
-	], mM = [
-		Le,
+	], items125 = [
+		constantValue25,
 		6029311,
 		14523903,
 		5767057,
-		te,
-		qe
-	], b0 = [
+		constantValue27,
+		constantValue26
+	], items126 = [
 		1137862,
 		555721,
 		3165900,
@@ -3248,16 +3248,16 @@
 		224173,
 		1520750
 	];
-	function kg(i, e = false) {
-		let t = new W(!e), n = b0[i], s = e ? te : [
-			ae,
-			Le,
-			ae,
+	function doneHelper41(numericValue22, entry = false) {
+		let meshBuilder = new MeshBuilder(!entry), item = items126[numericValue22], chosenValue = entry ? constantValue27 : [
+			constantValue21,
+			constantValue25,
+			constantValue21,
 			6553500,
-			te,
-			qe
-		][i];
-		t.box([
+			constantValue27,
+			constantValue26
+		][numericValue22];
+		meshBuilder.box([
 			0,
 			0,
 			0
@@ -3265,7 +3265,7 @@
 			.631,
 			.49,
 			.62
-		], se, .29).box([
+		], constantValue19, .29).box([
 			0,
 			-.108,
 			-.103
@@ -3273,7 +3273,7 @@
 			.553,
 			.316,
 			.523
-		], n, .2).box([
+		], item, .2).box([
 			0,
 			.025,
 			-.196
@@ -3281,7 +3281,7 @@
 			.667,
 			.289,
 			.398
-		], ue, .22).box([
+		], constantValue17, .22).box([
 			0,
 			.037,
 			-.278
@@ -3297,7 +3297,7 @@
 			.34,
 			.154,
 			.129
-		], se, .17).box([
+		], constantValue19, .17).box([
 			0,
 			.028,
 			-.351
@@ -3305,7 +3305,7 @@
 			.513,
 			.073,
 			.131
-		], rn, .104, [
+		], constantValue24, .104, [
 			0,
 			0,
 			0
@@ -3317,7 +3317,7 @@
 			.567,
 			.105,
 			.16
-		], Le, .18, [
+		], constantValue25, .18, [
 			0,
 			0,
 			0
@@ -3329,7 +3329,7 @@
 			.735,
 			.298,
 			.715
-		], n, .235).box([
+		], item, .235).box([
 			0,
 			.324,
 			.017
@@ -3337,7 +3337,7 @@
 			.447,
 			.04,
 			.48
-		], n, .144).box([
+		], item, .144).box([
 			0,
 			.316,
 			-.168
@@ -3345,7 +3345,7 @@
 			.552,
 			.032,
 			.13
-		], e ? zn : n, .18, [
+		], entry ? constantValue23 : item, .18, [
 			-.148,
 			0,
 			0
@@ -3357,7 +3357,7 @@
 			.754,
 			.084,
 			.646
-		], zn, .21, [
+		], constantValue23, .21, [
 			-.08,
 			0,
 			0
@@ -3366,10 +3366,10 @@
 			.202,
 			.014
 		], [
-			e ? .139 : .077,
+			entry ? .139 : .077,
 			.303,
 			.729
-		], s, .109).box([
+		], chosenValue, .109).box([
 			0,
 			.051,
 			.339
@@ -3377,7 +3377,7 @@
 			.446,
 			.089,
 			.064
-		], ue, .082).box([
+		], constantValue17, .082).box([
 			0,
 			.064,
 			.377
@@ -3397,7 +3397,7 @@
 			.524,
 			.194,
 			.11
-		], ue, .24).box([
+		], constantValue17, .24).box([
 			0,
 			.007,
 			.331
@@ -3405,7 +3405,7 @@
 			.298,
 			.044,
 			.018
-		], ee, .04).box([
+		], constantValue18, .04).box([
 			0,
 			.078,
 			.343
@@ -3413,7 +3413,7 @@
 			.315,
 			.128,
 			.043
-		], n, .122).box([
+		], item, .122).box([
 			0,
 			.083,
 			.366
@@ -3421,7 +3421,7 @@
 			.238,
 			.045,
 			.022
-		], se, .036).box([
+		], constantValue19, .036).box([
 			0,
 			.088,
 			.381
@@ -3429,7 +3429,7 @@
 			.095,
 			.017,
 			.016
-		], s, .026, [
+		], chosenValue, .026, [
 			0,
 			0,
 			0
@@ -3441,164 +3441,164 @@
 			.439,
 			.079,
 			.108
-		], n, .17);
-		for (let r of sidesLR) if (t.tube([
-			r * .349,
+		], item, .17);
+		for (let sidesLR8 of sidesLR) if (meshBuilder.tube([
+			sidesLR8 * .349,
 			-.006,
 			.046
-		], .135, .085, se, [
+		], .135, .085, constantValue19, [
 			0,
 			0,
-			Be
+			ratio2
 		], .135, 10).tube([
-			r * .398,
+			sidesLR8 * .398,
 			-.006,
 			.046
-		], .094, .034, s, [
+		], .094, .034, chosenValue, [
 			0,
 			0,
-			Be
+			ratio2
 		], .092, 10).box([
-			r * .32,
+			sidesLR8 * .32,
 			.141,
 			.235
 		], [
 			.086,
 			.081,
 			.113
-		], Le, .17, [
+		], constantValue25, .17, [
 			0,
 			0,
 			0
-		], 1.58), t.box([
-			r * .219,
+		], 1.58), meshBuilder.box([
+			sidesLR8 * .219,
 			.064,
 			.32
 		], [
 			.049,
 			.149,
 			.05
-		], se, .086, [
+		], constantValue19, .086, [
 			-.18,
 			0,
-			r * .27
-		]), t.box([
-			r * .17,
+			sidesLR8 * .27
+		]), meshBuilder.box([
+			sidesLR8 * .17,
 			.23,
 			-.316
 		], [
 			.081,
 			.119,
 			.046
-		], n, .12, [
+		], item, .12, [
 			-.131,
 			0,
-			r * .14
-		]), t.box([
-			r * .262,
+			sidesLR8 * .14
+		]), meshBuilder.box([
+			sidesLR8 * .262,
 			.214,
 			.334
 		], [
 			.105,
 			.069,
 			.058
-		], ee, .14).box([
-			r * .255,
+		], constantValue18, .14).box([
+			sidesLR8 * .255,
 			.218,
 			.372
 		], [
 			.059,
 			.028,
 			.015
-		], Le, 0, [
+		], constantValue25, 0, [
 			0,
 			0,
 			0
 		], 2.4).box([
-			r * .158,
+			sidesLR8 * .158,
 			.331,
 			.048
 		], [
 			.022,
 			.012,
 			.246
-		], ue).box([
-			r * .28,
+		], constantValue17).box([
+			sidesLR8 * .28,
 			.281,
 			.132
 		], [
 			.07,
 			.029,
 			.099
-		], n, .075, [
+		], item, .075, [
 			0,
 			0,
-			-r * .42
-		]), e) {
-			t.box([
-				r * .167,
+			-sidesLR8 * .42
+		]), entry) {
+			meshBuilder.box([
+				sidesLR8 * .167,
 				.216,
 				.321
 			], [
 				.048,
 				.177,
 				.111
-			], te, .14, [
+			], constantValue27, .14, [
 				-.13,
 				0,
-				r * .35
+				sidesLR8 * .35
 			]).box([
-				r * .109,
+				sidesLR8 * .109,
 				.353,
 				.01
 			], [
 				.012,
 				.006,
 				.467
-			], te).box([
-				r * .407,
+			], constantValue27).box([
+				sidesLR8 * .407,
 				-.002,
 				.046
 			], [
 				.053,
 				.09,
 				.128
-			], se, .225).box([
-				r * .405,
+			], constantValue19, .225).box([
+				sidesLR8 * .405,
 				.107,
 				.045
 			], [
 				.104,
 				.049,
 				.227
-			], te, .162).box([
-				r * .31,
+			], constantValue27, .162).box([
+				sidesLR8 * .31,
 				-.067,
 				-.111
 			], [
 				.099,
 				.231,
 				.208
-			], te, .109, [
+			], constantValue27, .109, [
 				.42,
 				0,
-				r * .03
+				sidesLR8 * .03
 			]);
-			for (let a = 0; a < 3; a++) t.box([
-				r * .253,
+			for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) meshBuilder.box([
+				sidesLR8 * .253,
 				.313,
-				-.045 + a * .061
+				-.045 + numericValue22 * .061
 			], [
 				.089,
 				.024,
 				.029
-			], ee, .052, [
+			], constantValue18, .052, [
 				0,
-				-r * .241,
-				-r * .42
+				-sidesLR8 * .241,
+				-sidesLR8 * .42
 			]);
 		}
-		if ((i === 2 || e) && t.box([
+		if ((numericValue22 === 2 || entry) && meshBuilder.box([
 			-.296,
 			.263,
 			.215
@@ -3606,7 +3606,7 @@
 			.073,
 			.353,
 			.073
-		], se, .12, [
+		], constantValue19, .12, [
 			.146,
 			0,
 			0
@@ -3618,11 +3618,11 @@
 			.06,
 			.079,
 			.06
-		], e ? te : Le, .14, [
+		], entry ? constantValue27 : constantValue25, .14, [
 			0,
 			0,
 			0
-		], 1.52), i === 3 && t.box([
+		], 1.52), numericValue22 === 3 && meshBuilder.box([
 			0,
 			.334,
 			-.14
@@ -3638,7 +3638,7 @@
 			.074,
 			.032,
 			.224
-		], 2678649), i === 5 && t.box([
+		], 2678649), numericValue22 === 5 && meshBuilder.box([
 			0,
 			.335,
 			.01
@@ -3646,20 +3646,20 @@
 			.591,
 			.071,
 			.417
-		], Oe, .175), i === 1 && !e) for (let r of sidesLR) t.box([
-			r * .257,
+		], constantValue20, .175), numericValue22 === 1 && !entry) for (let sidesLR8 of sidesLR) meshBuilder.box([
+			sidesLR8 * .257,
 			.242,
 			.04
 		], [
 			.114,
 			.108,
 			.561
-		], qe, .103, [
+		], constantValue26, .103, [
 			0,
 			0,
-			.18 * r
+			.18 * sidesLR8
 		]);
-		if (i === 2 && !e && t.box([
+		if (numericValue22 === 2 && !entry && meshBuilder.box([
 			.306,
 			.185,
 			.232
@@ -3671,23 +3671,23 @@
 			0,
 			.15,
 			0
-		]), i === 4 && !e) for (let r of sidesLR) t.tube([
-			r * .267,
+		]), numericValue22 === 4 && !entry) for (let sidesLR8 of sidesLR) meshBuilder.tube([
+			sidesLR8 * .267,
 			.319,
 			.074
-		], .055, .164, te, upAxis, .061, 8);
-		return t.done();
+		], .055, .164, constantValue27, upAxis, .061, 8);
+		return meshBuilder.done();
 	}
-	function Rg(i, e = false) {
-		let t = new W(!e), n = b0[i], s = e ? te : [
-			Le,
-			ae,
+	function doneHelper42(numericValue22, entry = false) {
+		let meshBuilder = new MeshBuilder(!entry), item = items126[numericValue22], chosenValue = entry ? constantValue27 : [
+			constantValue25,
+			constantValue21,
 			5898239,
 			3407735,
-			te,
+			constantValue27,
 			15826208
-		][i];
-		t.box([
+		][numericValue22];
+		meshBuilder.box([
 			0,
 			.085,
 			0
@@ -3695,7 +3695,7 @@
 			.505,
 			.226,
 			.394
-		], ue, .1).box([
+		], constantValue17, .1).box([
 			0,
 			.329,
 			0
@@ -3703,7 +3703,7 @@
 			.574,
 			.446,
 			.418
-		], ee, .21).box([
+		], constantValue18, .21).box([
 			0,
 			.353,
 			-.13
@@ -3711,7 +3711,7 @@
 			.594,
 			.348,
 			.248
-		], n, .16).box([
+		], item, .16).box([
 			0,
 			.49,
 			-.011
@@ -3719,7 +3719,7 @@
 			.519,
 			.146,
 			.517
-		], e ? Xt : se, .29).box([
+		], entry ? constantValue28 : constantValue19, .29).box([
 			0,
 			.315,
 			.191
@@ -3727,7 +3727,7 @@
 			.524,
 			.404,
 			.208
-		], se, .13).box([
+		], constantValue19, .13).box([
 			0,
 			.305,
 			.25
@@ -3735,7 +3735,7 @@
 			.412,
 			.292,
 			.17
-		], zn, .15).box([
+		], constantValue23, .15).box([
 			0,
 			.11,
 			.239
@@ -3743,7 +3743,7 @@
 			.426,
 			.095,
 			.111
-		], Oe, .15).box([
+		], constantValue20, .15).box([
 			0,
 			.313,
 			.344
@@ -3751,7 +3751,7 @@
 			.241,
 			.09,
 			.012
-		], ue, .04).box([
+		], constantValue17, .04).box([
 			0,
 			.313,
 			.355
@@ -3759,169 +3759,169 @@
 			.161,
 			.049,
 			.022
-		], s, .05, [
+		], chosenValue, .05, [
 			0,
 			0,
 			0
 		], 2.3);
-		for (let r of sidesLR) t.box([
-			r * .358,
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			sidesLR8 * .358,
 			.378,
 			-.02
 		], [
 			.267,
 			.284,
 			.318
-		], n, .26, [
+		], item, .26, [
 			.11,
 			0,
-			-r * .16
+			-sidesLR8 * .16
 		]).box([
-			r * .374,
+			sidesLR8 * .374,
 			.443,
 			-.012
 		], [
 			.258,
 			.083,
 			.328
-		], s, .11, [
+		], chosenValue, .11, [
 			.11,
 			0,
-			-r * .16
+			-sidesLR8 * .16
 		]).box([
-			r * .356,
+			sidesLR8 * .356,
 			.278,
 			-.173
 		], [
 			.218,
 			.22,
 			.381
-		], se, .23, [
+		], constantValue19, .23, [
 			-.42,
 			0,
-			r * .1
+			sidesLR8 * .1
 		]).box([
-			r * .337,
+			sidesLR8 * .337,
 			.291,
 			-.32
 		], [
 			.236,
 			.193,
 			.235
-		], n, .22, [
+		], item, .22, [
 			-.3,
 			0,
 			0
 		]).box([
-			r * .291,
+			sidesLR8 * .291,
 			.331,
 			-.437
 		], [
 			.177,
 			.191,
 			.227
-		], ue, .17).box([
-			r * .282,
+		], constantValue17, .17).box([
+			sidesLR8 * .282,
 			.151,
 			.11
 		], [
 			.123,
 			.162,
 			.185
-		], ee, .11), t.box([
-			.137 * r,
+		], constantValue18, .11), meshBuilder.box([
+			.137 * sidesLR8,
 			.358,
 			-.26
 		], [
 			.241,
 			.049,
 			.018
-		], s, .072, [
+		], chosenValue, .072, [
 			0,
 			0,
-			-r * .267
-		]), (i === 4 || i === 5) && t.tube([
-			r * .225,
+			-sidesLR8 * .267
+		]), (numericValue22 === 4 || numericValue22 === 5) && meshBuilder.tube([
+			sidesLR8 * .225,
 			.297,
 			.285
-		], .067, .37, i === 4 ? qe : Oe, [
+		], .067, .37, numericValue22 === 4 ? constantValue26 : constantValue20, [
 			0,
 			0,
 			0
-		], .064, 7), t.box([
-			.173 * r,
+		], .064, 7), meshBuilder.box([
+			.173 * sidesLR8,
 			.348,
 			.339
 		], [
 			.052,
 			.196,
 			.063
-		], Oe, .15).box([
-			.237 * r,
+		], constantValue20, .15).box([
+			.237 * sidesLR8,
 			.241,
 			.326
 		], [
 			.08,
 			.174,
 			.042
-		], se, .11).box([
-			.424 * r,
+		], constantValue19, .11).box([
+			.424 * sidesLR8,
 			.346,
 			.121
 		], [
 			.141,
 			.064,
 			.09
-		], ue, .109), e && t.box([
-			r * .099,
+		], constantValue17, .109), entry && meshBuilder.box([
+			sidesLR8 * .099,
 			.456,
 			.321
 		], [
 			.235,
 			.055,
 			.032
-		], te, 0, [
+		], constantValue27, 0, [
 			.11,
 			0,
-			r * .44
+			sidesLR8 * .44
 		]).box([
-			r * .026,
+			sidesLR8 * .026,
 			.117,
 			.277
 		], [
 			.097,
 			.083,
 			.06
-		], te, .124).bar([
-			r * .246,
+		], constantValue27, .124).bar([
+			sidesLR8 * .246,
 			.212,
 			.27
 		], [
-			r * .246,
+			sidesLR8 * .246,
 			.439,
 			.319
-		], .045, ee, .045).box([
-			r * .462,
+		], .045, constantValue18, .045).box([
+			sidesLR8 * .462,
 			.411,
 			.009
 		], [
 			.122,
 			.201,
 			.329
-		], zn, .16, [
+		], constantValue23, .16, [
 			.058,
 			0,
-			-r * .15
+			-sidesLR8 * .15
 		]).box([
-			r * .396,
+			sidesLR8 * .396,
 			.55,
 			.027
 		], [
 			.194,
 			.05,
 			.21
-		], te, .09);
-		return i === 3 && t.box([
+		], constantValue27, .09);
+		return numericValue22 === 3 && meshBuilder.box([
 			0,
 			.31,
 			.364
@@ -3929,7 +3929,7 @@
 			.055,
 			.216,
 			.023
-		], ae).box([
+		], constantValue21).box([
 			0,
 			.31,
 			.35
@@ -3937,11 +3937,11 @@
 			.221,
 			.055,
 			.034
-		], ae), t.done();
+		], constantValue21), meshBuilder.done();
 	}
-	function Cg(i = false) {
-		let e = new W(true), t = i ? xi : zn;
-		return e.box([
+	function doneHelper43(index = false) {
+		let meshBuilder = new MeshBuilder(true), chosenValue = index ? constantValue29 : constantValue23;
+		return meshBuilder.box([
 			0,
 			-.094,
 			.005
@@ -3949,7 +3949,7 @@
 			.214,
 			.229,
 			.232
-		], se, .146).box([
+		], constantValue19, .146).box([
 			0,
 			-.261,
 			-.047
@@ -3957,7 +3957,7 @@
 			.258,
 			.209,
 			.375
-		], ue, .154).box([
+		], constantValue17, .154).box([
 			0,
 			-.257,
 			-.088
@@ -3965,7 +3965,7 @@
 			.266,
 			.106,
 			.339
-		], t, .149).box([
+		], chosenValue, .149).box([
 			0,
 			-.089,
 			-.089
@@ -3973,7 +3973,7 @@
 			.23,
 			.182,
 			.172
-		], i ? Xt : la, .18).box([
+		], index ? constantValue28 : constantValue22, .18).box([
 			0,
 			-.226,
 			.105
@@ -3981,44 +3981,44 @@
 			.191,
 			.067,
 			.05
-		], i ? qe : Le, 0, [
+		], index ? constantValue26 : constantValue25, 0, [
 			0,
 			0,
 			0
-		], 1.8), e.done();
+		], 1.8), meshBuilder.done();
 	}
-	function xM(i, e = false) {
-		let t = new W(), n = weaponAudioProfiles[i].tint, s = i === "nova" || i === "gatling", r = i === "rail" || i === "glacier" ? 1.29 : .88;
-		t.box([
+	function doneHelper44(textValue13, entry = false) {
+		let meshBuilder = new MeshBuilder(), tint = weaponAudioProfiles[textValue13].tint, fallbackValue = textValue13 === "nova" || textValue13 === "gatling", chosenValue = textValue13 === "rail" || textValue13 === "glacier" ? 1.29 : .88;
+		meshBuilder.box([
 			0,
 			0,
 			-.23
 		], [
-			s ? .348 : .222,
-			s ? .325 : .234,
-			r * .68
-		], se, .14).box([
+			fallbackValue ? .348 : .222,
+			fallbackValue ? .325 : .234,
+			chosenValue * .68
+		], constantValue19, .14).box([
 			0,
 			.09,
 			-.224
 		], [
 			.213,
 			.127,
-			r * .602
-		], Oe, .116).box([
+			chosenValue * .602
+		], constantValue20, .116).box([
 			0,
 			.125,
 			-.218
 		], [
 			.105,
 			.076,
-			r * .51
-		], n, .127, [
+			chosenValue * .51
+		], tint, .127, [
 			0,
 			0,
 			0
 		], 1.67);
-		t.box([
+		meshBuilder.box([
 			0,
 			.058,
 			.116
@@ -4026,7 +4026,7 @@
 			.252,
 			.232,
 			.207
-		], ue, .148).box([
+		], constantValue17, .148).box([
 			0,
 			.056,
 			.211
@@ -4034,7 +4034,7 @@
 			.185,
 			.136,
 			.047
-		], ee, .11).box([
+		], constantValue18, .11).box([
 			0,
 			.073,
 			.238
@@ -4042,7 +4042,7 @@
 			.133,
 			.032,
 			.02
-		], n, .01, [
+		], tint, .01, [
 			0,
 			0,
 			0
@@ -4054,42 +4054,42 @@
 			.134,
 			.097,
 			.294
-		], ee, .148);
-		for (let a of sidesLR) {
-			let o = s ? .181 : .112;
-			t.box([
-				o * a,
+		], constantValue18, .148);
+		for (let sidesLR8 of sidesLR) {
+			let chosenValue = fallbackValue ? .181 : .112;
+			meshBuilder.box([
+				chosenValue * sidesLR8,
 				.009,
 				-.238
 			], [
 				.026,
 				.129,
 				.373
-			], ee, .11).box([
-				o * a,
+			], constantValue18, .11).box([
+				chosenValue * sidesLR8,
 				.004,
 				-.055
 			], [
 				.033,
 				.173,
 				.09
-			], Oe, .094);
-			for (let c = 0; c < 3; c++) t.box([
-				(o + .017) * a,
+			], constantValue20, .094);
+			for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) meshBuilder.box([
+				(chosenValue + .017) * sidesLR8,
 				.008,
-				-.18 - c * .073
+				-.18 - numericValue22 * .073
 			], [
 				.024,
 				.081,
 				.032
-			], n, .06, [
+			], tint, .06, [
 				.29,
 				0,
 				0
 			], 1.71);
 		}
-		if (e) {
-			t.box([
+		if (entry) {
+			meshBuilder.box([
 				0,
 				-.223,
 				.012
@@ -4097,7 +4097,7 @@
 				.129,
 				.388,
 				.132
-			], ue, .086, [
+			], constantValue17, .086, [
 				-.22,
 				0,
 				0
@@ -4109,7 +4109,7 @@
 				.158,
 				.096,
 				.171
-			], ee, .09).box([
+			], constantValue18, .09).box([
 				0,
 				-.166,
 				-.238
@@ -4117,7 +4117,7 @@
 				.163,
 				.186,
 				.157
-			], ee, .1, [
+			], constantValue18, .1, [
 				.193,
 				0,
 				0
@@ -4129,7 +4129,7 @@
 				.186,
 				.117,
 				.201
-			], n, .115, [
+			], tint, .115, [
 				.193,
 				0,
 				0
@@ -4141,7 +4141,7 @@
 				.132,
 				.12,
 				.243
-			], Oe, .085).box([
+			], constantValue20, .085).box([
 				0,
 				.01,
 				.491
@@ -4149,75 +4149,75 @@
 				.188,
 				.224,
 				.198
-			], se, .089);
-			for (let a of sidesLR) t.box([
-				a * .131,
+			], constantValue19, .089);
+			for (let sidesLR8 of sidesLR) meshBuilder.box([
+				sidesLR8 * .131,
 				-.045,
 				-.111
 			], [
 				.024,
 				.091,
 				.19
-			], n, .12, [
+			], tint, .12, [
 				0,
 				0,
 				0
 			], 1.36);
-			(i === "rifle" || i === "rail" || i === "glacier") && t.tube([
+			(textValue13 === "rifle" || textValue13 === "rail" || textValue13 === "glacier") && meshBuilder.tube([
 				0,
 				.281,
 				-.21
-			], .086, .32, se, upAxis, .083).tube([
+			], .086, .32, constantValue19, upAxis, .083).tube([
 				0,
 				.281,
 				-.392
-			], .085, .052, n, upAxis, .07, 10, 1.86);
+			], .085, .052, tint, upAxis, .07, 10, 1.86);
 		}
-		if (i === "gatling") {
-			for (let a = 0; a < 5; a++) {
-				let o = a * 1.2566;
-				t.tube([
-					.123 * sinFn(o),
-					.123 * cosFn4(o),
+		if (textValue13 === "gatling") {
+			for (let numericValue22 = 0; numericValue22 < 5; numericValue22++) {
+				let product3 = numericValue22 * 1.2566;
+				meshBuilder.tube([
+					.123 * sinFn(product3),
+					.123 * cosFn4(product3),
 					-.723
-				], .067, .612, ee, upAxis, .057, 7).tube([
-					.123 * sinFn(o),
-					.123 * cosFn4(o),
+				], .067, .612, constantValue18, upAxis, .057, 7).tube([
+					.123 * sinFn(product3),
+					.123 * cosFn4(product3),
 					-1.038
-				], .036, .062, n, upAxis, .036, 6, 2);
+				], .036, .062, tint, upAxis, .036, 6, 2);
 			}
-			t.tube([
+			meshBuilder.tube([
 				0,
 				0,
 				-.87
-			], .196, .112, Oe, upAxis, .191, 10).tube([
+			], .196, .112, constantValue20, upAxis, .191, 10).tube([
 				0,
 				0,
 				-.592
-			], .204, .057, n, upAxis, .204, 10);
-		} else if (i === "rail" || i === "prism" || i === "glacier") {
-			for (let a of sidesLR) t.box([
-				a * .087,
+			], .204, .057, tint, upAxis, .204, 10);
+		} else if (textValue13 === "rail" || textValue13 === "prism" || textValue13 === "glacier") {
+			for (let sidesLR8 of sidesLR) meshBuilder.box([
+				sidesLR8 * .087,
 				.048,
 				-.61
 			], [
 				.086,
 				.147,
-				r
-			], ee, .111).box([
-				a * .064,
+				chosenValue
+			], constantValue18, .111).box([
+				sidesLR8 * .064,
 				.055,
 				-.757
 			], [
 				.036,
 				.1,
-				r * .744
-			], n, .076, [
+				chosenValue * .744
+			], tint, .076, [
 				0,
 				0,
 				0
 			], 3);
-			t.box([
+			meshBuilder.box([
 				0,
 				0,
 				-.761
@@ -4225,18 +4225,18 @@
 				.231,
 				.142,
 				.16
-			], rn, .162);
-		} else if (i === "arc" || i === "seeker") {
-			for (let a = 0; a < 4; a++) t.hoop([
+			], constantValue24, .162);
+		} else if (textValue13 === "arc" || textValue13 === "seeker") {
+			for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) meshBuilder.hoop([
 				0,
 				.077,
-				-.337 - a * .123
-			], .173 - a * .013, .043, a % 2 ? n : ae, [
+				-.337 - numericValue22 * .123
+			], .173 - numericValue22 * .013, .043, numericValue22 % 2 ? tint : constantValue21, [
 				0,
 				0,
 				0
 			], 1.4, 9);
-			t.ball([
+			meshBuilder.ball([
 				0,
 				.053,
 				-.737
@@ -4244,27 +4244,27 @@
 				.12,
 				.125,
 				.232
-			], n, [
+			], tint, [
 				0,
 				0,
 				0
 			], 2.08);
 		} else {
-			let a = s ? .189 : i === "scatter" ? .156 : .104;
-			t.tube([
+			let chosenValue = fallbackValue ? .189 : textValue13 === "scatter" ? .156 : .104;
+			meshBuilder.tube([
 				0,
 				.024,
 				-.63
-			], a, .564, ee, upAxis, a, 8).tube([
+			], chosenValue, .564, constantValue18, upAxis, chosenValue, 8).tube([
 				0,
 				.024,
 				-.85
-			], a * 1.33, .152, i === "scatter" ? qe : Oe, upAxis, a * 1.33, 8).tube([
+			], chosenValue * 1.33, .152, textValue13 === "scatter" ? constantValue26 : constantValue20, upAxis, chosenValue * 1.33, 8).tube([
 				0,
 				.024,
 				-.925
-			], a * .9, .048, n, upAxis, a * .9, 8, 2.3);
-			i === "scatter" && t.box([
+			], chosenValue * .9, .048, tint, upAxis, chosenValue * .9, 8, 2.3);
+			textValue13 === "scatter" && meshBuilder.box([
 				0,
 				.147,
 				-.388
@@ -4272,8 +4272,8 @@
 				.336,
 				.127,
 				.706
-			], qe, .18);
-			i === "rifle" && t.box([
+			], constantValue26, .18);
+			textValue13 === "rifle" && meshBuilder.box([
 				0,
 				.122,
 				-.533
@@ -4281,7 +4281,7 @@
 				.176,
 				.123,
 				.565
-			], ee, .158).box([
+			], constantValue18, .158).box([
 				0,
 				.201,
 				-.281
@@ -4289,18 +4289,18 @@
 				.112,
 				.077,
 				.142
-			], te, .1);
-			s && t.hoop([
+			], constantValue27, .1);
+			fallbackValue && meshBuilder.hoop([
 				0,
 				0,
 				-.618
-			], .216, .043, n);
+			], .216, .043, tint);
 		}
-		return t.done();
+		return meshBuilder.done();
 	}
-	function gM() {
-		let i = new W();
-		return i.fin([
+	function doneHelper45() {
+		let meshBuilder = new MeshBuilder();
+		return meshBuilder.fin([
 			[
 				-.22,
 				.037,
@@ -4330,7 +4330,7 @@
 			0,
 			.044,
 			0
-		]), i.fin([
+		]), meshBuilder.fin([
 			[
 				-.449,
 				.117,
@@ -4360,7 +4360,7 @@
 			0,
 			.033,
 			0
-		]), i.fin([
+		]), meshBuilder.fin([
 			[
 				-.219,
 				.018,
@@ -4385,7 +4385,7 @@
 			0,
 			.022,
 			0
-		]), i.bar([
+		]), meshBuilder.bar([
 			-.082,
 			.096,
 			.042
@@ -4393,85 +4393,85 @@
 			-.493,
 			.173,
 			.792
-		], .028, 16740897, .008, 5), i.done();
+		], .028, 16740897, .008, 5), meshBuilder.done();
 	}
-	function bM(i, e) {
-		let t = new W();
-		if (i === "dash") for (let n of sidesLR) t.fin([
+	function doneHelper46(textValue13, entry) {
+		let meshBuilder = new MeshBuilder();
+		if (textValue13 === "dash") for (let sidesLR8 of sidesLR) meshBuilder.fin([
 			[
-				.21 * n,
+				.21 * sidesLR8,
 				0,
 				.3
 			],
 			[
-				.605 * n,
+				.605 * sidesLR8,
 				.29,
 				.5
 			],
 			[
-				.24 * n,
+				.24 * sidesLR8,
 				.3,
 				.39
 			]
-		], e, [
+		], entry, [
 			0,
 			.076,
 			0
 		]);
-		else for (let n of sidesLR) t.box([
-			n * .425,
+		else for (let sidesLR8 of sidesLR) meshBuilder.box([
+			sidesLR8 * .425,
 			.411,
 			.036
 		], [
-			i === "plate" ? .366 : .288,
+			textValue13 === "plate" ? .366 : .288,
 			.264,
 			.39
-		], i === "plate" ? Oe : e, .185, [
+		], textValue13 === "plate" ? constantValue20 : entry, .185, [
 			.1,
 			0,
-			n * -.21
+			sidesLR8 * -.21
 		]).box([
-			n * .46,
+			sidesLR8 * .46,
 			.4,
 			.229
 		], [
 			.226,
 			.169,
 			.074
-		], se, .12).box([
-			n * .483,
+		], constantValue19, .12).box([
+			sidesLR8 * .483,
 			.529,
 			.014
 		], [
 			.118,
 			.042,
 			.381
-		], ee, .11).box([
-			n * .411,
+		], constantValue18, .11).box([
+			sidesLR8 * .411,
 			.435,
 			.232
 		], [
 			.148,
 			.11,
 			.049
-		], e, .13, [
+		], entry, .13, [
 			0,
 			0,
 			0
 		], 2.1);
-		return t.tube([
+		return meshBuilder.tube([
 			0,
 			.321,
 			.384
-		], .152, .13, se, upAxis, .166, 8).tube([
+		], .152, .13, constantValue19, upAxis, .166, 8).tube([
 			0,
 			.321,
 			.453
-		], .107, .05, e, upAxis, .103, 8, 1.9), t.done();
+		], .107, .05, entry, upAxis, .103, 8, 1.9), meshBuilder.done();
 	}
-	function vM(i, e) {
-		let t = new W();
-		return t.box([
+	function doneHelper47(textValue13, entry) {
+		let meshBuilder = new MeshBuilder();
+		return meshBuilder.box([
 			0,
 			0,
 			0
@@ -4479,7 +4479,7 @@
 			.363,
 			.346,
 			.536
-		], se, .162), t.box([
+		], constantValue19, .162), meshBuilder.box([
 			0,
 			.086,
 			-.024
@@ -4487,7 +4487,7 @@
 			.385,
 			.19,
 			.499
-		], ae, .121), t.box([
+		], constantValue21, .121), meshBuilder.box([
 			0,
 			.11,
 			0
@@ -4495,23 +4495,23 @@
 			.396,
 			.135,
 			.173
-		], e, .109, [
+		], entry, .109, [
 			0,
 			0,
 			0
-		], 1.5), i === "tesla" || i === "disk" ? (t.hoop([
+		], 1.5), textValue13 === "tesla" || textValue13 === "disk" ? (meshBuilder.hoop([
 			0,
 			.113,
 			-.28
-		], .225, .062, e, i === "disk" ? [
-			Be,
+		], .225, .062, entry, textValue13 === "disk" ? [
+			ratio2,
 			0,
 			0
 		] : [
 			0,
 			0,
 			0
-		], 2), t.ball([
+		], 2), meshBuilder.ball([
 			0,
 			.109,
 			-.279
@@ -4519,19 +4519,19 @@
 			.122,
 			.124,
 			.194
-		], e, [
+		], entry, [
 			0,
 			0,
 			0
-		], 1.72)) : t.tube([
+		], 1.72)) : meshBuilder.tube([
 			0,
 			0,
 			-.331
-		], .144, .412, ee, upAxis, .134, 8).tube([
+		], .144, .412, constantValue18, upAxis, .134, 8).tube([
 			0,
 			0,
 			-.557
-		], .106, .069, e, upAxis, .079, 8, 2).box([
+		], .106, .069, entry, upAxis, .079, 8, 2).box([
 			0,
 			0,
 			.266
@@ -4539,16 +4539,16 @@
 			.255,
 			.132,
 			.042
-		], e, .19, [
+		], entry, .19, [
 			0,
 			0,
 			0
-		], 1.76), t.done();
+		], 1.76), meshBuilder.done();
 	}
-	function yM(i) {
-		let e = new W(i !== "elite"), t = i === "guard" ? 10890562 : i === "elite" ? 13976597 : xi;
-		if (i === "skitter") {
-			e.box([
+	function doneHelper48(textValue13) {
+		let meshBuilder = new MeshBuilder(textValue13 !== "elite"), chosenValue = textValue13 === "guard" ? 10890562 : textValue13 === "elite" ? 13976597 : constantValue29;
+		if (textValue13 === "skitter") {
+			meshBuilder.box([
 				0,
 				.261,
 				-.096
@@ -4556,7 +4556,7 @@
 				.792,
 				.389,
 				.865
-			], Xt, .25).box([
+			], constantValue28, .25).box([
 				0,
 				.329,
 				.291
@@ -4564,7 +4564,7 @@
 				.54,
 				.331,
 				.329
-			], se, .23).box([
+			], constantValue19, .23).box([
 				0,
 				.363,
 				.433
@@ -4572,7 +4572,7 @@
 				.416,
 				.122,
 				.102
-			], te, .114, [
+			], constantValue27, .114, [
 				0,
 				0,
 				0
@@ -4584,28 +4584,28 @@
 				.41,
 				.092,
 				.483
-			], qe, .24);
-			for (let s of sidesLR) for (let r = -1; r < 2; r++) e.bar([
-				.31 * s,
+			], constantValue26, .24);
+			for (let sidesLR8 of sidesLR) for (let computedValue = -1; computedValue < 2; computedValue++) meshBuilder.bar([
+				.31 * sidesLR8,
 				.28,
-				r * .21
+				computedValue * .21
 			], [
-				.513 * s,
+				.513 * sidesLR8,
 				.35,
-				r * .34
-			], .065, se).bar([
-				.513 * s,
+				computedValue * .34
+			], .065, constantValue19).bar([
+				.513 * sidesLR8,
 				.35,
-				r * .34
+				computedValue * .34
 			], [
-				.674 * s,
+				.674 * sidesLR8,
 				0,
-				r * .4
+				computedValue * .4
 			], .088, 16737060, .041);
-			return e.done();
+			return meshBuilder.done();
 		}
-		if (i === "drone") {
-			e.ball([
+		if (textValue13 === "drone") {
+			meshBuilder.ball([
 				0,
 				0,
 				0
@@ -4613,7 +4613,7 @@
 				.414,
 				.331,
 				.442
-			], Xt).box([
+			], constantValue28).box([
 				0,
 				.041,
 				.306
@@ -4621,7 +4621,7 @@
 				.583,
 				.271,
 				.223
-			], ue, .211).box([
+			], constantValue17, .211).box([
 				0,
 				.033,
 				.429
@@ -4634,52 +4634,52 @@
 				0,
 				0
 			], 3.56);
-			for (let s of sidesLR) e.fin([
+			for (let sidesLR8 of sidesLR) meshBuilder.fin([
 				[
-					.158 * s,
+					.158 * sidesLR8,
 					.031,
 					.221
 				],
 				[
-					.961 * s,
+					.961 * sidesLR8,
 					.081,
 					-.197
 				],
 				[
-					.912 * s,
+					.912 * sidesLR8,
 					.037,
 					-.316
 				],
 				[
-					.13 * s,
+					.13 * sidesLR8,
 					.05,
 					-.27
 				]
-			], se, [
+			], constantValue19, [
 				0,
 				.123,
 				0
 			]).tube([
-				.674 * s,
+				.674 * sidesLR8,
 				.041,
 				-.022
-			], .214, .316, qe, [
+			], .214, .316, constantValue26, [
 				0,
 				0,
 				0
 			], .19, 8).tube([
-				.674 * s,
+				.674 * sidesLR8,
 				-.141,
 				-.022
-			], .164, .092, te, [
+			], .164, .092, constantValue27, [
 				0,
 				0,
 				0
 			], .109, 8, 2.5);
-			return e.done();
+			return meshBuilder.done();
 		}
-		let n = i === "tank" || i === "elite";
-		e.box([
+		let fallbackValue = textValue13 === "tank" || textValue13 === "elite";
+		meshBuilder.box([
 			0,
 			.095,
 			0
@@ -4687,7 +4687,7 @@
 			.48,
 			.27,
 			.438
-		], se, .15).box([
+		], constantValue19, .15).box([
 			0,
 			.352,
 			0
@@ -4695,7 +4695,7 @@
 			.683,
 			.474,
 			.477
-		], t, .195).box([
+		], chosenValue, .195).box([
 			0,
 			.352,
 			.197
@@ -4703,11 +4703,11 @@
 			.49,
 			.298,
 			.163
-		], ue, .178).tube([
+		], constantValue17, .178).tube([
 			0,
 			.397,
 			.293
-		], .117, .069, qe, upAxis, .104, 8, 3).box([
+		], .117, .069, constantValue26, upAxis, .104, 8, 3).box([
 			0,
 			.701,
 			-.016
@@ -4715,7 +4715,7 @@
 			.662,
 			.543,
 			.58
-		], ue, .25).box([
+		], constantValue17, .25).box([
 			0,
 			.846,
 			-.025
@@ -4723,7 +4723,7 @@
 			.748,
 			.397,
 			.612
-		], i === "tank" ? ee : Xt, .217).box([
+		], textValue13 === "tank" ? constantValue18 : constantValue28, .217).box([
 			0,
 			.736,
 			.281
@@ -4731,7 +4731,7 @@
 			.624,
 			.19,
 			.114
-		], ue, .18).box([
+		], constantValue17, .18).box([
 			0,
 			.548,
 			.236
@@ -4739,7 +4739,7 @@
 			.397,
 			.151,
 			.147
-		], t, .123).box([
+		], chosenValue, .123).box([
 			0,
 			.972,
 			-.052
@@ -4747,7 +4747,7 @@
 			.103,
 			.16,
 			.576
-		], qe, .12).box([
+		], constantValue26, .12).box([
 			0,
 			.683,
 			.354
@@ -4755,7 +4755,7 @@
 			.26,
 			.053,
 			.046
-		], xi, .139).box([
+		], constantValue29, .139).box([
 			0,
 			.944,
 			.29
@@ -4763,129 +4763,129 @@
 			.197,
 			.111,
 			.05
-		], se, .164);
-		for (let s of sidesLR) e.box([
-			.159 * s,
+		], constantValue19, .164);
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			.159 * sidesLR8,
 			.73,
 			.343
 		], [
 			.257,
 			.087,
 			.07
-		], te, .12, [
+		], constantValue27, .12, [
 			0,
 			0,
-			s * .194
+			sidesLR8 * .194
 		], 4).box([
-			.355 * s,
+			.355 * sidesLR8,
 			.715,
 			-.009
 		], [
 			.104,
 			.344,
 			.431
-		], t, .163).box([
-			.422 * s,
+		], chosenValue, .163).box([
+			.422 * sidesLR8,
 			.461,
 			.013
 		], [
 			.25,
 			.279,
 			.297
-		], Xt, .18, [
+		], constantValue28, .18, [
 			.21,
 			0,
-			s * .12
+			sidesLR8 * .12
 		]).box([
-			.445 * s,
+			.445 * sidesLR8,
 			.23,
 			.12
 		], [
 			.193,
 			.362,
 			.211
-		], ue, .155, [
+		], constantValue17, .155, [
 			-.147,
 			0,
-			.141 * s
+			.141 * sidesLR8
 		]).box([
-			.457 * s,
+			.457 * sidesLR8,
 			.158,
 			.291
 		], [
 			.274,
 			.242,
 			.298
-		], t, .17), e.box([
-			.32 * s,
+		], chosenValue, .17), meshBuilder.box([
+			.32 * sidesLR8,
 			.865,
 			.166
 		], [
 			.176,
 			.249,
 			.228
-		], xi, .125, [
+		], constantValue29, .125, [
 			.074,
 			0,
-			.307 * s
+			.307 * sidesLR8
 		]).box([
-			.143 * s,
+			.143 * sidesLR8,
 			.519,
 			.289
 		], [
 			.267,
 			.049,
 			.052
-		], qe, .07, [
+		], constantValue26, .07, [
 			0,
 			0,
-			-s * .24
+			-sidesLR8 * .24
 		]).box([
-			.167 * s,
+			.167 * sidesLR8,
 			.982,
 			.023
 		], [
 			.036,
 			.135,
 			.465
-		], se, .099), n && e.box([
-			s * .516,
+		], constantValue19, .099), fallbackValue && meshBuilder.box([
+			sidesLR8 * .516,
 			.494,
 			.036
 		], [
 			.393,
 			.516,
 			.748
-		], ee, .136, [
+		], constantValue18, .136, [
 			-.17,
 			0,
-			s * .156
+			sidesLR8 * .156
 		]).box([
-			s * .54,
+			sidesLR8 * .54,
 			.502,
 			.178
 		], [
 			.391,
 			.376,
 			.622
-		], Xt, .149).box([
-			s * .547,
+		], constantValue28, .149).box([
+			sidesLR8 * .547,
 			.55,
 			.492
 		], [
 			.208,
 			.12,
 			.044
-		], te, .12, [
+		], constantValue27, .12, [
 			0,
 			0,
 			0
 		], 1.94).tube([
-			s * .236,
+			sidesLR8 * .236,
 			.655,
 			-.297
-		], .091, .806, qe);
-		if (i === "guard" && e.box([
+		], .091, .806, constantValue26);
+		if (textValue13 === "guard" && meshBuilder.box([
 			-.314,
 			.343,
 			.573
@@ -4893,7 +4893,7 @@
 			.94,
 			1.16,
 			.165
-		], se, .08, [
+		], constantValue19, .08, [
 			.07,
 			-.14,
 			.02
@@ -4905,7 +4905,7 @@
 			.811,
 			.97,
 			.132
-		], Xt, .08, [
+		], constantValue28, .08, [
 			.07,
 			-.14,
 			.02
@@ -4917,21 +4917,21 @@
 			.67,
 			.092,
 			.052
-		], te, .03, [
+		], constantValue27, .03, [
 			0,
 			0,
 			0
-		], 2.2), i === "elite") {
-			for (let s of sidesLR) e.bar([
-				s * .244,
+		], 2.2), textValue13 === "elite") {
+			for (let sidesLR8 of sidesLR) meshBuilder.bar([
+				sidesLR8 * .244,
 				.892,
 				.101
 			], [
-				s * .448,
+				sidesLR8 * .448,
 				1.324,
 				-.027
-			], .134, te, .016, 8);
-			e.box([
+			], .134, constantValue27, .016, 8);
+			meshBuilder.box([
 				0,
 				.836,
 				.34
@@ -4939,13 +4939,13 @@
 				.227,
 				.292,
 				.088
-			], qe, .135);
+			], constantValue26, .135);
 		}
-		return e.done();
+		return meshBuilder.done();
 	}
-	function _M() {
-		let i = new W();
-		i.box([
+	function doneHelper49() {
+		let meshBuilder = new MeshBuilder();
+		meshBuilder.box([
 			0,
 			.38,
 			0
@@ -4953,7 +4953,7 @@
 			1.65,
 			.774,
 			.782
-		], se, .118).box([
+		], constantValue19, .118).box([
 			0,
 			.494,
 			.382
@@ -4961,7 +4961,7 @@
 			1.56,
 			.53,
 			.072
-		], Xt, .076).box([
+		], constantValue28, .076).box([
 			0,
 			.825,
 			0
@@ -4969,22 +4969,22 @@
 			1.681,
 			.125,
 			.774
-		], qe, .075);
-		for (let e = -2; e <= 2; e++) i.box([
-			e * .28,
+		], constantValue26, .075);
+		for (let computedValue = -2; computedValue <= 2; computedValue++) meshBuilder.box([
+			computedValue * .28,
 			.477,
 			.426
 		], [
 			.143,
 			.481,
 			.03
-		], ae, .024, [
+		], constantValue21, .024, [
 			0,
 			0,
 			-.42
 		]);
-		for (let e of sidesLR) i.box([
-			.67 * e,
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			.67 * sidesLR8,
 			.914,
 			0
 		], [
@@ -4996,11 +4996,11 @@
 			0,
 			0
 		], 3);
-		return i.done();
+		return meshBuilder.done();
 	}
-	function MM() {
-		let i = new W();
-		i.box([
+	function doneHelper50() {
+		let meshBuilder = new MeshBuilder();
+		meshBuilder.box([
 			0,
 			.648,
 			0
@@ -5008,7 +5008,7 @@
 			1.42,
 			1.286,
 			1.16
-		], te, .088).box([
+		], constantValue27, .088).box([
 			0,
 			.653,
 			0
@@ -5024,7 +5024,7 @@
 			1.5,
 			.18,
 			1.24
-		], te, .1).box([
+		], constantValue27, .1).box([
 			0,
 			.662,
 			.6
@@ -5032,7 +5032,7 @@
 			.733,
 			.7,
 			.053
-		], se, .173).box([
+		], constantValue19, .173).box([
 			0,
 			.662,
 			.639
@@ -5040,7 +5040,7 @@
 			.19,
 			.519,
 			.041
-		], Le, 0, [
+		], constantValue25, 0, [
 			0,
 			0,
 			0
@@ -5052,25 +5052,25 @@
 			.523,
 			.187,
 			.04
-		], Le, 0, [
+		], constantValue25, 0, [
 			0,
 			0,
 			0
 		], 2);
-		for (let e of sidesLR) i.box([
-			.543 * e,
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			.543 * sidesLR8,
 			.669,
 			0
 		], [
 			.132,
 			1.371,
 			1.224
-		], se, .066);
-		return i.done();
+		], constantValue19, .066);
+		return meshBuilder.done();
 	}
-	function wM() {
-		let i = new W();
-		i.box([
+	function doneHelper51() {
+		let meshBuilder = new MeshBuilder();
+		meshBuilder.box([
 			0,
 			.59,
 			0
@@ -5094,7 +5094,7 @@
 			2.46,
 			.24,
 			1.69
-		], te, .07).box([
+		], constantValue27, .07).box([
 			0,
 			1.28,
 			0
@@ -5102,7 +5102,7 @@
 			2.42,
 			.58,
 			1.67
-		], te, .15).box([
+		], constantValue27, .15).box([
 			0,
 			1.51,
 			0
@@ -5123,32 +5123,32 @@
 			0,
 			0
 		], 2);
-		for (let e of sidesLR) i.box([
-			e * .865,
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			sidesLR8 * .865,
 			.86,
 			0
 		], [
 			.265,
 			1.74,
 			1.77
-		], se, .095).box([
-			e * .865,
+		], constantValue19, .095).box([
+			sidesLR8 * .865,
 			.88,
 			0
 		], [
 			.125,
 			1.755,
 			1.79
-		], te, .04).box([
-			e * .865,
+		], constantValue27, .04).box([
+			sidesLR8 * .865,
 			.61,
 			.909
 		], [
 			.098,
 			.098,
 			.05
-		], ae);
-		return i.box([
+		], constantValue21);
+		return meshBuilder.box([
 			0,
 			1,
 			.88
@@ -5156,7 +5156,7 @@
 			.72,
 			.69,
 			.17
-		], se, .1).box([
+		], constantValue19, .1).box([
 			0,
 			1,
 			.994
@@ -5164,7 +5164,7 @@
 			.41,
 			.41,
 			.08
-		], te, .04, [
+		], constantValue27, .04, [
 			0,
 			0,
 			.785
@@ -5180,23 +5180,23 @@
 			0,
 			0,
 			.785
-		], 2), i.done();
+		], 2), meshBuilder.done();
 	}
-	function SM(i) {
-		let e = new W(), t = [
-			qe,
-			Xt,
+	function doneHelper52(numericValue22) {
+		let meshBuilder = new MeshBuilder(), item = [
+			constantValue26,
+			constantValue28,
 			9710835,
 			16728096,
 			9913616
-		][i], n = [
+		][numericValue22], item2 = [
 			16767769,
 			16725537,
 			15815935,
-			qe,
+			constantValue26,
 			16202484
-		][i];
-		e.box([
+		][numericValue22];
+		meshBuilder.box([
 			0,
 			2.07,
 			0
@@ -5204,7 +5204,7 @@
 			3.96,
 			2.641,
 			2.811
-		], ue, .21).box([
+		], constantValue17, .21).box([
 			0,
 			2.642,
 			-.328
@@ -5212,7 +5212,7 @@
 			4.275,
 			2,
 			2.39
-		], t, .172).box([
+		], item, .172).box([
 			0,
 			3.199,
 			.28
@@ -5220,7 +5220,7 @@
 			3.567,
 			1.375,
 			2.281
-		], ee, .211).box([
+		], constantValue18, .211).box([
 			0,
 			3.74,
 			.221
@@ -5228,19 +5228,19 @@
 			2.711,
 			.641,
 			1.811
-		], t, .161).tube([
+		], item, .161).tube([
 			0,
 			2.121,
 			1.338
-		], 1.162, .457, ee, upAxis, 1.08, 12).tube([
+		], 1.162, .457, constantValue18, upAxis, 1.08, 12).tube([
 			0,
 			2.121,
 			1.564
-		], .934, .238, ue, upAxis, .91, 12).hoop([
+		], .934, .238, constantValue17, upAxis, .91, 12).hoop([
 			0,
 			2.121,
 			1.705
-		], .771, .082, n, [
+		], .771, .082, item2, [
 			0,
 			0,
 			0
@@ -5248,7 +5248,7 @@
 			0,
 			2.121,
 			1.763
-		], .634, .247, t, upAxis, .48, 10).ball([
+		], .634, .247, item, upAxis, .48, 10).ball([
 			0,
 			2.121,
 			1.896
@@ -5256,335 +5256,335 @@
 			.461,
 			.453,
 			.264
-		], n, [
+		], item2, [
 			0,
 			0,
 			0
 		], 3.92);
-		for (let s of sidesLR) {
-			e.box([
-				s * 1.18,
+		for (let sidesLR8 of sidesLR) {
+			meshBuilder.box([
+				sidesLR8 * 1.18,
 				3.25,
 				1.314
 			], [
 				1.15,
 				.236,
 				.237
-			], ue, .121, [
+			], constantValue17, .121, [
 				0,
 				0,
-				.233 * s
+				.233 * sidesLR8
 			]).box([
-				s * 1.18,
+				sidesLR8 * 1.18,
 				3.25,
 				1.449
 			], [
 				.88,
 				.131,
 				.048
-			], n, .12, [
+			], item2, .12, [
 				0,
 				0,
-				.233 * s
+				.233 * sidesLR8
 			], 3.18).box([
-				s * 1.541,
+				sidesLR8 * 1.541,
 				1.867,
 				1.176
 			], [
 				.973,
 				1.321,
 				.69
-			], t, .173, [
+			], item, .173, [
 				0,
 				0,
-				.235 * s
+				.235 * sidesLR8
 			]).box([
-				s * 1.632,
+				sidesLR8 * 1.632,
 				1.88,
 				1.61
 			], [
 				.731,
 				.875,
 				.437
-			], se, .083, [
+			], constantValue19, .083, [
 				0,
 				0,
-				.235 * s
+				.235 * sidesLR8
 			]);
-			for (let r = -1; r < 2; r++) e.box([
-				s * (1.62 - r * .041),
-				1.894 + r * .18,
+			for (let computedValue = -1; computedValue < 2; computedValue++) meshBuilder.box([
+				sidesLR8 * (1.62 - computedValue * .041),
+				1.894 + computedValue * .18,
 				1.852
 			], [
 				.493,
 				.065,
 				.045
-			], n, 0, [
+			], item2, 0, [
 				0,
 				0,
-				.235 * s
+				.235 * sidesLR8
 			], 1.526);
-			e.box([
-				s * 1.66,
+			meshBuilder.box([
+				sidesLR8 * 1.66,
 				3.21,
 				.359
 			], [
 				.49,
 				.669,
 				1.71
-			], se, .112, [
+			], constantValue19, .112, [
 				0,
 				0,
-				s * .203
+				sidesLR8 * .203
 			]).box([
-				s * 1.36,
+				sidesLR8 * 1.36,
 				3.6,
 				.938
 			], [
 				.578,
 				.477,
 				.607
-			], t, .139, [
+			], item, .139, [
 				.089,
-				.21 * s,
+				.21 * sidesLR8,
 				0
 			]).box([
-				s * 1.32,
+				sidesLR8 * 1.32,
 				3.65,
 				1.227
 			], [
 				.314,
 				.177,
 				.17
-			], te, .158).bar([
-				s * 1.8,
+			], constantValue27, .158).bar([
+				sidesLR8 * 1.8,
 				1.377,
 				.583
 			], [
-				s * 2.65,
+				sidesLR8 * 2.65,
 				2.07,
 				.91
-			], .212, ee, .247);
-			for (let r = 0; r < 5; r++) {
-				let a = s * (.225 + r * .28);
-				e.box([
-					a,
+			], .212, constantValue18, .247);
+			for (let numericValue22 = 0; numericValue22 < 5; numericValue22++) {
+				let product3 = sidesLR8 * (.225 + numericValue22 * .28);
+				meshBuilder.box([
+					product3,
 					3.818,
 					.032
 				], [
 					.173,
 					.508,
 					1.16
-				], se, .114, [
+				], constantValue19, .114, [
 					.28,
 					0,
 					0
 				]).box([
-					a,
+					product3,
 					4.097,
 					.03
 				], [
 					.059,
 					.096,
 					.78
-				], n, .115, [
+				], item2, .115, [
 					.28,
 					0,
 					0
 				], 2.13);
 			}
-			for (let r = 0; r < 8; r++) {
-				let a = r * Math.PI / 8 + .155;
-				e.box([
-					s * 1.114 * sinFn(a),
-					2.121 + 1.114 * cosFn4(a),
+			for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
+				let total2 = numericValue22 * Math.PI / 8 + .155;
+				meshBuilder.box([
+					sidesLR8 * 1.114 * sinFn(total2),
+					2.121 + 1.114 * cosFn4(total2),
 					1.638
 				], [
 					.289,
 					.217,
 					.21
-				], r % 2 ? te : Oe, .175, [
+				], numericValue22 % 2 ? constantValue27 : constantValue20, .175, [
 					0,
 					0,
-					-s * a
+					-sidesLR8 * total2
 				]).tube([
-					s * .923 * sinFn(a),
-					2.121 + .923 * cosFn4(a),
+					sidesLR8 * .923 * sinFn(total2),
+					2.121 + .923 * cosFn4(total2),
 					1.791
-				], .048, .072, ae, upAxis, .049, 6);
+				], .048, .072, constantValue21, upAxis, .049, 6);
 			}
-			if (i === 0 || i === 3) {
-				e.box([
-					s * 2.134,
+			if (numericValue22 === 0 || numericValue22 === 3) {
+				meshBuilder.box([
+					sidesLR8 * 2.134,
 					2.72,
 					-.519
 				], [
 					1.132,
 					1.58,
 					2.586
-				], ee, .133).box([
-					s * 2.134,
+				], constantValue18, .133).box([
+					sidesLR8 * 2.134,
 					3.482,
 					-.69
 				], [
 					1.22,
 					.574,
 					1.823
-				], t, .12).bar([
-					s * .91,
+				], item, .12).bar([
+					sidesLR8 * .91,
 					3.77,
 					0
 				], [
-					s * 1.65,
+					sidesLR8 * 1.65,
 					4.91,
 					-.644
-				], .352, te, .052, 6);
-				for (let r = -1; r < 2; r++) {
-					let a = 2.223 + r * .169, o = r * 1.46;
-					e.bar([
-						s * 1.586,
+				], .352, constantValue27, .052, 6);
+				for (let computedValue = -1; computedValue < 2; computedValue++) {
+					let total2 = 2.223 + computedValue * .169, product3 = computedValue * 1.46;
+					meshBuilder.bar([
+						sidesLR8 * 1.586,
 						1.61,
-						o * .61
+						product3 * .61
 					], [
-						a * s,
+						total2 * sidesLR8,
 						2.382,
-						o
-					], .338, se, .45).bar([
-						a * s,
+						product3
+					], .338, constantValue19, .45).bar([
+						total2 * sidesLR8,
 						2.382,
-						o
+						product3
 					], [
-						s * (a + 1.078),
+						sidesLR8 * (total2 + 1.078),
 						.344,
-						o * 1.449
-					], .416, t, .158).ball([
-						a * s,
+						product3 * 1.449
+					], .416, item, .158).ball([
+						total2 * sidesLR8,
 						2.382,
-						o
+						product3
 					], [
 						.515,
 						.517,
 						.52
-					], t).tube([
-						s * (a + 1.078),
+					], item).tube([
+						sidesLR8 * (total2 + 1.078),
 						.236,
-						o * 1.449
-					], .267, .59, ue, [
+						product3 * 1.449
+					], .267, .59, constantValue17, [
 						0,
 						0,
 						0
 					], .16);
 				}
-			} else if (i === 1) {
-				e.box([
-					s * 1.057,
+			} else if (numericValue22 === 1) {
+				meshBuilder.box([
+					sidesLR8 * 1.057,
 					.814,
 					-.438
 				], [
 					1.334,
 					1.765,
 					2.492
-				], se, .152).box([
-					s * 1.057,
+				], constantValue19, .152).box([
+					sidesLR8 * 1.057,
 					.56,
 					.744
 				], [
 					1.366,
 					1.015,
 					1.657
-				], t, .133).box([
-					s * 2.221,
+				], item, .133).box([
+					sidesLR8 * 2.221,
 					2.682,
 					0
 				], [
 					1.435,
 					1.763,
 					2.695
-				], t, .165).tube([
-					s * 2.221,
+				], item, .165).tube([
+					sidesLR8 * 2.221,
 					2.819,
 					1.194
-				], .64, .762, ee, upAxis, .632, 10).tube([
-					s * 2.221,
+				], .64, .762, constantValue18, upAxis, .632, 10).tube([
+					sidesLR8 * 2.221,
 					2.819,
 					1.589
-				], .496, .144, ue, upAxis, .496, 10);
-				for (let r = 0; r < 5; r++) e.tube([
-					s * 2.221 + .288 * sinFn(r * 1.2566),
-					2.819 + .288 * cosFn4(r * 1.2566),
+				], .496, .144, constantValue17, upAxis, .496, 10);
+				for (let numericValue22 = 0; numericValue22 < 5; numericValue22++) meshBuilder.tube([
+					sidesLR8 * 2.221 + .288 * sinFn(numericValue22 * 1.2566),
+					2.819 + .288 * cosFn4(numericValue22 * 1.2566),
 					1.694
-				], .111, .148, n, upAxis, .11, 8, 2);
-			} else e.fin([
+				], .111, .148, item2, upAxis, .11, 8, 2);
+			} else meshBuilder.fin([
 				[
-					s * .822,
+					sidesLR8 * .822,
 					2.5,
 					.481
 				],
 				[
-					s * 4.33,
+					sidesLR8 * 4.33,
 					2.717,
 					-.254
 				],
 				[
-					s * 4.953,
+					sidesLR8 * 4.953,
 					3.766,
 					-1.72
 				],
 				[
-					s * 1.28,
+					sidesLR8 * 1.28,
 					2.794,
 					-.94
 				]
-			], t, [
+			], item, [
 				0,
 				.582,
 				0
 			]).tube([
-				s * 3.471,
+				sidesLR8 * 3.471,
 				2.14,
 				-.49
-			], .893, 1.033, ee, [
+			], .893, 1.033, constantValue18, [
 				0,
 				0,
 				0
 			], .947).tube([
-				s * 3.471,
+				sidesLR8 * 3.471,
 				1.56,
 				-.49
-			], .721, .213, n, [
+			], .721, .213, item2, [
 				0,
 				0,
 				0
 			], .739, 8, 2).hoop([
-				s * 3.471,
+				sidesLR8 * 3.471,
 				2.951,
 				-.49
-			], .983, .137, n, [
-				Be,
+			], .983, .137, item2, [
+				ratio2,
 				0,
 				0
 			], 2).bar([
-				s * 1.932,
+				sidesLR8 * 1.932,
 				2.799,
 				-.324
 			], [
-				s * 2.561,
+				sidesLR8 * 2.561,
 				4.561,
 				-1.301
-			], .227, t, .064);
-			if (i === 4) for (let r = 0; r < 4; r++) {
-				let a = r * .529 + .48;
-				e.bar([
+			], .227, item, .064);
+			if (numericValue22 === 4) for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
+				let total2 = numericValue22 * .529 + .48;
+				meshBuilder.bar([
 					0,
 					2.41,
 					0
 				], [
-					s * 3 * sinFn(a),
-					2.41 + 3 * cosFn4(a),
+					sidesLR8 * 3 * sinFn(total2),
+					2.41 + 3 * cosFn4(total2),
 					0
-				], .228, se).ball([
-					s * 3 * sinFn(a),
-					2.41 + 3 * cosFn4(a),
+				], .228, constantValue19).ball([
+					sidesLR8 * 3 * sinFn(total2),
+					2.41 + 3 * cosFn4(total2),
 					0
 				], [
 					.451,
@@ -5597,20 +5597,20 @@
 				], 1.6);
 			}
 		}
-		if (i === 3) for (let s = -1; s <= 1; s++) e.bar([
-			.59 * s,
+		if (numericValue22 === 3) for (let computedValue = -1; computedValue <= 1; computedValue++) meshBuilder.bar([
+			.59 * computedValue,
 			3.96,
 			0
 		], [
-			.923 * s,
+			.923 * computedValue,
 			5.26,
 			-.223
-		], .497, qe, .01, 5);
-		return e.done();
+		], .497, constantValue26, .01, 5);
+		return meshBuilder.done();
 	}
-	function TM() {
-		let i = new W();
-		i.box([
+	function doneHelper53() {
+		let meshBuilder = new MeshBuilder();
+		meshBuilder.box([
 			0,
 			0,
 			0
@@ -5618,7 +5618,7 @@
 			1.125,
 			1.272,
 			1.932
-		], Xt, .19).box([
+		], constantValue28, .19).box([
 			0,
 			0,
 			.413
@@ -5626,51 +5626,51 @@
 			1.27,
 			1.352,
 			.36
-		], ee, .089);
-		for (let e of sidesLR) i.fin([
+		], constantValue18, .089);
+		for (let sidesLR8 of sidesLR) meshBuilder.fin([
 			[
-				.21 * e,
+				.21 * sidesLR8,
 				.23,
 				.521
 			],
 			[
-				.751 * e,
+				.751 * sidesLR8,
 				.173,
 				.482
 			],
 			[
-				.91 * e,
+				.91 * sidesLR8,
 				.19,
 				1.223
 			],
 			[
-				.365 * e,
+				.365 * sidesLR8,
 				.165,
 				2.29
 			],
 			[
-				.284 * e,
+				.284 * sidesLR8,
 				.136,
 				1.119
 			]
-		], qe, [
+		], constantValue26, [
 			0,
 			-.66,
 			0
 		]);
-		return i.tube([
+		return meshBuilder.tube([
 			0,
 			.022,
 			.94
-		], .368, .291, ue, upAxis, .352).tube([
+		], .368, .291, constantValue17, upAxis, .352).tube([
 			0,
 			.022,
 			1.142
-		], .266, .179, te, upAxis, .22, 8, 2.5), i.done();
+		], .266, .179, constantValue27, upAxis, .22, 8, 2.5), meshBuilder.done();
 	}
-	function AM() {
-		let i = new W();
-		i.box([
+	function doneHelper54() {
+		let meshBuilder = new MeshBuilder();
+		meshBuilder.box([
 			0,
 			0,
 			.021
@@ -5678,7 +5678,7 @@
 			1.52,
 			1.741,
 			1.33
-		], se, .173).box([
+		], constantValue19, .173).box([
 			0,
 			0,
 			.562
@@ -5686,15 +5686,15 @@
 			1.535,
 			1.492,
 			.485
-		], xi, .152).tube([
+		], constantValue29, .152).tube([
 			0,
 			0,
 			.81
-		], .729, .306, ue, upAxis, .728, 12).hoop([
+		], .729, .306, constantValue17, upAxis, .728, 12).hoop([
 			0,
 			0,
 			.975
-		], .659, .065, te, [
+		], .659, .065, constantValue27, [
 			0,
 			0,
 			0
@@ -5702,7 +5702,7 @@
 			0,
 			0,
 			.984
-		], .512, .091, qe, upAxis, .441, 12).ball([
+		], .512, .091, constantValue26, upAxis, .441, 12).ball([
 			0,
 			0,
 			1.034
@@ -5710,53 +5710,53 @@
 			.388,
 			.391,
 			.146
-		], te, [
+		], constantValue27, [
 			0,
 			0,
 			0
 		], 2.34);
-		for (let e of sidesLR) i.box([
-			e * .786,
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			sidesLR8 * .786,
 			0,
 			.271
 		], [
 			.263,
 			1.298,
 			.996
-		], Xt, .148), i.box([
-			e * .874,
+		], constantValue28, .148), meshBuilder.box([
+			sidesLR8 * .874,
 			0,
 			.697
 		], [
 			.148,
 			.83,
 			.177
-		], te, .072, [
+		], constantValue27, .072, [
 			0,
 			0,
 			0
-		], 1.92), i.box([
+		], 1.92), meshBuilder.box([
 			0,
-			e * .679,
+			sidesLR8 * .679,
 			.351
 		], [
 			1.23,
 			.27,
 			.91
-		], ee, .143), i.box([
+		], constantValue18, .143), meshBuilder.box([
 			0,
-			e * .829,
+			sidesLR8 * .829,
 			.421
 		], [
 			.774,
 			.11,
 			.639
-		], Xt, .11);
-		return i.done();
+		], constantValue28, .11);
+		return meshBuilder.done();
 	}
-	function EM() {
-		let i = new W();
-		i.box([
+	function doneHelper55() {
+		let meshBuilder = new MeshBuilder();
+		meshBuilder.box([
 			0,
 			.08,
 			.058
@@ -5764,7 +5764,7 @@
 			.837,
 			.691,
 			3.592
-		], Oe, .217).bar([
+		], constantValue20, .217).bar([
 			0,
 			.063,
 			-1.37
@@ -5772,7 +5772,7 @@
 			0,
 			.073,
 			-3.24
-		], .42, ae, .042, 8).ball([
+		], .42, constantValue21, .042, 8).ball([
 			0,
 			.423,
 			-.95
@@ -5784,149 +5784,149 @@
 			0,
 			.15,
 			1.561
-		], .474, .803, ee, upAxis, .43, 10).tube([
+		], .474, .803, constantValue18, upAxis, .43, 10).tube([
 			0,
 			.15,
 			1.988
-		], .361, .117, Le, upAxis, .37, 10, 2.96);
-		for (let e of sidesLR) i.fin([
+		], .361, .117, constantValue25, upAxis, .37, 10, 2.96);
+		for (let sidesLR8 of sidesLR) meshBuilder.fin([
 			[
-				.226 * e,
+				.226 * sidesLR8,
 				.12,
 				-1.69
 			],
 			[
-				3.716 * e,
+				3.716 * sidesLR8,
 				.07,
 				1.029
 			],
 			[
-				3.583 * e,
+				3.583 * sidesLR8,
 				.13,
 				1.417
 			],
 			[
-				.196 * e,
+				.196 * sidesLR8,
 				.19,
 				1.118
 			]
-		], la, [
+		], constantValue22, [
 			0,
 			.182,
 			0
 		]).fin([
 			[
-				1.338 * e,
+				1.338 * sidesLR8,
 				.32,
 				-.704
 			],
 			[
-				3.03 * e,
+				3.03 * sidesLR8,
 				.286,
 				.589
 			],
 			[
-				2.612 * e,
+				2.612 * sidesLR8,
 				.308,
 				.821
 			],
 			[
-				1.121 * e,
+				1.121 * sidesLR8,
 				.338,
 				-.484
 			]
-		], ae, [
+		], constantValue21, [
 			0,
 			.031,
 			0
 		]).fin([
 			[
-				2.776 * e,
+				2.776 * sidesLR8,
 				.32,
 				.325
 			],
 			[
-				3.623 * e,
+				3.623 * sidesLR8,
 				.282,
 				1.008
 			],
 			[
-				3.583 * e,
+				3.583 * sidesLR8,
 				.33,
 				1.419
 			],
 			[
-				3.064 * e,
+				3.064 * sidesLR8,
 				.33,
 				1.344
 			]
-		], te, [
+		], constantValue27, [
 			0,
 			.043,
 			0
 		]).tube([
-			e * .578,
+			sidesLR8 * .578,
 			.18,
 			.702
-		], .301, 2.653, ee, upAxis, .237, 8).tube([
-			e * .578,
+		], .301, 2.653, constantValue18, upAxis, .237, 8).tube([
+			sidesLR8 * .578,
 			.19,
 			2.048
-		], .223, .178, Le, upAxis, .261, 8, 2.41).box([
-			e * .728,
+		], .223, .178, constantValue25, upAxis, .261, 8, 2.41).box([
+			sidesLR8 * .728,
 			.572,
 			1.392
 		], [
 			.107,
 			.72,
 			1.004
-		], la, .096, [
+		], constantValue22, .096, [
 			.4,
 			0,
-			-e * .418
+			-sidesLR8 * .418
 		]).bar([
-			e * .752,
+			sidesLR8 * .752,
 			.72,
 			1.213
 		], [
-			e * .878,
+			sidesLR8 * .878,
 			.93,
 			1.964
-		], .059, te, .069).tube([
-			e * 1.651,
+		], .059, constantValue27, .069).tube([
+			sidesLR8 * 1.651,
 			.052,
 			.455
-		], .148, 1.591, ae, upAxis, .197, 8);
-		return i.done();
+		], .148, 1.591, constantValue21, upAxis, .197, 8);
+		return meshBuilder.done();
 	}
-	function kM(i = false) {
-		let e = new W(i);
-		for (let t of sidesLR) e.box([
-			t * .69,
+	function doneHelper56(index = false) {
+		let meshBuilder = new MeshBuilder(index);
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			sidesLR8 * .69,
 			0,
 			0
 		], [
 			1.29,
 			.042,
 			.118
-		], se, .148).box([
-			t * 1.152,
+		], constantValue19, .148).box([
+			sidesLR8 * 1.152,
 			0,
 			0
 		], [
 			.221,
 			.057,
 			.141
-		], te, .15);
-		return e.tube([
+		], constantValue27, .15);
+		return meshBuilder.tube([
 			0,
 			0,
 			0
-		], .108, .142, ae).done();
+		], .108, .142, constantValue21).done();
 	}
-	function RM(i) {
-		let e = new W(), t = i === "titan" ? ji : rn;
-		return i === "wolf" ? e.bar([
+	function doneHelper57(textValue13) {
+		let meshBuilder = new MeshBuilder(), chosenValue = textValue13 === "titan" ? constantValue31 : constantValue24;
+		return textValue13 === "wolf" ? meshBuilder.bar([
 			0,
 			0,
 			0
@@ -5934,7 +5934,7 @@
 			0,
 			-.288,
 			-.09
-		], .146, se, .111).bar([
+		], .146, constantValue19, .111).bar([
 			0,
 			-.282,
 			-.09
@@ -5942,7 +5942,7 @@
 			0,
 			-.58,
 			0
-		], .115, ee, .094).box([
+		], .115, constantValue18, .094).box([
 			0,
 			-.594,
 			-.019
@@ -5950,15 +5950,15 @@
 			.23,
 			.16,
 			.307
-		], qe, .121).tube([
+		], constantValue26, .121).tube([
 			0,
 			-.281,
 			-.084
-		], .107, .245, te, [
+		], .107, .245, constantValue27, [
 			0,
 			0,
-			Be
-		], .107, 8) : e.box([
+			ratio2
+		], .107, 8) : meshBuilder.box([
 			0,
 			-.323,
 			0
@@ -5966,7 +5966,7 @@
 			.484,
 			.711,
 			.51
-		], se, .123, [
+		], constantValue19, .123, [
 			-.094,
 			0,
 			0
@@ -5978,7 +5978,7 @@
 			.552,
 			.366,
 			.589
-		], t, .154).box([
+		], chosenValue, .154).box([
 			0,
 			-.778,
 			-.136
@@ -5986,7 +5986,7 @@
 			.541,
 			.286,
 			.721
-		], Oe, .149).box([
+		], constantValue20, .149).box([
 			0,
 			-.824,
 			-.115
@@ -5994,7 +5994,7 @@
 			.561,
 			.192,
 			.794
-		], ue, .12).box([
+		], constantValue17, .12).box([
 			0,
 			-.625,
 			.317
@@ -6002,15 +6002,15 @@
 			.316,
 			.081,
 			.034
-		], Le, .11, [
+		], constantValue25, .11, [
 			0,
 			0,
 			0
-		], 2.1), e.done();
+		], 2.1), meshBuilder.done();
 	}
-	function Pg() {
-		let i = new W();
-		return i.fin([
+	function doneHelper58() {
+		let meshBuilder = new MeshBuilder();
+		return meshBuilder.fin([
 			[
 				0,
 				.02,
@@ -6036,7 +6036,7 @@
 				.016,
 				.831
 			]
-		], Xt, [
+		], constantValue28, [
 			0,
 			.099,
 			0
@@ -6048,7 +6048,7 @@
 			1.816,
 			.472,
 			-.103
-		], .118, te, .039).bar([
+		], .118, constantValue27, .039).bar([
 			.064,
 			.179,
 			-.222
@@ -6056,7 +6056,7 @@
 			1.54,
 			.404,
 			.457
-		], .058, qe, .068).fin([
+		], .058, constantValue26, .068).fin([
 			[
 				.562,
 				.276,
@@ -6072,7 +6072,7 @@
 				.253,
 				.279
 			]
-		], te, [
+		], constantValue27, [
 			0,
 			.022,
 			0
@@ -6108,7 +6108,7 @@
 				.103,
 				1.11
 			]
-		], qe, [
+		], constantValue26, [
 			0,
 			.051,
 			0
@@ -6128,16 +6128,16 @@
 				-.081,
 				1.02
 			]
-		], Xt, [
+		], constantValue28, [
 			0,
 			.044,
 			0
-		]), i.done();
+		]), meshBuilder.done();
 	}
-	function Ig(i, e = false) {
-		let t = new W(e, .059);
-		if (i === "wolf") {
-			t.box([
+	function doneHelper59(textValue13, entry = false) {
+		let meshBuilder = new MeshBuilder(entry, .059);
+		if (textValue13 === "wolf") {
+			meshBuilder.box([
 				0,
 				.553,
 				0
@@ -6145,7 +6145,7 @@
 				.544,
 				.561,
 				1.024
-			], se, .2).box([
+			], constantValue19, .2).box([
 				0,
 				.758,
 				0
@@ -6153,7 +6153,7 @@
 				.631,
 				.336,
 				.71
-			], qe, .111).box([
+			], constantValue26, .111).box([
 				0,
 				.824,
 				-.651
@@ -6161,7 +6161,7 @@
 				.612,
 				.641,
 				.613
-			], Oe, .19, [
+			], constantValue20, .19, [
 				-.117,
 				0,
 				0
@@ -6173,7 +6173,7 @@
 				.47,
 				.314,
 				.361
-			], se, .16).box([
+			], constantValue19, .16).box([
 				0,
 				.951,
 				-.917
@@ -6181,7 +6181,7 @@
 				.641,
 				.126,
 				.116
-			], qe, .111, [
+			], constantValue26, .111, [
 				0,
 				0,
 				0
@@ -6193,115 +6193,115 @@
 				0,
 				1.051,
 				.976
-			], .084, te, .051);
-			for (let n of sidesLR) {
-				t.bar([
-					n * .214,
+			], .084, constantValue27, .051);
+			for (let sidesLR8 of sidesLR) {
+				meshBuilder.bar([
+					sidesLR8 * .214,
 					1.05,
 					-.586
 				], [
-					n * .244,
+					sidesLR8 * .244,
 					1.409,
 					-.396
-				], .141, qe, .023, 5).box([
-					n * .306,
+				], .141, constantValue26, .023, 5).box([
+					sidesLR8 * .306,
 					.685,
 					.017
 				], [
 					.112,
 					.149,
 					.453
-				], te, .161);
-				t.box([
-					n * .263,
+				], constantValue27, .161);
+				meshBuilder.box([
+					sidesLR8 * .263,
 					.562,
 					-.264
 				], [
 					.191,
 					.338,
 					.362
-				], Oe, .121).tube([
-					n * .311,
+				], constantValue20, .121).tube([
+					sidesLR8 * .311,
 					.977,
 					-.665
-				], .124, .083, ee, [
+				], .124, .083, constantValue18, [
 					0,
 					0,
-					Be
+					ratio2
 				], .11, 10).tube([
-					n * .357,
+					sidesLR8 * .357,
 					.977,
 					-.665
-				], .078, .018, Le, [
+				], .078, .018, constantValue25, [
 					0,
 					0,
-					Be
+					ratio2
 				], .068, 9, 2.12).box([
-					n * .322,
+					sidesLR8 * .322,
 					.783,
 					.26
 				], [
 					.081,
 					.116,
 					.336
-				], se, .122, [
+				], constantValue19, .122, [
 					-.16,
 					0,
 					0
 				]).box([
-					n * .359,
+					sidesLR8 * .359,
 					.792,
 					.289
 				], [
 					.025,
 					.049,
 					.18
-				], Le, .141, [
+				], constantValue25, .141, [
 					0,
 					0,
 					0
 				], 1.7).box([
-					n * .166,
+					sidesLR8 * .166,
 					.654,
 					-1.09
 				], [
 					.056,
 					.127,
 					.041
-				], ae, .082, [
+				], constantValue21, .082, [
 					.2,
 					0,
 					0
 				]).bar([
-					n * .145,
+					sidesLR8 * .145,
 					.821,
 					.303
 				], [
-					n * .163,
+					sidesLR8 * .163,
 					.933,
 					.52
-				], .087, ee, .075, 7);
-				for (let s = 0; s < 3; s++) t.box([
-					n * .139,
+				], .087, constantValue18, .075, 7);
+				for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) meshBuilder.box([
+					sidesLR8 * .139,
 					.926,
-					-.19 + s * .151
+					-.19 + numericValue22 * .151
 				], [
 					.162,
 					.041,
 					.048
-				], se, .13);
+				], constantValue19, .13);
 			}
-		} else if (i === "titan" || i === "warden") {
-			let n = i === "titan" ? ji : rn;
-			t.tube([
+		} else if (textValue13 === "titan" || textValue13 === "warden") {
+			let chosenValue = textValue13 === "titan" ? constantValue31 : constantValue24;
+			meshBuilder.tube([
 				0,
 				1.42,
 				-.487
-			], .316, .151, ue, upAxis, .321, 12).hoop([
+			], .316, .151, constantValue17, upAxis, .321, 12).hoop([
 				0,
 				1.421,
 				-.572
-			], .231, .046, n, [
+			], .231, .046, chosenValue, [
 				0,
 				0,
 				0
@@ -6309,7 +6309,7 @@
 				0,
 				1.421,
 				-.592
-			], .158, .086, Le, upAxis, .116, 6, 2.2).box([
+			], .158, .086, constantValue25, upAxis, .116, 6, 2.2).box([
 				0,
 				1.97,
 				-.38
@@ -6317,7 +6317,7 @@
 				.77,
 				.214,
 				.093
-			], ue, .17).box([
+			], constantValue17, .17).box([
 				0,
 				1.95,
 				-.441
@@ -6325,7 +6325,7 @@
 				.628,
 				.097,
 				.061
-			], Le, .14, [
+			], constantValue25, .14, [
 				0,
 				0,
 				0
@@ -6337,7 +6337,7 @@
 				.24,
 				.165,
 				.756
-			], i === "titan" ? te : ae, .184).box([
+			], textValue13 === "titan" ? constantValue27 : constantValue21, .184).box([
 				0,
 				1.561,
 				.751
@@ -6345,17 +6345,17 @@
 				.156,
 				.514,
 				.097
-			], ee, .121);
-			for (let s = 0; s < 4; s++) t.box([
+			], constantValue18, .121);
+			for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) meshBuilder.box([
 				0,
-				1.323 + s * .116,
+				1.323 + numericValue22 * .116,
 				.814
 			], [
 				.164,
 				.045,
 				.04
-			], s === 3 ? Le : ue, .115);
-			t.box([
+			], numericValue22 === 3 ? constantValue25 : constantValue17, .115);
+			meshBuilder.box([
 				0,
 				1.266,
 				0
@@ -6363,7 +6363,7 @@
 				1.212,
 				1.14,
 				.826
-			], ee, .217).box([
+			], constantValue18, .217).box([
 				0,
 				1.979,
 				0
@@ -6371,7 +6371,7 @@
 				.893,
 				.764,
 				.71
-			], n, .14).box([
+			], chosenValue, .14).box([
 				0,
 				1.91,
 				-.33
@@ -6379,7 +6379,7 @@
 				.71,
 				.166,
 				.108
-			], Le, .1, [
+			], constantValue25, .1, [
 				0,
 				0,
 				0
@@ -6391,187 +6391,187 @@
 				.813,
 				.873,
 				.425
-			], se, .125);
-			for (let s of sidesLR) if (t.box([
-				s * .227,
+			], constantValue19, .125);
+			for (let sidesLR8 of sidesLR) if (meshBuilder.box([
+				sidesLR8 * .227,
 				1.469,
 				.714
 			], [
 				.145,
 				.586,
 				.114
-			], n, .148, [
+			], chosenValue, .148, [
 				0,
 				0,
 				0
 			], 2).box([
-				s * .361,
+				sidesLR8 * .361,
 				1.347,
 				-.375
 			], [
 				.356,
 				.731,
 				.182
-			], n, .124, [
+			], chosenValue, .124, [
 				0,
 				0,
-				s * .14
+				sidesLR8 * .14
 			]).box([
-				s * .389,
+				sidesLR8 * .389,
 				1.981,
 				0
 			], [
 				.181,
 				.451,
 				.418
-			], Oe, .147).bar([
-				s * .263,
+			], constantValue20, .147).bar([
+				sidesLR8 * .263,
 				2.274,
 				0
 			], [
-				s * .452,
+				sidesLR8 * .452,
 				2.566,
 				-.14
-			], .126, te, .035, 7).tube([
-				s * .482,
+			], .126, constantValue27, .035, 7).tube([
+				sidesLR8 * .482,
 				1.316,
 				.373
-			], .171, 1.032, ee, [
+			], .171, 1.032, constantValue18, [
 				0,
 				0,
 				0
 			], .214, 8).tube([
-				s * .482,
+				sidesLR8 * .482,
 				1.784,
 				.373
-			], .171, .247, n, [
+			], .171, .247, chosenValue, [
 				0,
 				0,
 				0
 			], .19, 8).tube([
-				s * .482,
+				sidesLR8 * .482,
 				.811,
 				.373
-			], .156, .212, Le, [
+			], .156, .212, constantValue25, [
 				0,
 				0,
 				0
 			], .18, 8, 2.38).box([
-				s * .705,
+				sidesLR8 * .705,
 				1.624,
 				0
 			], [
 				.665,
 				.794,
 				.89
-			], n, .139, [
+			], chosenValue, .139, [
 				.23,
 				0,
 				0
 			]).box([
-				s * .769,
+				sidesLR8 * .769,
 				1.193,
 				-.176
 			], [
 				.491,
 				.694,
 				.561
-			], se, .147).box([
-				s * .775,
+			], constantValue19, .147).box([
+				sidesLR8 * .775,
 				.936,
 				-.412
 			], [
 				.53,
 				.55,
 				.557
-			], Oe, .176).box([
-				s * .744,
+			], constantValue20, .176).box([
+				sidesLR8 * .744,
 				1.711,
 				.456
 			], [
 				.399,
 				.078,
 				.076
-			], te, .17).box([
-				s * .782,
+			], constantValue27, .17).box([
+				sidesLR8 * .782,
 				1.616,
 				.453
 			], [
 				.377,
 				.046,
 				.086
-			], ue, .16).box([
-				s * .791,
+			], constantValue17, .16).box([
+				sidesLR8 * .791,
 				1.826,
 				-.389
 			], [
 				.404,
 				.125,
 				.141
-			], ae, .152, [
+			], constantValue21, .152, [
 				.23,
 				0,
 				0
 			]).box([
-				s * .791,
+				sidesLR8 * .791,
 				1.677,
 				-.422
 			], [
 				.383,
 				.068,
 				.119
-			], ue, .161, [
+			], constantValue17, .161, [
 				.23,
 				0,
 				0
 			]).tube([
-				s * 1.024,
+				sidesLR8 * 1.024,
 				1.644,
 				0
-			], .258, .143, se, [
+			], .258, .143, constantValue19, [
 				0,
 				0,
-				Be
+				ratio2
 			], .255, 9).tube([
-				s * 1.116,
+				sidesLR8 * 1.116,
 				1.644,
 				0
-			], .148, .103, Le, [
+			], .148, .103, constantValue25, [
 				0,
 				0,
-				Be
-			], .135, 8, 1.55), i === "warden") t.fin([
+				ratio2
+			], .135, 8, 1.55), textValue13 === "warden") meshBuilder.fin([
 				[
-					s * .525,
+					sidesLR8 * .525,
 					2,
 					.11
 				],
 				[
-					s * .912,
+					sidesLR8 * .912,
 					2.41,
 					.39
 				],
 				[
-					s * .956,
+					sidesLR8 * .956,
 					1.7,
 					.49
 				]
-			], Le, [
+			], constantValue25, [
 				0,
 				0,
 				.122
 			], 1.35);
-			else for (let r = 0; r < 3; r++) t.box([
-				s * (.611 + r * .168),
+			else for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) meshBuilder.box([
+				sidesLR8 * (.611 + numericValue22 * .168),
 				.948,
 				-.69
 			], [
 				.137,
 				.302,
 				.111
-			], se, .15);
-		} else if (i === "dragon") {
-			t.ball([
+			], constantValue19, .15);
+		} else if (textValue13 === "dragon") {
+			meshBuilder.ball([
 				0,
 				.05,
 				0
@@ -6579,7 +6579,7 @@
 				.433,
 				.438,
 				1.082
-			], qe).box([
+			], constantValue26).box([
 				0,
 				.067,
 				-.924
@@ -6587,7 +6587,7 @@
 				.501,
 				.647,
 				.781
-			], Xt, .17).bar([
+			], constantValue28, .17).bar([
 				0,
 				.13,
 				.561
@@ -6595,7 +6595,7 @@
 				0,
 				-.26,
 				1.697
-			], .233, qe, .011).box([
+			], .233, constantValue26, .011).box([
 				0,
 				-.05,
 				-1.268
@@ -6619,7 +6619,7 @@
 				.384,
 				.121,
 				.398
-			], te, .188).bar([
+			], constantValue27, .188).bar([
 				0,
 				-.24,
 				1.628
@@ -6636,92 +6636,92 @@
 				.297,
 				.678
 			], 16764771);
-			for (let n = 0; n < 7; n++) {
-				let s = n * .287 - .426, r = .44 - n * n * .019, a = .128 - n * .012;
-				t.bar([
+			for (let numericValue22 = 0; numericValue22 < 7; numericValue22++) {
+				let difference = numericValue22 * .287 - .426, difference2 = .44 - numericValue22 * numericValue22 * .019, difference3 = .128 - numericValue22 * .012;
+				meshBuilder.bar([
 					0,
-					r,
-					s
+					difference2,
+					difference
 				], [
 					0,
-					r + .249,
-					s + .193
-				], a, 9048612, .015, 5).bar([
+					difference2 + .249,
+					difference + .193
+				], difference3, 9048612, .015, 5).bar([
 					0,
-					r + .136,
-					s + .099
+					difference2 + .136,
+					difference + .099
 				], [
 					0,
-					r + .328,
-					s + .179
-				], a * .66, 16766522, .005, 5, 1.57);
+					difference2 + .328,
+					difference + .179
+				], difference3 * .66, 16766522, .005, 5, 1.57);
 			}
-			for (let n of sidesLR) t.bar([
-				n * .155,
+			for (let sidesLR8 of sidesLR) meshBuilder.bar([
+				sidesLR8 * .155,
 				.28,
 				-.97
 			], [
-				n * .291,
+				sidesLR8 * .291,
 				.66,
 				-.581
-			], .124, te, .033).ball([
-				n * .235,
+			], .124, constantValue27, .033).ball([
+				sidesLR8 * .235,
 				.12,
 				-1.18
 			], [
 				.102,
 				.112,
 				.092
-			], te, [
+			], constantValue27, [
 				0,
 				0,
 				0
 			], 2).bar([
-				n * .179,
+				sidesLR8 * .179,
 				-.181,
 				-.025
 			], [
-				n * .256,
+				sidesLR8 * .256,
 				-.476,
 				-.334
-			], .087, ee, .035, 7).bar([
-				n * .177,
+			], .087, constantValue18, .035, 7).bar([
+				sidesLR8 * .177,
 				-.064,
 				.388
 			], [
-				n * .301,
+				sidesLR8 * .301,
 				-.446,
 				.452
-			], .105, se, .074).box([
-				n * .174,
+			], .105, constantValue19, .074).box([
+				sidesLR8 * .174,
 				-.156,
 				-1.43
 			], [
 				.052,
 				.162,
 				.051
-			], ae, .125, [
+			], constantValue21, .125, [
 				.23,
 				0,
 				0
 			]).box([
-				n * .112,
+				sidesLR8 * .112,
 				.074,
 				-1.401
 			], [
 				.067,
 				.045,
 				.093
-			], ue, .083).ball([
-				n * .268,
+			], constantValue17, .083).ball([
+				sidesLR8 * .268,
 				.131,
 				-1.232
 			], [
 				.049,
 				.071,
 				.047
-			], ue).box([
-				n * .239,
+			], constantValue17).box([
+				sidesLR8 * .239,
 				.202,
 				-1.167
 			], [
@@ -6733,45 +6733,45 @@
 				0,
 				0
 			]).bar([
-				n * .287,
+				sidesLR8 * .287,
 				.062,
 				-.589
 			], [
-				n * .578,
+				sidesLR8 * .578,
 				.234,
 				-.108
-			], .129, te, .061, 6).bar([
-				n * .41,
+			], .129, constantValue27, .061, 6).bar([
+				sidesLR8 * .41,
 				.22,
 				-.316
 			], [
-				n * .787,
+				sidesLR8 * .787,
 				.441,
 				-.027
 			], .064, 16773004, .003, 6, 1.64).fin([
 				[
-					n * .218,
+					sidesLR8 * .218,
 					.267,
 					-.91
 				],
 				[
-					n * .437,
+					sidesLR8 * .437,
 					.396,
 					-.463
 				],
 				[
-					n * .213,
+					sidesLR8 * .213,
 					.039,
 					-.693
 				]
-			], qe, [
+			], constantValue26, [
 				0,
 				.075,
 				0
 			]);
 		} else {
-			let n = i === "chopper";
-			t.box([
+			let conditionFlag2 = textValue13 === "chopper";
+			meshBuilder.box([
 				0,
 				0,
 				0
@@ -6779,7 +6779,7 @@
 				.828,
 				.763,
 				1.628
-			], n ? 1747325 : zn, .223).box([
+			], conditionFlag2 ? 1747325 : constantValue23, .223).box([
 				0,
 				.057,
 				-.451
@@ -6787,7 +6787,7 @@
 				.821,
 				.54,
 				1.032
-			], ue, .24).box([
+			], constantValue17, .24).box([
 				0,
 				.148,
 				-.583
@@ -6795,7 +6795,7 @@
 				.79,
 				.297,
 				.796
-			], rn, .198).box([
+			], constantValue24, .198).box([
 				0,
 				0,
 				.823
@@ -6803,12 +6803,12 @@
 				.58,
 				.353,
 				.098
-			], Le, .185, [
+			], constantValue25, .185, [
 				0,
 				0,
 				0
 			], 2);
-			n && t.bar([
+			conditionFlag2 && meshBuilder.bar([
 				0,
 				.141,
 				.591
@@ -6824,107 +6824,107 @@
 				.143,
 				.731,
 				.291
-			], te, .09, [
+			], constantValue27, .09, [
 				.373,
 				0,
 				0
 			]);
-			for (let s of sidesLR) t.box([
-				s * .656,
+			for (let sidesLR8 of sidesLR) meshBuilder.box([
+				sidesLR8 * .656,
 				0,
 				.046
 			], [
 				.897,
 				.119,
 				.407
-			], se, .104).tube([
-				s * .96,
+			], constantValue19, .104).tube([
+				sidesLR8 * .96,
 				0,
 				.028
-			], .257, .374, ae, [
+			], .257, .374, constantValue21, [
 				0,
 				0,
 				0
 			], .267, 8).tube([
-				s * .96,
+				sidesLR8 * .96,
 				-.221,
 				.028
-			], .179, .15, Nl, [
+			], .179, .15, constantValue32, [
 				0,
 				0,
 				0
 			], .146, 8, 2).tube([
-				s * .96,
+				sidesLR8 * .96,
 				.181,
 				.028
-			], .174, .073, ee, [
+			], .174, .073, constantValue18, [
 				0,
 				0,
 				0
 			], .142, 8).hoop([
-				s * .96,
+				sidesLR8 * .96,
 				.115,
 				.028
-			], .276, .019, n ? te : Nl, upAxis, 1.5).box([
-				s * .368,
+			], .276, .019, conditionFlag2 ? constantValue27 : constantValue32, upAxis, 1.5).box([
+				sidesLR8 * .368,
 				.295,
 				.101
 			], [
 				.083,
 				.087,
 				.736
-			], ae, .115).box([
-				s * .368,
+			], constantValue21, .115).box([
+				sidesLR8 * .368,
 				.353,
 				.18
 			], [
 				.08,
 				.031,
 				.289
-			], ue, .082).box([
-				s * .257,
+			], constantValue17, .082).box([
+				sidesLR8 * .257,
 				.204,
 				.718
 			], [
 				.131,
 				.118,
 				.25
-			], se, .161).box([
-				s * .254,
+			], constantValue19, .161).box([
+				sidesLR8 * .254,
 				.202,
 				.841
 			], [
 				.095,
 				.076,
 				.042
-			], n ? 16736792 : Le, .122, [
+			], conditionFlag2 ? 16736792 : constantValue25, .122, [
 				0,
 				0,
 				0
 			], 2.25).bar([
-				s * .183,
+				sidesLR8 * .183,
 				-.258,
 				.382
 			], [
-				s * .32,
+				sidesLR8 * .32,
 				-.439,
 				-.133
-			], .051, Oe, .038, 6).bar([
-				s * .32,
+			], .051, constantValue20, .038, 6).bar([
+				sidesLR8 * .32,
 				-.432,
 				-.392
 			], [
-				s * .32,
+				sidesLR8 * .32,
 				-.429,
 				.239
-			], .046, se, .055, 7);
+			], .046, constantValue19, .055, 7);
 		}
-		return t.done();
+		return meshBuilder.done();
 	}
 	var piConst = Math.PI;
-	function CM() {
-		let i = new W();
-		i.box([
+	function doneHelper60() {
+		let meshBuilder = new MeshBuilder();
+		meshBuilder.box([
 			0,
 			.97,
 			.349
@@ -6932,15 +6932,15 @@
 			.715,
 			.687,
 			.351
-		], se, .145).tube([
+		], constantValue19, .145).tube([
 			0,
 			1.052,
 			.554
-		], .228, .189, ee, upAxis, .214, 12).hoop([
+		], .228, .189, constantValue18, upAxis, .214, 12).hoop([
 			0,
 			1.052,
 			.67
-		], .179, .04, te, [
+		], .179, .04, constantValue27, [
 			0,
 			0,
 			0
@@ -6948,120 +6948,120 @@
 			0,
 			1.052,
 			.67
-		], .117, .1, Le, upAxis, .096, 8, 3.3);
-		for (let e of sidesLR) i.box([
-			e * .665,
+		], .117, .1, constantValue25, upAxis, .096, 8, 3.3);
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			sidesLR8 * .665,
 			1.067,
 			0
 		], [
 			.49,
 			.534,
 			.747
-		], se, .143, [
+		], constantValue19, .143, [
 			.14,
 			0,
-			e * .05
+			sidesLR8 * .05
 		]).box([
-			e * .697,
+			sidesLR8 * .697,
 			1.279,
 			.013
 		], [
 			.548,
 			.326,
 			.796
-		], te, .16, [
+		], constantValue27, .16, [
 			.13,
 			0,
-			-.19 * e
+			-.19 * sidesLR8
 		]).box([
-			e * .681,
+			sidesLR8 * .681,
 			1.221,
 			.402
 		], [
 			.421,
 			.126,
 			.088
-		], ee, .092).box([
-			e * .676,
+		], constantValue18, .092).box([
+			sidesLR8 * .676,
 			1.235,
 			.457
 		], [
 			.268,
 			.059,
 			.025
-		], Le, .062, [
+		], constantValue25, .062, [
 			0,
 			0,
 			0
 		], 2.48).box([
-			e * .726,
+			sidesLR8 * .726,
 			.799,
 			-.226
 		], [
 			.353,
 			.52,
 			.392
-		], ee, .16, [
+		], constantValue18, .16, [
 			.43,
 			0,
 			0
 		]).tube([
-			e * .495,
+			sidesLR8 * .495,
 			.877,
 			.465
-		], .143, .586, se, [
+		], .143, .586, constantValue19, [
 			0,
 			0,
 			0
 		], .17, 8).tube([
-			e * .495,
+			sidesLR8 * .495,
 			.571,
 			.465
-		], .139, .133, Le, [
+		], .139, .133, constantValue25, [
 			0,
 			0,
 			0
 		], .09, 7, 2.82).box([
-			e * .417,
+			sidesLR8 * .417,
 			1.401,
 			.425
 		], [
 			.092,
 			.625,
 			.143
-		], qe, .094, [
+		], constantValue26, .094, [
 			.22,
 			0,
-			-e * .47
+			-sidesLR8 * .47
 		]).box([
-			e * .685,
+			sidesLR8 * .685,
 			1.48,
 			.041
 		], [
 			.304,
 			.055,
 			.31
-		], ae, .086).box([
-			e * .211,
+		], constantValue21, .086).box([
+			sidesLR8 * .211,
 			.277,
 			.003
 		], [
 			.27,
 			.45,
 			.382
-		], ee, .107);
-		return i.done();
+		], constantValue18, .107);
+		return meshBuilder.done();
 	}
-	function Dg(i) {
-		let e = i === -1, t = e ? xi : b0[i], n = e ? qe : [
-			ae,
-			Le,
-			ae,
+	function doneHelper61(index) {
+		let conditionFlag2 = index === -1, chosenValue = conditionFlag2 ? constantValue29 : items126[index], chosenValue2 = conditionFlag2 ? constantValue26 : [
+			constantValue21,
+			constantValue25,
+			constantValue21,
 			6553500,
-			te,
-			qe
-		][i], s = new W(true);
-		s.box([
+			constantValue27,
+			constantValue26
+		][index], meshBuilder = new MeshBuilder(true);
+		meshBuilder.box([
 			0,
 			.265,
 			0
@@ -7069,7 +7069,7 @@
 			.58,
 			.548,
 			.453
-		], t, .12).box([
+		], chosenValue, .12).box([
 			0,
 			.717,
 			0
@@ -7077,7 +7077,7 @@
 			.64,
 			.46,
 			.59
-		], ue, .15).box([
+		], constantValue17, .15).box([
 			0,
 			.84,
 			.026
@@ -7085,7 +7085,7 @@
 			.738,
 			.278,
 			.663
-		], t, .17).box([
+		], chosenValue, .17).box([
 			0,
 			.961,
 			0
@@ -7093,7 +7093,7 @@
 			.106,
 			.068,
 			.66
-		], n).box([
+		], chosenValue2).box([
 			0,
 			.727,
 			.296
@@ -7101,7 +7101,7 @@
 			.52,
 			.093,
 			.042
-		], e ? qe : Le, 0, [
+		], conditionFlag2 ? constantValue26 : constantValue25, 0, [
 			0,
 			0,
 			0
@@ -7113,7 +7113,7 @@
 			.386,
 			.309,
 			.16
-		], ee).box([
+		], constantValue18).box([
 			0,
 			.274,
 			.318
@@ -7121,47 +7121,47 @@
 			.27,
 			.085,
 			.032
-		], n).box([
+		], chosenValue2).box([
 			.377,
 			.431,
-			e ? .395 : -.395
+			conditionFlag2 ? .395 : -.395
 		], [
 			.202,
 			.21,
 			1.13
-		], se);
-		for (let r of sidesLR) s.box([
-			.337 * r,
+		], constantValue19);
+		for (let sidesLR8 of sidesLR) meshBuilder.box([
+			.337 * sidesLR8,
 			.346,
 			0
 		], [
 			.193,
 			.293,
 			.37
-		], t).box([
-			.32 * r,
+		], chosenValue).box([
+			.32 * sidesLR8,
 			.429,
 			.092
 		], [
 			.19,
 			.088,
 			.32
-		], n);
-		return s.done();
+		], chosenValue2);
+		return meshBuilder.done();
 	}
-	function PM(i, e, t) {
-		let n = sinFn(e) * .76;
-		for (let s of sidesLR) i.child("stride", .154 * s, .62 + .055 * absFn5(n), 0, t ? piConst : 0, s * n, 0, 1, t ? 16748641 : 11459583);
+	function helperFunction108(index, entry, timeValue) {
+		let product3 = sinFn(entry) * .76;
+		for (let sidesLR8 of sidesLR) index.child("stride", .154 * sidesLR8, .62 + .055 * absFn5(product3), 0, timeValue ? piConst : 0, sidesLR8 * product3, 0, 1, timeValue ? 16748641 : 11459583);
 	}
-	function Bg(i, e = false) {
-		Tg(i);
-		tg(i);
-		vg(i);
-		bg(i, e);
-		$x(i);
-		let t = (a, o, c = 48) => i.define(a, o, c, true, true, true);
-		t("column-1", Dg(-1), 92);
-		let n = new W(true).box([
+	function helperFunction109(index, entry = false) {
+		helperFunction105(index);
+		helperFunction91(index);
+		helperFunction100(index);
+		helperFunction99(index, entry);
+		helperFunction89(index);
+		let handler37 = (alphaValue, options, colorValue = 48) => index.define(alphaValue, options, colorValue, true, true, true);
+		handler37("column-1", doneHelper61(-1), 92);
+		let count = new MeshBuilder(true).box([
 			.35,
 			.45,
 			-.27
@@ -7169,7 +7169,7 @@
 			.215,
 			.26,
 			.963
-		], se).box([
+		], constantValue19).box([
 			.35,
 			.49,
 			-.49
@@ -7177,7 +7177,7 @@
 			.22,
 			.14,
 			.75
-		], te).box([
+		], constantValue27).box([
 			.35,
 			.526,
 			-.86
@@ -7185,7 +7185,7 @@
 			.164,
 			.123,
 			.447
-		], ee).box([
+		], constantValue18).box([
 			.35,
 			.55,
 			-1.069
@@ -7193,13 +7193,13 @@
 			.114,
 			.108,
 			.096
-		], Le, 0, [
+		], constantValue25, 0, [
 			0,
 			0,
 			0
 		], 1.48);
-		t("squadKit", n.done(), 24);
-		t("scout", new W(true).box([
+		handler37("squadKit", count.done(), 24);
+		handler37("scout", new MeshBuilder(true).box([
 			0,
 			0,
 			0
@@ -7207,7 +7207,7 @@
 			.57,
 			.41,
 			.72
-		], se).box([
+		], constantValue19).box([
 			0,
 			.054,
 			.1
@@ -7215,7 +7215,7 @@
 			.45,
 			.22,
 			.62
-		], la).box([
+		], constantValue22).box([
 			0,
 			.036,
 			.417
@@ -7223,7 +7223,7 @@
 			.27,
 			.089,
 			.118
-		], Le, 0, [
+		], constantValue25, 0, [
 			0,
 			0,
 			0
@@ -7235,8 +7235,8 @@
 			1.225,
 			.08,
 			.34
-		], te).done(), 8);
-		t("stride", new W().box([
+		], constantValue27).done(), 8);
+		handler37("stride", new MeshBuilder().box([
 			0,
 			-.263,
 			0
@@ -7244,7 +7244,7 @@
 			.194,
 			.522,
 			.208
-		], ee).box([
+		], constantValue18).box([
 			0,
 			-.531,
 			-.056
@@ -7252,11 +7252,11 @@
 			.222,
 			.188,
 			.318
-		], ue).done(), 246);
-		for (let a = 0; a < 6; a++) t("column" + a, Dg(a), 24), t("helm" + a, kg(a)), t("body" + a, Rg(a)), t("leader" + a, kg(a, true), 1), t("suit" + a, Rg(a, true), 1);
-		t("foot", Cg(), 100);
-		t("foot-bad", Cg(true), 168);
-		t("thigh", new W().box([
+		], constantValue17).done(), 246);
+		for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) handler37("column" + numericValue22, doneHelper61(numericValue22), 24), handler37("helm" + numericValue22, doneHelper41(numericValue22)), handler37("body" + numericValue22, doneHelper42(numericValue22)), handler37("leader" + numericValue22, doneHelper41(numericValue22, true), 1), handler37("suit" + numericValue22, doneHelper42(numericValue22, true), 1);
+		handler37("foot", doneHelper43(), 100);
+		handler37("foot-bad", doneHelper43(true), 168);
+		handler37("thigh", new MeshBuilder().box([
 			0,
 			-.164,
 			0
@@ -7264,10 +7264,10 @@
 			.219,
 			.334,
 			.261
-		], ee, .166).done(), 280);
-		t("scarf", gM(), 1);
-		t("frame", CM(), 1);
-		t("pilotBand", new W().box([
+		], constantValue18, .166).done(), 280);
+		handler37("scarf", doneHelper45(), 1);
+		handler37("frame", doneHelper60(), 1);
+		handler37("pilotBand", new MeshBuilder().box([
 			0,
 			1.657,
 			.025
@@ -7275,7 +7275,7 @@
 			.153,
 			.118,
 			.726
-		], te, .12).box([
+		], constantValue27, .12).box([
 			0,
 			1.561,
 			.339
@@ -7283,36 +7283,36 @@
 			.142,
 			.326,
 			.073
-		], te, .105).done(), 1);
-		for (let a of slotCatalog.gun) t(a.id, xM(a.id, true));
-		for (let a of slotCatalog.suit) t(a.id, bM(a.id, parseInt(tagInfo[a.tag][1].slice(1), 16)));
-		for (let a of slotCatalog.side) t(a.id, vM(a.id, parseInt(tagInfo[a.tag][1].slice(1), 16)), 2);
-		let s = dg(), r = (a, o, c) => i.define(a, o, c, s, false, false);
-		for (let a of slotCatalog.pet) r(a.id, Ig(a.id, e), 5);
-		r("rotor", kM(e), 12);
-		r("wing", Pg(), 4);
-		r("wingL", Pg().scale(-1, 1, -1), 4);
-		for (let a of [
+		], constantValue27, .105).done(), 1);
+		for (let item of slotCatalog.gun) handler37(item.id, doneHelper44(item.id, true));
+		for (let suit of slotCatalog.suit) handler37(suit.id, doneHelper46(suit.id, parseInt(tagInfo[suit.tag][1].slice(1), 16)));
+		for (let side of slotCatalog.side) handler37(side.id, doneHelper47(side.id, parseInt(tagInfo[side.tag][1].slice(1), 16)), 2);
+		let state = indexHelper2(), handler38 = (alphaValue, options, colorValue) => index.define(alphaValue, options, colorValue, state, false, false);
+		for (let item of slotCatalog.pet) handler38(item.id, doneHelper59(item.id, entry), 5);
+		handler38("rotor", doneHelper56(entry), 12);
+		handler38("wing", doneHelper58(), 4);
+		handler38("wingL", doneHelper58().scale(-1, 1, -1), 4);
+		for (let item of [
 			"wolf",
 			"titan",
 			"warden"
-		]) r(a + "Leg", RM(a), 16);
-		for (let a of [
+		]) handler38(item + "Leg", doneHelper57(item), 16);
+		for (let item of [
 			"grunt",
 			"guard",
 			"tank",
 			"skitter",
 			"drone",
 			"elite"
-		]) t(a, yM(a), 90);
-		t("treasure", wM(), 1);
-		t("cache", MM(), 5);
-		t("block", _M(), 8);
-		for (let a = 0; a < 5; a++) t("king" + a, SM(a), 3);
-		t("claw", TM(), 2);
-		t("node", AM(), 3);
-		i.define("jet", EM(), 6, pg(), false, false);
-		t("powerRing", new W().hoop([
+		]) handler37(item, doneHelper48(item), 90);
+		handler37("treasure", doneHelper51(), 1);
+		handler37("cache", doneHelper50(), 5);
+		handler37("block", doneHelper49(), 8);
+		for (let numericValue22 = 0; numericValue22 < 5; numericValue22++) handler37("king" + numericValue22, doneHelper52(numericValue22), 3);
+		handler37("claw", doneHelper53(), 2);
+		handler37("node", doneHelper54(), 3);
+		index.define("jet", doneHelper55(), 6, indexHelper3(), false, false);
+		handler37("powerRing", new MeshBuilder().hoop([
 			0,
 			0,
 			0
@@ -7321,7 +7321,7 @@
 			0,
 			0
 		], 2).done(), 1);
-		t("glow", new W().ball([
+		handler37("glow", new MeshBuilder().ball([
 			0,
 			0,
 			0
@@ -7329,117 +7329,117 @@
 			1,
 			1,
 			1
-		], ae, [
+		], constantValue21, [
 			0,
 			0,
 			0
 		], 1, 6).done(), 300);
-		t("drone-ally", Ig("wisp", e), 12);
+		handler37("drone-ally", doneHelper59("wisp", entry), 12);
 	}
-	function g0(i, e, t, n = false) {
-		for (let s of sidesLR) {
-			let r = e + (s === 1 ? piConst : 0), a = (sinFn(r) * .71 + .143) * t, o = (.13 + Lg(0, cosFn4(r)) * .821) * t, c = n ? -1 : 1, l = -.019, h = .628 + (.019 + .031 * absFn5(sinFn(e))) * t, f = h - .31 * cosFn4(a), u = l - .31 * sinFn(a) * c;
-			i.child("thigh", .149 * s, h, l, 0, a * c, 0);
-			i.child(n ? "foot-bad" : "foot", .149 * s, f, u, n ? piConst : 0, a - o, 0);
+	function helperFunction110(index, numericValue22, numericValue23, count = false) {
+		for (let sidesLR8 of sidesLR) {
+			let total2 = numericValue22 + (sidesLR8 === 1 ? piConst : 0), product3 = (sinFn(total2) * .71 + .143) * numericValue23, product5 = (.13 + math84(0, cosFn4(total2)) * .821) * numericValue23, chosenValue = count ? -1 : 1, computedValue = -.019, total3 = .628 + (.019 + .031 * absFn5(sinFn(numericValue22))) * numericValue23, difference = total3 - .31 * cosFn4(product3), difference2 = computedValue - .31 * sinFn(product3) * chosenValue;
+			index.child("thigh", .149 * sidesLR8, total3, computedValue, 0, product3 * chosenValue, 0);
+			index.child(count ? "foot-bad" : "foot", .149 * sidesLR8, difference, difference2, count ? piConst : 0, product3 - product5, 0);
 		}
 	}
-	function Fg(i, e, t, n, s = 0, r = 0, a = false) {
-		let o = e.load.gun, c = e.load.troop ? moduleById[e.load.troop].index + 1 : 0, l = e.steer.bank, h = ic(e.armyRank), f = talentTier(e, "gun"), u = talentTier(e, "mech"), d = talentTier(e, "pet"), m = talentTier(e, "side"), g = J2(e) || !!e.boss || e.hazards.length > 0, x = e.soldiers >= 12, p = qf(e.armyRank, h, e.soldiers), y = e.crownTime > 0 && !e.warning ? e.focus : undefined, v = Math.sin(Math.PI * e.crownTime / 1.22);
-		if (y === "pet" && !e.load.pet) {
-			i.origin(e.crownX, 1.8 + v * 2, -e.crownD, 1.18 + v * .9, 0, v * .19, 0);
-			i.child("dragon", 0, 0, 0);
-			for (let b of sidesLR) i.child(b === 1 ? "wing" : "wingL", .086 * b, .076, 0, 0, 0, b * (sinFn(t * 8) * .58 - .05));
+	function helperFunction111(index, entry, numericValue24, count, numericValue22 = 0, numericValue23 = 0, alphaValue = false) {
+		let options = entry.load.gun, chosenValue8 = entry.load.troop ? moduleById[entry.load.troop].index + 1 : 0, bank = entry.steer.bank, height = chosenHelper59(entry.armyRank), talentTierResult = talentTier(entry, "gun"), talentTierResult2 = talentTier(entry, "mech"), talentTierResult3 = talentTier(entry, "pet"), talentTierResult4 = talentTier(entry, "side"), fallbackValue5 = flagHelper5(entry) || !!entry.boss || entry.hazards.length > 0, conditionFlag3 = entry.soldiers >= 12, point = chosenHelper60(entry.armyRank, height, entry.soldiers), chosenValue9 = entry.crownTime > 0 && !entry.warning ? entry.focus : undefined, computedValue = Math.sin(Math.PI * entry.crownTime / 1.22);
+		if (chosenValue9 === "pet" && !entry.load.pet) {
+			index.origin(entry.crownX, 1.8 + computedValue * 2, -entry.crownD, 1.18 + computedValue * .9, 0, computedValue * .19, 0);
+			index.child("dragon", 0, 0, 0);
+			for (let sidesLR8 of sidesLR) index.child(sidesLR8 === 1 ? "wing" : "wingL", .086 * sidesLR8, .076, 0, 0, 0, sidesLR8 * (sinFn(numericValue24 * 8) * .58 - .05));
 		}
-		if (y === "troop" || y === "support") for (let b of sidesLR) {
-			let _ = b * (2.6 + 1.8 * v), S = -2 - 18 * (1 - e.crownTime / 1.22);
-			y === "troop" ? i.at("column-1", _, .23, S, .94, .94, .94, -b * .27, 0, b * .13, 8060927) : i.at("jet", _, 3.4, S, .7, .7, .7, -b * .18, 0, b * .14);
+		if (chosenValue9 === "troop" || chosenValue9 === "support") for (let sidesLR8 of sidesLR) {
+			let product3 = sidesLR8 * (2.6 + 1.8 * computedValue), difference = -2 - 18 * (1 - entry.crownTime / 1.22);
+			chosenValue9 === "troop" ? index.at("column-1", product3, .23, difference, .94, .94, .94, -sidesLR8 * .27, 0, sidesLR8 * .13, 8060927) : index.at("jet", product3, 3.4, difference, .7, .7, .7, -sidesLR8 * .18, 0, sidesLR8 * .14);
 		}
-		for (let b = e.men - 1; b >= 0; b--) {
-			let _ = !s && (b === 0 || e.rail.on && e.rules === 770 || !e.armyRank), S = e.squads[b], w = b === 0, A = (_ ? b ? e.wingLine ? .824 : .929 : e.mech ? 1.106 : 1.281 : 1) * (w ? e.mech ? 1.51 + (y === "mech" ? .32 * v : 0) : 1.294 : x ? g ? .62 : .68 : .789) * (1 - .36 * S.rise) * (1 + s * (w ? .224 + r * .646 : .14 + r * .6)), T = (w ? e.x : lerp(S.px, S.x, n)) * (1 + s * (.58 + 1.08 * r)), M = lerp(S.pz, S.z, n) * (1 - s * 2.43) + s * .61, k = .018 + S.rise * .096, I = t * 16.68 + S.seed * 6.283, B = absFn5(sinFn(I)), D = -.111 * l, L = b % 2 ? -1 : 1, F = (-S.yaw * .82 - l * .198 - .083 * L) * (1 - s) + (w ? -piConst + .32 : b === 1 ? -piConst + .54 : piConst - .51) * s, q = e.invincible > 0 && e.invincible < .87 && sinFn(t * 44) > 0, U = q ? 16757422 : w ? 16777215 : e.armyRank >= 3 ? 11903738 : e.armyRank >= 2 ? 11389695 : 12835047;
-			i.origin(T, k, M, A, F, 0, D);
-			let J = w || !e.teams.length ? c : e.teams[(b - 1) % e.teams.length], ie = !w && b <= p ? h + 1 : h, fe = a && !w && !s, ce = !w && ie > 0;
-			if (_) {
-				Eg(i, e, b, ie, t, I, g);
-				w && e.mech && i.child("frame", 0, -.033, -.075, 0, 0, 0, .83);
-				w && e.load.suit && i.child(e.load.suit, 0, .58, 0, 0, -.118, 0, .87);
-				w && f && (i.child("rigGun" + f, .083, 1.22, -.39, 0, .08 * S.kick, 0, .94), i.child("rigTint" + f, .083, 1.22, -.39, 0, .08 * S.kick, 0, .94, weaponAudioProfiles[o].tint));
-				w && u && e.mech && i.child("rigMech" + u, 0, 0, 0, 0, 0, 0, e.mastery.main === "mech" ? .99 : .76);
-				w && !g && (u0(i, e, b, t, 0), t0(i, e, 0, t), yg(i, e, t));
-				S.flash > 0 && i.child("glow", .492 * L, 1.32, w ? -1.635 : -1.202, 0, 0, 0, S.flash * 2.3, w ? weaponAudioProfiles[o].tint : wn[ie][3]);
+		for (let difference = entry.men - 1; difference >= 0; difference--) {
+			let fallbackValue = !numericValue22 && (difference === 0 || entry.rail.on && entry.rules === 770 || !entry.armyRank), squad = entry.squads[difference], conditionFlag2 = difference === 0, product3 = (fallbackValue ? difference ? entry.wingLine ? .824 : .929 : entry.mech ? 1.106 : 1.281 : 1) * (conditionFlag2 ? entry.mech ? 1.51 + (chosenValue9 === "mech" ? .32 * computedValue : 0) : 1.294 : conditionFlag3 ? fallbackValue5 ? .62 : .68 : .789) * (1 - .36 * squad.rise) * (1 + numericValue22 * (conditionFlag2 ? .224 + numericValue23 * .646 : .14 + numericValue23 * .6)), product5 = (conditionFlag2 ? entry.x : lerp(squad.px, squad.x, count)) * (1 + numericValue22 * (.58 + 1.08 * numericValue23)), total2 = lerp(squad.pz, squad.z, count) * (1 - numericValue22 * 2.43) + numericValue22 * .61, total3 = .018 + squad.rise * .096, total4 = numericValue24 * 16.68 + squad.seed * 6.283, absFn5Result = absFn5(sinFn(total4)), product6 = -.111 * bank, chosenValue2 = difference % 2 ? -1 : 1, total5 = (-squad.yaw * .82 - bank * .198 - .083 * chosenValue2) * (1 - numericValue22) + (conditionFlag2 ? -piConst + .32 : difference === 1 ? -piConst + .54 : piConst - .51) * numericValue22, fallbackValue2 = entry.invincible > 0 && entry.invincible < .87 && sinFn(numericValue24 * 44) > 0, chosenValue = fallbackValue2 ? 16757422 : conditionFlag2 ? 16777215 : entry.armyRank >= 3 ? 11903738 : entry.armyRank >= 2 ? 11389695 : 12835047;
+			index.origin(product5, total3, total2, product3, total5, 0, product6);
+			let chosenValue3 = conditionFlag2 || !entry.teams.length ? chosenValue8 : entry.teams[(difference - 1) % entry.teams.length], chosenValue4 = !conditionFlag2 && difference <= point ? height + 1 : height, fallbackValue3 = alphaValue && !conditionFlag2 && !numericValue22, fallbackValue4 = !conditionFlag2 && chosenValue4 > 0;
+			if (fallbackValue) {
+				helperFunction107(index, entry, difference, chosenValue4, numericValue24, total4, fallbackValue5);
+				conditionFlag2 && entry.mech && index.child("frame", 0, -.033, -.075, 0, 0, 0, .83);
+				conditionFlag2 && entry.load.suit && index.child(entry.load.suit, 0, .58, 0, 0, -.118, 0, .87);
+				conditionFlag2 && talentTierResult && (index.child("rigGun" + talentTierResult, .083, 1.22, -.39, 0, .08 * squad.kick, 0, .94), index.child("rigTint" + talentTierResult, .083, 1.22, -.39, 0, .08 * squad.kick, 0, .94, weaponAudioProfiles[options].tint));
+				conditionFlag2 && talentTierResult2 && entry.mech && index.child("rigMech" + talentTierResult2, 0, 0, 0, 0, 0, 0, entry.mastery.main === "mech" ? .99 : .76);
+				conditionFlag2 && !fallbackValue5 && (helperFunction102(index, entry, difference, numericValue24, 0), helperFunction93(index, entry, 0, numericValue24), helperFunction101(index, entry, numericValue24));
+				squad.flash > 0 && index.child("glow", .492 * chosenValue2, 1.32, conditionFlag2 ? -1.635 : -1.202, 0, 0, 0, squad.flash * 2.3, conditionFlag2 ? weaponAudioProfiles[options].tint : items88[chosenValue4][3]);
 				continue;
 			}
-			fe ? PM(i, I, false) : g0(i, I, 1 - s * .91);
-			let Ne = .627 + B * .058 * (1 - s) + .018 * s * sinFn(t * 3 + b);
-			if (ce ? (i.child("corps" + ie, 0, Ne - .62, -S.kick * .046, 0, S.kick * .036, 0, 1, q ? 16757422 : x ? g ? 7969461 : 10271967 : 16777215), !g && (!x || b <= 6) && i.child("corpsMark", 0, Ne - .62, 0, 0, 0, 0, .96, mM[J]), b <= p && !g && i.child("corpsStripe", 0, Ne - .62, 0, 0, 0, 0, 1, wn[ie][3])) : fe ? i.child("column" + J, 0, Ne, -.02 + S.kick * .054, 0, -.06 + .09 * S.kick, 0, 1, U) : (i.child(w ? "suit" + J : "body" + J, 0, Ne, 0, 0, -.118 + .022 * S.kick, 0, 1, U), i.child(w ? "leader" + J : "helm" + J, 0, Ne + .781, -.106, -.052 * l + s * .117 * sinFn(t * 1.7 + b), -.039 + .028 * S.kick + s * .168, .022 * sinFn(I * .5), 1, U)), e.load.suit && w && i.child(e.load.suit, 0, Ne, 0, 0, -.118), w && (i.child("pilotBand", 0, Ne - .623, -.087), e.mech && (i.child("frame", 0, Ne - .62, 0), u && i.child("rigMech" + u, 0, Ne - .62, .04 + .05 * e.mechFlash, 0, 0, 0, g ? .9 : 1)), f)) {
-				let H = Ne + .605 + .14 * S.kick, Z = -.39 + .11 * S.kick, he = g ? .86 : e.mech ? 1.15 : 1;
-				i.child("rigGun" + f, 0, H, Z, 0, .08 * S.kick, 0, he);
-				i.child("rigTint" + f, 0, H, Z, 0, .08 * S.kick, 0, he, weaponAudioProfiles[o].tint);
+			fallbackValue3 ? helperFunction108(index, total4, false) : helperFunction110(index, total4, 1 - numericValue22 * .91);
+			let total6 = .627 + absFn5Result * .058 * (1 - numericValue22) + .018 * numericValue22 * sinFn(numericValue24 * 3 + difference);
+			if (fallbackValue4 ? (index.child("corps" + chosenValue4, 0, total6 - .62, -squad.kick * .046, 0, squad.kick * .036, 0, 1, fallbackValue2 ? 16757422 : conditionFlag3 ? fallbackValue5 ? 7969461 : 10271967 : 16777215), !fallbackValue5 && (!conditionFlag3 || difference <= 6) && index.child("corpsMark", 0, total6 - .62, 0, 0, 0, 0, .96, items125[chosenValue3]), difference <= point && !fallbackValue5 && index.child("corpsStripe", 0, total6 - .62, 0, 0, 0, 0, 1, items88[chosenValue4][3])) : fallbackValue3 ? index.child("column" + chosenValue3, 0, total6, -.02 + squad.kick * .054, 0, -.06 + .09 * squad.kick, 0, 1, chosenValue) : (index.child(conditionFlag2 ? "suit" + chosenValue3 : "body" + chosenValue3, 0, total6, 0, 0, -.118 + .022 * squad.kick, 0, 1, chosenValue), index.child(conditionFlag2 ? "leader" + chosenValue3 : "helm" + chosenValue3, 0, total6 + .781, -.106, -.052 * bank + numericValue22 * .117 * sinFn(numericValue24 * 1.7 + difference), -.039 + .028 * squad.kick + numericValue22 * .168, .022 * sinFn(total4 * .5), 1, chosenValue)), entry.load.suit && conditionFlag2 && index.child(entry.load.suit, 0, total6, 0, 0, -.118), conditionFlag2 && (index.child("pilotBand", 0, total6 - .623, -.087), entry.mech && (index.child("frame", 0, total6 - .62, 0), talentTierResult2 && index.child("rigMech" + talentTierResult2, 0, total6 - .62, .04 + .05 * entry.mechFlash, 0, 0, 0, fallbackValue5 ? .9 : 1)), talentTierResult)) {
+				let total2 = total6 + .605 + .14 * squad.kick, total3 = -.39 + .11 * squad.kick, chosenValue = fallbackValue5 ? .86 : entry.mech ? 1.15 : 1;
+				index.child("rigGun" + talentTierResult, 0, total2, total3, 0, .08 * squad.kick, 0, chosenValue);
+				index.child("rigTint" + talentTierResult, 0, total2, total3, 0, .08 * squad.kick, 0, chosenValue, weaponAudioProfiles[options].tint);
 			}
-			if (g || u0(i, e, b, t, Ne - .62), w) t0(i, e, Ne - .62, t);
-			else if (!fe && !ce && e.squadRounds > 1) for (let H = 0; H < e.squadRounds; H++) i.child("pinlight", .085 * H - .11, .946, .353, 0, 0, 0, .6);
-			if ((e.rules === 790 || !e.rail.on) && !w && e.skill("oath") > 0) {
-				let H = e.skill("oath");
-				(H === 3 || e.formationPulse > 0) && i.child(fe ? "columnHalo" : "unitHalo", 0, Ne + 1.29, .01, 0, 0, 0, .97 + e.formationPulse * .56);
-				i.child("phoenixWing", .04, Ne + .54, .353, 0, 0, .15, .62 + .13 * H);
-				H > 1 && i.child("phoenixWing", -.04, Ne + .54, .353, Math.PI, 0, .15, .62 + .13 * H);
+			if (fallbackValue5 || helperFunction102(index, entry, difference, numericValue24, total6 - .62), conditionFlag2) helperFunction93(index, entry, total6 - .62, numericValue24);
+			else if (!fallbackValue3 && !fallbackValue4 && entry.squadRounds > 1) for (let numericValue22 = 0; numericValue22 < entry.squadRounds; numericValue22++) index.child("pinlight", .085 * numericValue22 - .11, .946, .353, 0, 0, 0, .6);
+			if ((entry.rules === 790 || !entry.rail.on) && !conditionFlag2 && entry.skill("oath") > 0) {
+				let skillResult = entry.skill("oath");
+				(skillResult === 3 || entry.formationPulse > 0) && index.child(fallbackValue3 ? "columnHalo" : "unitHalo", 0, total6 + 1.29, .01, 0, 0, 0, .97 + entry.formationPulse * .56);
+				index.child("phoenixWing", .04, total6 + .54, .353, 0, 0, .15, .62 + .13 * skillResult);
+				skillResult > 1 && index.child("phoenixWing", -.04, total6 + .54, .353, Math.PI, 0, .15, .62 + .13 * skillResult);
 			}
-			w && i.child("scarf", -.035, Ne + .537, .141, .168 * sinFn(t * 8) - .476 * l, -.05 + .11 * sinFn(t * 14));
-			let ut = w ? o : "rifle", Ae = b === 1 ? -1 : 1, j = w ? 1.34 : 1.19 * Ae;
-			if (!ce && !fe && !w && !s && b > 4 ? i.child("squadKit", L < 0 ? -.65 : 0, Ne, .05 + S.kick * .17) : !ce && !fe && i.child(ut, lerp(.446 * L, .193 * Ae, s), Ne + .495 - .121 * s, -.156 + S.kick * (w ? .29 : .144) - .375 * s, j * s, .102 + (w ? .208 : .105) * S.kick + .13 * s, .054 * L, lerp(w ? 1.41 : 1.06, w ? 1.012 : .929, s)), S.flash > 0 && s < .45) {
-				let H = w ? -1.635 : -1.202;
-				i.child("glow", .492 * L, Ne + .744, H, 0, 0, 0, S.flash * 2.3, w ? weaponAudioProfiles[o].tint : wn[ie][3]);
-			}
-		}
-		if (!g && e.petTeam.length < 3 && _g(i, e, t), e.load.side) {
-			let { side: b } = e.load;
-			for (let _ of sidesLR) {
-				let S = b === "orbit", w = e.x + (S ? .964 : .63) * _;
-				if (!S && _ === 1) continue;
-				let A = S ? 2.02 + sinFn(t * 4 + _) * .136 : 1.724;
-				i.at(b, w, A, -.32 + e.sideKick * .114, 1.044, 1.044, 1.044, -l * .16, .085 * e.sideKick, .076 * _);
-				m && !g && i.at("rigSide" + m, w + _ * .38, A + .16, -.23 + e.sideKick * .11, 1, 1, 1, -l * .16, .085 * e.sideKick, .076 * _);
+			conditionFlag2 && index.child("scarf", -.035, total6 + .537, .141, .168 * sinFn(numericValue24 * 8) - .476 * bank, -.05 + .11 * sinFn(numericValue24 * 14));
+			let chosenValue5 = conditionFlag2 ? options : "rifle", chosenValue6 = difference === 1 ? -1 : 1, chosenValue7 = conditionFlag2 ? 1.34 : 1.19 * chosenValue6;
+			if (!fallbackValue4 && !fallbackValue3 && !conditionFlag2 && !numericValue22 && difference > 4 ? index.child("squadKit", chosenValue2 < 0 ? -.65 : 0, total6, .05 + squad.kick * .17) : !fallbackValue4 && !fallbackValue3 && index.child(chosenValue5, lerp(.446 * chosenValue2, .193 * chosenValue6, numericValue22), total6 + .495 - .121 * numericValue22, -.156 + squad.kick * (conditionFlag2 ? .29 : .144) - .375 * numericValue22, chosenValue7 * numericValue22, .102 + (conditionFlag2 ? .208 : .105) * squad.kick + .13 * numericValue22, .054 * chosenValue2, lerp(conditionFlag2 ? 1.41 : 1.06, conditionFlag2 ? 1.012 : .929, numericValue22)), squad.flash > 0 && numericValue22 < .45) {
+				let chosenValue = conditionFlag2 ? -1.635 : -1.202;
+				index.child("glow", .492 * chosenValue2, total6 + .744, chosenValue, 0, 0, 0, squad.flash * 2.3, conditionFlag2 ? weaponAudioProfiles[options].tint : items88[chosenValue4][3]);
 			}
 		}
-		if (e.wingTime > 0 && !e.warning) {
-			let b = .73 * Math.min(1, e.wingTime * 7);
-			i.at(e.wing, e.x + 1.35, 1.87, -1.12, b, b, b, 0, .13, .09);
-		}
-		for (let b = 0; e.load.pet && b <= e.petTeam.length; b++) {
-			let _ = b ? e.petTeam[b - 1] : e.load.pet, S = e.petPosition(!!b, _, true), w = S.x, A = e.summonPulse(_), T = _ === "wolf" || _ === "titan" ? sinFn(A * Math.PI) * .32 : _ === "dragon" ? sinFn(t * 6) * .132 : 0, M = e.petAim ? -clamp(Math.atan2(e.petAim.x - w, Lg(5, e.petAim.d - S.d)), -.67, .67) : 0, k = _ === "wisp" ? 3 : 1, I = e.petTeam.length > 2, B = (k === 3 ? .46 : _ === "dragon" ? .82 : 1) * (b ? .71 + .063 * A : .91 + d * .012) * (g ? I ? .69 : .77 : I ? .85 : 1);
-			if (A > .18 && !g) {
-				let D = (k === 3 ? .48 : .68) * A;
-				i.at("light", w, S.y + (_ === "titan" ? 1.26 : S.y ? .17 : .65), -S.d - .51, D, D, 1, 0, -.55, 0, _ === "dragon" || _ === "wolf" ? 16757060 : 7923967);
+		if (!fallbackValue5 && entry.petTeam.length < 3 && helperFunction103(index, entry, numericValue24), entry.load.side) {
+			let { side: load } = entry.load;
+			for (let sidesLR8 of sidesLR) {
+				let conditionFlag2 = load === "orbit", total2 = entry.x + (conditionFlag2 ? .964 : .63) * sidesLR8;
+				if (!conditionFlag2 && sidesLR8 === 1) continue;
+				let chosenValue = conditionFlag2 ? 2.02 + sinFn(numericValue24 * 4 + sidesLR8) * .136 : 1.724;
+				index.at(load, total2, chosenValue, -.32 + entry.sideKick * .114, 1.044, 1.044, 1.044, -bank * .16, .085 * entry.sideKick, .076 * sidesLR8);
+				talentTierResult4 && !fallbackValue5 && index.at("rigSide" + talentTierResult4, total2 + sidesLR8 * .38, chosenValue + .16, -.23 + entry.sideKick * .11, 1, 1, 1, -bank * .16, .085 * entry.sideKick, .076 * sidesLR8);
 			}
-			for (let D = 0; D < k; D++) {
-				if (i.origin(w + (D - (k - 1) * .5) * B * 1.75, S.y + T + .081 * absFn5(sinFn(t * 8)), -S.d - (_ === "wolf" ? T * 2 : 0), B, M, .081 * A, _ === "dragon" ? sinFn(t * 7) * .28 : l * .096), i.child(_, 0, 0, 0, 0, 0, 0, 1, g ? 9353692 : 16777215), d && !g && (!b || A > .1)) {
-					let L = _ === "titan" || _ === "warden", F = L ? 1.86 : _ === "wolf" ? .86 : _ === "dragon" ? .256 : .39;
-					i.child("rigPet" + d, 0, F, L ? .38 : .02, 0, .074 * A, 0, L ? 1.25 : _ === "dragon" ? .93 : 1);
+		}
+		if (entry.wingTime > 0 && !entry.warning) {
+			let product3 = .73 * Math.min(1, entry.wingTime * 7);
+			index.at(entry.wing, entry.x + 1.35, 1.87, -1.12, product3, product3, product3, 0, .13, .09);
+		}
+		for (let numericValue23 = 0; entry.load.pet && numericValue23 <= entry.petTeam.length; numericValue23++) {
+			let chosenValue2 = numericValue23 ? entry.petTeam[numericValue23 - 1] : entry.load.pet, petPositionResult = entry.petPosition(!!numericValue23, chosenValue2, true), petPositionResultXCoord = petPositionResult.x, summonPulseResult = entry.summonPulse(chosenValue2), chosenValue = chosenValue2 === "wolf" || chosenValue2 === "titan" ? sinFn(summonPulseResult * Math.PI) * .32 : chosenValue2 === "dragon" ? sinFn(numericValue24 * 6) * .132 : 0, chosenValue3 = entry.petAim ? -clamp(Math.atan2(entry.petAim.x - petPositionResultXCoord, math84(5, entry.petAim.d - petPositionResult.d)), -.67, .67) : 0, chosenValue4 = chosenValue2 === "wisp" ? 3 : 1, conditionFlag2 = entry.petTeam.length > 2, product3 = (chosenValue4 === 3 ? .46 : chosenValue2 === "dragon" ? .82 : 1) * (numericValue23 ? .71 + .063 * summonPulseResult : .91 + talentTierResult3 * .012) * (fallbackValue5 ? conditionFlag2 ? .69 : .77 : conditionFlag2 ? .85 : 1);
+			if (summonPulseResult > .18 && !fallbackValue5) {
+				let product3 = (chosenValue4 === 3 ? .48 : .68) * summonPulseResult;
+				index.at("light", petPositionResultXCoord, petPositionResult.y + (chosenValue2 === "titan" ? 1.26 : petPositionResult.y ? .17 : .65), -petPositionResult.d - .51, product3, product3, 1, 0, -.55, 0, chosenValue2 === "dragon" || chosenValue2 === "wolf" ? 16757060 : 7923967);
+			}
+			for (let numericValue22 = 0; numericValue22 < chosenValue4; numericValue22++) {
+				if (index.origin(petPositionResultXCoord + (numericValue22 - (chosenValue4 - 1) * .5) * product3 * 1.75, petPositionResult.y + chosenValue + .081 * absFn5(sinFn(numericValue24 * 8)), -petPositionResult.d - (chosenValue2 === "wolf" ? chosenValue * 2 : 0), product3, chosenValue3, .081 * summonPulseResult, chosenValue2 === "dragon" ? sinFn(numericValue24 * 7) * .28 : bank * .096), index.child(chosenValue2, 0, 0, 0, 0, 0, 0, 1, fallbackValue5 ? 9353692 : 16777215), talentTierResult3 && !fallbackValue5 && (!numericValue23 || summonPulseResult > .1)) {
+					let fallbackValue = chosenValue2 === "titan" || chosenValue2 === "warden", chosenValue = fallbackValue ? 1.86 : chosenValue2 === "wolf" ? .86 : chosenValue2 === "dragon" ? .256 : .39;
+					index.child("rigPet" + talentTierResult3, 0, chosenValue, fallbackValue ? .38 : .02, 0, .074 * summonPulseResult, 0, fallbackValue ? 1.25 : chosenValue2 === "dragon" ? .93 : 1);
 				}
-				if (_ === "wolf") for (let L of sidesLR) for (let F of [-.342, .327]) i.child("wolfLeg", L * .264, .676, F, 0, .691 * sinFn(t * 18 + (L * F > 0 ? piConst : 0)));
-				if (_ === "warden" || _ === "titan") for (let L of sidesLR) i.child(_ + "Leg", .324 * L, .908, 0, 0, L * .61 * sinFn(t * 14.81));
-				if (_ === "dragon") for (let L of sidesLR) {
-					let F = d >= 2 && !g ? (L === 1 ? "plumeR" : "plumeL") + d : L === 1 ? "wing" : "wingL";
-					i.child(F, .086 * L, .076, 0, 0, 0, L * (sinFn(t * 5.811) * .598 - .052));
+				if (chosenValue2 === "wolf") for (let sidesLR8 of sidesLR) for (let item of [-.342, .327]) index.child("wolfLeg", sidesLR8 * .264, .676, item, 0, .691 * sinFn(numericValue24 * 18 + (sidesLR8 * item > 0 ? piConst : 0)));
+				if (chosenValue2 === "warden" || chosenValue2 === "titan") for (let sidesLR8 of sidesLR) index.child(chosenValue2 + "Leg", .324 * sidesLR8, .908, 0, 0, sidesLR8 * .61 * sinFn(numericValue24 * 14.81));
+				if (chosenValue2 === "dragon") for (let sidesLR8 of sidesLR) {
+					let chosenValue = talentTierResult3 >= 2 && !fallbackValue5 ? (sidesLR8 === 1 ? "plumeR" : "plumeL") + talentTierResult3 : sidesLR8 === 1 ? "wing" : "wingL";
+					index.child(chosenValue, .086 * sidesLR8, .076, 0, 0, 0, sidesLR8 * (sinFn(numericValue24 * 5.811) * .598 - .052));
 				}
-				if (_ === "chopper" || _ === "wisp") for (let L of sidesLR) i.child("rotor", L * .958, .23, 0, t * 41 * L, 0, 0, .639);
+				if (chosenValue2 === "chopper" || chosenValue2 === "wisp") for (let sidesLR8 of sidesLR) index.child("rotor", sidesLR8 * .958, .23, 0, numericValue24 * 41 * sidesLR8, 0, 0, .639);
 			}
 		}
-		if (!g && e.petTeam.length < 3) for (let b = 0; b < e.escorts; b++) {
-			let _ = b % 2 ? -1 : 1, S = b >> 1;
-			i.at(a ? "scout" : "drone-ally", e.x + _ * (1.78 + .84 * S), 2.24 + .36 * S + .13 * sinFn(t * 4 + b), -1.66 - .43 * S, .46, .46, .46, .16 * _, .15 * e.petKick, l * .081);
+		if (!fallbackValue5 && entry.petTeam.length < 3) for (let numericValue22 = 0; numericValue22 < entry.escorts; numericValue22++) {
+			let chosenValue = numericValue22 % 2 ? -1 : 1, computedValue = numericValue22 >> 1;
+			index.at(alphaValue ? "scout" : "drone-ally", entry.x + chosenValue * (1.78 + .84 * computedValue), 2.24 + .36 * computedValue + .13 * sinFn(numericValue24 * 4 + numericValue22), -1.66 - .43 * computedValue, .46, .46, .46, .16 * chosenValue, .15 * entry.petKick, bank * .081);
 		}
-		if (!g && e.petTeam.length < 3 && e.synergies.swarm >= 2) for (let b of sidesLR) i.at(a ? "scout" : "drone-ally", e.x + 1.66 * b, 2.85 + sinFn(t * 3 + b) * .26, -1.28, .432, .432, .432, .21 * b, 0, l * .16);
+		if (!fallbackValue5 && entry.petTeam.length < 3 && entry.synergies.swarm >= 2) for (let sidesLR8 of sidesLR) index.at(alphaValue ? "scout" : "drone-ally", entry.x + 1.66 * sidesLR8, 2.85 + sinFn(numericValue24 * 3 + sidesLR8) * .26, -1.28, .432, .432, .432, .21 * sidesLR8, 0, bank * .16);
 	}
-	function v0(i, e, t, n, s, r = false) {
-		let a = e.hit > 0 ? Math.sin(Math.PI * e.hit / .081) : 0, o = e.kind, c = t * 15.27 + e.phase, l = lerp(e.px, e.x, n), h = lerp(e.pd, e.d, n) + a * (e.elite ? .088 : .157), f = e.cold ? 10148841 : e.burn ? 16758639 : 16777215;
-		if (o === "node") {
-			i.at("node", l, e.y, -h, 1.03, 1.03, 1.03, 0, 0, .061 * sinFn(t * 5));
+	function helperFunction112(index, entry, numericValue22, count, numericValue23, radius = false) {
+		let chosenValue2 = entry.hit > 0 ? Math.sin(Math.PI * entry.hit / .081) : 0, kind = entry.kind, total2 = numericValue22 * 15.27 + entry.phase, lerpResult = lerp(entry.px, entry.x, count), total3 = lerp(entry.pd, entry.d, count) + chosenValue2 * (entry.elite ? .088 : .157), chosenValue3 = entry.cold ? 10148841 : entry.burn ? 16758639 : 16777215;
+		if (kind === "node") {
+			index.at("node", lerpResult, entry.y, -total3, 1.03, 1.03, 1.03, 0, 0, .061 * sinFn(numericValue22 * 5));
 			return;
 		}
-		if (o === "boss") {
-			let m = s === 2 || s === 4, g = m ? e.y - 2.04 : .14 * sinFn(t * 2.91);
-			if (i.origin(l, g, -h, 1, -l * .038, .015 * sinFn(t * 3.1) + a * .034, .022 * sinFn(t * 2.6)), i.child("king" + s, 0, 0, 0, 0, 0, 0, 1, f), e.trait >= 11) {
-				let x = [
+		if (kind === "boss") {
+			let fallbackValue = numericValue23 === 2 || numericValue23 === 4, chosenValue = fallbackValue ? entry.y - 2.04 : .14 * sinFn(numericValue22 * 2.91);
+			if (index.origin(lerpResult, chosenValue, -total3, 1, -lerpResult * .038, .015 * sinFn(numericValue22 * 3.1) + chosenValue2 * .034, .022 * sinFn(numericValue22 * 2.6)), index.child("king" + numericValue23, 0, 0, 0, 0, 0, 0, 1, chosenValue3), entry.trait >= 11) {
+				let item = [
 					"manta",
 					"emerald",
 					"teslaTower",
@@ -7450,183 +7450,183 @@
 					"cruiser",
 					"butterfly",
 					"colossus"
-				][e.trait - 11];
-				for (let p of sidesLR) i.child(x, p * 2.46, 3.31 + .25 * sinFn(t * 3 + p), -.34, .63 * p, .18, p * .18, 1.31);
-				i.child("sunShield", 0, 2.34, -1.1, 0, 0, t * .91, 4.02);
+				][entry.trait - 11];
+				for (let sidesLR8 of sidesLR) index.child(item, sidesLR8 * 2.46, 3.31 + .25 * sinFn(numericValue22 * 3 + sidesLR8), -.34, .63 * sidesLR8, .18, sidesLR8 * .18, 1.31);
+				index.child("sunShield", 0, 2.34, -1.1, 0, 0, numericValue22 * .91, 4.02);
 			}
-			if (s === 0 || s === 3) for (let x of sidesLR) i.child("claw", x * 2.561, 1.824 + .35 * sinFn(t * 5 + x), 1.48 + .36 * cosFn4(t * 4 + x), x * .202, .213 * sinFn(t * 5 + x), x * .23);
-			i.child("powerRing", 0, 2.121, 1.708, 0, 0, t * 2.35, .853 + .145 * sinFn(t * 5));
+			if (numericValue23 === 0 || numericValue23 === 3) for (let sidesLR8 of sidesLR) index.child("claw", sidesLR8 * 2.561, 1.824 + .35 * sinFn(numericValue22 * 5 + sidesLR8), 1.48 + .36 * cosFn4(numericValue22 * 4 + sidesLR8), sidesLR8 * .202, .213 * sinFn(numericValue22 * 5 + sidesLR8), sidesLR8 * .23);
+			index.child("powerRing", 0, 2.121, 1.708, 0, 0, numericValue22 * 2.35, .853 + .145 * sinFn(numericValue22 * 5));
 			return;
 		}
-		if (o === "cache") {
-			i.at("cache", l, .16 + sinFn(t * 3) * .089, -h, 1, 1, 1, .16 * sinFn(t * 2.9));
+		if (kind === "cache") {
+			index.at("cache", lerpResult, .16 + sinFn(numericValue22 * 3) * .089, -total3, 1, 1, 1, .16 * sinFn(numericValue22 * 2.9));
 			return;
 		}
-		if (o === "block") {
-			i.at("block", l, 0, -h);
+		if (kind === "block") {
+			index.at("block", lerpResult, 0, -total3);
 			return;
 		}
-		if ((o === "grunt" || o === "skitter") && e.trait < 8) {
-			e.trait && e0(i, e, l, 0, h, t);
-			Ag(i, l, -h, c, e.dx, o === "skitter" ? .76 : 1, f);
+		if ((kind === "grunt" || kind === "skitter") && entry.trait < 8) {
+			entry.trait && helperFunction92(index, entry, lerpResult, 0, total3, numericValue22);
+			helperFunction106(index, lerpResult, -total3, total2, entry.dx, kind === "skitter" ? .76 : 1, chosenValue3);
 			return;
 		}
-		if (e.trait === 23 || e.trait === 24) {
-			let m = e.trait === 24, g = e.age < 1.18, x = Math.max(0, (e.age - .55) / .63), p = m ? 1.59 : 1;
-			i.origin(l, e.y - (m ? 1.36 : .84), -h, p, g ? -e.phase * .79 * (1 - x) : 0, g ? -.41 : 0, g ? e.phase * (1 - x) * 1.2 : 0);
-			g0(i, c, 1, true);
-			i.child(m ? "elite" : "grunt", 0, .65, 0, 0, 0, 0, 1, f);
-			!g && m && (i.at("ring", e.base, .16, -h, 1.43, 1, 1.43, 0, 0, 0, 16738868), i.at("spark", e.base, 3.22, -h, .37, .65, .37, 0, t * 3, 0, 6810879));
+		if (entry.trait === 23 || entry.trait === 24) {
+			let conditionFlag2 = entry.trait === 24, conditionFlag3 = entry.age < 1.18, computedValue = Math.max(0, (entry.age - .55) / .63), chosenValue = conditionFlag2 ? 1.59 : 1;
+			index.origin(lerpResult, entry.y - (conditionFlag2 ? 1.36 : .84), -total3, chosenValue, conditionFlag3 ? -entry.phase * .79 * (1 - computedValue) : 0, conditionFlag3 ? -.41 : 0, conditionFlag3 ? entry.phase * (1 - computedValue) * 1.2 : 0);
+			helperFunction110(index, total2, 1, true);
+			index.child(conditionFlag2 ? "elite" : "grunt", 0, .65, 0, 0, 0, 0, 1, chosenValue3);
+			!conditionFlag3 && conditionFlag2 && (index.at("ring", entry.base, .16, -total3, 1.43, 1, 1.43, 0, 0, 0, 16738868), index.at("spark", entry.base, 3.22, -total3, .37, .65, .37, 0, numericValue22 * 3, 0, 6810879));
 			return;
 		}
-		if (e.trait >= 8) {
-			Qx(i, e, l, h, t, f);
+		if (entry.trait >= 8) {
+			helperFunction90(index, entry, lerpResult, total3, numericValue22, chosenValue3);
 			return;
 		}
-		let u = o === "elite" ? 1.79 : o === "tank" ? 1.31 : o === "skitter" ? .894 : 1, d = o === "drone" ? e.y : o === "skitter" ? .094 * absFn5(sinFn(c)) : 0;
-		e.trait && e0(i, e, l, d, h, t);
-		i.origin(l, d, -h, u, .135 * e.dx, .018 * sinFn(c), .041 * sinFn(c));
-		o === "skitter" || o === "drone" ? i.child(o, 0, 0, 0, 0, 0, 0, 1, f) : (g0(i, c, 1, true), i.child(o, 0, .624 + .068 * absFn5(sinFn(c)), 0, 0, .11 - .181 * e.hit, 0, 1, f));
+		let chosenValue = kind === "elite" ? 1.79 : kind === "tank" ? 1.31 : kind === "skitter" ? .894 : 1, chosenValue4 = kind === "drone" ? entry.y : kind === "skitter" ? .094 * absFn5(sinFn(total2)) : 0;
+		entry.trait && helperFunction92(index, entry, lerpResult, chosenValue4, total3, numericValue22);
+		index.origin(lerpResult, chosenValue4, -total3, chosenValue, .135 * entry.dx, .018 * sinFn(total2), .041 * sinFn(total2));
+		kind === "skitter" || kind === "drone" ? index.child(kind, 0, 0, 0, 0, 0, 0, 1, chosenValue3) : (helperFunction110(index, total2, 1, true), index.child(kind, 0, .624 + .068 * absFn5(sinFn(total2)), 0, 0, .11 - .181 * entry.hit, 0, 1, chosenValue3));
 	}
-	var IM = new Ct(1, 1);
-	function mu(i) {
-		let e = i ? "#ff8039" : "#ffda32", t = makeCanvas(192, 120, (s) => {
-			s.beginPath();
-			s.lineJoin = "round";
-			s.moveTo(9, 8);
-			s.lineTo(183, 8);
-			s.lineTo(170, 83);
-			s.lineTo(120, 83);
-			s.lineTo(96, 112);
-			s.lineTo(72, 83);
-			s.lineTo(22, 83);
-			s.closePath();
-			let r = s.createLinearGradient(0, 7, 0, 95);
-			r.addColorStop(0, i ? "#fffabc" : "#fff2aa");
-			r.addColorStop(.22, e);
-			r.addColorStop(1, i ? "#f9981e" : "#ffae12");
-			s.fillStyle = r;
-			s.lineWidth = 10;
-			s.strokeStyle = "#061328";
-			s.stroke();
-			s.fill();
-			s.fillStyle = "#fff9";
-			s.fillRect(18, 13, 155, 4);
-			s.textAlign = "center";
-			s.textBaseline = "middle";
-			s.font = "1000 54px \"Microsoft YaHei\",\"PingFang SC\",sans-serif";
-			s.lineWidth = 1.5;
-			s.fillStyle = s.strokeStyle = "#081932";
-			s.fillText(translate("我"), 96, 46, 137);
-			s.strokeText(translate("我"), 96, 46, 137);
-		}), n = makeCanvas(160, 160, (s) => {
-			function r(a, o, c = 0) {
-				s.beginPath();
-				s.arc(80, 80, a, 0, Math.PI * 2);
-				c ? (s.strokeStyle = o, s.lineWidth = c, s.stroke()) : (s.fillStyle = o, s.fill());
+	var planeGeometry = new threeNamespace40(1, 1);
+	function dataObjectHelper28(index) {
+		let chosenValue = index ? "#ff8039" : "#ffda32", makeCanvasResult = makeCanvas(192, 120, (state) => {
+			state.beginPath();
+			state.lineJoin = "round";
+			state.moveTo(9, 8);
+			state.lineTo(183, 8);
+			state.lineTo(170, 83);
+			state.lineTo(120, 83);
+			state.lineTo(96, 112);
+			state.lineTo(72, 83);
+			state.lineTo(22, 83);
+			state.closePath();
+			let createLinearGradientResult = state.createLinearGradient(0, 7, 0, 95);
+			createLinearGradientResult.addColorStop(0, index ? "#fffabc" : "#fff2aa");
+			createLinearGradientResult.addColorStop(.22, chosenValue);
+			createLinearGradientResult.addColorStop(1, index ? "#f9981e" : "#ffae12");
+			state.fillStyle = createLinearGradientResult;
+			state.lineWidth = 10;
+			state.strokeStyle = "#061328";
+			state.stroke();
+			state.fill();
+			state.fillStyle = "#fff9";
+			state.fillRect(18, 13, 155, 4);
+			state.textAlign = "center";
+			state.textBaseline = "middle";
+			state.font = "1000 54px \"Microsoft YaHei\",\"PingFang SC\",sans-serif";
+			state.lineWidth = 1.5;
+			state.fillStyle = state.strokeStyle = "#081932";
+			state.fillText(translate("我"), 96, 46, 137);
+			state.strokeText(translate("我"), 96, 46, 137);
+		}), makeCanvasResult2 = makeCanvas(160, 160, (state) => {
+			function helperFunction47(alphaValue, options, colorValue = 0) {
+				state.beginPath();
+				state.arc(80, 80, alphaValue, 0, Math.PI * 2);
+				colorValue ? (state.strokeStyle = options, state.lineWidth = colorValue, state.stroke()) : (state.fillStyle = options, state.fill());
 			}
-			r(63, "#071121", 24);
-			r(63, e, 13);
-			r(53, i ? "#fb130a87" : "#ffb91133");
-			r(18, "#02132c");
-			r(12, "white");
+			helperFunction47(63, "#071121", 24);
+			helperFunction47(63, chosenValue, 13);
+			helperFunction47(53, index ? "#fb130a87" : "#ffb91133");
+			helperFunction47(18, "#02132c");
+			helperFunction47(12, "white");
 		});
 		return {
-			label: t,
-			ring: n
+			label: makeCanvasResult,
+			ring: makeCanvasResult2
 		};
 	}
-	var xu = class {
-		constructor(e) {
-			this.root = e;
+	var GameClass48 = class {
+		constructor(entry) {
+			this.root = entry;
 			this.language = currentLang;
-			this.normal = mu(false);
-			this.alert = mu(true);
+			this.normal = dataObjectHelper28(false);
+			this.alert = dataObjectHelper28(true);
 			this.marks = [];
 			this.index = 0;
-			this.avoid = new Pf();
+			this.avoid = new GameClass37();
 		}
-		prime(e) {
+		prime(prime) {
 			this.index = 0;
-			for (let t of [
+			for (let primeItem of [
 				this.normal.ring,
 				this.normal.label,
 				this.alert.ring,
 				this.alert.label
-			]) this.mark(e, 0, 0, 0, 1, 1, 16777215, 5, t);
+			]) this.mark(prime, 0, 0, 0, 1, 1, 16777215, 5, primeItem);
 		}
-		mark(e, t, n, s, r, a, o, c, l) {
-			let h = this.marks[this.index++];
-			return h || (h = new Mt(IM, new zt({
+		mark(mark, mark2, mark3, mark4, mark5, mark6, mark7, mark8, mark9) {
+			let mark10 = this.marks[this.index++];
+			return mark10 || (mark10 = new threeNamespace24(planeGeometry, new threeNamespace21({
 				transparent: true,
 				depthTest: false,
 				depthWrite: false,
 				toneMapped: false,
 				fog: false,
-				side: Bi,
+				side: threeNamespace3,
 				forceSinglePass: true
-			})), h.frustumCulled = false, this.root.add(h), this.marks.push(h)), h.visible = true, h.renderOrder = 500 + c, h.position.set(t, n, s), h.quaternion.copy(e.quaternion), h.scale.set(r, a, 1), h.material.color.setHex(o), !!h.material.map != !!l && (h.material.needsUpdate = true), h.material.map = l || null, h;
+			})), mark10.frustumCulled = false, this.root.add(mark10), this.marks.push(mark10)), mark10.visible = true, mark10.renderOrder = 500 + mark8, mark10.position.set(mark2, mark3, mark4), mark10.quaternion.copy(mark.quaternion), mark10.scale.set(mark5, mark6, 1), mark10.material.color.setHex(mark7), !!mark10.material.map != !!mark9 && (mark10.material.needsUpdate = true), mark10.material.map = mark9 || null, mark10;
 		}
-		draw(e, t) {
-			this.language !== currentLang && (this.normal.label.dispose(), this.normal.ring.dispose(), this.alert.label.dispose(), this.alert.ring.dispose(), this.normal = mu(false), this.alert = mu(true), this.language = currentLang);
-			let n = this.avoid;
-			n.scan(e);
+		draw(draw, draw2) {
+			this.language !== currentLang && (this.normal.label.dispose(), this.normal.ring.dispose(), this.alert.label.dispose(), this.alert.ring.dispose(), this.normal = dataObjectHelper28(false), this.alert = dataObjectHelper28(true), this.language = currentLang);
+			let avoid = this.avoid;
+			avoid.scan(draw);
 			this.index = 0;
-			let s = t.position, r = Math.hypot(s.x - e.x, s.y, s.z), a = clamp(Math.min(innerHeight / 800, innerWidth / 708), .75, 1.74), o = r * 2 * Math.tan(t.fov * Math.PI / 360) / innerHeight * a, c = F2(e) || n.first && (n.first.eta >= e.invincible || n.first.kind === "zone" && e.warning?.fatal), l = c ? this.alert : this.normal, h = (e.mech ? 4.19 : 4.02) + clamp(1 - innerWidth / innerHeight, 0, .7) * .83, f = Math.max(enemyRadius * 160 / 63, o * 17.5);
-			(c || e.warning || e.hazards.length || !e.rail.on && (e.soldiers > 0 || e.modules.length)) && (this.mark(t, e.x, .049, 0, f, f, 16777215, 6, l.ring), !e.warning?.weapon && !e.hazards.length && this.mark(t, e.x, e.rail.on ? Math.max(4.16, h) : h, 0, 43 * o, 26.8 * o, 16777215, 7, l.label));
-			for (let u = this.index; u < this.marks.length; u++) this.marks[u].visible = false;
+			let position = draw2.position, drawComputedValue = Math.hypot(position.x - draw.x, position.y, position.z), clampedValue = clamp(Math.min(innerHeight / 800, innerWidth / 708), .75, 1.74), drawProduct = drawComputedValue * 2 * Math.tan(draw2.fov * Math.PI / 360) / innerHeight * clampedValue, drawFallbackValue = flagHelper4(draw) || avoid.first && (avoid.first.eta >= draw.invincible || avoid.first.kind === "zone" && draw.warning?.fatal), drawChosenValue = drawFallbackValue ? this.alert : this.normal, drawTotal = (draw.mech ? 4.19 : 4.02) + clamp(1 - innerWidth / innerHeight, 0, .7) * .83, drawComputedValue2 = Math.max(enemyRadius * 160 / 63, drawProduct * 17.5);
+			(drawFallbackValue || draw.warning || draw.hazards.length || !draw.rail.on && (draw.soldiers > 0 || draw.modules.length)) && (this.mark(draw2, draw.x, .049, 0, drawComputedValue2, drawComputedValue2, 16777215, 6, drawChosenValue.ring), !draw.warning?.weapon && !draw.hazards.length && this.mark(draw2, draw.x, draw.rail.on ? Math.max(4.16, drawTotal) : drawTotal, 0, 43 * drawProduct, 26.8 * drawProduct, 16777215, 7, drawChosenValue.label));
+			for (let drawIndex = this.index; drawIndex < this.marks.length; drawIndex++) this.marks[drawIndex].visible = false;
 		}
 	};
-	var growthCurve = (i) => i > 1 ? (i - 1) / (i + 3) : 0, y0 = (i) => i ? 1.25 + .3 * growthCurve(i) : 1, _0 = (i) => 1.21 + .23 * growthCurve(i), M0 = (i) => i ? .74 - .18 * growthCurve(i) : 1, w0 = (i, e) => Math.max(Math.ceil(.147 / e), Math.min(5 - Math.min(2, i - 1), Math.ceil(.82 / e))), S0 = (i) => .76 + .77 * growthCurve(i) + .09 * Math.sqrt(Math.min(64, i - 1)), qo = (i) => 1 + .44 * growthCurve(i), T0 = (i, e) => (e ? 1.42 : 1.14) * (1 - .35 * growthCurve(i)), A0 = (i) => 1.17 + .22 * Math.min(6, i - 1), E0 = (i) => 1.42 + .15 * Math.min(6, i - 1), bu = (i) => Math.min(5, 1 + i), k0 = (i) => 1 + Math.min(5, i), R0 = (i) => Math.min(.44, .15 + .04 * i), C0 = (i) => Math.min(.32, .085 + .027 * i), P0 = (i) => Math.min(.85, .47 + .07 * i), I0 = (i) => Math.min(.52, .2 + .05 * i), D0 = (i) => i ? 2 + Math.min(3, i - 1) : 0, L0 = (i) => 2 + Math.ceil(Math.sqrt(i)), B0 = (i) => 1 + +(i >= 3) + +(i >= 8), F0 = (i) => 2 + Math.min(i - 1, 4), Ng = [
+	var growthCurve = (growthCurve2) => growthCurve2 > 1 ? (growthCurve2 - 1) / (growthCurve2 + 3) : 0, handler74 = (index) => index ? 1.25 + .3 * growthCurve(index) : 1, handler75 = (index) => 1.21 + .23 * growthCurve(index), handler76 = (index) => index ? .74 - .18 * growthCurve(index) : 1, handler77 = (numericValue22, numericValue23) => Math.max(Math.ceil(.147 / numericValue23), Math.min(5 - Math.min(2, numericValue22 - 1), Math.ceil(.82 / numericValue23))), handler78 = (numericValue22) => .76 + .77 * growthCurve(numericValue22) + .09 * Math.sqrt(Math.min(64, numericValue22 - 1)), handler79 = (index) => 1 + .44 * growthCurve(index), handler80 = (index, entry) => (entry ? 1.42 : 1.14) * (1 - .35 * growthCurve(index)), handler81 = (numericValue22) => 1.17 + .22 * Math.min(6, numericValue22 - 1), handler82 = (numericValue22) => 1.42 + .15 * Math.min(6, numericValue22 - 1), handler83 = (numericValue22) => Math.min(5, 1 + numericValue22), handler84 = (index) => 1 + Math.min(5, index), handler85 = (numericValue22) => Math.min(.44, .15 + .04 * numericValue22), handler86 = (numericValue22) => Math.min(.32, .085 + .027 * numericValue22), handler87 = (numericValue22) => Math.min(.85, .47 + .07 * numericValue22), handler88 = (numericValue22) => Math.min(.52, .2 + .05 * numericValue22), handler89 = (numericValue22) => numericValue22 ? 2 + Math.min(3, numericValue22 - 1) : 0, handler90 = (index) => 2 + Math.ceil(Math.sqrt(index)), handler91 = (numericValue22) => 1 + +(numericValue22 >= 3) + +(numericValue22 >= 8), handler92 = (numericValue22) => 2 + Math.min(numericValue22 - 1, 4), items127 = [
 		0,
 		16759619,
 		10149887,
 		7533226,
 		12684543,
 		16749415
-	], formatPercent = (i) => Math.round(100 * i) + "%";
-	function gearRank(i, e) {
-		return moduleById[e]?.slot !== "gun" ? i.rank(e) : e !== i.load.gun ? i.modules.find((t) => t.id === e)?.rank ?? 0 : i.gunChosen ? Math.max(1, i.gearLevel.gun - 1 - i.modules.reduce((t, n) => t + n.rank, 0)) : 0;
+	], formatPercent = (percent) => Math.round(100 * percent) + "%";
+	function gearRank(gearRank2, gearRank3) {
+		return moduleById[gearRank3]?.slot !== "gun" ? gearRank2.rank(gearRank3) : gearRank3 !== gearRank2.load.gun ? gearRank2.modules.find((module) => module.id === gearRank3)?.rank ?? 0 : gearRank2.gunChosen ? Math.max(1, gearRank2.gearLevel.gun - 1 - gearRank2.modules.reduce((accumulator, gearRankItem) => accumulator + gearRankItem.rank, 0)) : 0;
 	}
-	function LM(i, e, t) {
-		let n = e.id;
-		if (i.revision < 796 && (!i.choosing || i.revision !== 794)) return e.note;
-		if (e.slot === "gun") return !i.gunChosen || i.load.gun === n ? t > 1 ? "主枪伤害 +" + formatPercent(.32 * growthCurve(t)) : e.note : "每 " + w0(t, i.reload) + " 轮" + Tf[n] + " · " + formatPercent(S0(t)) + " 威力";
-		switch (n) {
-			case "fire": return "燃烧 " + A0(t).toFixed(2) + " 秒 · " + formatPercent(C0(t)) + " 爆破";
-			case "ice": return "减速 " + E0(t).toFixed(2) + " 秒 · 易伤";
-			case "spark": return formatPercent(R0(t)) + " 连锁 " + bu(t) + " 次";
-			case "split": return formatPercent(P0(t)) + " 分裂 · 伤害 " + formatPercent(.28 + .06 * Math.min(5, t));
-			case "through": return "额外贯穿 " + k0(t) + " 个目标";
-			case "core": return formatPercent(I0(t)) + " 暴击 · " + (2 + .4 * growthCurve(t)).toFixed(2) + " 倍";
-			case "gunner": return "全军射速 +" + formatPercent(y0(t) - 1);
-			case "ranger": return "集火精英 · 增伤 " + formatPercent(_0(t) - 1);
-			case "medic": return "每两门补 " + L0(t) + " 人，满编转训练";
-			case "sapper": return "副武冷却 −" + formatPercent(1 - M0(t)) + " · 穿甲弹";
-			case "veteran": return "每次少损失至多 " + D0(t) + " 人";
-			case "plate": return t > 1 ? "获得 2 盾 · 带盾重击减伤 +" + formatPercent(.14 * growthCurve(t)) : e.note;
-			case "aegis": return "每两门回复 " + B0(t) + " 盾";
-			case "dash": return "闪避反击 · " + (24 + 6 * t) + " 伤害";
-			case "hive": return "挡伤补 " + F0(t) + " 人，无兵时充能";
-			case "reactor": return t > 1 ? "挡伤反击 · 伤害 +" + formatPercent(.5 * growthCurve(t)) : "挡伤释放冲击波";
+	function chosenHelper70(index, entry, numericValue22) {
+		let entryIdentifier = entry.id;
+		if (index.revision < 796 && (!index.choosing || index.revision !== 794)) return entry.note;
+		if (entry.slot === "gun") return !index.gunChosen || index.load.gun === entryIdentifier ? numericValue22 > 1 ? "主枪伤害 +" + formatPercent(.32 * growthCurve(numericValue22)) : entry.note : "每 " + handler77(numericValue22, index.reload) + " 轮" + dataObject36[entryIdentifier] + " · " + formatPercent(handler78(numericValue22)) + " 威力";
+		switch (entryIdentifier) {
+			case "fire": return "燃烧 " + handler81(numericValue22).toFixed(2) + " 秒 · " + formatPercent(handler86(numericValue22)) + " 爆破";
+			case "ice": return "减速 " + handler82(numericValue22).toFixed(2) + " 秒 · 易伤";
+			case "spark": return formatPercent(handler85(numericValue22)) + " 连锁 " + handler83(numericValue22) + " 次";
+			case "split": return formatPercent(handler87(numericValue22)) + " 分裂 · 伤害 " + formatPercent(.28 + .06 * Math.min(5, numericValue22));
+			case "through": return "额外贯穿 " + handler84(numericValue22) + " 个目标";
+			case "core": return formatPercent(handler88(numericValue22)) + " 暴击 · " + (2 + .4 * growthCurve(numericValue22)).toFixed(2) + " 倍";
+			case "gunner": return "全军射速 +" + formatPercent(handler74(numericValue22) - 1);
+			case "ranger": return "集火精英 · 增伤 " + formatPercent(handler75(numericValue22) - 1);
+			case "medic": return "每两门补 " + handler90(numericValue22) + " 人，满编转训练";
+			case "sapper": return "副武冷却 −" + formatPercent(1 - handler76(numericValue22)) + " · 穿甲弹";
+			case "veteran": return "每次少损失至多 " + handler89(numericValue22) + " 人";
+			case "plate": return numericValue22 > 1 ? "获得 2 盾 · 带盾重击减伤 +" + formatPercent(.14 * growthCurve(numericValue22)) : entry.note;
+			case "aegis": return "每两门回复 " + handler91(numericValue22) + " 盾";
+			case "dash": return "闪避反击 · " + (24 + 6 * numericValue22) + " 伤害";
+			case "hive": return "挡伤补 " + handler92(numericValue22) + " 人，无兵时充能";
+			case "reactor": return numericValue22 > 1 ? "挡伤反击 · 伤害 +" + formatPercent(.5 * growthCurve(numericValue22)) : "挡伤释放冲击波";
 		}
-		return e.slot === "pet" || e.slot === "side" ? e.note + " · " + formatPercent(qo(t)) + " 威力" : e.note;
+		return entry.slot === "pet" || entry.slot === "side" ? entry.note + " · " + formatPercent(handler79(numericValue22)) + " 威力" : entry.note;
 	}
-	function zg(i, e, t) {
-		if (i.revision >= 796 && t > 0) {
-			let n = e.id;
-			if (e.slot === "ammo") {
-				if (n === "through" && t >= 5) return "贯穿已满 · 弹伤↑";
-				if (n === "ice" && t >= 7) return "减速已满 · 弹伤↑";
-				if (n === "fire" && t >= 9) return "燃烧已满 · 弹伤↑";
-				if (n === "spark" && t >= 8) return "电链已满 · 弹伤↑";
-				if (n === "split" && t >= 6) return "分裂已满 · 弹伤↑";
-				if (n === "core" && t >= 7) return "暴击倍率↑ · 弹伤↑";
+	function chosenHelper70Helper(index, entry, numericValue22) {
+		if (index.revision >= 796 && numericValue22 > 0) {
+			let identifier = entry.id;
+			if (entry.slot === "ammo") {
+				if (identifier === "through" && numericValue22 >= 5) return "贯穿已满 · 弹伤↑";
+				if (identifier === "ice" && numericValue22 >= 7) return "减速已满 · 弹伤↑";
+				if (identifier === "fire" && numericValue22 >= 9) return "燃烧已满 · 弹伤↑";
+				if (identifier === "spark" && numericValue22 >= 8) return "电链已满 · 弹伤↑";
+				if (identifier === "split" && numericValue22 >= 6) return "分裂已满 · 弹伤↑";
+				if (identifier === "core" && numericValue22 >= 7) return "暴击倍率↑ · 弹伤↑";
 			}
-			if (e.slot === "troop" && i.soldiers === 24) return "满编 · 训练 +5";
-			if (e.slot === "suit" && i.armor >= 6) return "护甲已满 · 机甲增伤";
-			if (e.slot === "pet") return "伙伴增伤 · 出击强化";
-			if (e.slot === "side") return "副武增伤 · 火力强化";
+			if (entry.slot === "troop" && index.soldiers === 24) return "满编 · 训练 +5";
+			if (entry.slot === "suit" && index.armor >= 6) return "护甲已满 · 机甲增伤";
+			if (entry.slot === "pet") return "伙伴增伤 · 出击强化";
+			if (entry.slot === "side") return "副武增伤 · 火力强化";
 		}
-		return LM(i, e, t + 1);
+		return chosenHelper70(index, entry, numericValue22 + 1);
 	}

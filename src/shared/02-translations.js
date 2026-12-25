@@ -1,4 +1,4 @@
-	/* The interface and renderer use this common vocabulary. */
+	/* 界面与渲染共用的翻译词表。 */
 	const gameTranslationTable = `蓝隼步枪|Blue Falcon
 裂光霰枪|Scatterlight
 蜂巢机炮|Hive

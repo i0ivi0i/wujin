@@ -23,71 +23,71 @@
 		"Stufe",
 		"Area"
 	];
-	function detectLanguage(i) {
-		for (let e of i) {
-			let t = e.toLowerCase().split("-")[0];
-			if (t === "zh") return /tw|hk|mo|hant/i.test(e) ? "zh-TW" : "zh-CN";
-			if (supportedLangs.includes(t)) return t;
+	function detectLanguage(detectLanguage2) {
+		for (let detectLanguageItem2 of detectLanguage2) {
+			let detectLanguageItem = detectLanguageItem2.toLowerCase().split("-")[0];
+			if (detectLanguageItem === "zh") return /tw|hk|mo|hant/i.test(detectLanguageItem2) ? "zh-TW" : "zh-CN";
+			if (supportedLangs.includes(detectLanguageItem)) return detectLanguageItem;
 		}
 		return "en";
 	}
-	function setLanguage(i, e = false) {
-		langSetting = supportedLangs.includes(i) ? i : "auto";
-		let t = langSetting === "auto" ? detectLanguage(navigator.languages?.length ? navigator.languages : [navigator.language]) : langSetting;
-		if (e && hasDocument) try {
+	function setLanguage(language, language2 = false) {
+		langSetting = supportedLangs.includes(language) ? language : "auto";
+		let languageChosenValue = langSetting === "auto" ? detectLanguage(navigator.languages?.length ? navigator.languages : [navigator.language]) : langSetting;
+		if (language2 && hasDocument) try {
 			__dyStore.setItem(langStorageKey, langSetting);
 		} catch {}
-		window.__erSetDocumentLanguage?.(t);
-		if (t === currentLang || (currentLang = t, translationCache2.clear(), translationCache.clear(), translationCache3.clear(), t === "zh-CN")) return;
-		if (t === "zh-TW") {
-			for (let s = 0; s < simplifiedToTraditional.length; s += 2) translationCache.set(simplifiedToTraditional[s], simplifiedToTraditional[s + 1]);
+		window.__erSetDocumentLanguage?.(languageChosenValue);
+		if (languageChosenValue === currentLang || (currentLang = languageChosenValue, translationCache2.clear(), translationCache.clear(), translationCache3.clear(), languageChosenValue === "zh-CN")) return;
+		if (languageChosenValue === "zh-TW") {
+			for (let languageNumericValue = 0; languageNumericValue < simplifiedToTraditional.length; languageNumericValue += 2) translationCache.set(simplifiedToTraditional[languageNumericValue], simplifiedToTraditional[languageNumericValue + 1]);
 			return;
 		}
-		let n = supportedLangs.indexOf(t) - 1;
-		for (let s of (gameTranslationTable + `
+		let languageDifference = supportedLangs.indexOf(languageChosenValue) - 1;
+		for (let languageItem of (gameTranslationTable + `
 ` + menuTranslationTable + `
 ` + upgradeTranslationTable + `
 ` + guideTranslationTable).split(`
 `)) {
-			let r = s.split("|"), a = r[0];
-			translationCache.set(a, r[n] || r[1]);
-			let o = translationCache3.get(a[0]) || [];
-			o.push(a);
-			translationCache3.set(a[0], o);
+			let parts = languageItem.split("|"), part = parts[0];
+			translationCache.set(part, parts[languageDifference] || parts[1]);
+			let languageFallbackValue = translationCache3.get(part[0]) || [];
+			languageFallbackValue.push(part);
+			translationCache3.set(part[0], languageFallbackValue);
 		}
-		for (let s of translationCache3.values()) s.sort((r, a) => a.length - r.length);
+		for (let entryValue of translationCache3.values()) entryValue.sort((leftItem, rightItem) => rightItem.length - leftItem.length);
 	}
 	if (hasDocument) {
-		let i = "auto";
+		let textValue13 = "auto";
 		try {
-			i = __dyStore.getItem(langStorageKey) || i;
+			textValue13 = __dyStore.getItem(langStorageKey) || textValue13;
 		} catch {}
-		setLanguage(i);
+		setLanguage(textValue13);
 	}
-	var stageLabel = (i) => currentLang === "zh-CN" ? "第 " + i + " 关" : currentLang === "zh-TW" ? "第 " + i + " 關" : stageWords[supportedLangs.indexOf(currentLang)] + " " + i;
-	function translate(i) {
-		if (currentLang === "zh-CN" || !i || !hanziRegex.test(i)) return i;
-		let e = translationCache2.get(i);
-		if (e !== undefined) return e;
-		let t = i.trim(), n = "";
-		if (currentLang === "zh-TW") n = i.replace(/[\u3400-\u9fff]/g, (s) => translationCache.get(s) || s).replace(/游戲/g, "遊戲").replace(/默認/g, "預設").replace(/質量/g, "品質").replace(/加載/g, "載入").replace(/後臺/g, "後台");
-		else if (translationCache.has(t)) n = i.replace(t, () => translationCache.get(t));
+	var stageLabel = (stageLabel2) => currentLang === "zh-CN" ? "第 " + stageLabel2 + " 关" : currentLang === "zh-TW" ? "第 " + stageLabel2 + " 關" : stageWords[supportedLangs.indexOf(currentLang)] + " " + stageLabel2;
+	function translate(text) {
+		if (currentLang === "zh-CN" || !text || !hanziRegex.test(text)) return text;
+		let translateEntry = translationCache2.get(text);
+		if (translateEntry !== undefined) return translateEntry;
+		let trimResult = text.trim(), translateTextValue = "";
+		if (currentLang === "zh-TW") translateTextValue = text.replace(/[\u3400-\u9fff]/g, (matchText) => translationCache.get(matchText) || matchText).replace(/游戲/g, "遊戲").replace(/默認/g, "預設").replace(/質量/g, "品質").replace(/加載/g, "載入").replace(/後臺/g, "後台");
+		else if (translationCache.has(trimResult)) translateTextValue = text.replace(trimResult, () => translationCache.get(trimResult));
 		else {
-			let s = i.replace(/(\d+)\s*分\s*(\d+)\s*秒/g, "$1m $2s").replace(/第\s*(\d+)\s*关/g, (r, a) => stageLabel(+a)).replace(/第\s*([\d,]+)\s*名/g, "#$1");
-			for (let r = 0; r < s.length;) {
-				let a = s[r], c = translationCache3.get(a)?.find((h) => s.startsWith(h, r));
-				if (!c) {
-					n += a;
-					r++;
+			let replaceResult = text.replace(/(\d+)\s*分\s*(\d+)\s*秒/g, "$1m $2s").replace(/第\s*(\d+)\s*关/g, (matchText, captureGroup) => stageLabel(+captureGroup)).replace(/第\s*([\d,]+)\s*名/g, "#$1");
+			for (let translateConstantValue = 0; translateConstantValue < replaceResult.length;) {
+				let translateItem = replaceResult[translateConstantValue], colorValue = translationCache3.get(translateItem)?.find((translate2) => replaceResult.startsWith(translate2, translateConstantValue));
+				if (!colorValue) {
+					translateTextValue += translateItem;
+					translateConstantValue++;
 					continue;
 				}
-				let l = translationCache.get(c);
-				/[0-9a-zA-Z]$/.test(n) && /^[0-9a-zA-Z]/.test(l) && (n += " ");
-				n += l;
-				r += c.length;
-				/[a-zA-Z]$/.test(l) && /[0-9a-zA-Z]/.test(s[r] || "") && (n += " ");
+				let lengthValue = translationCache.get(colorValue);
+				/[0-9a-zA-Z]$/.test(translateTextValue) && /^[0-9a-zA-Z]/.test(lengthValue) && (translateTextValue += " ");
+				translateTextValue += lengthValue;
+				translateConstantValue += colorValue.length;
+				/[a-zA-Z]$/.test(lengthValue) && /[0-9a-zA-Z]/.test(replaceResult[translateConstantValue] || "") && (translateTextValue += " ");
 			}
-			n = n.replace(/[。]/g, ". ").replace(/[，]/g, ", ").replace(/[　]/g, " ").replace(/ {2,}/g, " ");
+			translateTextValue = translateTextValue.replace(/[。]/g, ". ").replace(/[，]/g, ", ").replace(/[　]/g, " ").replace(/ {2,}/g, " ");
 		}
-		return translationCache2.size > 1500 && translationCache2.clear(), translationCache2.set(i, n), n;
+		return translationCache2.size > 1500 && translationCache2.clear(), translationCache2.set(text, translateTextValue), translateTextValue;
 	}

@@ -1,12 +1,12 @@
-	/* Shared viewport math for the interface and 3D renderer. */
+	/* 界面与 3D 渲染共用的视口算法。 */
 	function smoothstepUi(value) {
-		const x = clamp(value, 0, 1);
-		return x * x * (3 - 2 * x);
+		const clampedValue = clamp(value, 0, 1);
+		return clampedValue * clampedValue * (3 - 2 * clampedValue);
 	}
-	function railTransition(run) {
-		if (!run.rail?.on) return 0;
-		if (run.round >= 7) return 1;
-		return run.rail.locks < 6 ? 0 : smoothstepUi((run.t - run.rail.lockAt - .43) / 3.24);
+	function railTransition(railTransition2) {
+		if (!railTransition2.rail?.on) return 0;
+		if (railTransition2.round >= 7) return 1;
+		return railTransition2.rail.locks < 6 ? 0 : smoothstepUi((railTransition2.t - railTransition2.rail.lockAt - .43) / 3.24);
 	}
 	const mobilePixelBudgets = [
 		66e4,
@@ -22,18 +22,18 @@
 		.8,
 		.7
 	];
-	function renderPixelScale(t, e, s, i, r, n) {
-		let a = Math.max(1, t * e);
-		if (r) {
-			let h = Math.min(Math.sqrt(mobilePixelBudgets[i] / a), mobileScaleCaps[i]), f = Math.min(h, Math.max(1, s)), c = Math.min(f, h * mobileRenderSteps[3]);
-			return Math.max(c, f * n);
+	function renderPixelScale(pixelScale, pixelScale2, pixelScale3, pixelScale4, pixelScale5, pixelScale6) {
+		let pixelScaleComputedValue4 = Math.max(1, pixelScale * pixelScale2);
+		if (pixelScale5) {
+			let pixelScaleComputedValue = Math.min(Math.sqrt(mobilePixelBudgets[pixelScale4] / pixelScaleComputedValue4), mobileScaleCaps[pixelScale4]), pixelScaleComputedValue2 = Math.min(pixelScaleComputedValue, Math.max(1, pixelScale3)), pixelScaleComputedValue3 = Math.min(pixelScaleComputedValue2, pixelScaleComputedValue * mobileRenderSteps[3]);
+			return Math.max(pixelScaleComputedValue3, pixelScaleComputedValue2 * pixelScale6);
 		}
-		let o = [
+		let pixelScaleItem = [
 			92e4,
 			205e4,
 			41e5
-		][i];
-		return Math.min(Math.sqrt(o / a), i === 0 ? 1.15 : i === 1 ? 1.6 : 2.1, Math.max(1, s) * (i === 2 ? 1.16 : 1)) * n;
+		][pixelScale4];
+		return Math.min(Math.sqrt(pixelScaleItem / pixelScaleComputedValue4), pixelScale4 === 0 ? 1.15 : pixelScale4 === 1 ? 1.6 : 2.1, Math.max(1, pixelScale3) * (pixelScale4 === 2 ? 1.16 : 1)) * pixelScale6;
 	}
 
 	const cameraRadians = (degrees) => degrees * Math.PI / 180;
@@ -81,9 +81,9 @@
 			this.offset = 0;
 			this.time = 0;
 		}
-		viewport(e, s) {
-			this.vw = e;
-			this.vh = s;
+		viewport(viewport, viewport2) {
+			this.vw = viewport;
+			this.vh = viewport2;
 		}
 		get width() {
 			return this.vw || innerWidth;
@@ -91,22 +91,22 @@
 		get height() {
 			return this.vh || innerHeight;
 		}
-		project(e, s, i) {
-			let r = this.camera.position, n = e - r.x, a = s - r.y, o = -i - r.z, l = n * this.cy - o * this.sy, h = n * this.sy + o * this.cy, f = a * this.ax + h * this.sx, c = a * this.sx - h * this.ax, u = this.focal / Math.max(.01, c);
+		project(project, project2, project3) {
+			let position = this.camera.position, projectDifference = project - position.x, projectDifference2 = project2 - position.y, projectDifference3 = -project3 - position.z, projectDifference4 = projectDifference * this.cy - projectDifference3 * this.sy, projectTotal = projectDifference * this.sy + projectDifference3 * this.cy, projectTotal2 = projectDifference2 * this.ax + projectTotal * this.sx, projectDifference5 = projectDifference2 * this.sx - projectTotal * this.ax, projectRatio = this.focal / Math.max(.01, projectDifference5);
 			return {
-				x: this.width * .5 + (this.cz * l + this.sz * f) * u,
-				y: this.height * .5 + (this.sz * l - this.cz * f) * u,
-				visible: c > .19 && c < 315
+				x: this.width * .5 + (this.cz * projectDifference4 + this.sz * projectTotal2) * projectRatio,
+				y: this.height * .5 + (this.sz * projectDifference4 - this.cz * projectTotal2) * projectRatio,
+				visible: projectDifference5 > .19 && projectDifference5 < 315
 			};
 		}
 		screenSpan() {
 			return Math.abs(this.project(5.65, 0, 0).x - this.project(-5.65, 0, 0).x);
 		}
-		tapX(e, s) {
-			let i = this.project(0, 0, s).x, r = this.project(3.15, 0, s).x - i;
-			return clamp((e - i) / Math.max(2, r) * 3.15, -5.65, 5.65);
+		tapX(tapX, tapX2) {
+			let xCoord = this.project(0, 0, tapX2).x, tapXDifference = this.project(3.15, 0, tapX2).x - xCoord;
+			return clamp((tapX - xCoord) / Math.max(2, tapXDifference) * 3.15, -5.65, 5.65);
 		}
-		reset(e = false) {
+		reset(reset = false) {
 			this.cx = {
 				x: 0,
 				v: 0
@@ -120,46 +120,46 @@
 			this.jolt = 0;
 			this.pull = 0;
 			this.zoom = 0;
-			this.intro = e ? 1 : 0;
+			this.intro = reset ? 1 : 0;
 			this.offset = 0;
 			this.forward = 0;
 		}
-		kick(e, s = 0) {
-			this.jolt = Math.min(.33, this.jolt + e);
-			this.pull = Math.min(3.1, this.pull + s);
+		kick(kick, kick2 = 0) {
+			this.jolt = Math.min(.33, this.jolt + kick);
+			this.pull = Math.min(3.1, this.pull + kick2);
 		}
-		update(e, s, i, r = false) {
-			this.time += i;
-			let n = e.x, a = this.width / this.height, o = clamp((1.04 - a) / .642, 0, 1), l = s.tracking, h = r ? 1 : 0;
-			this.intro = dampLerp(this.intro, h, 7.64, i);
-			let f = this.intro, c = !!e.boss && !e.end;
-			this.boss = dampLerp(this.boss, c ? 1 : 0, 3.35, i);
-			this.boom = dampLerp(this.boom, e.end === "won" ? 1 : 0, 3.7, i);
-			this.accel = dampLerp(this.accel, e.overdrive ? 1 : 0, 5.25, i);
-			this.bank = dampLerp(this.bank, e.steer.bank, 9.1, i);
-			this.zoom = dampLerp(this.zoom, clamp((e.men - 1) / 19, 0, 1), 4.26, i);
-			this.outboard = dampLerp(this.outboard, e.wingLine && e.men >= 20 ? 1 : 0, 4.76, i);
-			this.side = dampLerp(this.side, n, 29, i);
-			moveSquad(this.cx, this.side + e.steer.v * .031, 22.2, i);
-			let u = 1 - f, d = l * u, p = e.boss ? Math.sin(Math.PI * clamp(e.boss.age / 1.46, 0, 1)) ** 2 * d : 0, m = clamp((a - 1.18) / .6, 0, 1), A = this.width >= 960 ? clamp((a - 1.04) / .3, 0, 1) : 0, v = (s.view ?? .75) * A * A * (3 - 2 * A) * u, g = r ? 0 : railTransition(e), b = e.round === 7 && e.rail?.on ? Math.sin(Math.PI * e.rail.deck) : 0, k = 2.8 * v + 1.1 * b * d + lerp(47.8, 60.2, o) + (e.rail?.on && !r ? 4.2 * o : 0) - p * 1.12 + this.zoom * 3.9 + this.boss * 2.1 + (.71 * this.accel + this.pull * .4) * d - f * 1.72, w = .5 / Math.tan(cameraRadians(k * .5)), B = e.rail?.on && !r, x = B ? g * (1 - e.rail.deck) : 0, D = v * (.075 - .031 * this.zoom) + (B ? .65 + .024 * o - .014 * this.boss : lerp(.666 + .012 * o - .044 * this.zoom - .012 * this.boss + .044 * this.boom + .017 * p, .686 - .124 * this.zoom, f)), E = cameraRadians(v * (B ? 11.5 : 13.8) + (B ? 28.4 + o * 6.9 + e.rail.deck * 1.72 - p * .95 : lerp(30.6 + 13.8 * o - .86 * m + .48 * this.zoom + .51 * this.boss - .93 * p, 28.62 + 15.75 * o - 1.28 * m, f)));
-			this.heading = E - Math.atan((D - .5) / w);
-			let y = lerp(1.057, .874 - .084 * this.zoom, o) + (r ? .042 : 0), Q = lerp(15.68 + this.zoom * 1.68, 10.63, f) + this.boss * 1.14 - this.boom * 1.23, j = v * (B ? 5.7 : 6.95) + (B ? Math.max(17.24 + this.boss, 14.26 * w / (a * .9)) + x * 4.1 : Math.max(Q, 13.27 * w / (a * y))) * (1 + .091 * this.outboard * o * u), T = clamp(1.05 - o * .762, .27, 1), M = .022 * this.jolt * s.fx, S = .27 * p * T + f * 1.15 * Math.sin(this.time * .56) + this.cx.x * (.21 - .095 * v) * d * T, R = Math.cos(E) * j, I = .009 * Math.sin(this.time * 6.07) * d, W = this.camera.position, X = this.camera.rotation, te = B && e.round === 6 ? o * (1 - g) : 0;
-			W.x = -1.45 * te + x * 2.73 + S + Math.sin(this.time * 136) * M;
-			W.y = Math.sin(E) * j + I + Math.cos(this.time * 139) * M;
-			W.z = R + this.pull * .056 * l;
-			X.x = -this.heading + this.jolt * .003 * Math.cos(this.time * 102) * s.fx;
-			X.y = -Math.atan2(2.11 * te, R) + this.cx.x * (.003 - .002 * v) * d * T + p * .012 * T + f * .071 * Math.sin(this.time * .56);
-			X.z = B ? -this.bank * .009 * d * T + this.jolt * .004 * Math.sin(this.time * 89) * s.fx : 0;
-			this.sy = Math.sin(X.y);
-			this.cy = Math.cos(X.y);
-			this.sx = Math.sin(X.x);
-			this.ax = Math.cos(X.x);
-			this.sz = Math.sin(X.z);
-			this.cz = Math.cos(X.z);
-			this.focal = this.height * w;
-			this.camera.aspect = a;
-			this.camera.fov = k;
-			this.jolt *= Math.exp(-16.42 * i);
-			this.pull *= Math.exp(-6.65 * i);
+		update(update, update2, update3, update4 = false) {
+			this.time += update3;
+			let updateXCoord = update.x, updateRatio = this.width / this.height, clampedValue = clamp((1.04 - updateRatio) / .642, 0, 1), tracking = update2.tracking, updateChosenValue = update4 ? 1 : 0;
+			this.intro = dampLerp(this.intro, updateChosenValue, 7.64, update3);
+			let intro = this.intro, updateFallbackValue = !!update.boss && !update.end;
+			this.boss = dampLerp(this.boss, updateFallbackValue ? 1 : 0, 3.35, update3);
+			this.boom = dampLerp(this.boom, update.end === "won" ? 1 : 0, 3.7, update3);
+			this.accel = dampLerp(this.accel, update.overdrive ? 1 : 0, 5.25, update3);
+			this.bank = dampLerp(this.bank, update.steer.bank, 9.1, update3);
+			this.zoom = dampLerp(this.zoom, clamp((update.men - 1) / 19, 0, 1), 4.26, update3);
+			this.outboard = dampLerp(this.outboard, update.wingLine && update.men >= 20 ? 1 : 0, 4.76, update3);
+			this.side = dampLerp(this.side, updateXCoord, 29, update3);
+			moveSquad(this.cx, this.side + update.steer.v * .031, 22.2, update3);
+			let updateDifference = 1 - intro, updateProduct = tracking * updateDifference, updateChosenValue2 = update.boss ? Math.sin(Math.PI * clamp(update.boss.age / 1.46, 0, 1)) ** 2 * updateProduct : 0, clampedValue2 = clamp((updateRatio - 1.18) / .6, 0, 1), updateChosenValue3 = this.width >= 960 ? clamp((updateRatio - 1.04) / .3, 0, 1) : 0, updateProduct2 = (update2.view ?? .75) * updateChosenValue3 * updateChosenValue3 * (3 - 2 * updateChosenValue3) * updateDifference, updateChosenValue4 = update4 ? 0 : railTransition(update), updateChosenValue5 = update.round === 7 && update.rail?.on ? Math.sin(Math.PI * update.rail.deck) : 0, updateDifference2 = 2.8 * updateProduct2 + 1.1 * updateChosenValue5 * updateProduct + lerp(47.8, 60.2, clampedValue) + (update.rail?.on && !update4 ? 4.2 * clampedValue : 0) - updateChosenValue2 * 1.12 + this.zoom * 3.9 + this.boss * 2.1 + (.71 * this.accel + this.pull * .4) * updateProduct - intro * 1.72, updateRatio2 = .5 / Math.tan(cameraRadians(updateDifference2 * .5)), updateFallbackValue2 = update.rail?.on && !update4, updateChosenValue6 = updateFallbackValue2 ? updateChosenValue4 * (1 - update.rail.deck) : 0, updateTotal = updateProduct2 * (.075 - .031 * this.zoom) + (updateFallbackValue2 ? .65 + .024 * clampedValue - .014 * this.boss : lerp(.666 + .012 * clampedValue - .044 * this.zoom - .012 * this.boss + .044 * this.boom + .017 * updateChosenValue2, .686 - .124 * this.zoom, intro)), cameraRadiansResult = cameraRadians(updateProduct2 * (updateFallbackValue2 ? 11.5 : 13.8) + (updateFallbackValue2 ? 28.4 + clampedValue * 6.9 + update.rail.deck * 1.72 - updateChosenValue2 * .95 : lerp(30.6 + 13.8 * clampedValue - .86 * clampedValue2 + .48 * this.zoom + .51 * this.boss - .93 * updateChosenValue2, 28.62 + 15.75 * clampedValue - 1.28 * clampedValue2, intro)));
+			this.heading = cameraRadiansResult - Math.atan((updateTotal - .5) / updateRatio2);
+			let updateTotal2 = lerp(1.057, .874 - .084 * this.zoom, clampedValue) + (update4 ? .042 : 0), updateDifference3 = lerp(15.68 + this.zoom * 1.68, 10.63, intro) + this.boss * 1.14 - this.boom * 1.23, updateTotal3 = updateProduct2 * (updateFallbackValue2 ? 5.7 : 6.95) + (updateFallbackValue2 ? Math.max(17.24 + this.boss, 14.26 * updateRatio2 / (updateRatio * .9)) + updateChosenValue6 * 4.1 : Math.max(updateDifference3, 13.27 * updateRatio2 / (updateRatio * updateTotal2))) * (1 + .091 * this.outboard * clampedValue * updateDifference), clampedValue3 = clamp(1.05 - clampedValue * .762, .27, 1), updateProduct3 = .022 * this.jolt * update2.fx, updateTotal4 = .27 * updateChosenValue2 * clampedValue3 + intro * 1.15 * Math.sin(this.time * .56) + this.cx.x * (.21 - .095 * updateProduct2) * updateProduct * clampedValue3, updateProduct4 = Math.cos(cameraRadiansResult) * updateTotal3, updateProduct5 = .009 * Math.sin(this.time * 6.07) * updateProduct, position = this.camera.position, rotation = this.camera.rotation, updateChosenValue7 = updateFallbackValue2 && update.round === 6 ? clampedValue * (1 - updateChosenValue4) : 0;
+			position.x = -1.45 * updateChosenValue7 + updateChosenValue6 * 2.73 + updateTotal4 + Math.sin(this.time * 136) * updateProduct3;
+			position.y = Math.sin(cameraRadiansResult) * updateTotal3 + updateProduct5 + Math.cos(this.time * 139) * updateProduct3;
+			position.z = updateProduct4 + this.pull * .056 * tracking;
+			rotation.x = -this.heading + this.jolt * .003 * Math.cos(this.time * 102) * update2.fx;
+			rotation.y = -Math.atan2(2.11 * updateChosenValue7, updateProduct4) + this.cx.x * (.003 - .002 * updateProduct2) * updateProduct * clampedValue3 + updateChosenValue2 * .012 * clampedValue3 + intro * .071 * Math.sin(this.time * .56);
+			rotation.z = updateFallbackValue2 ? -this.bank * .009 * updateProduct * clampedValue3 + this.jolt * .004 * Math.sin(this.time * 89) * update2.fx : 0;
+			this.sy = Math.sin(rotation.y);
+			this.cy = Math.cos(rotation.y);
+			this.sx = Math.sin(rotation.x);
+			this.ax = Math.cos(rotation.x);
+			this.sz = Math.sin(rotation.z);
+			this.cz = Math.cos(rotation.z);
+			this.focal = this.height * updateRatio2;
+			this.camera.aspect = updateRatio;
+			this.camera.fov = updateDifference2;
+			this.jolt *= Math.exp(-16.42 * update3);
+			this.pull *= Math.exp(-6.65 * update3);
 		}
 	};

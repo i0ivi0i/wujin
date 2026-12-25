@@ -6,33 +6,33 @@
  * 主页/启动/弹窗（场景不出帧时）由本层 rAF 清屏后叠加。 */
 (function () {
   "use strict";
-  var T = window.__T160;
-  if (!T) return;
-  var byId = function (id) { return window.__erById ? window.__erById(id) : null; };
+  var t160Value = window.__T160;
+  if (!t160Value) return;
+  var byId = function (byId2) { return window.__erById ? window.__erById(byId2) : null; };
   var inkCv = window.__ER_INK_CV || byId("ink"), uiCv = window.__ER_UI_CV || byId("uicv");
   if (!uiCv) return;
 
-  var scene = new T.Scene();
-  var cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
-  cam.position.z = 1;
-  function canvasTexture(cv) {
-    var tex = new T.CanvasTexture(cv);
-    tex.colorSpace = T.SRGBColorSpace;
-    tex.generateMipmaps = false;
-    tex.minFilter = T.LinearFilter;
-    tex.magFilter = T.LinearFilter;
-    return tex;
+  var scene = new t160Value.Scene();
+  var orthographicCamera = new t160Value.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  orthographicCamera.position.z = 1;
+  function canvasTexture(canvasTexture2) {
+    var canvasTexture3 = new t160Value.CanvasTexture(canvasTexture2);
+    canvasTexture3.colorSpace = t160Value.SRGBColorSpace;
+    canvasTexture3.generateMipmaps = false;
+    canvasTexture3.minFilter = t160Value.LinearFilter;
+    canvasTexture3.magFilter = t160Value.LinearFilter;
+    return canvasTexture3;
   }
-  function layer(cv, order) {
-    if (!cv) return null;
-    var mat = new T.MeshBasicMaterial({
-      map: canvasTexture(cv), transparent: true, depthTest: false, depthWrite: false
+  function layer(layer2, order) {
+    if (!layer2) return null;
+    var meshBasicMaterial = new t160Value.MeshBasicMaterial({
+      map: canvasTexture(layer2), transparent: true, depthTest: false, depthWrite: false
     });
-    var mesh = new T.Mesh(new T.PlaneGeometry(2, 2), mat);
+    var mesh = new t160Value.Mesh(new t160Value.PlaneGeometry(2, 2), meshBasicMaterial);
     mesh.frustumCulled = false;
     mesh.renderOrder = order;
     scene.add(mesh);
-    return { material: mat, width: cv.width, height: cv.height };
+    return { material: meshBasicMaterial, width: layer2.width, height: layer2.height };
   }
   function updateTexture(slot, canvas, painted) {
     if (!slot || !canvas || !canvas.width || !canvas.height) return;
@@ -51,27 +51,27 @@
   var uiLayer = layer(uiCv, 2);
   var lastUiSeq = -1, lastDrawAt = 0;
 
-  function shown(id) { var e = byId(id); return !!e && !e.hidden; }
+  function shown(shown2) { var element = byId(shown2); return !!element && !element.hidden; }
 
   function draw(clear) {
-    var gpu = window.__ER_GPU;
-    if (!gpu || !gpu.renderer) return false;
-    var r = gpu.renderer;
-    var seq = window.__ER_UI_SEQ || 0;
-    updateTexture(uiLayer, uiCv, seq !== lastUiSeq);
-    lastUiSeq = seq;
+    var erGpuValue = window.__ER_GPU;
+    if (!erGpuValue || !erGpuValue.renderer) return false;
+    var renderer = erGpuValue.renderer;
+    var drawFallbackValue = window.__ER_UI_SEQ || 0;
+    updateTexture(uiLayer, uiCv, drawFallbackValue !== lastUiSeq);
+    lastUiSeq = drawFallbackValue;
     /* ink 全屏纹理上传限 15fps, 防手机主线程被 texSubImage 占满 */
-    var now = performance.now();
-    var inkPainted = shown("match") && now - (draw._inkAt || 0) >= 66;
+    var timestamp = performance.now();
+    var inkPainted = shown("match") && timestamp - (draw._inkAt || 0) >= 66;
     updateTexture(inkLayer, window.__ER_INK_CV || inkCv, inkPainted);
-    if (inkPainted) draw._inkAt = now;
-    var prevAutoClear = r.autoClear;
-    r.autoClear = false;
+    if (inkPainted) draw._inkAt = timestamp;
+    var prevAutoClear = renderer.autoClear;
+    renderer.autoClear = false;
     try {
-      if (clear) { r.setClearColor(0x061730, 1); r.clear(true, true, false); }
-      r.render(scene, cam);
-    } catch (e) { /* 单帧异常不拖垮主循环 */ }
-    r.autoClear = prevAutoClear;
+      if (clear) { renderer.setClearColor(0x061730, 1); renderer.clear(true, true, false); }
+      renderer.render(scene, orthographicCamera);
+    } catch (drawEntry) { /* 单帧异常不拖垮主循环 */ }
+    renderer.autoClear = prevAutoClear;
     lastDrawAt = performance.now();
     return true;
   }

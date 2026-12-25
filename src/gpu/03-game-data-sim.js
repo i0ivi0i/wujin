@@ -1,11 +1,11 @@
 	/* ===== 模块 gpu/03-game-data-sim.js：游戏数据表、Boss/门/敌人模拟 ===== */
-	var clamp = (i, e, t) => Math.max(e, Math.min(t, i)), lerp = (i, e, t) => i + (e - i) * t, dampLerp = (i, e, t, n) => lerp(i, e, 1 - Math.exp(-t * n)), pickRandom = (i, e) => i[Math.min(i.length - 1, Math.floor(e() * i.length))];
-	function seededRng(i) {
-		let e = i >>> 0;
+	var clamp = (clamp2, clamp3, clamp4) => Math.max(clamp3, Math.min(clamp4, clamp2)), lerp = (lerp2, lerp3, lerp4) => lerp2 + (lerp3 - lerp2) * lerp4, dampLerp = (dampLerp2, dampLerp3, dampLerp4, dampLerp5) => lerp(dampLerp2, dampLerp3, 1 - Math.exp(-dampLerp4 * dampLerp5)), pickRandom = (randomItems, callback) => randomItems[Math.min(randomItems.length - 1, Math.floor(callback() * randomItems.length))];
+	function seededRng(seededRng2) {
+		let seededRngComputedValue2 = seededRng2 >>> 0;
 		return () => {
-			e = e + 1831565813 >>> 0;
-			let t = Math.imul(e ^ e >>> 15, 1 | e);
-			return t ^= t + Math.imul(t ^ t >>> 7, 61 | t), ((t ^ t >>> 14) >>> 0) / 4294967296;
+			seededRngComputedValue2 = seededRngComputedValue2 + 1831565813 >>> 0;
+			let seededRngComputedValue = Math.imul(seededRngComputedValue2 ^ seededRngComputedValue2 >>> 15, 1 | seededRngComputedValue2);
+			return seededRngComputedValue ^= seededRngComputedValue + Math.imul(seededRngComputedValue ^ seededRngComputedValue >>> 7, 61 | seededRngComputedValue), ((seededRngComputedValue ^ seededRngComputedValue >>> 14) >>> 0) / 4294967296;
 		};
 	}
 	/* ===== Three.js r180 内嵌段结束 / 游戏模拟与渲染段恢复（抢救标记）===== */
@@ -42,14 +42,14 @@
 			"#e9f6ff",
 			"标准配置"
 		]
-	}, Sf = {
+	}, dataObject33 = {
 		gun: "主武器",
 		troop: "士兵",
 		ammo: "子弹",
 		side: "副武器",
 		suit: "装甲",
 		pet: "召唤物"
-	}, X5 = {
+	}, dataObject34 = {
 		gun: [
 			[
 				"rifle",
@@ -314,26 +314,26 @@
 				35
 			]
 		]
-	}, slotCatalog = Object.fromEntries(slotKeys.map((i) => [i, X5[i].map(([e, t, n, s, r], a) => ({
-		id: e,
-		name: t,
-		note: n,
-		tag: s,
-		unlock: r,
-		slot: i,
-		index: a
-	}))])), j5 = slotKeys.flatMap((i) => slotCatalog[i]), moduleById = Object.fromEntries(j5.map((i) => [i.id, i])), i2 = () => ({
+	}, slotCatalog = Object.fromEntries(slotKeys.map((slotKey) => [slotKey, dataObject34[slotKey].map(([sourceItems, sourceItems2, sourceItems3, sourceItems4, sourceItems5], index) => ({
+		id: sourceItems,
+		name: sourceItems2,
+		note: sourceItems3,
+		tag: sourceItems4,
+		unlock: sourceItems5,
+		slot: slotKey,
+		index: index
+	}))])), items70 = slotKeys.flatMap((slotKey) => slotCatalog[slotKey]), moduleById = Object.fromEntries(items70.map((item) => [item.id, item])), handler39 = () => ({
 		gun: "rifle",
 		troop: "",
 		ammo: "",
 		side: "",
 		suit: "",
 		pet: ""
-	}), makeEffect = (i, e, t) => ({
-		field: i,
-		op: e,
-		n: t
-	}), Y5 = 24, K5 = 6, bo = {
+	}), makeEffect = (effect, effect2, effect3) => ({
+		field: effect,
+		op: effect2,
+		n: effect3
+	}), constantValue33 = 24, constantValue34 = 6, dataObject35 = {
 		men: "士兵",
 		rounds: "子弹",
 		force: "威力",
@@ -350,13 +350,13 @@
 		companion: "召唤强化",
 		mount: "副武强化",
 		shell: "机甲强化"
-	}, ca = (i) => "slot" in i ? tagInfo[i.tag][1] : isPenaltyEffect(i) ? "#fe4b40" : i.op === "×" ? "#22f5ac" : "#3bd6ff", isPenaltyEffect = (i) => "op" in i && (i.op === "−" || i.op === "÷"), n2 = (i) => "op" in i && isPenaltyEffect(i) ? makeEffect(i.field, i.op === "÷" ? "×" : "+", i.n) : i, ha = (i) => "slot" in i ? i.name : i.op + i.n + ([
+	}, handler40 = (textValue13) => "slot" in textValue13 ? tagInfo[textValue13.tag][1] : isPenaltyEffect(textValue13) ? "#fe4b40" : textValue13.op === "×" ? "#22f5ac" : "#3bd6ff", isPenaltyEffect = (penaltyEffect) => "op" in penaltyEffect && (penaltyEffect.op === "−" || penaltyEffect.op === "÷"), handler41 = (textValue13) => "op" in textValue13 && isPenaltyEffect(textValue13) ? makeEffect(textValue13.field, textValue13.op === "÷" ? "×" : "+", textValue13.n) : textValue13, handler42 = (textValue13) => "slot" in textValue13 ? textValue13.name : textValue13.op + textValue13.n + ([
 		"force",
 		"rate",
 		"squadPower"
-	].includes(i.field) && (i.op === "+" || i.op === "−") ? "%" : ""), ap = (i) => "slot" in i ? Sf[i.slot] + " · " + i.note : bo[i.field] + " " + ha(i), statCaps = {
-		men: Y5,
-		rounds: K5,
+	].includes(textValue13.field) && (textValue13.op === "+" || textValue13.op === "−") ? "%" : ""), handler43 = (textValue13) => "slot" in textValue13 ? dataObject33[textValue13.slot] + " · " + textValue13.note : dataObject35[textValue13.field] + " " + handler42(textValue13), statCaps = {
+		men: constantValue33,
+		rounds: constantValue34,
 		rate: 240,
 		force: 1e9,
 		reach: 12,
@@ -372,11 +372,11 @@
 		mount: 1e8,
 		shell: 1e8
 	};
-	function s2(i, e, t = statCaps[e.field]) {
-		let n = e.op === "+" ? i + e.n : e.op === "−" ? i - e.n : e.op === "×" ? i * e.n : Math.ceil(i / e.n);
-		return clamp(n, e.field === "force" || e.field === "rate" || e.field === "squadPower" ? 50 : e.field === "rounds" || e.field === "squadRounds" ? 1 : 0, t);
+	function clampedHelper3(numericValue22, entry, timeValue = statCaps[entry.field]) {
+		let chosenValue = entry.op === "+" ? numericValue22 + entry.n : entry.op === "−" ? numericValue22 - entry.n : entry.op === "×" ? numericValue22 * entry.n : Math.ceil(numericValue22 / entry.n);
+		return clamp(chosenValue, entry.field === "force" || entry.field === "rate" || entry.field === "squadPower" ? 50 : entry.field === "rounds" || entry.field === "squadRounds" ? 1 : 0, timeValue);
 	}
-	var Tf = {
+	var dataObject36 = {
 		gatling: "三连射",
 		rifle: "双连射",
 		scatter: "扇形散射",
@@ -450,11 +450,11 @@
 			speed: 96,
 			tint: 6593279
 		}
-	}, Af = [
+	}, items71 = [
 		...Object.keys(weaponAudioProfiles),
 		"disk",
 		"plasma"
-	], op = Object.fromEntries(Af.map((i, e) => [i, e])), zl = {
+	], items72 = Object.fromEntries(items71.map((item, index) => [item, index])), dataObject37 = {
 		fire: 16741681,
 		ice: 6614015,
 		spark: 13081087,
@@ -462,88 +462,88 @@
 		through: 4325336,
 		core: 16732556
 	};
-	var J5 = (i) => {
-		let e = zl[i] || 13213951, t = new W(), n = moduleById[i].index, s = n === 3 ? 4 : n === 0 ? 3 : n === 2 ? 2 : 1;
-		for (let r = 0; r < s; r++) {
-			let a = (r - (s - 1) / 2) * .43, o = -Math.abs(a) * .58;
-			t.tube([
-				a,
-				o,
+	var handler44 = (index) => {
+		let fallbackValue = dataObject37[index] || 13213951, meshBuilder = new MeshBuilder(), index2 = moduleById[index].index, chosenValue = index2 === 3 ? 4 : index2 === 0 ? 3 : index2 === 2 ? 2 : 1;
+		for (let numericValue22 = 0; numericValue22 < chosenValue; numericValue22++) {
+			let product6 = (numericValue22 - (chosenValue - 1) / 2) * .43, product7 = -Math.abs(product6) * .58;
+			meshBuilder.tube([
+				product6,
+				product7,
 				0
-			], .187, .58, se, [
+			], .187, .58, constantValue19, [
 				0,
 				0,
 				0
 			], .187, 12).tube([
-				a,
-				o + .16,
+				product6,
+				product7 + .16,
 				0
-			], .172, .35, e, [
+			], .172, .35, fallbackValue, [
 				0,
 				0,
 				0
 			], .17, 12, 1.45).tube([
-				a,
-				o + .42,
+				product6,
+				product7 + .42,
 				0
-			], .168, .24, e, [
+			], .168, .24, fallbackValue, [
 				0,
 				0,
 				0
-			], n === 4 ? .17 : .047, 7, 1.83).tube([
-				a,
-				o + .57,
+			], index2 === 4 ? .17 : .047, 7, 1.83).tube([
+				product6,
+				product7 + .57,
 				0
-			], n === 4 ? .17 : .046, .091, ae, [
+			], index2 === 4 ? .17 : .046, .091, constantValue21, [
 				0,
 				0,
 				0
 			], .011, 7, 1.68).tube([
-				a,
-				o - .29,
+				product6,
+				product7 - .29,
 				0
-			], .202, .086, Oe).tube([
-				a,
-				o - .226,
+			], .202, .086, constantValue20).tube([
+				product6,
+				product7 - .226,
 				0
-			], .196, .047, e, [
+			], .196, .047, fallbackValue, [
 				0,
 				0,
 				0
 			], .196, 12, 2.31);
-			for (let c = 0; c < 6; c++) {
-				let l = Math.PI * c / 3, h = .178 * Math.cos(l), f = .178 * Math.sin(l);
-				t.box([
-					a + f,
-					o - .062,
-					h
+			for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) {
+				let ratio = Math.PI * numericValue22 / 3, product3 = .178 * Math.cos(ratio), product5 = .178 * Math.sin(ratio);
+				meshBuilder.box([
+					product6 + product5,
+					product7 - .062,
+					product3
 				], [
 					.071,
 					.246,
 					.041
-				], c % 2 ? e : ee, .15, [
+				], numericValue22 % 2 ? fallbackValue : constantValue18, .15, [
 					0,
-					l,
+					ratio,
 					0
 				], 1.33);
 			}
 		}
-		for (let r = 0; r < (n === 1 ? 2 : n === 4 ? 3 : n === 5 ? 4 : 0); r++) t.hoop([
+		for (let numericValue22 = 0; numericValue22 < (index2 === 1 ? 2 : index2 === 4 ? 3 : index2 === 5 ? 4 : 0); numericValue22++) meshBuilder.hoop([
 			0,
-			-.25 + .165 * r,
+			-.25 + .165 * numericValue22,
 			0
-		], .37 + .043 * Math.sin(r), .021, e, [
-			Be,
+		], .37 + .043 * Math.sin(numericValue22), .021, fallbackValue, [
+			ratio2,
 			.31,
-			.16 + .05 * r
+			.16 + .05 * numericValue22
 		], 2.18, 42);
-		return t.done();
-	}, $5 = () => new wt({
+		return meshBuilder.done();
+	}, handler45 = () => new threeNamespace26({
 		depthTest: false,
 		depthWrite: false,
 		uniforms: {
 			t: { value: 0 },
-			tint: { value: new De(4443135) },
+			tint: { value: new threeNamespace20(4443135) },
 			ratio: { value: 2 }
 		},
 		vertexShader: "varying vec2 imageUV;void main(){imageUV=uv;gl_Position=vec4(position.xy,0.,1.);}",
@@ -571,17 +571,17 @@
    gl_FragColor=vec4(col,1.);
    #include <colorspace_fragment>
  }`.replace("smoothstep(.51,.085,abs(p.y))", "(1.-smoothstep(.085,.51,abs(p.y)))")
-	}), Ef = class {
-		constructor(e, t, n) {
-			this.field = e;
-			this.didDraw = t;
-			this.fail = n;
-			this.scene = new Yr();
-			this.cam = new $r(-2, 2, 1, -1, .05, 55);
-			this.spindle = new Bn();
-			this.hub = new Bn();
-			this.plate = $5();
-			this.lit = Nn().clone();
+	}), GameClass35 = class {
+		constructor(entry, timeValue, count) {
+			this.field = entry;
+			this.didDraw = timeValue;
+			this.fail = count;
+			this.scene = new threeNamespace30();
+			this.cam = new threeNamespace46(-2, 2, 1, -1, .05, 55);
+			this.spindle = new threeNamespace28();
+			this.hub = new threeNamespace28();
+			this.plate = handler45();
+			this.lit = shaderMaterialHelper2().clone();
 			this.crystals = new Map();
 			this.motors = [];
 			this.angle = 0;
@@ -593,120 +593,120 @@
 			this.prev = 0;
 			this.timer = 0;
 			this.serial = 0;
-			this.size = new z();
+			this.size = new threeNamespace13();
 			this.uid = "";
 			this.draw = () => {
 				if (this.uid) try {
-					let e = performance.now(), t = (e - this.first) * .001, n = Math.min(.05, (e - this.prev) * .001);
-					this.prev = e;
-					let s = this.rotating, r = s && this.dragAt === -1 ? .335 * Math.sin(t * .835) : 0;
-					this.angle += (this.goal + r - this.angle) * (1 - Math.exp(-n * 24));
+					let timestamp2 = performance.now(), drawProduct = (timestamp2 - this.first) * .001, drawComputedValue = Math.min(.05, (timestamp2 - this.prev) * .001);
+					this.prev = timestamp2;
+					let rotating = this.rotating, drawChosenValue = rotating && this.dragAt === -1 ? .335 * Math.sin(drawProduct * .835) : 0;
+					this.angle += (this.goal + drawChosenValue - this.angle) * (1 - Math.exp(-drawComputedValue * 24));
 					this.spindle.rotation.y = this.angle;
-					this.plate.uniforms.t.value = t;
-					this.lit.uniforms.phase.value = t;
-					for (let a of this.motors) a(t);
+					this.plate.uniforms.t.value = drawProduct;
+					this.lit.uniforms.phase.value = drawProduct;
+					for (let motor of this.motors) motor(drawProduct);
 					this.field.renderer.render(this.scene, this.cam);
 					this.serial && (this.didDraw(this.serial), this.serial = 0);
-					(s || Math.abs(this.goal - this.angle) > .002) && (this.timer = self.setTimeout(this.draw, 1e3 / 30));
+					(rotating || Math.abs(this.goal - this.angle) > .002) && (this.timer = self.setTimeout(this.draw, 1e3 / 30));
 				} catch {
-					let e = this.serial;
+					let serial = this.serial;
 					this.stop();
-					this.fail(e);
+					this.fail(serial);
 				}
 			};
 			this.lit.uniforms.sunDir.value.set(-.6, .81, .89).normalize();
 			this.lit.uniforms.sunTint.value.setHex(16773087);
 			this.lit.uniforms.skyTint.value.setHex(7002111);
-			for (let r of [
+			for (let item of [
 				"night",
 				"bossHeat",
 				"surge"
-			]) this.lit.uniforms[r].value = 0;
+			]) this.lit.uniforms[item].value = 0;
 			this.lit.uniforms.pulse.value.setScalar(0);
-			let s = new Mt(new Ct(2, 2), this.plate);
-			s.renderOrder = -8;
-			s.frustumCulled = false;
-			this.scene.add(s, this.spindle);
+			let mesh = new threeNamespace24(new threeNamespace40(2, 2), this.plate);
+			mesh.renderOrder = -8;
+			mesh.frustumCulled = false;
+			this.scene.add(mesh, this.spindle);
 			this.spindle.add(this.hub);
 			this.cam.position.set(0, 1.82, 8.2);
 			this.cam.lookAt(0, 0, 0);
 		}
-		part(e, t = 0, n = 0, s = 0, r = 0, a = 0, o = 0, c = 1) {
-			let l = this.field.batch.bins.get(e)?.mesh.geometry || this.crystals.get(e);
-			if (!l) throw new Error("Unlisted model " + e);
-			let h = new Mt(l, this.lit);
-			return h.position.set(t, n, s), h.rotation.set(a, r, o, "YXZ"), h.scale.setScalar(c), this.hub.add(h), h;
+		part(part, part2 = 0, part3 = 0, part4 = 0, part5 = 0, part6 = 0, part7 = 0, part8 = 1) {
+			let partFallbackValue = this.field.batch.bins.get(part)?.mesh.geometry || this.crystals.get(part);
+			if (!partFallbackValue) throw new Error("Unlisted model " + part);
+			let mesh = new threeNamespace24(partFallbackValue, this.lit);
+			return mesh.position.set(part2, part3, part4), mesh.rotation.set(part6, part5, part7, "YXZ"), mesh.scale.setScalar(part8), this.hub.add(mesh), mesh;
 		}
-		populate(e) {
-			let t = moduleById[e], n = t.slot;
-			if (this.hub.clear(), this.hub.position.set(0, 0, 0), this.hub.rotation.set(0, 0, 0), this.spindle.rotation.set(0, 0, 0), this.spindle.position.setScalar(0), this.motors.length = 0, this.pose = 2.54, this.plate.uniforms.tint.value.set(t.tag === "none" ? "#46dcff" : tagInfo[t.tag][1]), n === "troop" || n === "suit") {
-				let r = n === "troop" ? t.index + 1 : 0;
-				this.part("suit" + r, 0, .635);
-				this.part("leader" + r, 0, 1.426, -.054, 0, -.067);
-				let a = this.part("scarf", -.035, 1.177, .127, 0, -.13, 0, .73);
-				this.motors.push((o) => {
-					a.rotation.y = .132 * Math.sin(o * 3.28);
+		populate(populate) {
+			let moduleById2 = moduleById[populate], slot = moduleById2.slot;
+			if (this.hub.clear(), this.hub.position.set(0, 0, 0), this.hub.rotation.set(0, 0, 0), this.spindle.rotation.set(0, 0, 0), this.spindle.position.setScalar(0), this.motors.length = 0, this.pose = 2.54, this.plate.uniforms.tint.value.set(moduleById2.tag === "none" ? "#46dcff" : tagInfo[moduleById2.tag][1]), slot === "troop" || slot === "suit") {
+				let populateChosenValue = slot === "troop" ? moduleById2.index + 1 : 0;
+				this.part("suit" + populateChosenValue, 0, .635);
+				this.part("leader" + populateChosenValue, 0, 1.426, -.054, 0, -.067);
+				let partResult = this.part("scarf", -.035, 1.177, .127, 0, -.13, 0, .73);
+				this.motors.push((populate) => {
+					partResult.rotation.y = .132 * Math.sin(populate * 3.28);
 				});
-				n === "suit" && this.part(e, 0, .635);
-				n === "troop" && this.part([
+				slot === "suit" && this.part(populate, 0, .635);
+				slot === "troop" && this.part([
 					"scatter",
 					"rail",
 					"rifle",
 					"arc",
 					"gatling"
-				][t.index], .412, 1.03, -.23, -.06, .068, -.053, .86);
-				for (let o of [-1, 1]) this.part("thigh", o * .167, .642, o * .068, 0, -.08 * o), this.part("foot", o * .176, .344, o * .091, -o * .17);
+				][moduleById2.index], .412, 1.03, -.23, -.06, .068, -.053, .86);
+				for (let populateItem of [-1, 1]) this.part("thigh", populateItem * .167, .642, populateItem * .068, 0, -.08 * populateItem), this.part("foot", populateItem * .176, .344, populateItem * .091, -populateItem * .17);
 			} else {
-				n === "ammo" && !this.crystals.has(e) && this.crystals.set(e, J5(e));
-				this.part(e);
-				n === "gun" && (this.pose = -1.892, this.hub.rotation.x = .119);
-				n === "ammo" && (this.pose = -.46);
-				n === "side" && (this.pose = -2.141);
-				e === "dragon" && (this.pose = 2.69);
-				for (let r of [-1, 1]) {
-					if (e === "wolf") for (let a of [-.342, .327]) this.part("wolfLeg", r * .264, .676, a, 0, r * a * .29);
-					if ((e === "warden" || e === "titan") && this.part(e + "Leg", .324 * r, .908, 0, 0, r * .077), e === "dragon") {
-						let a = this.part(r === 1 ? "wing" : "wingL", .086 * r, .076);
-						this.motors.push((o) => a.rotation.z = r * (Math.sin(o * 2.51) * .21 - .08));
+				slot === "ammo" && !this.crystals.has(populate) && this.crystals.set(populate, handler44(populate));
+				this.part(populate);
+				slot === "gun" && (this.pose = -1.892, this.hub.rotation.x = .119);
+				slot === "ammo" && (this.pose = -.46);
+				slot === "side" && (this.pose = -2.141);
+				populate === "dragon" && (this.pose = 2.69);
+				for (let populateItem2 of [-1, 1]) {
+					if (populate === "wolf") for (let populateItem of [-.342, .327]) this.part("wolfLeg", populateItem2 * .264, .676, populateItem, 0, populateItem2 * populateItem * .29);
+					if ((populate === "warden" || populate === "titan") && this.part(populate + "Leg", .324 * populateItem2, .908, 0, 0, populateItem2 * .077), populate === "dragon") {
+						let partResult = this.part(populateItem2 === 1 ? "wing" : "wingL", .086 * populateItem2, .076);
+						this.motors.push((populate) => partResult.rotation.z = populateItem2 * (Math.sin(populate * 2.51) * .21 - .08));
 					}
-					if (e === "chopper" || e === "wisp") {
-						let a = this.part("rotor", r * .958, .23, 0, 0, 0, 0, .639);
-						this.motors.push((o) => a.rotation.y = o * 9.5 * r);
+					if (populate === "chopper" || populate === "wisp") {
+						let partResult = this.part("rotor", populateItem2 * .958, .23, 0, 0, 0, 0, .639);
+						this.motors.push((populate) => partResult.rotation.y = populate * 9.5 * populateItem2);
 					}
 				}
 			}
-			let s = new Fn().setFromObject(this.hub, true);
-			s.getSize(this.size);
-			this.hub.position.copy(s.getCenter(new z())).negate();
+			let setFromObjectResult = new threeNamespace17().setFromObject(this.hub, true);
+			setFromObjectResult.getSize(this.size);
+			this.hub.position.copy(setFromObjectResult.getCenter(new threeNamespace13())).negate();
 			this.goal = this.angle = this.pose;
 		}
-		start(e) {
-			if (!e.id) {
+		start(start) {
+			if (!start.id) {
 				this.stop();
 				return;
 			}
 			clearTimeout(this.timer);
 			try {
-				this.uid !== e.id && (this.populate(e.id), this.dragAt = -1, this.first = this.prev = performance.now());
-				this.uid = e.id;
-				this.serial = e.seq;
-				this.rotating = e.animate;
-				let t = e.w / e.h, n = this.size, s = Math.hypot(n.x, n.z), r = Math.max((n.y + .227 * s) * 1.146, s * 1.138 / t);
-				this.plate.uniforms.ratio.value = t;
-				this.cam.left = -r * t * .5;
+				this.uid !== start.id && (this.populate(start.id), this.dragAt = -1, this.first = this.prev = performance.now());
+				this.uid = start.id;
+				this.serial = start.seq;
+				this.rotating = start.animate;
+				let startRatio = start.w / start.h, size = this.size, startComputedValue = Math.hypot(size.x, size.z), startComputedValue2 = Math.max((size.y + .227 * startComputedValue) * 1.146, startComputedValue * 1.138 / startRatio);
+				this.plate.uniforms.ratio.value = startRatio;
+				this.cam.left = -startComputedValue2 * startRatio * .5;
 				this.cam.right = -this.cam.left;
-				this.cam.bottom = -r * .5;
-				this.cam.top = r * .5;
+				this.cam.bottom = -startComputedValue2 * .5;
+				this.cam.top = startComputedValue2 * .5;
 				this.cam.updateProjectionMatrix();
-				this.field.renderer.setDrawingBufferSize(e.w, e.h, 1);
+				this.field.renderer.setDrawingBufferSize(start.w, start.h, 1);
 				this.draw();
 			} catch {
 				this.stop();
-				this.fail(e.seq);
+				this.fail(start.seq);
 			}
 		}
-		turn(e) {
-			this.uid && (this.goal += e, this.dragAt = performance.now(), this.rotating || (clearTimeout(this.timer), this.draw()));
+		turn(turn) {
+			this.uid && (this.goal += turn, this.dragAt = performance.now(), this.rotating || (clearTimeout(this.timer), this.draw()));
 		}
 		stop() {
 			clearTimeout(this.timer);
@@ -719,19 +719,19 @@
 			return this.uid !== "";
 		}
 	};
-	var Q5 = [
+	var items73 = [
 		"最左",
 		"左内",
 		"中路",
 		"右内",
 		"最右"
-	], lp = [
+	], items74 = [
 		-4.37,
 		-2.26,
 		0,
 		2.26,
 		4.37
-	], Ol = "ABCDElbhdrvwxyz", hp = [
+	], textValue14 = "ABCDElbhdrvwxyz", items75 = [
 		0,
 		1,
 		3,
@@ -747,162 +747,162 @@
 		11,
 		12,
 		20
-	], kf = (i) => Ol.indexOf(i);
-	function f2(i) {
-		return i === "H" ? 2 : i === "L" ? 0 : i === "R" ? 4 : kf(i) % 5;
+	], handler46 = (index) => textValue14.indexOf(index);
+	function chosenHelper47(textValue13) {
+		return textValue13 === "H" ? 2 : textValue13 === "L" ? 0 : textValue13 === "R" ? 4 : handler46(textValue13) % 5;
 	}
-	function u2(i) {
-		if (i === "T") return "引开追踪";
-		if (i === "O") return "两边择一";
-		if (i === "I") return "穿双缝";
-		let e = kf(i);
-		return Q5[f2(i)] + (e < 0 || e >= 5 && e < 10 ? "蓄盾" : e >= 10 ? "接星再撤" : "");
+	function totalHelper10(textValue13) {
+		if (textValue13 === "T") return "引开追踪";
+		if (textValue13 === "O") return "两边择一";
+		if (textValue13 === "I") return "穿双缝";
+		let entry = handler46(textValue13);
+		return items73[chosenHelper47(textValue13)] + (entry < 0 || entry >= 5 && entry < 10 ? "蓄盾" : entry >= 10 ? "接星再撤" : "");
 	}
-	var t_ = new Set([...bossCatalog, ...extraBosses].flatMap((i) => [i.road, i.final]).map((i) => i.replace(/H/g, "h").replace(/L/g, "l").replace(/R/g, "r")));
-	function o2(i) {
-		return t_.has(i) ? i + "T" : i;
+	var localValue17 = new Set([...bossCatalog, ...extraBosses].flatMap((item) => [item.road, item.final]).map((item) => item.replace(/H/g, "h").replace(/L/g, "l").replace(/R/g, "r")));
+	function chosenHelper48(numericValue22) {
+		return localValue17.has(numericValue22) ? numericValue22 + "T" : numericValue22;
 	}
-	function bestLaneSpot(i, e, t) {
-		let n = 0, s = 1 / 0, r = i.slice().sort((o, c) => o - c), a = -5.65;
-		for (let o = 0; o <= r.length; o++) {
-			let c = o === r.length ? 5.65 : r[o] - e;
-			if (c - a > .75) {
-				let l = clamp(t, a + Math.min(1.2, (c - a) / 2), c - Math.min(1.2, (c - a) / 2)), h = Math.abs(t - l) + Math.abs(l) * .12 - Math.min(3, c - a) * .28;
-				h < s && (n = l, s = h);
+	function bestLaneSpot(bestLaneSpot2, bestLaneSpot3, bestLaneSpot4) {
+		let bestLaneSpotConstantValue = 0, bestLaneSpotRatio = 1 / 0, sortResult = bestLaneSpot2.slice().sort((leftItem, rightItem) => leftItem - rightItem), bestLaneSpotComputedValue = -5.65;
+		for (let bestLaneSpotConstantValue = 0; bestLaneSpotConstantValue <= sortResult.length; bestLaneSpotConstantValue++) {
+			let bestLaneSpotChosenValue = bestLaneSpotConstantValue === sortResult.length ? 5.65 : sortResult[bestLaneSpotConstantValue] - bestLaneSpot3;
+			if (bestLaneSpotChosenValue - bestLaneSpotComputedValue > .75) {
+				let clampedValue = clamp(bestLaneSpot4, bestLaneSpotComputedValue + Math.min(1.2, (bestLaneSpotChosenValue - bestLaneSpotComputedValue) / 2), bestLaneSpotChosenValue - Math.min(1.2, (bestLaneSpotChosenValue - bestLaneSpotComputedValue) / 2)), bestLaneSpotDifference = Math.abs(bestLaneSpot4 - clampedValue) + Math.abs(clampedValue) * .12 - Math.min(3, bestLaneSpotChosenValue - bestLaneSpotComputedValue) * .28;
+				bestLaneSpotDifference < bestLaneSpotRatio && (bestLaneSpotConstantValue = clampedValue, bestLaneSpotRatio = bestLaneSpotDifference);
 			}
-			a = Math.max(a, r[o] + e);
+			bestLaneSpotComputedValue = Math.max(bestLaneSpotComputedValue, sortResult[bestLaneSpotConstantValue] + bestLaneSpot3);
 		}
-		return n;
+		return bestLaneSpotConstantValue;
 	}
-	function d2(i, e, t) {
-		let n = [clamp(i, -5.25, 5.25)], s = 1.75;
+	function dataObjectHelper15(index, entry, timeValue) {
+		let items68 = [clamp(index, -5.25, 5.25)], constantValue17 = 1.75;
 		return {
-			spots: n,
-			radius: s,
-			safe: bestLaneSpot(n, s, i),
-			power: e,
-			ttl: t,
-			time: t
+			spots: items68,
+			radius: constantValue17,
+			safe: bestLaneSpot(items68, constantValue17, index),
+			power: entry,
+			ttl: timeValue,
+			time: timeValue
 		};
 	}
-	function p2(i) {
-		return i.star !== undefined && !i.touched && i.ttl > .78;
+	function fallbackHelper7(index) {
+		return index.star !== undefined && !index.touched && index.ttl > .78;
 	}
-	function m2(i, e, t, n, s, r) {
+	function dataObjectHelper16(index, entry, timeValue, count, state, radius) {
 		return {
-			style: i,
-			spots: e,
-			radius: t,
-			ttl: n,
-			time: n,
+			style: index,
+			spots: entry,
+			radius: timeValue,
+			ttl: count,
+			time: count,
 			heavy: true,
 			power: 7,
-			fatal: r,
-			safe: bestLaneSpot(e, t, s)
+			fatal: radius,
+			safe: bestLaneSpot(entry, timeValue, state)
 		};
 	}
-	function n_(i, e, t, n) {
-		let s = clamp(t, -4.32, 4.32), r = s < 0 ? -1 : 1, a = e % 2 ? 1 : -1, o = (l, h) => m2(i, l, h, n ? 1.57 : e === 0 ? 2.15 : 1.68, t, false), c;
-		switch (i) {
+	function colorValueHelper(index, numericValue22, timeValue, count) {
+		let clampedValue = clamp(timeValue, -4.32, 4.32), chosenValue = clampedValue < 0 ? -1 : 1, chosenValue2 = numericValue22 % 2 ? 1 : -1, handler37 = (lengthValue, height) => dataObjectHelper16(index, lengthValue, height, count ? 1.57 : numericValue22 === 0 ? 2.15 : 1.68, timeValue, false), colorValue;
+		switch (index) {
 			case 0:
-				c = o(e % 2 ? [s, -r * 3.76] : [s], 1.94);
+				colorValue = handler37(numericValue22 % 2 ? [clampedValue, -chosenValue * 3.76] : [clampedValue], 1.94);
 				break;
 			case 1:
-				c = o([r * 4.23, r * .74], 1.65);
-				c.next = o([-r * 4.23, -r * .74], 1.65);
+				colorValue = handler37([chosenValue * 4.23, chosenValue * .74], 1.65);
+				colorValue.next = handler37([-chosenValue * 4.23, -chosenValue * .74], 1.65);
 				break;
 			case 2:
-				c = o([-4 * a, 0], 1.64);
-				(n || e % 2) && (c.next = o([0, 4 * a], 1.64));
+				colorValue = handler37([-4 * chosenValue2, 0], 1.64);
+				(count || numericValue22 % 2) && (colorValue.next = handler37([0, 4 * chosenValue2], 1.64));
 				break;
 			case 3:
-				c = e % 2 ? o([-3.1, 3.1], 2.09) : o([0], 2.66);
+				colorValue = numericValue22 % 2 ? handler37([-3.1, 3.1], 2.09) : handler37([0], 2.66);
 				break;
 			case 4: {
-				let l = Math.max(1.94, Math.abs(s));
-				c = o([-l, l], 1.46);
-				(n || e % 2) && (c.next = o([0], 1.46));
+				let computedValue = Math.max(1.94, Math.abs(clampedValue));
+				colorValue = handler37([-computedValue, computedValue], 1.46);
+				(count || numericValue22 % 2) && (colorValue.next = handler37([0], 1.46));
 				break;
 			}
-			default: c = o([
+			default: colorValue = handler37([
 				-4,
 				0,
 				4
 			], 1.16);
 		}
-		return c.next && (c.step = 1, c.total = 2, c.next.step = 2, c.next.total = 2, c.next.ttl = c.next.time = 1.45, c.next.safe = bestLaneSpot(c.next.spots, c.next.radius, c.safe)), c;
+		return colorValue.next && (colorValue.step = 1, colorValue.total = 2, colorValue.next.step = 2, colorValue.next.total = 2, colorValue.next.ttl = colorValue.next.time = 1.45, colorValue.next.safe = bestLaneSpot(colorValue.next.spots, colorValue.next.radius, colorValue.safe)), colorValue;
 	}
-	function cp(i, e, t, n, s, r) {
-		let a = kf(i), o = f2(i), c = a >= 5 && a < 10 || i === "H" || i === "L" || i === "R", l = a >= 10, h = n && s ? 3.35 : l ? 2.68 : n ? r ? 1.96 : 2.18 : c || i === "T" ? 2.08 : 1.56, f = (d, m) => m2(e, d, m, h, t, s), u;
-		if (i === "T") u = f([clamp(t, -4.45, 4.45)], 2.17), u.tracking = n && s ? 1.25 : .54;
-		else if (l) u = f([lp[o]], 1.82), u.star = lp[o], u.safe = bestLaneSpot(u.spots, u.radius, u.star);
-		else if (i === "I") u = f([
+	function uCoordHelper(textValue13, entry, timeValue, count, state, radius) {
+		let alphaValue = handler46(textValue13), options = chosenHelper47(textValue13), fallbackValue = alphaValue >= 5 && alphaValue < 10 || textValue13 === "H" || textValue13 === "L" || textValue13 === "R", conditionFlag2 = alphaValue >= 10, chosenValue = count && state ? 3.35 : conditionFlag2 ? 2.68 : count ? radius ? 1.96 : 2.18 : fallbackValue || textValue13 === "T" ? 2.08 : 1.56, handler37 = (distance, measure) => dataObjectHelper16(entry, distance, measure, chosenValue, timeValue, state), uCoord;
+		if (textValue13 === "T") uCoord = handler37([clamp(timeValue, -4.45, 4.45)], 2.17), uCoord.tracking = count && state ? 1.25 : .54;
+		else if (conditionFlag2) uCoord = handler37([items74[options]], 1.82), uCoord.star = items74[options], uCoord.safe = bestLaneSpot(uCoord.spots, uCoord.radius, uCoord.star);
+		else if (textValue13 === "I") uCoord = handler37([
 			-5.5,
 			0,
 			5.5
 		], 1.61);
-		else if (i === "O") u = f([0], 2.76);
+		else if (textValue13 === "O") uCoord = handler37([0], 2.76);
 		else {
-			let d = o < 2 ? -1 : 1, m = c ? -.14 : 0;
-			o === 2 ? u = f([-3.66, 3.66], 2.32 + m) : o === 1 || o === 3 ? u = f([
-				5.51 * d,
-				-.98 * d,
-				-4.65 * d
-			], 1.99 + m) : u = f([.62 * d, -3.76 * d], 2.26 + m);
-			u.safe = lp[o];
-			c && (u.hold = s ? .58 : .38, u.charge = 0);
+			let chosenValue = options < 2 ? -1 : 1, chosenValue2 = fallbackValue ? -.14 : 0;
+			options === 2 ? uCoord = handler37([-3.66, 3.66], 2.32 + chosenValue2) : options === 1 || options === 3 ? uCoord = handler37([
+				5.51 * chosenValue,
+				-.98 * chosenValue,
+				-4.65 * chosenValue
+			], 1.99 + chosenValue2) : uCoord = handler37([.62 * chosenValue, -3.76 * chosenValue], 2.26 + chosenValue2);
+			uCoord.safe = items74[options];
+			fallbackValue && (uCoord.hold = state ? .58 : .38, uCoord.charge = 0);
 		}
-		return u.label = u2(i), u;
+		return uCoord.label = totalHelper10(textValue13), uCoord;
 	}
-	function Vl(i, e, t, n, s = false) {
-		let r = getBoss(i);
-		if (!r.road) return n_(r.motif, e, t, n);
-		let a = i === 6 ? t >= 0 ? "B" : "D" : i === 7 ? e % 2 ? "O" : "C" : i === 8 ? e % 2 ? "EB" : "AD" : s ? r.final : r.road, o = a.length, c = i < 9 + extraBosses.length, l = r.road.endsWith("T") ? r.road.slice(0, -1) : r.road, h, f;
-		for (let u = 0; u < o; u++) {
-			let d = a[u], m = c ? r.motif : d === "T" ? 6 : hp[kf(l[s ? l.length - 1 - u : u])], g = cp(d, m, f?.safe ?? t, u === 0, s, n);
-			i < 9 && (g.time += i === 6 ? .42 : .21, g.ttl = g.time);
-			g.step = u + 1;
-			g.total = o;
-			f ? f.next = g : h = g;
-			f = g;
+	function heightHelper(numericValue23, numericValue22, numericValue24, count, state = false) {
+		let getBossResult = getBoss(numericValue23);
+		if (!getBossResult.road) return colorValueHelper(getBossResult.motif, numericValue22, numericValue24, count);
+		let chosenValue2 = numericValue23 === 6 ? numericValue24 >= 0 ? "B" : "D" : numericValue23 === 7 ? numericValue22 % 2 ? "O" : "C" : numericValue23 === 8 ? numericValue22 % 2 ? "EB" : "AD" : state ? getBossResult.final : getBossResult.road, localValue15 = chosenValue2.length, conditionFlag2 = numericValue23 < 9 + extraBosses.length, chosenValue3 = getBossResult.road.endsWith("T") ? getBossResult.road.slice(0, -1) : getBossResult.road, height, factor;
+		for (let numericValue22 = 0; numericValue22 < localValue15; numericValue22++) {
+			let item = chosenValue2[numericValue22], chosenValue = conditionFlag2 ? getBossResult.motif : item === "T" ? 6 : items75[handler46(chosenValue3[state ? chosenValue3.length - 1 - numericValue22 : numericValue22])], greenChannel = uCoordHelper(item, chosenValue, factor?.safe ?? numericValue24, numericValue22 === 0, state, count);
+			numericValue23 < 9 && (greenChannel.time += numericValue23 === 6 ? .42 : .21, greenChannel.ttl = greenChannel.time);
+			greenChannel.step = numericValue22 + 1;
+			greenChannel.total = localValue15;
+			factor ? factor.next = greenChannel : height = greenChannel;
+			factor = greenChannel;
 		}
-		if (!c && i >= 45 && e % 2 === 1 && o < 4 && !a.includes("T")) {
-			let u = cp("T", 6, h.safe, false, s, n);
-			u.next = h.next;
-			h.next = u;
-			let d = 1;
-			for (let m = h; m; m = m.next) m.step = d++, m.total = o + 1;
+		if (!conditionFlag2 && numericValue23 >= 45 && numericValue22 % 2 === 1 && localValue15 < 4 && !chosenValue2.includes("T")) {
+			let uCoord = uCoordHelper("T", 6, height.safe, false, state, count);
+			uCoord.next = height.next;
+			height.next = uCoord;
+			let constantValue17 = 1;
+			for (let measure = height; measure; measure = measure.next) measure.step = constantValue17++, measure.total = localValue15 + 1;
 		}
-		return h;
+		return height;
 	}
-	function x2(i, e, t, n) {
-		let s, r, a = n > 1 && n % 4 === 3;
-		for (let o = 0; o < i.length; o++) {
-			let c = i[o], l = Ol.indexOf(c), h = a && l >= 0 ? Ol[Math.floor(l / 5) * 5 + 4 - l % 5] : a && c === "L" ? "R" : a && c === "R" ? "L" : c, f = cp(h, o === 0 ? t : l >= 0 ? hp[Math.max(0, l)] : t, r?.safe ?? e, o === 0, false, true);
-			f.total = i.length;
-			f.step = o + 1;
-			r ? r.next = f : s = f;
-			r = f;
+	function stateHelper2(items68, entry, timeValue, numericValue22) {
+		let state, radius, fallbackValue = numericValue22 > 1 && numericValue22 % 4 === 3;
+		for (let numericValue22 = 0; numericValue22 < items68.length; numericValue22++) {
+			let item = items68[numericValue22], indexOfResult = textValue14.indexOf(item), chosenValue = fallbackValue && indexOfResult >= 0 ? textValue14[Math.floor(indexOfResult / 5) * 5 + 4 - indexOfResult % 5] : fallbackValue && item === "L" ? "R" : fallbackValue && item === "R" ? "L" : item, factor = uCoordHelper(chosenValue, numericValue22 === 0 ? timeValue : indexOfResult >= 0 ? items75[Math.max(0, indexOfResult)] : timeValue, radius?.safe ?? entry, numericValue22 === 0, false, true);
+			factor.total = items68.length;
+			factor.step = numericValue22 + 1;
+			radius ? radius.next = factor : state = factor;
+			radius = factor;
 		}
-		return s;
+		return state;
 	}
-	function js(i) {
-		let e = i.time;
-		for (let t = i.next; t; t = t.next) e += t.time;
-		return e;
+	function timeHelper(index) {
+		let time = index.time;
+		for (let next = index.next; next; next = next.next) time += next.time;
+		return time;
 	}
-	function g2(i, e, t) {
-		if (i.tracking && (i.spots[0] = clamp(e, -4.45, 4.45), i.tracking = Math.max(0, i.tracking - t), i.tracking || (i.safe = bestLaneSpot(i.spots, i.radius, e), i.label = "已锁定")), i.star !== undefined && !i.touched && Math.abs(e - i.star) <= .96 && (i.touched = true), i.hold) {
-			let n = true;
-			for (let s of i.spots) if (Math.abs(s - e) < i.radius) {
-				n = false;
+	function helperFunction48(index, numericValue22, numericValue23) {
+		if (index.tracking && (index.spots[0] = clamp(numericValue22, -4.45, 4.45), index.tracking = Math.max(0, index.tracking - numericValue23), index.tracking || (index.safe = bestLaneSpot(index.spots, index.radius, numericValue22), index.label = "已锁定")), index.star !== undefined && !index.touched && Math.abs(numericValue22 - index.star) <= .96 && (index.touched = true), index.hold) {
+			let flagValue3 = true;
+			for (let spot of index.spots) if (Math.abs(spot - numericValue22) < index.radius) {
+				flagValue3 = false;
 				break;
 			}
-			i.charge = n ? Math.min(i.hold, (i.charge || 0) + t) : 0;
+			index.charge = flagValue3 ? Math.min(index.hold, (index.charge || 0) + numericValue23) : 0;
 		}
 	}
 	var roadHalfWidth = 5.65, simStep = 1 / 120;
-	var Rf = class {
+	var GameClass36 = class {
 		constructor() {
 			this.x = 0;
 			this.v = 0;
@@ -913,12 +913,12 @@
 			this.prev = 0;
 			this.lean = 0;
 		}
-		command(e) {
-			this.target = clamp(e, -roadHalfWidth, roadHalfWidth);
+		command(command) {
+			this.target = clamp(command, -roadHalfWidth, roadHalfWidth);
 			this.dir = 0;
 		}
-		steer(e) {
-			this.dir !== e && (e === 0 && (this.target = clamp(this.x + this.v * .021, -roadHalfWidth, roadHalfWidth)), this.dir = e, this.keyTime = 0);
+		steer(steer) {
+			this.dir !== steer && (steer === 0 && (this.target = clamp(this.x + this.v * .021, -roadHalfWidth, roadHalfWidth)), this.dir = steer, this.keyTime = 0);
 		}
 		stop() {
 			this.dir = 0;
@@ -926,134 +926,134 @@
 			this.v = 0;
 			this.keyTime = 0;
 		}
-		step(e) {
+		step(step) {
 			if (this.prev = this.x, this.dir) {
-				this.keyTime += e;
-				let s = lerp(15, 24, Math.min(1, this.keyTime / .16));
-				this.target = clamp(this.x + this.dir * s * .042, -roadHalfWidth, roadHalfWidth);
+				this.keyTime += step;
+				let lerpResult = lerp(15, 24, Math.min(1, this.keyTime / .16));
+				this.target = clamp(this.x + this.dir * lerpResult * .042, -roadHalfWidth, roadHalfWidth);
 			}
-			let t = this.target - this.x, n = this.x + clamp(t, -1.68, 1.68);
-			moveSquad(this, n, Math.abs(t) > .36 ? 50 : 39, e);
+			let stepDifference = this.target - this.x, stepTotal = this.x + clamp(stepDifference, -1.68, 1.68);
+			moveSquad(this, stepTotal, Math.abs(stepDifference) > .36 ? 50 : 39, step);
 			Math.abs(this.x) > roadHalfWidth && (this.x = clamp(this.x, -roadHalfWidth, roadHalfWidth), this.v = 0);
 			this.lean = this.bank;
-			this.bank += (clamp(this.v / 27, -1, 1) - this.bank) * (1 - Math.exp(-18 * e));
+			this.bank += (clamp(this.v / 27, -1, 1) - this.bank) * (1 - Math.exp(-18 * step));
 		}
 	};
-	function Cf(i, e, t) {
+	function dataObjectHelper17(numericValue22, entry, numericValue23) {
 		return {
-			x: e,
-			px: e,
+			x: entry,
+			px: entry,
 			z: 0,
 			pz: 0,
 			kick: 0,
 			flash: 0,
-			cool: .008 + i % 7 * .028,
-			born: t,
-			seed: i * .61803398875 % 1,
+			cool: .008 + numericValue22 % 7 * .028,
+			born: numericValue23,
+			seed: numericValue22 * .61803398875 % 1,
 			yaw: 0,
-			rise: t > 0 ? .42 : 0
+			rise: numericValue23 > 0 ? .42 : 0
 		};
 	}
-	function s_(i, e, t, n, s = -1) {
-		if (!i) return {
-			x: t,
+	function dataObjectHelper18(numericValue22, numericValue23, numericValue24, numericValue25, numericValue26 = -1) {
+		if (!numericValue22) return {
+			x: numericValue24,
 			z: 0,
 			row: 0
 		};
-		if (s === 0) {
-			let y = i % 2 ? 1 : -1, v = i - 1 >> 1, b = v % 6, _ = Math.floor(v / 6), S = 1.03 + b * .625 + _ * 1.14, w = 2.76 + b * .623 - _ * .19;
+		if (numericValue26 === 0) {
+			let chosenValue = numericValue22 % 2 ? 1 : -1, computedValue = numericValue22 - 1 >> 1, remainder = computedValue % 6, computedValue2 = Math.floor(computedValue / 6), total2 = 1.03 + remainder * .625 + computedValue2 * 1.14, difference = 2.76 + remainder * .623 - computedValue2 * .19;
 			return {
-				x: t * .115 + y * (S + .048 * n),
-				z: w,
-				row: b
+				x: numericValue24 * .115 + chosenValue * (total2 + .048 * numericValue25),
+				z: difference,
+				row: remainder
 			};
 		}
-		let r = e <= 5 ? e - 1 : e <= 9 ? 4 : e <= 13 ? 5 : e <= 19 ? 6 : 8, a = Math.floor((i - 1) / r), o = (i - 1) % r, c = Math.min(e - 1 - a * r, r), l = e === 3 ? 2.54 : r <= 3 ? 1.24 : r < 6 ? 1.057 : r < 8 ? .991 : .952, h = clamp((Math.abs(t) - 2.39) / 2.88, 0, 1), f = l * (1 - .073 * h), d = 5.85 - (r - 1) * f * .5, m = Math.sign(t) * Math.min(d, Math.abs(t)), g = (o - (c - 1) * .5) * f, x = m + g, p = 3.57 + Math.max(0, 1.6 - Math.abs(x - t)) * .17 + a * .89 + Math.abs(n) * a * .044;
+		let chosenValue = numericValue23 <= 5 ? numericValue23 - 1 : numericValue23 <= 9 ? 4 : numericValue23 <= 13 ? 5 : numericValue23 <= 19 ? 6 : 8, computedValue = Math.floor((numericValue22 - 1) / chosenValue), remainder = (numericValue22 - 1) % chosenValue, computedValue2 = Math.min(numericValue23 - 1 - computedValue * chosenValue, chosenValue), chosenValue2 = numericValue23 === 3 ? 2.54 : chosenValue <= 3 ? 1.24 : chosenValue < 6 ? 1.057 : chosenValue < 8 ? .991 : .952, clampedValue = clamp((Math.abs(numericValue24) - 2.39) / 2.88, 0, 1), product3 = chosenValue2 * (1 - .073 * clampedValue), difference = 5.85 - (chosenValue - 1) * product3 * .5, product5 = Math.sign(numericValue24) * Math.min(difference, Math.abs(numericValue24)), product6 = (remainder - (computedValue2 - 1) * .5) * product3, total2 = product5 + product6, total3 = 3.57 + Math.max(0, 1.6 - Math.abs(total2 - numericValue24)) * .17 + computedValue * .89 + Math.abs(numericValue25) * computedValue * .044;
 		return {
-			x,
-			z: p,
-			row: a
+			x: total2,
+			z: total3,
+			row: computedValue
 		};
 	}
-	var r_ = Array.from({ length: 10 }, (i, e) => 1 - Math.exp(-simStep * (37 / (1 + e * .28)))), a_ = 1 - Math.exp(-11 * simStep), o_ = Math.exp(-18 * simStep);
-	function yo(i, e, t, n, s, r, a = false, o = -1) {
-		let c = s_(e, t, n, s, o);
-		i.px = i.x;
-		i.pz = i.z;
-		let l = a || e === 0 ? 1 : r === simStep ? r_[c.row] : 1 - Math.exp(-r * (37 / (1 + c.row * .28)));
-		i.x = lerp(i.x, c.x, l);
-		i.z = lerp(i.z, c.z, a ? 1 : r === simStep ? a_ : 1 - Math.exp(-11 * r));
-		a && (i.px = i.x, i.pz = i.z);
-		i.flash = Math.max(0, i.flash - r);
-		i.kick *= r === simStep ? o_ : Math.exp(-18 * r);
-		i.rise = Math.max(0, i.rise - r);
+	var items76 = Array.from({ length: 10 }, (index, numericValue22) => 1 - Math.exp(-simStep * (37 / (1 + numericValue22 * .28)))), difference = 1 - Math.exp(-11 * simStep), computedValue = Math.exp(-18 * simStep);
+	function helperFunction49(index, numericValue22, timeValue, count, state, numericValue23, alphaValue = false, options = -1) {
+		let colorValue = dataObjectHelper18(numericValue22, timeValue, count, state, options);
+		index.px = index.x;
+		index.pz = index.z;
+		let chosenValue = alphaValue || numericValue22 === 0 ? 1 : numericValue23 === simStep ? items76[colorValue.row] : 1 - Math.exp(-numericValue23 * (37 / (1 + colorValue.row * .28)));
+		index.x = lerp(index.x, colorValue.x, chosenValue);
+		index.z = lerp(index.z, colorValue.z, alphaValue ? 1 : numericValue23 === simStep ? difference : 1 - Math.exp(-11 * numericValue23));
+		alphaValue && (index.px = index.x, index.pz = index.z);
+		index.flash = Math.max(0, index.flash - numericValue23);
+		index.kick *= numericValue23 === simStep ? computedValue : Math.exp(-18 * numericValue23);
+		index.rise = Math.max(0, index.rise - numericValue23);
 	}
-	var enemyRadius = .412, up = (i) => i.rad * .69, enemyOuterRadius = (i) => up(i) + enemyRadius, _o = (i) => i.x + i.vx * (i.d / i.spd), Pf = class {
+	var enemyRadius = .412, handler47 = (index) => index.rad * .69, enemyOuterRadius = (enemyOuterRadius2) => handler47(enemyOuterRadius2) + enemyRadius, handler48 = (index) => index.x + index.vx * (index.d / index.spd), GameClass37 = class {
 		constructor() {
 			this.zones = [];
 			this.pool = [];
 			this.target = 0;
 		}
-		add(e, t, n, s) {
-			if (e + t < -roadHalfWidth || e - t > roadHalfWidth || n < 0) return;
-			let r = this.zones.length, a = this.pool[r] ?? (this.pool[r] = {
-				x: e,
-				r: t,
-				eta: n,
-				kind: s
+		add(numericValue22, numericValue23, numericValue24, state) {
+			if (numericValue22 + numericValue23 < -roadHalfWidth || numericValue22 - numericValue23 > roadHalfWidth || numericValue24 < 0) return;
+			let localValue15 = this.zones.length, fallbackValue = this.pool[localValue15] ?? (this.pool[localValue15] = {
+				x: numericValue22,
+				r: numericValue23,
+				eta: numericValue24,
+				kind: state
 			});
-			a.x = e;
-			a.r = t;
-			a.eta = n;
-			a.kind = s;
-			this.zones.push(a);
+			fallbackValue.x = numericValue22;
+			fallbackValue.r = numericValue23;
+			fallbackValue.eta = numericValue24;
+			fallbackValue.kind = state;
+			this.zones.push(fallbackValue);
 		}
-		scan(e) {
-			if (this.zones.length = 0, this.first = undefined, this.target = e.x, e.end || e.clearedRound) return;
-			let t = e.warning;
-			if (t) for (let r of t.spots) this.add(r, t.radius, t.ttl, "zone");
-			for (let r of e.hazards) {
-				if (r.spd <= 0) continue;
-				let a = r.d / r.spd;
-				a + Math.max(0, r.wait) <= 1.46 && this.add(_o(r), enemyOuterRadius(r), a + Math.max(0, r.wait), "shot");
+		scan(scan) {
+			if (this.zones.length = 0, this.first = undefined, this.target = scan.x, scan.end || scan.clearedRound) return;
+			let warning = scan.warning;
+			if (warning) for (let spot of warning.spots) this.add(spot, warning.radius, warning.ttl, "zone");
+			for (let hazard of scan.hazards) {
+				if (hazard.spd <= 0) continue;
+				let scanRatio = hazard.d / hazard.spd;
+				scanRatio + Math.max(0, hazard.wait) <= 1.46 && this.add(handler48(hazard), enemyOuterRadius(hazard), scanRatio + Math.max(0, hazard.wait), "shot");
 			}
-			for (let r of e.enemies) {
-				if (r.kind === "node" || r.kind === "cache" || r.hp <= 0 || r.speed <= 0 || r.d <= 0) continue;
-				let a = r.d / (r.speed * (r.cold > 0 ? .66 : 1));
-				if (a > (r.kind === "block" ? 1.34 : .45)) continue;
-				let o = r.x + r.dx * a;
-				(r.kind === "block" || Math.abs(e.x - o) < r.r + 1.09) && this.add(o, r.r + enemyRadius, a, r.kind === "block" ? "block" : "bot");
+			for (let enemy of scan.enemies) {
+				if (enemy.kind === "node" || enemy.kind === "cache" || enemy.hp <= 0 || enemy.speed <= 0 || enemy.d <= 0) continue;
+				let scanRatio = enemy.d / (enemy.speed * (enemy.cold > 0 ? .66 : 1));
+				if (scanRatio > (enemy.kind === "block" ? 1.34 : .45)) continue;
+				let scanTotal = enemy.x + enemy.dx * scanRatio;
+				(enemy.kind === "block" || Math.abs(scan.x - scanTotal) < enemy.r + 1.09) && this.add(scanTotal, enemy.r + enemyRadius, scanRatio, enemy.kind === "block" ? "block" : "bot");
 			}
-			let n;
-			for (let r of this.zones) Math.abs(e.x - r.x) < r.r && (!n || r.eta < n.eta) && (n = r);
-			if (t && p2(t)) {
-				this.target = t.star;
+			let count;
+			for (let zone of this.zones) Math.abs(scan.x - zone.x) < zone.r && (!count || zone.eta < count.eta) && (count = zone);
+			if (warning && fallbackHelper7(warning)) {
+				this.target = warning.star;
 				this.first = this.zones[0];
 				return;
 			}
-			if (t && t.safe !== undefined && !t.tracking) {
-				let r = this.zones.find((a) => a.kind === "zone" && Math.abs(e.x - a.x) < a.r);
-				if (r) {
-					this.first = r;
-					this.target = t.safe;
+			if (warning && warning.safe !== undefined && !warning.tracking) {
+				let foundItem = this.zones.find((zone) => zone.kind === "zone" && Math.abs(scan.x - zone.x) < zone.r);
+				if (foundItem) {
+					this.first = foundItem;
+					this.target = warning.safe;
 					return;
 				}
 			}
-			if (t?.tracking && n?.kind === "zone" || (this.first = n, !n)) return;
-			let s = 1 / 0;
-			for (let r of this.zones) for (let a = -1; a <= 1; a += 2) {
-				let o = Math.max(-roadHalfWidth, Math.min(roadHalfWidth, r.x + a * (r.r + .38))), c = false;
-				for (let h of this.zones) if ((h.kind === "zone" || h.eta <= n.eta + .48) && Math.abs(o - h.x) < h.r + .07) {
-					c = true;
+			if (warning?.tracking && count?.kind === "zone" || (this.first = count, !count)) return;
+			let scanRatio = 1 / 0;
+			for (let zone of this.zones) for (let scanComputedValue2 = -1; scanComputedValue2 <= 1; scanComputedValue2 += 2) {
+				let scanComputedValue = Math.max(-roadHalfWidth, Math.min(roadHalfWidth, zone.x + scanComputedValue2 * (zone.r + .38))), scanFlagValue = false;
+				for (let zone of this.zones) if ((zone.kind === "zone" || zone.eta <= count.eta + .48) && Math.abs(scanComputedValue - zone.x) < zone.r + .07) {
+					scanFlagValue = true;
 					break;
 				}
-				if (c) continue;
-				let l = Math.abs(o - e.x) + Math.abs(o) * .061;
-				l < s && (s = l, this.target = o);
+				if (scanFlagValue) continue;
+				let scanTotal = Math.abs(scanComputedValue - scan.x) + Math.abs(scanComputedValue) * .061;
+				scanTotal < scanRatio && (scanRatio = scanTotal, this.target = scanComputedValue);
 			}
 		}
 	};
-	var l_ = [
+	var items77 = [
 		[
 			18,
 			15,
@@ -1138,7 +1138,7 @@
 			5,
 			20
 		]
-	], c_ = [
+	], items78 = [
 		"熔核裂变",
 		"剪翼回旋",
 		"双首突咬",
@@ -1151,78 +1151,78 @@
 		"日冕折返",
 		"逆转沙漏",
 		"漂流潮汐"
-	], b2 = [
+	], items79 = [
 		"轮刃",
 		"焰弹",
 		"蜂机",
 		"冰棱"
-	], v2 = [
+	], items80 = [
 		16760648,
 		16738364,
 		15438591,
 		6811647
-	], y2 = (i) => c_[i];
-	function pp(i) {
-		return i === 1 ? 2 : 3;
+	], handler49 = (index) => items78[index];
+	function chosenHelper49(numericValue22) {
+		return numericValue22 === 1 ? 2 : 3;
 	}
-	function mp(i, e, t) {
-		let n = l_[i], s = pp(e), r = Math.floor(t / s), a = t % s, o = (e - 1 + r * 2) % n.length, c = n[o], l = n[(o + 1 + (Math.floor((e - 1) / 5) + r) % 4) % n.length], h = a === 0 ? i : a === 1 ? c : l, f = a === 0 ? c : a === 1 && s === 3 ? l : -1, u = (i * 3 + e + r + a) % 4;
+	function dataObjectHelper19(numericValue22, numericValue23, numericValue24) {
+		let item = items77[numericValue22], state = chosenHelper49(numericValue23), computedValue = Math.floor(numericValue24 / state), remainder = numericValue24 % state, remainder2 = (numericValue23 - 1 + computedValue * 2) % item.length, item2 = item[remainder2], item3 = item[(remainder2 + 1 + (Math.floor((numericValue23 - 1) / 5) + computedValue) % 4) % item.length], chosenValue = remainder === 0 ? numericValue22 : remainder === 1 ? item2 : item3, chosenValue2 = remainder === 0 ? item2 : remainder === 1 && state === 3 ? item3 : -1, remainder3 = (numericValue22 * 3 + numericValue23 + computedValue + remainder) % 4;
 		return {
-			id: h,
-			step: a,
-			total: s,
-			next: f,
-			wing: u,
-			mod: (e - 1 + r + i) % 4
+			id: chosenValue,
+			step: remainder,
+			total: state,
+			next: chosenValue2,
+			wing: remainder3,
+			mod: (numericValue23 - 1 + computedValue + numericValue22) % 4
 		};
 	}
-	function _2(i, e, t) {
-		let n = mp(i, e, t);
+	function dataObjectHelper20(numericValue22, numericValue23, numericValue24) {
+		let count = dataObjectHelper19(numericValue22, numericValue23, numericValue24);
 		return {
-			rank: e,
-			step: n.step,
-			total: n.total,
-			next: n.next,
-			main: n.step === 0,
-			mod: n.mod,
-			wing: n.wing,
+			rank: numericValue23,
+			step: count.step,
+			total: count.total,
+			next: count.next,
+			main: count.step === 0,
+			mod: count.mod,
+			wing: count.wing,
 			paired: false,
-			port: (e + i + t) % 2 ? 1 : -1,
+			port: (numericValue23 + numericValue22 + numericValue24) % 2 ? 1 : -1,
 			target: 0
 		};
 	}
-	function M2(i) {
-		let e = [];
-		if (i.id === 3 || i.id === 6 || i.id === 17) e.push({
-			x: i.at,
-			r: i.id === 3 ? 1.94 : 1.31
+	function items68Helper(index) {
+		let items68 = [];
+		if (index.id === 3 || index.id === 6 || index.id === 17) items68.push({
+			x: index.at,
+			r: index.id === 3 ? 1.94 : 1.31
 		});
-		else if (i.id === 15) e.push({
-			x: i.from,
+		else if (index.id === 15) items68.push({
+			x: index.from,
 			r: 1.21
 		});
-		else for (let t of i.parts) t.decoy || e.push({
-			x: t.tx,
-			r: t.r + enemyRadius
+		else for (let part of index.parts) part.decoy || items68.push({
+			x: part.tx,
+			r: part.r + enemyRadius
 		});
-		return e;
+		return items68;
 	}
-	function dp(i, e) {
-		let t = i.slice().sort((a, o) => a.x - a.r - (o.x - o.r)), n = -roadHalfWidth, s = 1 / 0, r;
-		for (let a = 0; a <= t.length; a++) {
-			let o = t[a], c = o ? Math.min(o.x - o.r, roadHalfWidth) : roadHalfWidth;
-			if (c - n >= 1.04) {
-				let l = clamp(e, n + .52, c - .52), h = Math.abs(l - e) - .15 * Math.min(c - n, 2.5);
-				h < s && (r = l, s = h);
+	function radiusHelper(index, numericValue22) {
+		let sortResult = index.slice().sort((leftItem, rightItem) => leftItem.x - leftItem.r - (rightItem.x - rightItem.r)), computedValue = -roadHalfWidth, ratio = 1 / 0, radius;
+		for (let constantValue17 = 0; constantValue17 <= sortResult.length; constantValue17++) {
+			let item = sortResult[constantValue17], chosenValue = item ? Math.min(item.x - item.r, roadHalfWidth) : roadHalfWidth;
+			if (chosenValue - computedValue >= 1.04) {
+				let clampedValue = clamp(numericValue22, computedValue + .52, chosenValue - .52), difference = Math.abs(clampedValue - numericValue22) - .15 * Math.min(chosenValue - computedValue, 2.5);
+				difference < ratio && (radius = clampedValue, ratio = difference);
 			}
-			o && (n = Math.max(n, o.x + o.r));
+			item && (computedValue = Math.max(computedValue, item.x + item.r));
 		}
-		return r;
+		return radius;
 	}
-	function w2(i) {
-		!i.up || i.up.gap !== undefined || i.id !== 22 || i.parts.every((e) => e.gone || i.age >= e.delay - .65) && (i.up.gap = dp(M2(i), i.from));
+	function helperFunction50(index) {
+		!index.up || index.up.gap !== undefined || index.id !== 22 || index.parts.every((part) => part.gone || index.age >= part.delay - .65) && (index.up.gap = radiusHelper(items68Helper(index), index.from));
 	}
-	var h_ = new Set([
+	var localValue18 = new Set([
 		0,
 		1,
 		2,
@@ -1239,66 +1239,66 @@
 		20,
 		21
 	]);
-	function S2(i) {
-		let e = i.up;
-		if (!e || !h_.has(i.id)) return;
-		let t = M2(i), n = i.id === 3 || i.id === 6 || i.id === 17 || i.id === 15, s = i.time - (n ? .39 : .16), r = [
+	function helperFunction51(index) {
+		let entry = index.up;
+		if (!entry || !localValue18.has(index.id)) return;
+		let timeValue = items68Helper(index), fallbackValue = index.id === 3 || index.id === 6 || index.id === 17 || index.id === 15, difference3 = index.time - (fallbackValue ? .39 : .16), item3 = [
 			.46,
 			.56,
 			.5,
 			.41
-		][e.wing], a = e.rank > 1 || i.id === 3 ? 2 : 1, o = e.port;
-		for (let c = 0; c < a; c++) {
-			let l = c ? -o : o, h = [
-				(2.52 + e.mod * .42) * l,
-				l * 4.71,
-				l * 1.62,
-				-l * 3.69,
+		][entry.wing], chosenValue = entry.rank > 1 || index.id === 3 ? 2 : 1, port = entry.port;
+		for (let numericValue22 = 0; numericValue22 < chosenValue; numericValue22++) {
+			let chosenValue = numericValue22 ? -port : port, items68 = [
+				(2.52 + entry.mod * .42) * chosenValue,
+				chosenValue * 4.71,
+				chosenValue * 1.62,
+				-chosenValue * 3.69,
 				0,
-				-l * 5.12
+				-chosenValue * 5.12
 			];
-			for (let f of h) {
-				if (t.some((b) => Math.abs(b.x - f) < b.r + r - .12)) continue;
-				let u = {
-					x: f,
-					r: r + enemyRadius
-				}, d = dp([...t, u], i.from);
-				if (d === undefined) continue;
-				let m = i.mx + l * 2.85, g = i.my + 1.4, x = i.md - .62, p = .84 + c * .26, y = s - .42 + c * .24 - p, v = {
-					x: m,
-					y: g,
-					d: x,
-					sx: m,
-					sy: g,
-					sd: x,
-					tx: f,
+			for (let item2 of items68) {
+				if (timeValue.some((item) => Math.abs(item.x - item2) < item.r + item3 - .12)) continue;
+				let dataObject27 = {
+					x: item2,
+					r: item3 + enemyRadius
+				}, distance = radiusHelper([...timeValue, dataObject27], index.from);
+				if (distance === undefined) continue;
+				let total2 = index.mx + chosenValue * 2.85, total3 = index.my + 1.4, difference = index.md - .62, total4 = .84 + numericValue22 * .26, difference2 = difference3 - .42 + numericValue22 * .24 - total4, dataObject28 = {
+					x: total2,
+					y: total3,
+					d: difference,
+					sx: total2,
+					sy: total3,
+					sd: difference,
+					tx: item2,
 					clock: 0,
-					delay: p,
-					life: y,
-					r,
+					delay: total4,
+					life: difference2,
+					r: item3,
 					hp: 1,
 					last: -5,
-					index: i.parts.length,
+					index: index.parts.length,
 					decoy: false,
 					gone: false,
-					port: l
+					port: chosenValue
 				};
-				i.parts.push(v);
-				e.gap = d;
-				e.paired = true;
-				t.push(u);
+				index.parts.push(dataObject28);
+				entry.gap = distance;
+				entry.paired = true;
+				timeValue.push(dataObject27);
 				break;
 			}
 		}
-		!e.paired && t.length > 1 && (e.gap = dp(t, i.from));
+		!entry.paired && timeValue.length > 1 && (entry.gap = radiusHelper(timeValue, index.from));
 	}
-	function T2(i, e) {
-		let t = e.clock = clamp((i.age - e.delay) / e.life, 0, 1), n = e.port, s = i.up.wing, r = Math.sin(t * Math.PI), a = Math.sin(t * Math.PI * 2) * r;
-		e.x = clamp(e.sx + (e.tx - e.sx) * t + n * (s === 2 ? a * 1.73 : s === 3 ? -r * 1.9 : r * 1.19), -6.24, 6.24);
-		e.y = e.sy + (.86 - e.sy) * t + r * (s === 1 ? 2.86 : s === 2 ? .14 : 1.12);
-		e.d = e.sd * (1 - t);
+	function helperFunction52(index, entry) {
+		let clampedValue = entry.clock = clamp((index.age - entry.delay) / entry.life, 0, 1), port = entry.port, wing = index.up.wing, computedValue = Math.sin(clampedValue * Math.PI), product3 = Math.sin(clampedValue * Math.PI * 2) * computedValue;
+		entry.x = clamp(entry.sx + (entry.tx - entry.sx) * clampedValue + port * (wing === 2 ? product3 * 1.73 : wing === 3 ? -computedValue * 1.9 : computedValue * 1.19), -6.24, 6.24);
+		entry.y = entry.sy + (.86 - entry.sy) * clampedValue + computedValue * (wing === 1 ? 2.86 : wing === 2 ? .14 : 1.12);
+		entry.d = entry.sd * (1 - clampedValue);
 	}
-	var { abs: absFn6, min: xp, sin: Sr, cos: A2, PI: PI2 } = Math, f_ = [
+	var { abs: absFn6, min: math48, sin: math49, cos: math50, PI: math51 } = Math, items81 = [
 		0,
 		1,
 		2,
@@ -1324,7 +1324,7 @@
 		1,
 		7,
 		8
-	], fa = (i, e) => f_[i - 9] ?? (e * 5 + i + Math.floor(i / 9) * 3) % 12, u_ = [
+	], handler50 = (numericValue22, numericValue23) => items81[numericValue22 - 9] ?? (numericValue23 * 5 + numericValue22 + Math.floor(numericValue22 / 9) * 3) % 12, items82 = [
 		[0, 18],
 		[
 			1,
@@ -1345,7 +1345,7 @@
 		[9, 21],
 		[10, 15],
 		[11, 16]
-	], d_ = [
+	], items83 = [
 		"熔核陨石",
 		"暗羽齐射",
 		"蛇首突咬",
@@ -1371,7 +1371,7 @@
 		"夜幕追星",
 		"极光共振",
 		"雷霆协奏"
-	], p_ = [
+	], items84 = [
 		16745800,
 		14981887,
 		4325335,
@@ -1397,9 +1397,9 @@
 		9678335,
 		7012276,
 		16769636
-	], isBossA = (i) => i === 3 || i === 6 || i === 17, Gl = (i) => i === 9 || i === 15, isBossC = (i) => i === 8 || i === 13 || i === 24, ua = (i) => i === 7 || i === 11 || i === 19 || i === 23;
-	function m_(i) {
-		switch (i) {
+	], isBossA = (bossA) => bossA === 3 || bossA === 6 || bossA === 17, handler51 = (numericValue22) => numericValue22 === 9 || numericValue22 === 15, isBossC = (bossC) => bossC === 8 || bossC === 13 || bossC === 24, handler52 = (numericValue22) => numericValue22 === 7 || numericValue22 === 11 || numericValue22 === 19 || numericValue22 === 23;
+	function helperFunction53(index) {
+		switch (index) {
 			case 0:
 			case 18: return "集火碎岩或绕开";
 			case 1:
@@ -1427,76 +1427,76 @@
 			default: return "依次接通两座雷塔";
 		}
 	}
-	function gp(i, e = i.round, t = i.duel.profile.motion) {
-		if (i.revision < 794 || e < 34) return 0;
-		let n = fa(e, t);
-		return 1 + i.hullWins[n] + +(e === i.round + 1 && i.round >= 34 && n === fa(i.round, i.duel.profile.motion));
+	function totalHelper11(index, numericValue22 = index.round, timeValue = index.duel.profile.motion) {
+		if (index.revision < 794 || numericValue22 < 34) return 0;
+		let count = handler50(numericValue22, timeValue);
+		return 1 + index.hullWins[count] + +(numericValue22 === index.round + 1 && index.round >= 34 && count === handler50(index.round, index.duel.profile.motion));
 	}
-	var x_ = (i) => i.id === 23 || i.id === 24 || i.up?.main && (i.id === 7 || i.id === 8);
-	function g_(i) {
-		if (i.up?.main) {
-			if (i.id === 9) return "光束折返 · 快速穿过";
-			if (i.id === 10) return i.phase ? "保持静止" : "先触碰金钟，再停稳";
-			if (i.id === 7) return "依次拾取两枚暖芯";
-			if (i.id === 8) return "依次接通两座雷塔";
-			if (i.id === 2) return "打断双首或穿过缺口";
-			if (i.id === 11) return "追上漂流浮标";
+	var handler53 = (index) => index.id === 23 || index.id === 24 || index.up?.main && (index.id === 7 || index.id === 8);
+	function helperFunction53Helper(index) {
+		if (index.up?.main) {
+			if (index.id === 9) return "光束折返 · 快速穿过";
+			if (index.id === 10) return index.phase ? "保持静止" : "先触碰金钟，再停稳";
+			if (index.id === 7) return "依次拾取两枚暖芯";
+			if (index.id === 8) return "依次接通两座雷塔";
+			if (index.id === 2) return "打断双首或穿过缺口";
+			if (index.id === 11) return "追上漂流浮标";
 		}
-		return m_(i.id);
+		return helperFunction53(index.id);
 	}
-	function b_(i, e, t, n = 0) {
-		let s = fa(i, e), r = u_[s];
-		if (n) return {
-			body: s,
-			id: mp(s, n, t).id
+	function dataObjectHelper21(numericValue22, numericValue23, numericValue24, count = 0) {
+		let state = handler50(numericValue22, numericValue23), item = items82[state];
+		if (count) return {
+			body: state,
+			id: dataObjectHelper19(state, count, numericValue24).id
 		};
-		let a = i <= 33 ? i - 9 : r[(i + e) % r.length];
+		let chosenValue = numericValue22 <= 33 ? numericValue22 - 9 : item[(numericValue22 + numericValue23) % item.length];
 		return {
-			body: s,
-			id: r[(r.indexOf(a) + t) % r.length]
+			body: state,
+			id: item[(item.indexOf(chosenValue) + numericValue24) % item.length]
 		};
 	}
-	function spawnGatePair(i, e, t, n, s, r, a, o, c = false) {
-		let l = {
-			x: e,
-			y: t,
-			d: n,
-			sx: e,
-			sy: t,
-			sd: n,
-			tx: clamp(s, -5.4, 5.4),
+	function spawnGatePair(gatePair, gatePair2, gatePair3, gatePair4, gatePair5, gatePair6, gatePair7, gatePair8, gatePair9 = false) {
+		let gatePairDataObject = {
+			x: gatePair2,
+			y: gatePair3,
+			d: gatePair4,
+			sx: gatePair2,
+			sy: gatePair3,
+			sd: gatePair4,
+			tx: clamp(gatePair5, -5.4, 5.4),
 			clock: 0,
-			delay: a,
-			life: i.time - a - .16,
-			r,
-			hp: o,
+			delay: gatePair7,
+			life: gatePair.time - gatePair7 - .16,
+			r: gatePair6,
+			hp: gatePair8,
 			last: -5,
-			index: i.parts.length,
-			decoy: c,
+			index: gatePair.parts.length,
+			decoy: gatePair9,
 			gone: false
 		};
-		i.parts.push(l);
+		gatePair.parts.push(gatePairDataObject);
 	}
-	var v_ = (i) => i < 0 ? -1 : 1;
-	function bp(i, e, t, n = gp(i)) {
-		let { id: s, body: r } = b_(i.round, i.duel.profile.motion, t, n), a = n ? _2(r, n, t) : undefined, o = !!a?.main, c = i.round >= 15 && (t % 3 === 1 || i.half), l = absFn6(i.x) < .5 ? (t + i.round) % 2 ? 1 : -1 : -v_(i.x), h = clamp(i.x, -4.66, 4.66), f = l * (3.42 + .22 * (t % 3)), u = isBossA(s) ? 1.34 : Gl(s) ? 1.15 : isBossC(s) || ua(s) || s === 10 ? 1.1 : .91, d = o && (s === 7 || s === 8 || s === 10) ? 4.48 : o && s === 9 ? 5.04 : (s === 23 || s === 24 ? 4.18 : s === 9 || s === 5 || s === 12 ? 3.65 : s === 10 || s === 13 ? 2.94 : 3.26) + (c ? .16 : 0), m = {
-			mx: e.x,
-			my: e.y,
-			md: e.d,
-			id: s,
-			body: r,
-			up: a,
-			name: o ? y2(r) : d_[s],
-			tint: p_[s],
-			cycle: t,
-			side: l,
-			ultimate: c,
+	var handler54 = (numericValue22) => numericValue22 < 0 ? -1 : 1;
+	function dataObjectHelper22(index, entry, numericValue22, count = totalHelper11(index)) {
+		let { id: state, body: radius } = dataObjectHelper21(index.round, index.duel.profile.motion, numericValue22, count), chosenValue3 = count ? dataObjectHelper20(radius, count, numericValue22) : undefined, negatedFlag = !!chosenValue3?.main, fallbackValue = index.round >= 15 && (numericValue22 % 3 === 1 || index.half), chosenValue = absFn6(index.x) < .5 ? (numericValue22 + index.round) % 2 ? 1 : -1 : -handler54(index.x), clampedValue = clamp(index.x, -4.66, 4.66), product3 = chosenValue * (3.42 + .22 * (numericValue22 % 3)), chosenValue4 = isBossA(state) ? 1.34 : handler51(state) ? 1.15 : isBossC(state) || handler52(state) || state === 10 ? 1.1 : .91, chosenValue2 = negatedFlag && (state === 7 || state === 8 || state === 10) ? 4.48 : negatedFlag && state === 9 ? 5.04 : (state === 23 || state === 24 ? 4.18 : state === 9 || state === 5 || state === 12 ? 3.65 : state === 10 || state === 13 ? 2.94 : 3.26) + (fallbackValue ? .16 : 0), dataObject27 = {
+			mx: entry.x,
+			my: entry.y,
+			md: entry.d,
+			id: state,
+			body: radius,
+			up: chosenValue3,
+			name: negatedFlag ? handler49(radius) : items83[state],
+			tint: items84[state],
+			cycle: numericValue22,
+			side: chosenValue,
+			ultimate: fallbackValue,
 			age: 0,
-			arm: u,
-			time: d,
-			from: h,
-			to: f,
-			at: h,
+			arm: chosenValue4,
+			time: chosenValue2,
+			from: clampedValue,
+			to: product3,
+			at: clampedValue,
 			front: 14,
 			charge: 0,
 			ward: true,
@@ -1505,37 +1505,37 @@
 			phase: 0,
 			parts: []
 		};
-		a && (o && ((s === 7 || s === 8 || s === 11) && (m.to = l * (2.37 + a.mod * .47)), s === 10 && (m.to = l * (2.86 + .21 * a.mod)), s === 9 && a.mod % 2 === 1 && (m.side *= -1, m.at = -m.side * 4.47)), a.target = m.to);
-		let g = e.d, x = e.y, p = e.x;
-		if (s === 0 || s === 18) {
-			let y = o || s === 18 || c ? 3 : 1;
-			for (let v = 0; v < y; v++) {
-				let b = v === 0 ? 0 : v === 1 ? -1 : 1;
-				spawnGatePair(m, p + b * (o ? .32 : 2.15), x + .3 + absFn6(b), g - 1.66, h + b * 3.54, y === 1 ? 1.04 : .74, u + v * .24, 2);
+		chosenValue3 && (negatedFlag && ((state === 7 || state === 8 || state === 11) && (dataObject27.to = chosenValue * (2.37 + chosenValue3.mod * .47)), state === 10 && (dataObject27.to = chosenValue * (2.86 + .21 * chosenValue3.mod)), state === 9 && chosenValue3.mod % 2 === 1 && (dataObject27.side *= -1, dataObject27.at = -dataObject27.side * 4.47)), chosenValue3.target = dataObject27.to);
+		let entryDistance = entry.d, entryYCoord = entry.y, entryXCoord = entry.x;
+		if (state === 0 || state === 18) {
+			let chosenValue2 = negatedFlag || state === 18 || fallbackValue ? 3 : 1;
+			for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
+				let chosenValue = numericValue22 === 0 ? 0 : numericValue22 === 1 ? -1 : 1;
+				spawnGatePair(dataObject27, entryXCoord + chosenValue * (negatedFlag ? .32 : 2.15), entryYCoord + .3 + absFn6(chosenValue), entryDistance - 1.66, clampedValue + chosenValue * 3.54, chosenValue2 === 1 ? 1.04 : .74, chosenValue4 + numericValue22 * .24, 2);
 			}
-		} else if (s === 1 || s === 14 || s === 20 || s === 22) {
-			let y = s === 22 ? 2 : o || c || s === 20 ? 5 : 3;
-			for (let v = 0; v < y; v++) {
-				let b = (v % 2 ? 1 : -1) * (o && a.mod % 2 ? -1 : 1), _ = v - (y - 1) * .5, S = s === 22 ? h : a && y === 5 ? clamp(h, -.54, .54) + [
+		} else if (state === 1 || state === 14 || state === 20 || state === 22) {
+			let chosenValue2 = state === 22 ? 2 : negatedFlag || fallbackValue || state === 20 ? 5 : 3;
+			for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
+				let product3 = (numericValue22 % 2 ? 1 : -1) * (negatedFlag && chosenValue3.mod % 2 ? -1 : 1), difference = numericValue22 - (chosenValue2 - 1) * .5, chosenValue = state === 22 ? clampedValue : chosenValue3 && chosenValue2 === 5 ? clamp(clampedValue, -.54, .54) + [
 					-5.08,
 					-2.81,
 					0,
 					2.81,
 					5.08
-				][v] : clamp(h, -1.28, 1.28) + _ * 2.34;
-				spawnGatePair(m, p + (s === 20 ? 1.16 : 2.04) * b, x + .2, g - 1.54, S, .36, u + (s === 22 ? .64 * v : .13 * v), 0);
+				][numericValue22] : clamp(clampedValue, -1.28, 1.28) + difference * 2.34;
+				spawnGatePair(dataObject27, entryXCoord + (state === 20 ? 1.16 : 2.04) * product3, entryYCoord + .2, entryDistance - 1.54, chosenValue, .36, chosenValue4 + (state === 22 ? .64 * numericValue22 : .13 * numericValue22), 0);
 			}
-		} else if (s === 2) spawnGatePair(m, p - (o ? l * 1.04 : 0), x - .3, g - 2.5, h, 1.07, u, 2), o && spawnGatePair(m, p + l * 1.42, x + .18, g - 1.87, h + l * 3.87, .91, u + .36, 1);
-		else if (s === 4 || s === 12) {
-			let y = (i.seed + t + i.round) % 3, v = s === 4 ? 3 : 2;
-			for (let b = 0; b < v; b++) {
-				let _ = s === 4 ? b - 1 : b ? 1 : -1;
-				spawnGatePair(m, p + _ * 1.96, x, g - 1.6, s === 4 ? h : _ * 2.62, .7, 1.96 + b * .08, 1, s === 4 && b !== y);
+		} else if (state === 2) spawnGatePair(dataObject27, entryXCoord - (negatedFlag ? chosenValue * 1.04 : 0), entryYCoord - .3, entryDistance - 2.5, clampedValue, 1.07, chosenValue4, 2), negatedFlag && spawnGatePair(dataObject27, entryXCoord + chosenValue * 1.42, entryYCoord + .18, entryDistance - 1.87, clampedValue + chosenValue * 3.87, .91, chosenValue4 + .36, 1);
+		else if (state === 4 || state === 12) {
+			let remainder = (index.seed + numericValue22 + index.round) % 3, chosenValue = state === 4 ? 3 : 2;
+			for (let numericValue22 = 0; numericValue22 < chosenValue; numericValue22++) {
+				let chosenValue = state === 4 ? numericValue22 - 1 : numericValue22 ? 1 : -1;
+				spawnGatePair(dataObject27, entryXCoord + chosenValue * 1.96, entryYCoord, entryDistance - 1.6, state === 4 ? clampedValue : chosenValue * 2.62, .7, 1.96 + numericValue22 * .08, 1, state === 4 && numericValue22 !== remainder);
 			}
-		} else if (s === 5 || s === 16 || s === 21) {
-			let y = s === 5 ? o && a.mod % 2 ? 4 : 5 : s === 16 ? 2 : 3;
-			for (let v = 0; v < y; v++) {
-				let b = v - (y - 1) * .5, _ = s === 5 ? clamp(h, -.58, .58) + (y === 4 ? [
+		} else if (state === 5 || state === 16 || state === 21) {
+			let chosenValue2 = state === 5 ? negatedFlag && chosenValue3.mod % 2 ? 4 : 5 : state === 16 ? 2 : 3;
+			for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
+				let difference = numericValue22 - (chosenValue2 - 1) * .5, chosenValue = state === 5 ? clamp(clampedValue, -.58, .58) + (chosenValue2 === 4 ? [
 					-4.89,
 					-1.58,
 					1.58,
@@ -1546,295 +1546,295 @@
 					0,
 					2.96,
 					5.14
-				])[v] : s === 16 ? h + b * 3.63 : clamp(h, -1.22, 1.22) + b * 3.23;
-				spawnGatePair(m, p + b * (s === 5 ? 1.16 : 3.6), x, g - (s === 5 ? 2.38 : 1.04), _, s === 16 ? .87 : .54, u + v * (s === 5 ? .21 : .16), s === 5 ? 1 : 0);
+				])[numericValue22] : state === 16 ? clampedValue + difference * 3.63 : clamp(clampedValue, -1.22, 1.22) + difference * 3.23;
+				spawnGatePair(dataObject27, entryXCoord + difference * (state === 5 ? 1.16 : 3.6), entryYCoord, entryDistance - (state === 5 ? 2.38 : 1.04), chosenValue, state === 16 ? .87 : .54, chosenValue4 + numericValue22 * (state === 5 ? .21 : .16), state === 5 ? 1 : 0);
 			}
-		} else s === 3 ? spawnGatePair(m, h, 1.19, g - 2.08, h, .83, .28, 2) : s === 17 || s === 6 && o ? spawnGatePair(m, -h, 1, g - 2, -h, 1.21, u, 0, true) : s === 13 ? m.to = l * 4.12 : (s === 9 || s === 15) && (m.at = -l * 4.47);
-		return a && S2(m), {
-			weapon: m,
+		} else state === 3 ? spawnGatePair(dataObject27, clampedValue, 1.19, entryDistance - 2.08, clampedValue, .83, .28, 2) : state === 17 || state === 6 && negatedFlag ? spawnGatePair(dataObject27, -clampedValue, 1, entryDistance - 2, -clampedValue, 1.21, chosenValue4, 0, true) : state === 13 ? dataObject27.to = chosenValue * 4.12 : (state === 9 || state === 15) && (dataObject27.at = -chosenValue * 4.47);
+		return chosenValue3 && helperFunction51(dataObject27), {
+			weapon: dataObject27,
 			spots: [],
-			time: d,
-			ttl: d,
+			time: chosenValue2,
+			ttl: chosenValue2,
 			power: 6,
 			radius: 0,
 			heavy: true,
-			pursuit: m.name
+			pursuit: dataObject27.name
 		};
 	}
-	function E2(i, e, t) {
-		let n = bp(i, i.boss, i.bossPhase, 0), s = n.weapon;
-		s.id = 22;
-		s.tint = 13406463;
-		s.name = n.pursuit = "残影追弹";
-		s.parts = [];
-		s.arm = 1.08;
-		s.time = n.ttl = n.time = 3.48;
-		s.ward = false;
-		s.ultimate = false;
-		for (let r of t ? [e, t] : [e]) spawnGatePair(s, r.x, r.y, r.d - .61, i.x, .47, s.arm + .55 * s.parts.length, 1), s.parts[s.parts.length - 1].emitter = r.id, r.nextPulse = 8;
-		return n;
+	function countHelper(index, entry, timeValue) {
+		let count = dataObjectHelper22(index, index.boss, index.bossPhase, 0), weapon = count.weapon;
+		weapon.id = 22;
+		weapon.tint = 13406463;
+		weapon.name = count.pursuit = "残影追弹";
+		weapon.parts = [];
+		weapon.arm = 1.08;
+		weapon.time = count.ttl = count.time = 3.48;
+		weapon.ward = false;
+		weapon.ultimate = false;
+		for (let item of timeValue ? [entry, timeValue] : [entry]) spawnGatePair(weapon, item.x, item.y, item.d - .61, index.x, .47, weapon.arm + .55 * weapon.parts.length, 1), weapon.parts[weapon.parts.length - 1].emitter = item.id, item.nextPulse = 8;
+		return count;
 	}
-	function k2(i) {
-		return i.up?.wingHit ? "避开副炮或击碎弹体" : g_(i);
+	function chosenHelper50(index) {
+		return index.up?.wingHit ? "避开副炮或击碎弹体" : helperFunction53Helper(index);
 	}
-	function vp(i) {
-		if (i.up?.paired) {
-			let e = i.time - (isBossA(i.id) || i.id === 15 ? .39 : .16);
-			for (let t of i.parts) t.port && !t.gone && (e = xp(e, t.delay + t.life));
-			return Math.max(0, e - i.age);
+	function chosenHelper51(index) {
+		if (index.up?.paired) {
+			let difference = index.time - (isBossA(index.id) || index.id === 15 ? .39 : .16);
+			for (let part of index.parts) part.port && !part.gone && (difference = math48(difference, part.delay + part.life));
+			return Math.max(0, difference - index.age);
 		}
-		return i.id === 9 ? Math.max(0, (i.fired ? i.time - .39 : i.arm) - i.age) : isBossA(i.id) || !i.parts.length ? Math.max(0, i.time - .39 - i.age) : Math.max(0, i.time - .16 - i.age);
+		return index.id === 9 ? Math.max(0, (index.fired ? index.time - .39 : index.arm) - index.age) : isBossA(index.id) || !index.parts.length ? Math.max(0, index.time - .39 - index.age) : Math.max(0, index.time - .16 - index.age);
 	}
-	var smoothstep = (i) => i * i * (3 - 2 * i);
-	function R2(i, e) {
-		let t = e.id;
-		if (e.up?.paired) for (let a of e.parts) a.port && e.age < a.delay && (a.sx = i.x + a.port * 2.85, a.sy = i.y + 1.4, a.sd = i.d - .62);
-		if (!isBossA(t)) {
-			if (t !== 4 && t !== 12 && t !== 21) for (let a of e.parts) !a.port && !a.emitter && !a.gone && e.age < a.delay && (a.sx += i.x - e.mx, a.sy += i.y - e.my, a.sd += i.d - e.md);
-			e.mx = i.x;
-			e.my = i.y;
-			e.md = i.d;
+	var smoothstep = (smoothstep2) => smoothstep2 * smoothstep2 * (3 - 2 * smoothstep2);
+	function helperFunction54(index, entry) {
+		let entryIdentifier = entry.id;
+		if (entry.up?.paired) for (let part of entry.parts) part.port && entry.age < part.delay && (part.sx = index.x + part.port * 2.85, part.sy = index.y + 1.4, part.sd = index.d - .62);
+		if (!isBossA(entryIdentifier)) {
+			if (entryIdentifier !== 4 && entryIdentifier !== 12 && entryIdentifier !== 21) for (let part of entry.parts) !part.port && !part.emitter && !part.gone && entry.age < part.delay && (part.sx += index.x - entry.mx, part.sy += index.y - entry.my, part.sd += index.d - entry.md);
+			entry.mx = index.x;
+			entry.my = index.y;
+			entry.md = index.d;
 			return;
 		}
-		let n = clamp(e.age / .83, 0, 1), s = clamp((e.age - e.arm) / (e.time - e.arm - .39), 0, 1), r = t !== 3 ? Sr(PI2 * s) * 4.35 : 0;
-		if (i.x = lerp(i.x, e.at, smoothstep(n)), t === 6 && e.up?.main && (i.x += e.side * (1.73 + .34 * e.up.mod) * Sr(s * PI2)), i.d = lerp(i.d, t === 3 ? 3 : 2.84, s * s), i.y = lerp(i.y, t === 3 ? 1.76 : 1.36, n) + r, t === 3) {
-			let a = e.parts[0];
-			a.x = i.x + e.side * 1.48;
-			a.y = 1.25;
-			a.d = Math.max(.06, i.d - 3.28);
+		let clampedValue = clamp(entry.age / .83, 0, 1), clampedValue2 = clamp((entry.age - entry.arm) / (entry.time - entry.arm - .39), 0, 1), chosenValue = entryIdentifier !== 3 ? math49(math51 * clampedValue2) * 4.35 : 0;
+		if (index.x = lerp(index.x, entry.at, smoothstep(clampedValue)), entryIdentifier === 6 && entry.up?.main && (index.x += entry.side * (1.73 + .34 * entry.up.mod) * math49(clampedValue2 * math51)), index.d = lerp(index.d, entryIdentifier === 3 ? 3 : 2.84, clampedValue2 * clampedValue2), index.y = lerp(index.y, entryIdentifier === 3 ? 1.76 : 1.36, clampedValue) + chosenValue, entryIdentifier === 3) {
+			let part = entry.parts[0];
+			part.x = index.x + entry.side * 1.48;
+			part.y = 1.25;
+			part.d = Math.max(.06, index.d - 3.28);
 		}
 	}
-	function y_(i, e) {
-		let t = i.id, n = e.index, s = i.age, r = e.clock = clamp((s - e.delay) / e.life, 0, 1), a = Sr(PI2 * r), o = n % 2 ? 1 : -1, c = t === 4 || t === 12 || t === 21, l = e.sx, h = e.sy, f = e.sd;
-		if (c) {
-			let m = smoothstep(clamp(s / .62, 0, 1)), g = t === 4 && i.up?.main ? i.up.port * smoothstep(clamp((s - .5) / .91, 0, 1)) * 2 * PI2 / 3 : 0, x = g ? 3.84 * Sr((n - 1) * 2 * PI2 / 3 + g) : t === 4 ? (n - 1) * 3.52 : t === 12 ? o * 3.62 : (n - 1) * 3.14;
-			g && (h += 1.4 * A2((n - 1) * 2 * PI2 / 3 + g));
-			l = lerp(l, x, m);
-			f = lerp(f, 8.44, m);
-			h = lerp(h, 1.37 + .28 * A2(s * 4 + n), m);
+	function helperFunction55(index, entry) {
+		let indexIdentifier = index.id, index2 = entry.index, state = index.age, clampedValue = entry.clock = clamp((state - entry.delay) / entry.life, 0, 1), alphaValue = math49(math51 * clampedValue), chosenValue3 = index2 % 2 ? 1 : -1, fallbackValue = indexIdentifier === 4 || indexIdentifier === 12 || indexIdentifier === 21, lengthValue = entry.sx, height = entry.sy, factor = entry.sd;
+		if (fallbackValue) {
+			let smoothstepResult = smoothstep(clamp(state / .62, 0, 1)), chosenValue = indexIdentifier === 4 && index.up?.main ? index.up.port * smoothstep(clamp((state - .5) / .91, 0, 1)) * 2 * math51 / 3 : 0, chosenValue2 = chosenValue ? 3.84 * math49((index2 - 1) * 2 * math51 / 3 + chosenValue) : indexIdentifier === 4 ? (index2 - 1) * 3.52 : indexIdentifier === 12 ? chosenValue3 * 3.62 : (index2 - 1) * 3.14;
+			chosenValue && (height += 1.4 * math50((index2 - 1) * 2 * math51 / 3 + chosenValue));
+			lengthValue = lerp(lengthValue, chosenValue2, smoothstepResult);
+			factor = lerp(factor, 8.44, smoothstepResult);
+			height = lerp(height, 1.37 + .28 * math50(state * 4 + index2), smoothstepResult);
 		}
-		let u = 0, d = 0;
-		(t === 0 || t === 18) && (d = 4.42 * a, i.up?.main && (u = (e.sx - e.tx) * r * (1 - smoothstep(clamp((r - .21) / .39, 0, 1)))));
-		(t === 1 || t === 20) && (u = o * a * (t === 20 ? 2.24 : 1.15), d = a * 1.25);
-		t === 1 && i.up?.main && (u += o * 2.14 * Sr(r * PI2 * 2) * a);
-		t === 2 && (u = 1.86 * Sr(s * 4 + n * PI2 + (i.up?.mod ?? 0) * .83) * a);
-		t === 5 && (u = o * (i.up?.main ? 1.85 : .94) * Sr(r * PI2 * 2) * a, d = (i.up?.main && n % 2 ? 2.9 : 1.04) * a);
-		t === 14 && (u = o * 2.18 * a);
-		t === 16 && (u = o * 1.44 * a);
-		t === 21 && (u = o * 1.83 * a);
-		t === 4 && e.decoy && (d = 2.63 * a);
-		t === 12 && (u = o * .74 * a);
-		e.x = clamp(lerp(l, e.tx, r) + u, -6.25, 6.25);
-		e.y = lerp(h, .94, r) + d;
-		e.d = f * (1 - r);
+		let numericValue22 = 0, numericValue23 = 0;
+		(indexIdentifier === 0 || indexIdentifier === 18) && (numericValue23 = 4.42 * alphaValue, index.up?.main && (numericValue22 = (entry.sx - entry.tx) * clampedValue * (1 - smoothstep(clamp((clampedValue - .21) / .39, 0, 1)))));
+		(indexIdentifier === 1 || indexIdentifier === 20) && (numericValue22 = chosenValue3 * alphaValue * (indexIdentifier === 20 ? 2.24 : 1.15), numericValue23 = alphaValue * 1.25);
+		indexIdentifier === 1 && index.up?.main && (numericValue22 += chosenValue3 * 2.14 * math49(clampedValue * math51 * 2) * alphaValue);
+		indexIdentifier === 2 && (numericValue22 = 1.86 * math49(state * 4 + index2 * math51 + (index.up?.mod ?? 0) * .83) * alphaValue);
+		indexIdentifier === 5 && (numericValue22 = chosenValue3 * (index.up?.main ? 1.85 : .94) * math49(clampedValue * math51 * 2) * alphaValue, numericValue23 = (index.up?.main && index2 % 2 ? 2.9 : 1.04) * alphaValue);
+		indexIdentifier === 14 && (numericValue22 = chosenValue3 * 2.18 * alphaValue);
+		indexIdentifier === 16 && (numericValue22 = chosenValue3 * 1.44 * alphaValue);
+		indexIdentifier === 21 && (numericValue22 = chosenValue3 * 1.83 * alphaValue);
+		indexIdentifier === 4 && entry.decoy && (numericValue23 = 2.63 * alphaValue);
+		indexIdentifier === 12 && (numericValue22 = chosenValue3 * .74 * alphaValue);
+		entry.x = clamp(lerp(lengthValue, entry.tx, clampedValue) + numericValue22, -6.25, 6.25);
+		entry.y = lerp(height, .94, clampedValue) + numericValue23;
+		entry.d = factor * (1 - clampedValue);
 	}
-	function If(i, e, t, n) {
-		return absFn6(i - t) < n && absFn6(e - t) < n;
+	function fallbackHelper8(numericValue22, numericValue23, numericValue24, count) {
+		return absFn6(numericValue22 - numericValue24) < count && absFn6(numericValue23 - numericValue24) < count;
 	}
-	function __(i, e) {
-		let t = e.id;
-		if (t === 11 && e.up?.main) {
-			let s = smoothstep(clamp(e.age / 1.55, 0, 1));
-			e.to = e.up.target + (.5 - s) * 2.37 * e.side * e.up.port;
+	function helperFunction56(index, entry) {
+		let entryIdentifier = entry.id;
+		if (entryIdentifier === 11 && entry.up?.main) {
+			let smoothstepResult = smoothstep(clamp(entry.age / 1.55, 0, 1));
+			entry.to = entry.up.target + (.5 - smoothstepResult) * 2.37 * entry.side * entry.up.port;
 		}
-		let n = absFn6(i.x - e.to) < (t === 19 ? 1.57 : 1.23);
-		if (t === 19) {
-			e.charge = n ? 1 : 0;
+		let conditionFlag2 = absFn6(index.x - entry.to) < (entryIdentifier === 19 ? 1.57 : 1.23);
+		if (entryIdentifier === 19) {
+			entry.charge = conditionFlag2 ? 1 : 0;
 			return;
 		}
-		if (t === 10) {
-			if (e.up?.main && !e.phase) {
-				n && (e.phase = 1, i.fx("loot", e.to, 1, .74, 1, 16763991));
+		if (entryIdentifier === 10) {
+			if (entry.up?.main && !entry.phase) {
+				conditionFlag2 && (entry.phase = 1, index.fx("loot", entry.to, 1, .74, 1, 16763991));
 				return;
 			}
-			e.charge = absFn6(i.steer.v) < .65 ? xp(1, e.charge + simStep / .46) : 0;
+			entry.charge = absFn6(index.steer.v) < .65 ? math48(1, entry.charge + simStep / .46) : 0;
 			return;
 		}
-		t === 13 ? e.charge = clamp((i.x - e.from) / (e.to - e.from - e.side * .82), 0, 1) : isBossC(t) ? e.charge = n ? xp(1, e.charge + simStep / .29) : 0 : e.charge = n ? 1 : 0;
-		!(e.charge < 1) && (i.fx("shock", e.to, 1.3, .63, 1.26, 9043950, "", "intercept"), x_(e) && !e.phase ? (e.phase++, e.to = e.up?.main && t === 8 ? -e.side * (2.17 + .43 * e.up.mod) : -e.to, e.charge = 0) : e.success = true);
+		entryIdentifier === 13 ? entry.charge = clamp((index.x - entry.from) / (entry.to - entry.from - entry.side * .82), 0, 1) : isBossC(entryIdentifier) ? entry.charge = conditionFlag2 ? math48(1, entry.charge + simStep / .29) : 0 : entry.charge = conditionFlag2 ? 1 : 0;
+		!(entry.charge < 1) && (index.fx("shock", entry.to, 1.3, .63, 1.26, 9043950, "", "intercept"), handler53(entry) && !entry.phase ? (entry.phase++, entry.to = entry.up?.main && entryIdentifier === 8 ? -entry.side * (2.17 + .43 * entry.up.mod) : -entry.to, entry.charge = 0) : entry.success = true);
 	}
-	function C2(i, e, t) {
-		let n = e.weapon, s = n.id;
-		if (n.age += simStep, e.ttl = Math.max(0, n.time - n.age), n.age >= n.arm && (n.fired = true, n.ward = false), n.success) return "break";
-		let r = n.time - .39, a = clamp((n.age - n.arm) / (r - n.arm), 0, 1);
-		if (n.front = 15 * (1 - a), n.up?.paired) {
-			for (let c of n.parts) if (!(!c.port || c.gone) && (T2(n, c), c.clock >= 1)) {
-				if (c.gone = true, If(t, i.x, c.tx, c.r + enemyRadius)) return n.up.wingHit = true, n.name = b2[n.up.wing] + " · " + n.name, "hit";
-				i.fx("bullet", c.tx, 0, .8, 1, 12451071, "", "dodge");
+	function helperFunction57(index, entry, timeValue) {
+		let weapon = entry.weapon, weaponIdentifier = weapon.id;
+		if (weapon.age += simStep, entry.ttl = Math.max(0, weapon.time - weapon.age), weapon.age >= weapon.arm && (weapon.fired = true, weapon.ward = false), weapon.success) return "break";
+		let difference = weapon.time - .39, clampedValue = clamp((weapon.age - weapon.arm) / (difference - weapon.arm), 0, 1);
+		if (weapon.front = 15 * (1 - clampedValue), weapon.up?.paired) {
+			for (let part of weapon.parts) if (!(!part.port || part.gone) && (helperFunction52(weapon, part), part.clock >= 1)) {
+				if (part.gone = true, fallbackHelper8(timeValue, index.x, part.tx, part.r + enemyRadius)) return weapon.up.wingHit = true, weapon.name = items79[weapon.up.wing] + " · " + weapon.name, "hit";
+				index.fx("bullet", part.tx, 0, .8, 1, 12451071, "", "dodge");
 			}
 		}
-		if (isBossA(s)) return s === 3 && n.parts[0].gone ? "break" : n.age < r ? undefined : If(t, i.x, n.at, s === 3 ? 1.94 : 1.31) ? "hit" : "evade";
-		if (isBossC(s) || ua(s) || s === 10) return __(i, n), n.success ? "break" : n.age < r ? undefined : n.charge >= 1 ? "break" : "hit";
-		if (s === 15) return n.at = lerp(n.from, n.side * 4.73, Sr((1 - a) * PI2 * .77)), n.age < r ? undefined : If(t, i.x, n.from, 1.21) ? "hit" : "evade";
-		if (s === 9) {
-			n.at = n.side * lerp(-4.47, 4.47, smoothstep(n.up?.main ? 1 - absFn6(2 * a - 1) : a));
-			let c = n.fired && a < 1 && absFn6(i.x - n.at) < .67;
-			return n.charge = clamp(n.charge + (c ? simStep / .36 : -simStep / .19), 0, 1), n.charge >= 1 ? "hit" : n.age >= r ? "evade" : undefined;
+		if (isBossA(weaponIdentifier)) return weaponIdentifier === 3 && weapon.parts[0].gone ? "break" : weapon.age < difference ? undefined : fallbackHelper8(timeValue, index.x, weapon.at, weaponIdentifier === 3 ? 1.94 : 1.31) ? "hit" : "evade";
+		if (isBossC(weaponIdentifier) || handler52(weaponIdentifier) || weaponIdentifier === 10) return helperFunction56(index, weapon), weapon.success ? "break" : weapon.age < difference ? undefined : weapon.charge >= 1 ? "break" : "hit";
+		if (weaponIdentifier === 15) return weapon.at = lerp(weapon.from, weapon.side * 4.73, math49((1 - clampedValue) * math51 * .77)), weapon.age < difference ? undefined : fallbackHelper8(timeValue, index.x, weapon.from, 1.21) ? "hit" : "evade";
+		if (weaponIdentifier === 9) {
+			weapon.at = weapon.side * lerp(-4.47, 4.47, smoothstep(weapon.up?.main ? 1 - absFn6(2 * clampedValue - 1) : clampedValue));
+			let fallbackValue = weapon.fired && clampedValue < 1 && absFn6(index.x - weapon.at) < .67;
+			return weapon.charge = clamp(weapon.charge + (fallbackValue ? simStep / .36 : -simStep / .19), 0, 1), weapon.charge >= 1 ? "hit" : weapon.age >= difference ? "evade" : undefined;
 		}
-		let o = 0;
-		for (let c of n.parts) if (!(c.gone || c.port)) {
-			if (c.emitter && n.age < c.delay) {
-				let l = i.enemies.find((h) => h.id === c.emitter && h.hp > 0);
-				if (!l) {
-					c.gone = true;
-					c.hp = -1;
+		let constantValue17 = 0;
+		for (let part of weapon.parts) if (!(part.gone || part.port)) {
+			if (part.emitter && weapon.age < part.delay) {
+				let foundItem = index.enemies.find((enemy) => enemy.id === part.emitter && enemy.hp > 0);
+				if (!foundItem) {
+					part.gone = true;
+					part.hp = -1;
 					continue;
 				}
-				c.sx = l.x;
-				c.sy = l.y;
-				c.sd = l.d - .61;
+				part.sx = foundItem.x;
+				part.sy = foundItem.y;
+				part.sd = foundItem.d - .61;
 			}
-			if (s === 22 && !c.clock && n.age < c.delay - .65 && (c.tx = clamp(i.x, -4.8, 4.8)), y_(n, c), c.clock >= 1) {
-				if (c.gone = true, !c.decoy && If(t, i.x, c.x, c.r + enemyRadius)) return "hit";
-				c.decoy || i.fx("bullet", c.x, 0, .8, 1, 12451071, "", "dodge");
-			} else c.decoy || o++;
+			if (weaponIdentifier === 22 && !part.clock && weapon.age < part.delay - .65 && (part.tx = clamp(index.x, -4.8, 4.8)), helperFunction55(weapon, part), part.clock >= 1) {
+				if (part.gone = true, !part.decoy && fallbackHelper8(timeValue, index.x, part.x, part.r + enemyRadius)) return "hit";
+				part.decoy || index.fx("bullet", part.x, 0, .8, 1, 12451071, "", "dodge");
+			} else part.decoy || constantValue17++;
 		}
-		if (n.up && s === 22 && w2(n), !o) return n.parts.some((c) => c.hp < 0) ? "break" : "evade";
+		if (weapon.up && weaponIdentifier === 22 && helperFunction50(weapon), !constantValue17) return weapon.parts.some((part) => part.hp < 0) ? "break" : "evade";
 	}
-	function P2(i, e) {
-		if (i.age < (i.id === 4 || i.id === 12 ? .73 : .46)) return;
-		let t;
-		for (let n of i.parts) n.gone || n.decoy || n.hp <= 0 || n.d < 1 || absFn6(n.x - e) > 1.35 || (!t || n.d < t.d) && (t = n);
-		return t;
+	function timeValueHelper3(index, numericValue22) {
+		if (index.age < (index.id === 4 || index.id === 12 ? .73 : .46)) return;
+		let timeValue;
+		for (let part of index.parts) part.gone || part.decoy || part.hp <= 0 || part.d < 1 || absFn6(part.x - numericValue22) > 1.35 || (!timeValue || part.d < timeValue.d) && (timeValue = part);
+		return timeValue;
 	}
-	function I2(i, e, t, n, s) {
-		return t.gone || t.hp <= 0 || t.d + n.r + t.r < s || t.d - t.r - n.r > n.d || absFn6(t.x - n.x) > t.r + n.r || absFn6(t.y - n.y) > t.r + n.r ? false : (e.age - t.last < .115 || (t.last = e.age, --t.hp === 0 ? (t.gone = true, t.hp = -1, i.fx("shock", t.x, t.d, t.y, 1.37, 6679551, "", "intercept")) : i.fx("hit", t.x, t.d, t.y, .78, 16769710)), true);
+	function chosenHelper52(index, entry, timeValue, count, state) {
+		return timeValue.gone || timeValue.hp <= 0 || timeValue.d + count.r + timeValue.r < state || timeValue.d - timeValue.r - count.r > count.d || absFn6(timeValue.x - count.x) > timeValue.r + count.r || absFn6(timeValue.y - count.y) > timeValue.r + count.r ? false : (entry.age - timeValue.last < .115 || (timeValue.last = entry.age, --timeValue.hp === 0 ? (timeValue.gone = true, timeValue.hp = -1, index.fx("shock", timeValue.x, timeValue.d, timeValue.y, 1.37, 6679551, "", "intercept")) : index.fx("hit", timeValue.x, timeValue.d, timeValue.y, .78, 16769710)), true);
 	}
-	var { abs: absFn3, max: Ar, sin: M_, PI: Wl } = Math, ql = (i) => clamp(i, 0, 1), yp = (i) => {
-		let e = ql(i);
-		return e * e * (3 - 2 * e);
+	var { abs: absFn3, max: math52, sin: math53, PI: math54 } = Math, handler55 = (index) => clamp(index, 0, 1), handler56 = (index) => {
+		let entry = handler55(index);
+		return entry * entry * (3 - 2 * entry);
 	};
-	function D2(i, e) {
-		let t = e.kind === "boss", n = e.kind === "drone";
-		i.x = e.x;
-		i.y = t ? e.y + .1 : n ? e.y : e.kind === "skitter" ? .65 : e.y + .18;
-		i.d = Ar(.18, e.d - (t ? 2.22 : n ? .64 : e.elite ? 1.12 : .76));
+	function helperFunction58(index, entry) {
+		let conditionFlag2 = entry.kind === "boss", conditionFlag3 = entry.kind === "drone";
+		index.x = entry.x;
+		index.y = conditionFlag2 ? entry.y + .1 : conditionFlag3 ? entry.y : entry.kind === "skitter" ? .65 : entry.y + .18;
+		index.d = math52(.18, entry.d - (conditionFlag2 ? 2.22 : conditionFlag3 ? .64 : entry.elite ? 1.12 : .76));
 	}
-	function L2(i, e, t) {
-		let n = {
-			id: i.id,
+	function dataObject27Helper(index, entry, timeValue) {
+		let dataObject27 = {
+			id: index.id,
 			x: 0,
 			y: 0,
 			d: 0,
-			duration: e,
-			spread: t,
-			boss: i.kind === "boss"
+			duration: entry,
+			spread: timeValue,
+			boss: index.kind === "boss"
 		};
-		return D2(n, i), n;
+		return helperFunction58(dataObject27, index), dataObject27;
 	}
-	function B2(i, e) {
-		let t = e.origin;
-		if (!t || !t.id) return;
-		let n = i.boss?.id === t.id ? i.boss : undefined;
-		if (!n) {
-			for (let s of i.enemies) if (s.id === t.id) {
-				n = s;
+	function helperFunction59(index, entry) {
+		let origin = entry.origin;
+		if (!origin || !origin.id) return;
+		let chosenValue = index.boss?.id === origin.id ? index.boss : undefined;
+		if (!chosenValue) {
+			for (let enemy of index.enemies) if (enemy.id === origin.id) {
+				chosenValue = enemy;
 				break;
 			}
 		}
-		n && n.hp > 0 && n.d > .6 ? D2(t, n) : t.id = 0;
+		chosenValue && chosenValue.hp > 0 && chosenValue.d > .6 ? helperFunction58(origin, chosenValue) : origin.id = 0;
 	}
-	function So(i) {
-		let e = i.origin, t = _o(i), n = i.d / i.spd + Ar(0, i.wait);
-		if (!e) return {
-			x: i.x,
+	function dataObjectHelper23(index) {
+		let origin = index.origin, timeValue = handler48(index), total2 = index.d / index.spd + math52(0, index.wait);
+		if (!origin) return {
+			x: index.x,
 			y: .818,
-			d: i.d,
-			tx: t,
-			eta: n,
-			vx: i.vx / i.spd,
+			d: index.d,
+			tx: timeValue,
+			eta: total2,
+			vx: index.vx / index.spd,
 			vy: 0,
 			release: 1
 		};
-		let s = ql(1 - i.wait / .34), r = ql(1 - i.d / (i.spd * e.duration)), a = .123 * s * s + .877 * r, o = ql(a / .69), c = 1 - (1 - o) ** 3, l = t - e.spread, h = lerp(e.x, l, a) + e.spread * c, f = (l - e.x + e.spread * 3 * (1 - o) ** 2 / .69) / Ar(.45, e.d);
+		let state = handler55(1 - index.wait / .34), radius = handler55(1 - index.d / (index.spd * origin.duration)), total3 = .123 * state * state + .877 * radius, options = handler55(total3 / .69), difference = 1 - (1 - options) ** 3, difference2 = timeValue - origin.spread, total4 = lerp(origin.x, difference2, total3) + origin.spread * difference, ratio = (difference2 - origin.x + origin.spread * 3 * (1 - options) ** 2 / .69) / math52(.45, origin.d);
 		return {
-			x: h,
-			y: lerp(e.y, .74, a),
-			d: e.d * (1 - a),
-			tx: t,
-			eta: n,
-			vx: f,
-			vy: (.74 - e.y) / Ar(.45, e.d),
-			release: s
+			x: total4,
+			y: lerp(origin.y, .74, total3),
+			d: origin.d * (1 - total3),
+			tx: timeValue,
+			eta: total2,
+			vx: ratio,
+			vy: (.74 - origin.y) / math52(.45, origin.d),
+			release: state
 		};
 	}
-	var isEliteA = (i) => i === 0 || i === 18, isEliteB = (i) => i === 1 || i === 14 || i === 20, da = (i) => i.r + enemyRadius, w_ = (i) => i === 3 ? 1.94 : 1.31, _p = (i, e) => i.id !== 22 || !!e.port || i.age >= e.delay - .65;
-	function Df(i, e) {
-		let t = i.id, n = e.index;
-		if (isEliteB(t) && !e.port) {
-			let s = (n % 2 ? 1 : -1) * (i.up?.main && i.up.mod % 2 ? -1 : 1), r = i.up?.main || i.ultimate || t === 20 ? 2 : 1, a = n - r;
+	var isEliteA = (eliteA) => eliteA === 0 || eliteA === 18, isEliteB = (eliteB) => eliteB === 1 || eliteB === 14 || eliteB === 20, handler57 = (index) => index.r + enemyRadius, handler58 = (numericValue22) => numericValue22 === 3 ? 1.94 : 1.31, handler59 = (index, entry) => index.id !== 22 || !!entry.port || index.age >= entry.delay - .65;
+	function dataObjectHelper24(index, entry) {
+		let indexIdentifier = index.id, index2 = entry.index;
+		if (isEliteB(indexIdentifier) && !entry.port) {
+			let product3 = (index2 % 2 ? 1 : -1) * (index.up?.main && index.up.mod % 2 ? -1 : 1), chosenValue = index.up?.main || index.ultimate || indexIdentifier === 20 ? 2 : 1, difference = index2 - chosenValue;
 			return {
-				x: e.sx - s * (t === 20 ? 1.16 : 2.04) + a * (r === 2 ? 1.81 : 3.58),
-				y: e.sy + (a ? 2.06 + .17 * absFn3(a) : .55),
-				d: e.sd - (a ? .55 : 2.34)
+				x: entry.sx - product3 * (indexIdentifier === 20 ? 1.16 : 2.04) + difference * (chosenValue === 2 ? 1.81 : 3.58),
+				y: entry.sy + (difference ? 2.06 + .17 * absFn3(difference) : .55),
+				d: entry.sd - (difference ? .55 : 2.34)
 			};
 		}
-		if (isEliteA(t) && !e.port) {
-			let s = n === 0 ? 0 : n === 1 ? -1 : 1;
+		if (isEliteA(indexIdentifier) && !entry.port) {
+			let chosenValue = index2 === 0 ? 0 : index2 === 1 ? -1 : 1;
 			return {
-				x: e.sx + s * (i.up?.main ? 1.67 : .04),
-				y: e.sy + (s ? 1.25 : -.81),
-				d: e.sd - (s ? 1.27 : 1.76)
-			};
-		}
-		return {
-			x: e.sx,
-			y: e.sy,
-			d: e.sd
-		};
-	}
-	function To(i, e) {
-		let t = i.id, n = e.clock;
-		if (isEliteB(t) && !e.port) {
-			let s = Df(i, e), r = yp(n / .69), a = lerp(s.x, e.tx, r), o = lerp(s.y, .82, n) + .32 * M_(Wl * n), c = ql(n / .69), l = (e.tx - s.x) * 6 * c * (1 - c) / (.69 * s.d);
-			return {
-				x: a,
-				y: o,
-				d: s.d * (1 - n),
-				vx: l,
-				vy: (.82 - s.y + .32 * Wl * Math.cos(Wl * n)) / s.d
-			};
-		}
-		if (isEliteA(t) && !e.port) {
-			let s = Df(i, e), r = 1 - yp(n / .23), a = e.x + (s.x - e.sx) * r, o = Ar(.91 * e.r, e.y + (s.y - e.sy) * r);
-			return {
-				x: a,
-				y: o,
-				d: e.d + (s.d - e.sd) * r,
-				vx: (e.tx - e.sx) / e.sd,
-				vy: (.94 - e.sy + 4.42 * Wl * Math.cos(Wl * n)) / e.sd
+				x: entry.sx + chosenValue * (index.up?.main ? 1.67 : .04),
+				y: entry.sy + (chosenValue ? 1.25 : -.81),
+				d: entry.sd - (chosenValue ? 1.27 : 1.76)
 			};
 		}
 		return {
-			x: e.x,
-			y: e.y,
-			d: e.d,
-			vx: (e.tx - e.sx) / Ar(1, e.sd),
-			vy: (.94 - e.sy) / Ar(1, e.sd)
+			x: entry.sx,
+			y: entry.sy,
+			d: entry.sd
 		};
 	}
-	function Js(i, e, t, n) {
-		let s = 1.08 + n * .57;
-		return i + Ar(0, 2 * s - i) ** 2 / (4 * s) * yp((n + .48 - absFn3(e - t)) / .48);
-	}
-	function F2(i) {
-		let e = i.warning?.weapon;
-		if (e) {
-			if (isBossA(e.id) && absFn3(e.at - i.x) < w_(e.id) || Gl(e.id) && absFn3((e.id === 15 ? e.from : e.at) - i.x) < (e.id === 15 ? 1.21 : .67)) return true;
-			for (let t of e.parts) if (!t.gone && !t.decoy && (!isBossA(e.id) || t.port) && _p(e, t) && absFn3(t.tx - i.x) < da(t)) return true;
+	function dataObjectHelper25(index, entry) {
+		let indexIdentifier = index.id, clock = entry.clock;
+		if (isEliteB(indexIdentifier) && !entry.port) {
+			let state = dataObjectHelper24(index, entry), radius = handler56(clock / .69), lerpResult = lerp(state.x, entry.tx, radius), total2 = lerp(state.y, .82, clock) + .32 * math53(math54 * clock), colorValue = handler55(clock / .69), ratio = (entry.tx - state.x) * 6 * colorValue * (1 - colorValue) / (.69 * state.d);
+			return {
+				x: lerpResult,
+				y: total2,
+				d: state.d * (1 - clock),
+				vx: ratio,
+				vy: (.82 - state.y + .32 * math54 * Math.cos(math54 * clock)) / state.d
+			};
 		}
-		for (let t of i.hazards) if (t.spd > 0 && absFn3(_o(t) - i.x) < enemyOuterRadius(t)) return true;
+		if (isEliteA(indexIdentifier) && !entry.port) {
+			let state = dataObjectHelper24(index, entry), difference = 1 - handler56(clock / .23), total2 = entry.x + (state.x - entry.sx) * difference, options = math52(.91 * entry.r, entry.y + (state.y - entry.sy) * difference);
+			return {
+				x: total2,
+				y: options,
+				d: entry.d + (state.d - entry.sd) * difference,
+				vx: (entry.tx - entry.sx) / entry.sd,
+				vy: (.94 - entry.sy + 4.42 * math54 * Math.cos(math54 * clock)) / entry.sd
+			};
+		}
+		return {
+			x: entry.x,
+			y: entry.y,
+			d: entry.d,
+			vx: (entry.tx - entry.sx) / math52(1, entry.sd),
+			vy: (.94 - entry.sy) / math52(1, entry.sd)
+		};
+	}
+	function totalHelper12(numericValue22, numericValue23, numericValue24, numericValue25) {
+		let total2 = 1.08 + numericValue25 * .57;
+		return numericValue22 + math52(0, 2 * total2 - numericValue22) ** 2 / (4 * total2) * handler56((numericValue25 + .48 - absFn3(numericValue23 - numericValue24)) / .48);
+	}
+	function flagHelper4(index) {
+		let entry = index.warning?.weapon;
+		if (entry) {
+			if (isBossA(entry.id) && absFn3(entry.at - index.x) < handler58(entry.id) || handler51(entry.id) && absFn3((entry.id === 15 ? entry.from : entry.at) - index.x) < (entry.id === 15 ? 1.21 : .67)) return true;
+			for (let part of entry.parts) if (!part.gone && !part.decoy && (!isBossA(entry.id) || part.port) && handler59(entry, part) && absFn3(part.tx - index.x) < handler57(part)) return true;
+		}
+		for (let hazard of index.hazards) if (hazard.spd > 0 && absFn3(handler48(hazard) - index.x) < enemyOuterRadius(hazard)) return true;
 		return false;
 	}
-	var Lf = (i) => clamp(i, 0, 1);
-	function Xl(i) {
-		let e = Lf(i);
-		return e * e * (3 - 2 * e);
+	var handler60 = (index) => clamp(index, 0, 1);
+	function productHelper5(index) {
+		let entry = handler60(index);
+		return entry * entry * (3 - 2 * entry);
 	}
-	function Ff(i) {
-		return !i.weapon && !i.flank && i.spots.length > 0 && (i.weather === 2 || i.weather === 6 || i.weather === undefined);
+	function fallbackHelper9(index) {
+		return !index.weapon && !index.flank && index.spots.length > 0 && (index.weather === 2 || index.weather === 6 || index.weather === undefined);
 	}
-	var Bf = class {
+	var GameClass38 = class {
 		constructor() {
 			this.old = 1 / 0;
 			this.x = 0;
@@ -1851,63 +1851,63 @@
 		reset() {
 			this.old = 1 / 0;
 		}
-		start(e, t) {
-			let n = this.u = Lf(1 - t.ttl / t.time), s = e.boss, r = this.old > n || this.old === 1 / 0;
-			r && (this.side = t.spots[0] < 0 ? 1 : -1);
-			this.old = n;
-			let a = 1 - Xl(n / .214), o = Xl((n - .52) / .48);
-			this.bank = this.side * (a * .49 - o * .72);
-			this.x0 = s ? s.x : this.side * (1.85 + 6.6 * a - 11.9 * o);
-			this.y0 = s ? s.y + .22 : 4.1 + a * .77 + o * 2.36;
-			this.d0 = s ? s.d - 2.36 : 17.8 + 9.6 * a + o * 5;
-			this.power = Xl(n / .23) * (1 - Xl((n - .29) / .23));
-			(n <= .25 || r) && (this.x = this.x0, this.y = this.y0, this.d = this.d0);
+		start(start, start2) {
+			let count = this.u = handler60(1 - start2.ttl / start2.time), boss = start.boss, startFallbackValue = this.old > count || this.old === 1 / 0;
+			startFallbackValue && (this.side = start2.spots[0] < 0 ? 1 : -1);
+			this.old = count;
+			let startDifference = 1 - productHelper5(count / .214), options = productHelper5((count - .52) / .48);
+			this.bank = this.side * (startDifference * .49 - options * .72);
+			this.x0 = boss ? boss.x : this.side * (1.85 + 6.6 * startDifference - 11.9 * options);
+			this.y0 = boss ? boss.y + .22 : 4.1 + startDifference * .77 + options * 2.36;
+			this.d0 = boss ? boss.d - 2.36 : 17.8 + 9.6 * startDifference + options * 5;
+			this.power = productHelper5(count / .23) * (1 - productHelper5((count - .29) / .23));
+			(count <= .25 || startFallbackValue) && (this.x = this.x0, this.y = this.y0, this.d = this.d0);
 		}
-		shot(e, t, n) {
-			let s = this.u, r = t.spots[n], a = t.spots.length, o = 0;
-			for (let A = 0; A < a; A++) t.spots[A] < r && o++;
-			let c = Math.min(1.16, 3.3 / Math.max(1, a - 1)), l = (o - (a - 1) * .5) * c, h = this.x + l, f = this.y - .13, u = Math.max(1, this.d - 1.21), d = t.style === 0 || t.weather === 2, m = t.style === 8 || t.style === 9, g = Lf((s - .25) / .75), x = d ? 2.56 : m ? 0 : .54, p = Xl(g / .71), y = Lf(g / .71), v = lerp(h, r, p), b = lerp(f, d ? .91 : .64, g) + x * Math.sin(g * Math.PI), _ = Js(u * (1 - g), v, e.x, t.radius), S = (r - h) * 6 * y * (1 - y) / (.71 * u), w = (x * Math.PI * Math.cos(g * Math.PI) + (d ? .91 : .64) - f) / u;
+		shot(shot, shot2, shot3) {
+			let uCoord = this.u, spot = shot2.spots[shot3], localValue15 = shot2.spots.length, shotNumericValue = 0;
+			for (let shotConstantValue = 0; shotConstantValue < localValue15; shotConstantValue++) shot2.spots[shotConstantValue] < spot && shotNumericValue++;
+			let shotComputedValue = Math.min(1.16, 3.3 / Math.max(1, localValue15 - 1)), shotProduct = (shotNumericValue - (localValue15 - 1) * .5) * shotComputedValue, shotTotal = this.x + shotProduct, shotDifference = this.y - .13, shotComputedValue2 = Math.max(1, this.d - 1.21), shotFallbackValue = shot2.style === 0 || shot2.weather === 2, shotFallbackValue2 = shot2.style === 8 || shot2.style === 9, greenChannel = handler60((uCoord - .25) / .75), shotChosenValue = shotFallbackValue ? 2.56 : shotFallbackValue2 ? 0 : .54, point = productHelper5(greenChannel / .71), yCoord = handler60(greenChannel / .71), lerpResult = lerp(shotTotal, spot, point), shotTotal2 = lerp(shotDifference, shotFallbackValue ? .91 : .64, greenChannel) + shotChosenValue * Math.sin(greenChannel * Math.PI), shotValue = totalHelper12(shotComputedValue2 * (1 - greenChannel), lerpResult, shot.x, shot2.radius), shotRatio = (spot - shotTotal) * 6 * yCoord * (1 - yCoord) / (.71 * shotComputedValue2), shotRatio2 = (shotChosenValue * Math.PI * Math.cos(greenChannel * Math.PI) + (shotFallbackValue ? .91 : .64) - shotDifference) / shotComputedValue2;
 			return {
-				x0: h,
-				y0: f,
-				d0: u,
-				x: v,
-				y: b,
-				d: _,
-				u: g,
-				vx: S,
-				vy: w,
-				goal: r,
-				meteor: d,
-				beam: m,
-				dx: l
+				x0: shotTotal,
+				y0: shotDifference,
+				d0: shotComputedValue2,
+				x: lerpResult,
+				y: shotTotal2,
+				d: shotValue,
+				u: greenChannel,
+				vx: shotRatio,
+				vy: shotRatio2,
+				goal: spot,
+				meteor: shotFallbackValue,
+				beam: shotFallbackValue2,
+				dx: shotProduct
 			};
 		}
 	};
-	function S_(i) {
-		let e = Math.max(0, Math.min(1, (1 / Math.max(.016, i) - 5) / 19));
-		return .153 + .947 * e * e * (3 - 2 * e);
+	function totalHelper13(index) {
+		let computedValue = Math.max(0, Math.min(1, (1 / Math.max(.016, index) - 5) / 19));
+		return .153 + .947 * computedValue * computedValue * (3 - 2 * computedValue);
 	}
-	function U2(i, e) {
-		if (e.src === 3) return -1;
-		let t = e.gun;
-		if (t === "nova" || t === "plasma") return 1;
-		if (t === "glacier") return 2;
-		if (t === "arc") return 3;
-		if (t === "seeker" || t === "disk" || t === "prism") return 4;
-		if (t === "rail") return 5;
-		if (e.src !== 0) return -1;
-		let n = i.kit;
-		return n.fire && n.ice ? i.rounds > 7 ? 0 : (e.coat || 0) % 5 === 0 ? 1 : 0 : n.spark ? 3 : n.ice ? 2 : n.fire ? 1 : n.split ? 4 : n.through ? 5 : 0;
+	function chosenHelper53(index, entry) {
+		if (entry.src === 3) return -1;
+		let timeValue = entry.gun;
+		if (timeValue === "nova" || timeValue === "plasma") return 1;
+		if (timeValue === "glacier") return 2;
+		if (timeValue === "arc") return 3;
+		if (timeValue === "seeker" || timeValue === "disk" || timeValue === "prism") return 4;
+		if (timeValue === "rail") return 5;
+		if (entry.src !== 0) return -1;
+		let count = index.kit;
+		return count.fire && count.ice ? index.rounds > 7 ? 0 : (entry.coat || 0) % 5 === 0 ? 1 : 0 : count.spark ? 3 : count.ice ? 2 : count.fire ? 1 : count.split ? 4 : count.through ? 5 : 0;
 	}
-	var jl = [
+	var items85 = [
 		16756261,
 		16740374,
 		4704767,
 		3443455,
 		1628100,
 		4633343
-	], Yl = [
+	], items86 = [
 		16775364,
 		16773240,
 		15138815,
@@ -1915,16 +1915,16 @@
 		13303792,
 		16056319
 	];
-	function N2(i, e) {
-		return e.src === 3 ? "wing" : e.gun === "arc" || e.src === 0 && i.kit.spark ? "volt" : e.gun === "glacier" || e.gun === "rail" || e.src === 0 && i.kit.ice && !i.kit.fire ? "frost" : e.gun === "nova" || e.gun === "plasma" || e.src === 0 && i.kit.fire ? "ember" : e.src === 0 ? "metal" : "wing";
+	function chosenHelper54(index, entry) {
+		return entry.src === 3 ? "wing" : entry.gun === "arc" || entry.src === 0 && index.kit.spark ? "volt" : entry.gun === "glacier" || entry.gun === "rail" || entry.src === 0 && index.kit.ice && !index.kit.fire ? "frost" : entry.gun === "nova" || entry.gun === "plasma" || entry.src === 0 && index.kit.fire ? "ember" : entry.src === 0 ? "metal" : "wing";
 	}
-	var z2 = {
+	var dataObject38 = {
 		volt: 5749247,
 		frost: 5824511,
 		ember: 16748582,
 		metal: 16762448,
 		wing: 8765151
-	}, Uf = class {
+	}, GameClass39 = class {
 		constructor() {
 			this.seen = new Uint16Array(60);
 			this.tailX = new Float32Array(60);
@@ -1949,49 +1949,49 @@
 			this.ey = 0;
 			this.ed = 0;
 		}
-		start(e) {
+		start(start) {
 			this.seen.fill(0);
-			this.gap = e.firedGap || e.reload;
-			this.gate = e.gate ? e.gate.d - .94 : 1 / 0;
-			this.cover = S_(this.gap);
+			this.gap = start.firedGap || start.reload;
+			this.gate = start.gate ? start.gate.d - .94 : 1 / 0;
+			this.cover = totalHelper13(this.gap);
 			this.joined = this.cover >= 1;
-			this.slots = e.firedSlots || Math.max(1, e.rounds * e.gun.pellets);
+			this.slots = start.firedSlots || Math.max(1, start.rounds * start.gun.pellets);
 			this.every = this.cover < .16 ? 1 : this.cover < .47 ? 2 : this.cover < .73 ? 3 : this.cover < 1 ? 5 : 0;
 		}
-		sample(e, t, n, s, r) {
-			let a = (e.coat || 0) % this.slots, o = a & -2, c = e.vd * this.gap, l = a, h = false, f = 1 / 0, u = e.vx / e.vd;
-			if (e.src === 0) {
-				let x = Math.min(o + 2, this.slots);
-				for (let p = o; p < x; p++) {
-					if (!this.seen[p]) continue;
-					let y = this.d[p] - s;
-					if (y < .01 || y > c * 1.6 + .15 || this.types[p] !== e.style || s < this.gate && this.d[p] >= this.gate) continue;
-					let v = Math.abs(this.x[p] - this.slope[p] * y - t), b = Math.abs(this.y[p] - n), _ = v + .32 * b + .7 * Math.abs(this.slope[p] - u);
-					_ < f && v < .37 + .14 * y && b < .36 + .42 * y && (l = p, f = _, h = true);
+		sample(sample, sample2, sample3, sample4, sample5) {
+			let sampleRemainder = (sample.coat || 0) % this.slots, sampleComputedValue2 = sampleRemainder & -2, sampleProduct = sample.vd * this.gap, sampleRemainderValue = sampleRemainder, sampleFlagValue = false, sampleRatio = 1 / 0, sampleRatio2 = sample.vx / sample.vd;
+			if (sample.src === 0) {
+				let sampleComputedValue = Math.min(sampleComputedValue2 + 2, this.slots);
+				for (let point = sampleComputedValue2; point < sampleComputedValue; point++) {
+					if (!this.seen[point]) continue;
+					let sampleDifference = this.d[point] - sample4;
+					if (sampleDifference < .01 || sampleDifference > sampleProduct * 1.6 + .15 || this.types[point] !== sample.style || sample4 < this.gate && this.d[point] >= this.gate) continue;
+					let sampleComputedValue = Math.abs(this.x[point] - this.slope[point] * sampleDifference - sample2), sampleComputedValue2 = Math.abs(this.y[point] - sample3), sampleTotal = sampleComputedValue + .32 * sampleComputedValue2 + .7 * Math.abs(this.slope[point] - sampleRatio2);
+					sampleTotal < sampleRatio && sampleComputedValue < .37 + .14 * sampleDifference && sampleComputedValue2 < .36 + .42 * sampleDifference && (sampleRemainderValue = point, sampleRatio = sampleTotal, sampleFlagValue = true);
 				}
-				!h && this.seen[a] && Math.abs(this.d[a] - s) < .01 && (a ^ 1) < x && (l = a ^ 1);
+				!sampleFlagValue && this.seen[sampleRemainder] && Math.abs(this.d[sampleRemainder] - sample4) < .01 && (sampleRemainder ^ 1) < sampleComputedValue && (sampleRemainderValue = sampleRemainder ^ 1);
 			}
-			this.lane = l;
-			let d = this.d[l] - s, m = this.seen[l];
-			this.front = e.src === 0 && !h;
-			let g = this.every;
-			if (this.body = e.src !== 0 || this.front || !!g && m % g === 0, this.sx = t, this.sy = n, this.sd = s, h && this.joined) {
-				this.sx = this.tailX[l];
-				this.sy = this.y[l];
-				this.sd = this.d[l];
-				let x = this.sx - .5 * (this.slope[l] + u) * d - t;
-				this.ex = t + (s < 3 || Math.abs(x) > .52 ? 0 : Math.max(-.135, Math.min(.135, x * .56)));
-				this.ey = n;
-				this.ed = s;
+			this.lane = sampleRemainderValue;
+			let sampleDifference2 = this.d[sampleRemainderValue] - sample4, seen = this.seen[sampleRemainderValue];
+			this.front = sample.src === 0 && !sampleFlagValue;
+			let every = this.every;
+			if (this.body = sample.src !== 0 || this.front || !!every && seen % every === 0, this.sx = sample2, this.sy = sample3, this.sd = sample4, sampleFlagValue && this.joined) {
+				this.sx = this.tailX[sampleRemainderValue];
+				this.sy = this.y[sampleRemainderValue];
+				this.sd = this.d[sampleRemainderValue];
+				let sampleDifference = this.sx - .5 * (this.slope[sampleRemainderValue] + sampleRatio2) * sampleDifference2 - sample2;
+				this.ex = sample2 + (sample4 < 3 || Math.abs(sampleDifference) > .52 ? 0 : Math.max(-.135, Math.min(.135, sampleDifference * .56)));
+				this.ey = sample3;
+				this.ed = sample4;
 			} else {
-				let x = e.src === 0 ? Math.min((h ? Math.min(c, d) : c) * this.cover, 4.18) : e.src === 3 ? .56 : 1.24, p = Math.max(0, Math.min(x, s - .92));
-				this.ex = t - p * u;
-				this.ey = n - p * r / e.vd;
-				this.ed = s - p;
+				let sampleChosenValue = sample.src === 0 ? Math.min((sampleFlagValue ? Math.min(sampleProduct, sampleDifference2) : sampleProduct) * this.cover, 4.18) : sample.src === 3 ? .56 : 1.24, sampleComputedValue = Math.max(0, Math.min(sampleChosenValue, sample4 - .92));
+				this.ex = sample2 - sampleComputedValue * sampleRatio2;
+				this.ey = sample3 - sampleComputedValue * sample5 / sample.vd;
+				this.ed = sample4 - sampleComputedValue;
 			}
-			e.src === 0 && (this.tailX[l] = h && this.joined ? this.ex : t, this.seen[l] = h ? m + 1 : 1, this.x[l] = t, this.y[l] = n, this.d[l] = s, this.types[l] = e.style, this.slope[l] = u);
+			sample.src === 0 && (this.tailX[sampleRemainderValue] = sampleFlagValue && this.joined ? this.ex : sample2, this.seen[sampleRemainderValue] = sampleFlagValue ? seen + 1 : 1, this.x[sampleRemainderValue] = sample2, this.y[sampleRemainderValue] = sample3, this.d[sampleRemainderValue] = sample4, this.types[sampleRemainderValue] = sample.style, this.slope[sampleRemainderValue] = sampleRatio2);
 		}
-	}, Nf = class {
+	}, GameClass40 = class {
 		constructor() {
 			this.left = new Int32Array(5);
 			this.count = new Int32Array(5);
@@ -2001,82 +2001,82 @@
 			this.lanes = new Uint8Array(60);
 			this.layout = 0;
 		}
-		start(e, t, n, s = 1, r) {
-			if (this.stream = 0, this.dense = e.length > 18 || !!r && (r.firedSlots || r.gun.pellets * r.rounds) > 8, !this.dense) return;
-			let a = this.count, o = this.left;
-			a.fill(0);
-			for (let c = 0; c < e.length; c++) a[e[c].src]++;
-			if (o[0] = t ? 124 : 178, o[1] = t ? 22 : 30, o[2] = t ? 19 : 28, o[3] = t ? Math.max(36, Math.round(53 * s)) : 72, o[4] = 37, r) {
-				this.stream = r.firedSlots || Math.max(1, r.gun.pellets * r.rounds);
-				let c = Math.ceil(this.stream / 2), l = Math.min(c, t ? this.stream > 24 ? 3 : 4 : 5), h = c * 8 + l;
-				if (this.layout !== h) {
-					this.layout = h;
+		start(startItems, start, start2, start3 = 1, start4) {
+			if (this.stream = 0, this.dense = startItems.length > 18 || !!start4 && (start4.firedSlots || start4.gun.pellets * start4.rounds) > 8, !this.dense) return;
+			let count = this.count, left = this.left;
+			count.fill(0);
+			for (let startConstantValue = 0; startConstantValue < startItems.length; startConstantValue++) count[startItems[startConstantValue].src]++;
+			if (left[0] = start ? 124 : 178, left[1] = start ? 22 : 30, left[2] = start ? 19 : 28, left[3] = start ? Math.max(36, Math.round(53 * start3)) : 72, left[4] = 37, start4) {
+				this.stream = start4.firedSlots || Math.max(1, start4.gun.pellets * start4.rounds);
+				let startComputedValue = Math.ceil(this.stream / 2), startComputedValue2 = Math.min(startComputedValue, start ? this.stream > 24 ? 3 : 4 : 5), startTotal = startComputedValue * 8 + startComputedValue2;
+				if (this.layout !== startTotal) {
+					this.layout = startTotal;
 					this.lanes.fill(0);
-					for (let f = 0; f < l; f++) {
-						let u = Math.round(f * (c - 1) / Math.max(1, l - 1)) * 2;
-						this.lanes[u] = this.lanes[u + 1] = 1;
+					for (let startNumericValue = 0; startNumericValue < startComputedValue2; startNumericValue++) {
+						let startProduct = Math.round(startNumericValue * (startComputedValue - 1) / Math.max(1, startComputedValue2 - 1)) * 2;
+						this.lanes[startProduct] = this.lanes[startProduct + 1] = 1;
 					}
 				}
-				o[0] = t ? 254 : 320;
+				left[0] = start ? 254 : 320;
 			}
-			for (let c = 0; c < 5; c++) this.threshold[c] = a[c] > o[c] ? Math.round(61440 * o[c] / a[c]) : 65536;
+			for (let startNumericValue = 0; startNumericValue < 5; startNumericValue++) this.threshold[startNumericValue] = count[startNumericValue] > left[startNumericValue] ? Math.round(61440 * left[startNumericValue] / count[startNumericValue]) : 65536;
 		}
-		keep(e) {
+		keep(keep) {
 			if (!this.dense) return true;
-			if (this.stream && e.src === 0) return !this.lanes[(e.coat || 0) % this.stream] || !this.left[0] ? false : (this.left[0]--, true);
-			let t = e.src, n = this.threshold[t];
-			return n === 65536 ? true : !this.left[t] || Math.imul(e.seq, 2654435761) >>> 16 >= n ? false : (this.left[t]--, true);
+			if (this.stream && keep.src === 0) return !this.lanes[(keep.coat || 0) % this.stream] || !this.left[0] ? false : (this.left[0]--, true);
+			let keepSource = keep.src, threshold = this.threshold[keepSource];
+			return threshold === 65536 ? true : !this.left[keepSource] || Math.imul(keep.seq, 2654435761) >>> 16 >= threshold ? false : (this.left[keepSource]--, true);
 		}
-	}, oneConst = 1, twoConst = 2, fourConst = 4, eightConst = 8, zf = 16, Mp = 32, wp = 64, Kl = 128;
-	function Of(i) {
-		return i === "nova" || i === "plasma" ? oneConst : i === "glacier" ? twoConst : i === "arc" ? fourConst : i === "rail" ? zf : i === "seeker" || i === "prism" || i === "disk" ? eightConst : 0;
+	}, oneConst = 1, twoConst = 2, fourConst = 4, eightConst = 8, constantValue35 = 16, constantValue36 = 32, constantValue37 = 64, constantValue38 = 128;
+	function chosenHelper55(textValue13) {
+		return textValue13 === "nova" || textValue13 === "plasma" ? oneConst : textValue13 === "glacier" ? twoConst : textValue13 === "arc" ? fourConst : textValue13 === "rail" ? constantValue35 : textValue13 === "seeker" || textValue13 === "prism" || textValue13 === "disk" ? eightConst : 0;
 	}
-	function O2(i) {
-		let e = i.kit;
-		return (e.fire ? oneConst : 0) | (e.ice ? twoConst : 0) | (e.spark ? fourConst : 0) | (e.split ? eightConst : 0) | (e.through ? zf : 0) | (e.core ? Mp : 0) | (i.modules.length ? wp : 0);
+	function computedHelper6(index) {
+		let entry = index.kit;
+		return (entry.fire ? oneConst : 0) | (entry.ice ? twoConst : 0) | (entry.spark ? fourConst : 0) | (entry.split ? eightConst : 0) | (entry.through ? constantValue35 : 0) | (entry.core ? constantValue36 : 0) | (index.modules.length ? constantValue37 : 0);
 	}
-	function Sp(i, e) {
-		let t = i | e;
-		return t & wp || t & t - 1 ? t : 0;
+	function chosenHelper56(index, entry) {
+		let computedValue = index | entry;
+		return computedValue & constantValue37 || computedValue & computedValue - 1 ? computedValue : 0;
 	}
-	function H2(i, e, t) {
-		if (t.src === 0) return e;
-		if (t.src !== 4 || !(i & wp)) return 0;
-		let n = Of(t.gun), s = n & oneConst ? i & twoConst : n & twoConst ? i & fourConst : n & fourConst ? i & oneConst : 0;
-		return n | s | Kl;
+	function computedHelper7(index, entry, timeValue) {
+		if (timeValue.src === 0) return entry;
+		if (timeValue.src !== 4 || !(index & constantValue37)) return 0;
+		let count = chosenHelper55(timeValue.gun), chosenValue = count & oneConst ? index & twoConst : count & twoConst ? index & fourConst : count & fourConst ? index & oneConst : 0;
+		return count | chosenValue | constantValue38;
 	}
-	function V2(i, e) {
-		if (e.src === 3) return "leadPin";
-		let t = e.gun, n = i.kit;
-		if (t === "seeker") return "cluster";
-		if (t === "nova" || t === "plasma") return n.ice && n.fire ? "breachShell" : "bomb";
-		if (t === "glacier" || t === "rail") return "lance";
-		if (t === "arc" || t === "disk" || t === "prism") return "triBlade";
-		if (e.src !== 0) return "slug";
-		let s = e.coat || 0;
-		return i.rounds > 3 && s % 5 !== 0 ? "slug" : n.fire && n.ice ? "breachShell" : n.split ? "cluster" : n.ice || n.through ? "lance" : n.fire ? "bomb" : n.spark ? "triBlade" : "slug";
+	function chosenHelper57(index, entry) {
+		if (entry.src === 3) return "leadPin";
+		let timeValue = entry.gun, count = index.kit;
+		if (timeValue === "seeker") return "cluster";
+		if (timeValue === "nova" || timeValue === "plasma") return count.ice && count.fire ? "breachShell" : "bomb";
+		if (timeValue === "glacier" || timeValue === "rail") return "lance";
+		if (timeValue === "arc" || timeValue === "disk" || timeValue === "prism") return "triBlade";
+		if (entry.src !== 0) return "slug";
+		let fallbackValue = entry.coat || 0;
+		return index.rounds > 3 && fallbackValue % 5 !== 0 ? "slug" : count.fire && count.ice ? "breachShell" : count.split ? "cluster" : count.ice || count.through ? "lance" : count.fire ? "bomb" : count.spark ? "triBlade" : "slug";
 	}
-	function G2(i, e, t) {
-		return (i === "leadPin" ? .46 : i === "slug" ? .83 : i === "triBlade" ? .6 : i === "lance" ? .52 : i === "breachShell" ? .435 : .416) * (1 - .17 * clamp((e - 14) / 32, 0, 1) - .11 * clamp((e - 46) / 70, 0, 1) - .08 * clamp((e - 116) / 140, 0, 1));
+	function productHelper6(textValue13, numericValue22, timeValue) {
+		return (textValue13 === "leadPin" ? .46 : textValue13 === "slug" ? .83 : textValue13 === "triBlade" ? .6 : textValue13 === "lance" ? .52 : textValue13 === "breachShell" ? .435 : .416) * (1 - .17 * clamp((numericValue22 - 14) / 32, 0, 1) - .11 * clamp((numericValue22 - 46) / 70, 0, 1) - .08 * clamp((numericValue22 - 116) / 140, 0, 1));
 	}
-	function Zl(i, e) {
-		let t = clamp((i - 1.24) / Math.max(1, e - 1.24), 0, 1);
-		return 4 * t * (1 - t) * Math.min(1.82, e * .135);
+	function productHelper7(numericValue22, numericValue23) {
+		let clampedValue = clamp((numericValue22 - 1.24) / Math.max(1, numericValue23 - 1.24), 0, 1);
+		return 4 * clampedValue * (1 - clampedValue) * Math.min(1.82, numericValue23 * .135);
 	}
-	var { min: minFn3, max: maxFn6, sin: sinFn13, cos: Er, abs: W2, PI: Hf } = Math, q2 = new z(0, 1, 0), T_ = new z(), Tp = new sn(), A_ = new sn(), E_ = new At(), k_ = new z(), R_ = new z(), kr = (i) => clamp(i, 0, 1), Jl = (i) => 1 - (1 - kr(i)) ** 3, $l = 16755750, Ap = 16775110, Ql = 10287871, X2 = (i) => i === "nova" || i === "plasma", hash01 = (i) => (Math.imul(i + 736, 2654435761) >>> 0) / 4294967296;
-	function pushInstance(i, e, t, n, s, r, a, o, c, l, h = 0, f) {
-		Tp.setFromUnitVectors(q2, T_.set(r, a, -o).normalize());
-		h && Tp.multiply(A_.setFromAxisAngle(q2, h));
-		i.push(e, E_.compose(k_.set(t, n, -s), Tp, R_.set(c, l, c)), f);
+	var { min: minFn3, max: maxFn6, sin: sinFn13, cos: math55, abs: math56, PI: math57 } = Math, vector37 = new threeNamespace13(0, 1, 0), vector38 = new threeNamespace13(), quaternion2 = new threeNamespace12(), quaternion3 = new threeNamespace12(), matrix43 = new threeNamespace18(), vector39 = new threeNamespace13(), vector310 = new threeNamespace13(), handler61 = (index) => clamp(index, 0, 1), handler62 = (index) => 1 - (1 - handler61(index)) ** 3, constantValue39 = 16755750, constantValue40 = 16775110, constantValue41 = 10287871, handler63 = (textValue13) => textValue13 === "nova" || textValue13 === "plasma", hash01 = (hash012) => (Math.imul(hash012 + 736, 2654435761) >>> 0) / 4294967296;
+	function pushInstance(pushInstance2, pushInstance3, pushInstance4, pushInstance5, pushInstance6, pushInstance7, pushInstance8, pushInstance9, pushInstance10, pushInstance11, pushInstance12 = 0, pushInstance13) {
+		quaternion2.setFromUnitVectors(vector37, vector38.set(pushInstance7, pushInstance8, -pushInstance9).normalize());
+		pushInstance12 && quaternion2.multiply(quaternion3.setFromAxisAngle(vector37, pushInstance12));
+		pushInstance2.push(pushInstance3, matrix43.compose(vector39.set(pushInstance4, pushInstance5, -pushInstance6), quaternion2, vector310.set(pushInstance10, pushInstance11, pushInstance10)), pushInstance13);
 	}
-	function Ep(i, e, t, n, s, r, a, o, c) {
-		let l = 1 / Math.max(.01, Math.hypot(s, r, a));
-		pushInstance(i, "fx-plume", e - s * l * o * .52, t - r * l * o * .52, n - a * l * o * .52, s, r, a, o * .27, o * 1.31, 0, c);
-		i.at("light", e, t, -n, o * .93, o * .93, 1, 0, -.57, 0, c);
+	function helperFunction60(index, numericValue22, numericValue23, numericValue24, numericValue25, numericValue26, numericValue27, numericValue28, colorValue) {
+		let ratio = 1 / Math.max(.01, Math.hypot(numericValue25, numericValue26, numericValue27));
+		pushInstance(index, "fx-plume", numericValue22 - numericValue25 * ratio * numericValue28 * .52, numericValue23 - numericValue26 * ratio * numericValue28 * .52, numericValue24 - numericValue27 * ratio * numericValue28 * .52, numericValue25, numericValue26, numericValue27, numericValue28 * .27, numericValue28 * 1.31, 0, colorValue);
+		index.at("light", numericValue22, numericValue23, -numericValue24, numericValue28 * .93, numericValue28 * .93, 1, 0, -.57, 0, colorValue);
 	}
-	var Vf = class {
-		constructor(e) {
-			this.b = e;
+	var GameClass41 = class {
+		constructor(entry) {
+			this.b = entry;
 			this.strikes = [];
 			this.last = -10;
 			this.kit = 0;
@@ -2095,32 +2095,32 @@
 			this.limit = 0;
 			this.gaps = 0;
 			this.pulse = 0;
-			this.wake = new Uf();
+			this.wake = new GameClass39();
 			this.glints = 0;
 			this.arcs = 0;
 			this.wisps = 0;
 			this.warnings = false;
 			this.distance = 0;
-			this.raid = new Bf();
+			this.raid = new GameClass38();
 		}
-		band(e, t, n) {
-			if (!(n < 2.48 || n > this.limit || !this.gaps)) if (this.pairD < 0 || Math.abs(n - this.pairD) > .24) {
+		band(band, band2, band3) {
+			if (!(band3 < 2.48 || band3 > this.limit || !this.gaps)) if (this.pairD < 0 || Math.abs(band3 - this.pairD) > .24) {
 				if (this.hi - this.lo > .28 && this.pairD > 0) return;
-				this.lo = this.hi = e;
-				this.loY = this.hiY = t;
-				this.pairD = n;
-			} else e < this.lo ? (this.lo = e, this.loY = t) : e > this.hi && (this.hi = e, this.hiY = t);
+				this.lo = this.hi = band;
+				this.loY = this.hiY = band2;
+				this.pairD = band3;
+			} else band < this.lo ? (this.lo = band, this.loY = band2) : band > this.hi && (this.hi = band, this.hiY = band2);
 		}
-		bridge(e, t, n) {
-			let s = this.hi - this.lo;
-			if (this.pairD < 0 || s < .29 || s > 3.78 || t <= .08 || !this.gaps) return;
-			let r = (this.hi + this.lo) * .5, a = (this.hiY + this.loY) * .5, o = this.pairD, c = Math.min(1, s * .86 + .16), l = (this.warnings ? .57 : .94) * Math.min(1, t), h = (this.main & fourConst) !== 0, f = h ? 3783935 : 7008511, u = Math.floor(n * 11);
-			for (let d of [-1, 1]) {
-				let m = d < 0 ? this.lo : this.hi, g = d < 0 ? this.loY : this.hiY, x = .52 + .21 * sinFn13(this.pulse * 6.28), p = m + d * x * c;
-				if (e.push(m, g, -o, p, g + .23 * c, -o + .66 * c, .146 * c, f, l, 7.2, 15794175), e.push(p, g + .23 * c, -o + .66 * c, m + d * .2 * c, g + .1, -o + 1.37 * c, .168 * c, f, l, 0, 15532031), this.main & twoConst && pushInstance(this.b, "prong", p, g + .21, -.68 * c + o, -d * .29, -.06, 1, .35 * c, .45 * c, n * 4), h) {
-					let y = (hash01(u + 3 * d) - .45) * .34, v = m + (r - m) * .42, b = g + (a - g) * .6 + .13 + y;
-					e.push(m, g, -o, v, b, -o + .15, .089, 6868223, l, 7.2, 16121855);
-					e.push(v, b, -o + .15, r, a + .21, -o + .31, .109, 3844863, l, 7.2, 15532031);
+		bridge(bridge, bridge2, bridge3) {
+			let bridgeDifference = this.hi - this.lo;
+			if (this.pairD < 0 || bridgeDifference < .29 || bridgeDifference > 3.78 || bridge2 <= .08 || !this.gaps) return;
+			let bridgeProduct2 = (this.hi + this.lo) * .5, bridgeProduct3 = (this.hiY + this.loY) * .5, pairD = this.pairD, bridgeComputedValue = Math.min(1, bridgeDifference * .86 + .16), bridgeProduct4 = (this.warnings ? .57 : .94) * Math.min(1, bridge2), bridgeConditionFlag = (this.main & fourConst) !== 0, bridgeChosenValue3 = bridgeConditionFlag ? 3783935 : 7008511, bridgeComputedValue2 = Math.floor(bridge3 * 11);
+			for (let bridgeItem of [-1, 1]) {
+				let bridgeChosenValue = bridgeItem < 0 ? this.lo : this.hi, bridgeChosenValue2 = bridgeItem < 0 ? this.loY : this.hiY, bridgeTotal = .52 + .21 * sinFn13(this.pulse * 6.28), bridgeTotal2 = bridgeChosenValue + bridgeItem * bridgeTotal * bridgeComputedValue;
+				if (bridge.push(bridgeChosenValue, bridgeChosenValue2, -pairD, bridgeTotal2, bridgeChosenValue2 + .23 * bridgeComputedValue, -pairD + .66 * bridgeComputedValue, .146 * bridgeComputedValue, bridgeChosenValue3, bridgeProduct4, 7.2, 15794175), bridge.push(bridgeTotal2, bridgeChosenValue2 + .23 * bridgeComputedValue, -pairD + .66 * bridgeComputedValue, bridgeChosenValue + bridgeItem * .2 * bridgeComputedValue, bridgeChosenValue2 + .1, -pairD + 1.37 * bridgeComputedValue, .168 * bridgeComputedValue, bridgeChosenValue3, bridgeProduct4, 0, 15532031), this.main & twoConst && pushInstance(this.b, "prong", bridgeTotal2, bridgeChosenValue2 + .21, -.68 * bridgeComputedValue + pairD, -bridgeItem * .29, -.06, 1, .35 * bridgeComputedValue, .45 * bridgeComputedValue, bridge3 * 4), bridgeConditionFlag) {
+					let bridgeProduct = (hash01(bridgeComputedValue2 + 3 * bridgeItem) - .45) * .34, bridgeTotal = bridgeChosenValue + (bridgeProduct2 - bridgeChosenValue) * .42, bridgeTotal2 = bridgeChosenValue2 + (bridgeProduct3 - bridgeChosenValue2) * .6 + .13 + bridgeProduct;
+					bridge.push(bridgeChosenValue, bridgeChosenValue2, -pairD, bridgeTotal, bridgeTotal2, -pairD + .15, .089, 6868223, bridgeProduct4, 7.2, 16121855);
+					bridge.push(bridgeTotal, bridgeTotal2, -pairD + .15, bridgeProduct2, bridgeProduct3 + .21, -pairD + .31, .109, 3844863, bridgeProduct4, 7.2, 15532031);
 				}
 			}
 		}
@@ -2129,384 +2129,384 @@
 			this.strikes.length = 0;
 			this.last = -10;
 		}
-		push(e, t, n, s, r, a = -1, o = 0, c = false) {
+		push(push, push2, push3, push4, push5, push6 = -1, push7 = 0, push8 = false) {
 			this.strikes.length >= 9 && this.strikes.shift();
 			this.strikes.push({
-				kind: e,
-				x: t,
-				y: n,
-				d: s,
+				kind: push,
+				x: push2,
+				y: push3,
+				d: push4,
 				age: 0,
-				size: r,
-				stamp: a,
-				recipe: o,
-				critical: c
+				size: push5,
+				stamp: push6,
+				recipe: push7,
+				critical: push8
 			});
 		}
-		effect(e) {
-			if (e.k === "bullet" && e.reaction === "dodge" && e.color === 12451071) {
-				this.push("dust", e.x, .14, 0, .68);
+		effect(effect) {
+			if (effect.k === "bullet" && effect.reaction === "dodge" && effect.color === 12451071) {
+				this.push("dust", effect.x, .14, 0, .68);
 				return;
 			}
-			if (e.k === "shock" && e.reaction === "intercept") {
-				this.push("break", e.x, e.y, e.d, .63);
+			if (effect.k === "shock" && effect.reaction === "intercept") {
+				this.push("break", effect.x, effect.y, effect.d, .63);
 				return;
 			}
-			if (e.k === "guard" || e.k === "loss") {
-				e.reaction && e.reaction !== "penalty" && this.push("smash", e.x, .71, .3, .6);
+			if (effect.k === "guard" || effect.k === "loss") {
+				effect.reaction && effect.reaction !== "penalty" && this.push("smash", effect.x, .71, .3, .6);
 				return;
 			}
-			if (e.k !== "frag" && e.k !== "hit" || e.d < 1 || e.d > 40 || e.k === "hit" && e.owner !== 0 && e.owner !== 4) return;
-			let t = e.text, n = e.owner === 0 || e.owner === 4, s = e.k !== "hit" || !n ? -1 : t === "arc" ? 3 : t === "nova" || t === "plasma" ? 1 : t === "glacier" ? 2 : t === "seeker" || t === "prism" || t === "disk" ? 4 : t === "rail" ? 5 : this.payload, r = s >= 0 ? Sp(this.kit, Of(t)) : 0, a = s === 1, o = s === 2 || s !== 3 && e.surface === "glass" && !a ? "ice" : a ? "fire" : e.k === "frag" ? "dust" : "break", c = s >= 0 ? maxFn6(.8, e.d - minFn3(1.22, e.n * .81)) : e.d, l = a ? .79 : e.k === "frag" ? Math.min(.76, .42 + e.n * .14) : .39;
-			for (let h = this.strikes.length - 1; h >= 0; h--) {
-				let f = this.strikes[h];
-				if (f.age > .085) break;
-				if (Math.abs(f.x - e.x) < 1.15 && Math.abs(f.d - c) < 1.3) {
-					s >= 0 && (f.stamp = s, f.d = c, f.recipe = r, f.critical ||= !!e.critical);
-					(a || f.kind === "break" || f.kind === "dust" && o === "ice") && (f.kind = o);
-					f.size = maxFn6(f.size, l);
+			if (effect.k !== "frag" && effect.k !== "hit" || effect.d < 1 || effect.d > 40 || effect.k === "hit" && effect.owner !== 0 && effect.owner !== 4) return;
+			let text = effect.text, effectFallbackValue = effect.owner === 0 || effect.owner === 4, effectChosenValue = effect.k !== "hit" || !effectFallbackValue ? -1 : text === "arc" ? 3 : text === "nova" || text === "plasma" ? 1 : text === "glacier" ? 2 : text === "seeker" || text === "prism" || text === "disk" ? 4 : text === "rail" ? 5 : this.payload, effectChosenValue2 = effectChosenValue >= 0 ? chosenHelper56(this.kit, chosenHelper55(text)) : 0, effectConditionFlag = effectChosenValue === 1, effectChosenValue3 = effectChosenValue === 2 || effectChosenValue !== 3 && effect.surface === "glass" && !effectConditionFlag ? "ice" : effectConditionFlag ? "fire" : effect.k === "frag" ? "dust" : "break", effectChosenValue4 = effectChosenValue >= 0 ? maxFn6(.8, effect.d - minFn3(1.22, effect.n * .81)) : effect.d, effectChosenValue5 = effectConditionFlag ? .79 : effect.k === "frag" ? Math.min(.76, .42 + effect.n * .14) : .39;
+			for (let effectDifference = this.strikes.length - 1; effectDifference >= 0; effectDifference--) {
+				let strike = this.strikes[effectDifference];
+				if (strike.age > .085) break;
+				if (Math.abs(strike.x - effect.x) < 1.15 && Math.abs(strike.d - effectChosenValue4) < 1.3) {
+					effectChosenValue >= 0 && (strike.stamp = effectChosenValue, strike.d = effectChosenValue4, strike.recipe = effectChosenValue2, strike.critical ||= !!effect.critical);
+					(effectConditionFlag || strike.kind === "break" || strike.kind === "dust" && effectChosenValue3 === "ice") && (strike.kind = effectChosenValue3);
+					strike.size = maxFn6(strike.size, effectChosenValue5);
 					return;
 				}
 			}
-			this.push(o, e.x, e.y, c, l, s, r, !!e.critical);
+			this.push(effectChosenValue3, effect.x, effect.y, effectChosenValue4, effectChosenValue5, effectChosenValue, effectChosenValue2, !!effect.critical);
 		}
-		start(e, t, n) {
-			this.warnings = !!(e.warning || e.hazards.length);
-			this.kit = O2(e);
-			this.main = Sp(this.kit, Of(e.load.gun));
+		start(start, start2, start3) {
+			this.warnings = !!(start.warning || start.hazards.length);
+			this.kit = computedHelper6(start);
+			this.main = chosenHelper56(this.kit, chosenHelper55(start.load.gun));
 			this.pairD = -1;
 			this.hi = this.lo = 0;
-			this.pulse = e.elapsed * 2.35 % 1;
+			this.pulse = start.elapsed * 2.35 % 1;
 			this.gaps = this.main & fourConst || this.main & twoConst && this.main & eightConst ? 1 : 0;
-			this.limit = minFn3(4.3 + this.pulse * 9.65, e.gate ? e.gate.d - .85 : 18, e.boss ? e.boss.d - 1.55 : 18);
-			this.slots = e.firedSlots || 1;
-			this.cages = t > 110 ? n ? 4 : 6 : n ? 9 : 14;
-			this.payload = e.kit.fire && e.kit.ice ? 0 : e.kit.spark ? 3 : e.kit.ice ? 2 : e.kit.fire ? 1 : e.kit.split ? 4 : e.kit.through ? 5 : 0;
-			this.amount = t;
-			this.fullness = clamp((t - 58) / 124, 0, 1);
-			this.wake.start(e);
-			this.glints = n ? 16 : 26;
-			this.arcs = n ? 4 : 7;
-			this.wisps = n ? 8 : 15;
-			this.rich = t > 100 ? n ? 2 : 4 : n ? 6 : 10;
-			this.distance = e.engagement;
-			e.boss && (this.distance = minFn3(this.distance, e.boss.d));
-			for (let s of e.enemies) s.d > 3 && s.hp > 0 && W2(s.x - e.x) < 2.8 && (this.distance = minFn3(this.distance, s.d));
+			this.limit = minFn3(4.3 + this.pulse * 9.65, start.gate ? start.gate.d - .85 : 18, start.boss ? start.boss.d - 1.55 : 18);
+			this.slots = start.firedSlots || 1;
+			this.cages = start2 > 110 ? start3 ? 4 : 6 : start3 ? 9 : 14;
+			this.payload = start.kit.fire && start.kit.ice ? 0 : start.kit.spark ? 3 : start.kit.ice ? 2 : start.kit.fire ? 1 : start.kit.split ? 4 : start.kit.through ? 5 : 0;
+			this.amount = start2;
+			this.fullness = clamp((start2 - 58) / 124, 0, 1);
+			this.wake.start(start);
+			this.glints = start3 ? 16 : 26;
+			this.arcs = start3 ? 4 : 7;
+			this.wisps = start3 ? 8 : 15;
+			this.rich = start2 > 100 ? start3 ? 2 : 4 : start3 ? 6 : 10;
+			this.distance = start.engagement;
+			start.boss && (this.distance = minFn3(this.distance, start.boss.d));
+			for (let enemy of start.enemies) enemy.d > 3 && enemy.hp > 0 && math56(enemy.x - start.x) < 2.8 && (this.distance = minFn3(this.distance, enemy.d));
 		}
-		fly(e, t, n, s, r, a, o, c, l) {
-			let h = this.b, f = V2(e, t), u = t.seq || 0, d = this.amount > 95, g = f !== "slug" && f !== "leadPin" && f !== "triBlade" && this.rich > 0 && r < 20 && (!d || u % 4 === 0), x = G2(f, this.amount, this.warnings), p = f === "bomb" || f === "breachShell", y = g ? f : p ? "shellLite" : f === "lance" ? "icicle" : f === "cluster" ? "triBlade" : f, v = g ? x * (f === "lance" ? 1.12 : 1) : p ? x * 1.37 : f === "lance" ? x * 1.45 : f === "cluster" ? x * 1.36 : x, b = t.vx, _ = t.vd, S = t.vy;
-			if (p) {
-				let Ae = X2(t.gun) || this.amount < 82 ? 1 : .17, j = Ae * Zl(r, this.distance);
-				S += _ * (Ae * Zl(r + .18, this.distance) - j) / .18;
-				s += j;
+		fly(entry, timeValue, numericValue23, numericValue24, numericValue25, numericValue22, numericValue26, colorValue, lengthValue) {
+			let blueChannel = this.b, factor = chosenHelper57(entry, timeValue), fallbackValue = timeValue.seq || 0, conditionFlag2 = this.amount > 95, fallbackValue2 = factor !== "slug" && factor !== "leadPin" && factor !== "triBlade" && this.rich > 0 && numericValue25 < 20 && (!conditionFlag2 || fallbackValue % 4 === 0), xCoord = productHelper6(factor, this.amount, this.warnings), fallbackValue3 = factor === "bomb" || factor === "breachShell", chosenValue = fallbackValue2 ? factor : fallbackValue3 ? "shellLite" : factor === "lance" ? "icicle" : factor === "cluster" ? "triBlade" : factor, chosenValue2 = fallbackValue2 ? xCoord * (factor === "lance" ? 1.12 : 1) : fallbackValue3 ? xCoord * 1.37 : factor === "lance" ? xCoord * 1.45 : factor === "cluster" ? xCoord * 1.36 : xCoord, blueChannel2 = timeValue.vx, localValue15 = timeValue.vd, localValue16 = timeValue.vy;
+			if (fallbackValue3) {
+				let chosenValue = handler63(timeValue.gun) || this.amount < 82 ? 1 : .17, product3 = chosenValue * productHelper7(numericValue25, this.distance);
+				localValue16 += localValue15 * (chosenValue * productHelper7(numericValue25 + .18, this.distance) - product3) / .18;
+				numericValue24 += product3;
 			}
-			let w = this.wake, A = t.src === 0;
-			w.sample(t, n, s, r, S);
-			let T = U2(e, t), M = N2(e, t), k = T < 0 ? z2[M] : jl[T], I = w.front, B = T === 3 || !!(A && e.kit.spark && I && u % 3 === 0), D = A ? (.258 - .064 * this.fullness) * (T === 1 ? 1.23 : T === 3 ? 1.28 : T === 2 ? 1.14 : 1) : t.src === 3 ? .068 : .104, L = (A ? 1 - .165 * this.fullness : t.src === 3 ? .34 : .58) * (1 - .28 * kr((r - 21) * .14)), F = A && w.joined && !I, q = T < 0 ? 15859711 : Yl[T], U = o > .08 ? H2(this.kit, this.main, t) : 0;
-			A && U && this.gaps && this.band(n, s, r);
-			let J = t.coat || 0, ie = J >> 1 === 0, fe = U !== 0 && (!A || this.slots < 5 || ie);
-			if (w.sd - w.ed > .04 && (A || t.src === 4 || !d)) if (fe) {
-				let Ae = F ? 1 : 0, j = U, H = U & Kl ? d ? .64 : .92 : 1, Z = F ? 1.86 : 1.12, he = 8 + j * 2 + Ae + (a * Z + (w.lane >> 1) * .159) % 1, Se = (A ? D : .239) * (d ? 1.75 : 1.47) * H, $e = A ? L * .99 : d ? .72 : .97, C = U & oneConst ? 16745489 : U & twoConst ? 2137828 : U & fourConst ? 5399292 : U & eightConst ? 48060 : 16759602, _e = U & twoConst && U & fourConst && !(U & oneConst) ? 8484351 : U & twoConst ? 6810623 : U & fourConst ? 6669311 : U & eightConst ? 11730935 : U & Kl ? 9562879 : 16772501;
-				if (F) l.stroke(w.lane, w.sx, w.sy, w.sd, w.ex, w.ey, w.ed, Se, C, $e, he, _e);
+			let wake = this.wake, conditionFlag3 = timeValue.src === 0;
+			wake.sample(timeValue, numericValue23, numericValue24, numericValue25, localValue16);
+			let localValue17 = chosenHelper53(entry, timeValue), localValue18 = chosenHelper54(entry, timeValue), chosenValue5 = localValue17 < 0 ? dataObject38[localValue18] : items85[localValue17], front = wake.front, fallbackValue4 = localValue17 === 3 || !!(conditionFlag3 && entry.kit.spark && front && fallbackValue % 3 === 0), chosenValue7 = conditionFlag3 ? (.258 - .064 * this.fullness) * (localValue17 === 1 ? 1.23 : localValue17 === 3 ? 1.28 : localValue17 === 2 ? 1.14 : 1) : timeValue.src === 3 ? .068 : .104, product5 = (conditionFlag3 ? 1 - .165 * this.fullness : timeValue.src === 3 ? .34 : .58) * (1 - .28 * handler61((numericValue25 - 21) * .14)), fallbackValue5 = conditionFlag3 && wake.joined && !front, chosenValue6 = localValue17 < 0 ? 15859711 : items86[localValue17], chosenValue8 = numericValue26 > .08 ? computedHelper7(this.kit, this.main, timeValue) : 0;
+			conditionFlag3 && chosenValue8 && this.gaps && this.band(numericValue23, numericValue24, numericValue25);
+			let fallbackValue6 = timeValue.coat || 0, conditionFlag4 = fallbackValue6 >> 1 === 0, fallbackValue7 = chosenValue8 !== 0 && (!conditionFlag3 || this.slots < 5 || conditionFlag4);
+			if (wake.sd - wake.ed > .04 && (conditionFlag3 || timeValue.src === 4 || !conditionFlag2)) if (fallbackValue7) {
+				let chosenValue = fallbackValue5 ? 1 : 0, innerIndex = chosenValue8, chosenValue2 = chosenValue8 & constantValue38 ? conditionFlag2 ? .64 : .92 : 1, chosenValue3 = fallbackValue5 ? 1.86 : 1.12, total2 = 8 + innerIndex * 2 + chosenValue + (numericValue22 * chosenValue3 + (wake.lane >> 1) * .159) % 1, product3 = (conditionFlag3 ? chosenValue7 : .239) * (conditionFlag2 ? 1.75 : 1.47) * chosenValue2, chosenValue4 = conditionFlag3 ? product5 * .99 : conditionFlag2 ? .72 : .97, chosenValue5 = chosenValue8 & oneConst ? 16745489 : chosenValue8 & twoConst ? 2137828 : chosenValue8 & fourConst ? 5399292 : chosenValue8 & eightConst ? 48060 : 16759602, chosenValue6 = chosenValue8 & twoConst && chosenValue8 & fourConst && !(chosenValue8 & oneConst) ? 8484351 : chosenValue8 & twoConst ? 6810623 : chosenValue8 & fourConst ? 6669311 : chosenValue8 & eightConst ? 11730935 : chosenValue8 & constantValue38 ? 9562879 : 16772501;
+				if (fallbackValue5) lengthValue.stroke(wake.lane, wake.sx, wake.sy, wake.sd, wake.ex, wake.ey, wake.ed, product3, chosenValue5, chosenValue4, total2, chosenValue6);
 				else {
-					let Ee = minFn3(r - .94, maxFn6(w.sd - w.ed, t.src === 4 ? d ? 1.7 : 2.92 : minFn3(3.82, _ * (e.firedGap || e.reload) * .49)));
-					if (Ee > .04) {
-						let He = p ? s - t.vy / _ * Ee + (X2(t.gun) || !d ? 1 : .17) * (Zl(r - Ee, this.distance) - Zl(r, this.distance)) : s - S / _ * Ee;
-						l.push(n, s, -r, n - Ee * b / _, He, -r + Ee, Se, C, $e, he, _e);
+					let minFn3Result = minFn3(numericValue25 - .94, maxFn6(wake.sd - wake.ed, timeValue.src === 4 ? conditionFlag2 ? 1.7 : 2.92 : minFn3(3.82, localValue15 * (entry.firedGap || entry.reload) * .49)));
+					if (minFn3Result > .04) {
+						let chosenValue = fallbackValue3 ? numericValue24 - timeValue.vy / localValue15 * minFn3Result + (handler63(timeValue.gun) || !conditionFlag2 ? 1 : .17) * (productHelper7(numericValue25 - minFn3Result, this.distance) - productHelper7(numericValue25, this.distance)) : numericValue24 - localValue16 / localValue15 * minFn3Result;
+						lengthValue.push(numericValue23, numericValue24, -numericValue25, numericValue23 - minFn3Result * blueChannel2 / localValue15, chosenValue, -numericValue25 + minFn3Result, product3, chosenValue5, chosenValue4, total2, chosenValue6);
 					}
 				}
 			} else {
-				let Ae = U !== 0 && A, j = Ae ? D * .91 : D, H = Ae ? L * .94 : L, Z = o > .06 ? (a * (T === 3 ? 1.1 : F ? 4.35 : 2.67) + (T === 3 ? (t.coat || 0) * .217 : (w.lane >> 1) * .061)) % 1 : .35, he = A && o > .08 ? 8 + T * 2 + Number(F) + Z : 6 + Number(F) + Z;
-				F && o > .08 ? c.stroke(w.lane, w.sx, w.sy, w.sd, w.ex, w.ey, w.ed, j, k, H, he, q) : c.push(w.sx, w.sy, -w.sd, w.ex, w.ey, -w.ed, j, k, H * (o > .08 ? 1 : .48), he, q);
+				let fallbackValue = chosenValue8 !== 0 && conditionFlag3, chosenValue = fallbackValue ? chosenValue7 * .91 : chosenValue7, chosenValue2 = fallbackValue ? product5 * .94 : product5, chosenValue3 = numericValue26 > .06 ? (numericValue22 * (localValue17 === 3 ? 1.1 : fallbackValue5 ? 4.35 : 2.67) + (localValue17 === 3 ? (timeValue.coat || 0) * .217 : (wake.lane >> 1) * .061)) % 1 : .35, chosenValue4 = conditionFlag3 && numericValue26 > .08 ? 8 + localValue17 * 2 + Number(fallbackValue5) + chosenValue3 : 6 + Number(fallbackValue5) + chosenValue3;
+				fallbackValue5 && numericValue26 > .08 ? colorValue.stroke(wake.lane, wake.sx, wake.sy, wake.sd, wake.ex, wake.ey, wake.ed, chosenValue, chosenValue5, chosenValue2, chosenValue4, chosenValue6) : colorValue.push(wake.sx, wake.sy, -wake.sd, wake.ex, wake.ey, -wake.ed, chosenValue, chosenValue5, chosenValue2 * (numericValue26 > .08 ? 1 : .48), chosenValue4, chosenValue6);
 			}
-			if (o > .08 && r < 31 && (I || A && u % 7 === 0 || !d && t.src === 4)) {
+			if (numericValue26 > .08 && numericValue25 < 31 && (front || conditionFlag3 && fallbackValue % 7 === 0 || !conditionFlag2 && timeValue.src === 4)) {
 				if (this.glints > 0) {
 					this.glints--;
-					let Ae = (I ? 1.62 : .92) * (1 - .28 * this.fullness);
-					h.at("light", n, s, -r, Ae, Ae, 1, 0, -.59, 0, k);
+					let product3 = (front ? 1.62 : .92) * (1 - .28 * this.fullness);
+					blueChannel.at("light", numericValue23, numericValue24, -numericValue25, product3, product3, 1, 0, -.59, 0, chosenValue5);
 				}
-				B && this.arcs > 0 ? (this.arcs--, this.ion(c, n, s, r, b / _, S / _, u, a, I)) : T > 0 && T !== 3 && this.wisps > 0 && (this.wisps--, this.wisp(T === 1 ? "ember" : T === 2 ? "frost" : T === 4 ? "wing" : "metal", n, s, r, b / _, S / _, a, u));
+				fallbackValue4 && this.arcs > 0 ? (this.arcs--, this.ion(colorValue, numericValue23, numericValue24, numericValue25, blueChannel2 / localValue15, localValue16 / localValue15, fallbackValue, numericValue22, front)) : localValue17 > 0 && localValue17 !== 3 && this.wisps > 0 && (this.wisps--, this.wisp(localValue17 === 1 ? "ember" : localValue17 === 2 ? "frost" : localValue17 === 4 ? "wing" : "metal", numericValue23, numericValue24, numericValue25, blueChannel2 / localValue15, localValue16 / localValue15, numericValue22, fallbackValue));
 			}
-			if (!w.body) return;
-			if (fe && this.cages && r > 1.85 && r < 24 && (!d || I || t.src === 4)) {
+			if (!wake.body) return;
+			if (fallbackValue7 && this.cages && numericValue25 > 1.85 && numericValue25 < 24 && (!conditionFlag2 || front || timeValue.src === 4)) {
 				this.cages--;
-				let Ae = a * 6.2 + r * .58 + J * 2.4, j = (d ? .328 : .452) * (U & Kl ? 1.04 : 1), H = U & oneConst ? "meltCage" : U & eightConst ? "forkCage" : "ionCage";
-				if (f === "slug" || f === "leadPin" || f === "triBlade" || f === "lance" && !g) {
-					pushInstance(h, H, n, s, r, b, S, _, j, j * 1.28, Ae);
+				let total2 = numericValue22 * 6.2 + numericValue25 * .58 + fallbackValue6 * 2.4, product3 = (conditionFlag2 ? .328 : .452) * (chosenValue8 & constantValue38 ? 1.04 : 1), chosenValue = chosenValue8 & oneConst ? "meltCage" : chosenValue8 & eightConst ? "forkCage" : "ionCage";
+				if (factor === "slug" || factor === "leadPin" || factor === "triBlade" || factor === "lance" && !fallbackValue2) {
+					pushInstance(blueChannel, chosenValue, numericValue23, numericValue24, numericValue25, blueChannel2, localValue16, localValue15, product3, product3 * 1.28, total2);
 					return;
 				}
-				let Z = j * .74;
-				pushInstance(h, H, n - b / _ * Z, s - S / _ * Z, r - Z, b, S, _, j * 1.09, j * .71, Ae);
+				let product5 = product3 * .74;
+				pushInstance(blueChannel, chosenValue, numericValue23 - blueChannel2 / localValue15 * product5, numericValue24 - localValue16 / localValue15 * product5, numericValue25 - product5, blueChannel2, localValue16, localValue15, product3 * 1.09, product3 * .71, total2);
 			}
-			if (A && o > .08 && r < 31 && (!d || I && u % 3 === 0) && r > (T === 5 ? 3.1 : 1.7)) {
-				let Ae = (1 - .21 * this.fullness) * (this.warnings ? .86 : 1), j = (T === 2 ? 1.67 : T === 5 ? 2.42 : T === 1 ? .94 : .83) * Ae, H = p ? .32 : .13, Z = n - b / _ * H, he = s - S / _ * H, Me = r - H, Se = Z - b / _ * j, $e = he - S / _ * j;
-				if (T === 4 || T === 2 || T === 5) {
-					let C = (T === 5 ? .19 : T === 4 ? .195 : .345) * Ae;
-					for (let _e = -1; _e <= 1; _e += 2) {
-						let Ee = T === 5 || T === 4 ? .19 * Ae : 0;
-						c.push(Z + _e * Ee, he, -Me, Se + _e * C, $e + .013, -Me + j, .093 * Ae, k, .96, 0, q);
+			if (conditionFlag3 && numericValue26 > .08 && numericValue25 < 31 && (!conditionFlag2 || front && fallbackValue % 3 === 0) && numericValue25 > (localValue17 === 5 ? 3.1 : 1.7)) {
+				let product5 = (1 - .21 * this.fullness) * (this.warnings ? .86 : 1), product6 = (localValue17 === 2 ? 1.67 : localValue17 === 5 ? 2.42 : localValue17 === 1 ? .94 : .83) * product5, chosenValue = fallbackValue3 ? .32 : .13, difference = numericValue23 - blueChannel2 / localValue15 * chosenValue, difference2 = numericValue24 - localValue16 / localValue15 * chosenValue, difference3 = numericValue25 - chosenValue, difference4 = difference - blueChannel2 / localValue15 * product6, difference5 = difference2 - localValue16 / localValue15 * product6;
+				if (localValue17 === 4 || localValue17 === 2 || localValue17 === 5) {
+					let product3 = (localValue17 === 5 ? .19 : localValue17 === 4 ? .195 : .345) * product5;
+					for (let computedValue = -1; computedValue <= 1; computedValue += 2) {
+						let chosenValue = localValue17 === 5 || localValue17 === 4 ? .19 * product5 : 0;
+						colorValue.push(difference + computedValue * chosenValue, difference2, -difference3, difference4 + computedValue * product3, difference5 + .013, -difference3 + product6, .093 * product5, chosenValue5, .96, 0, chosenValue6);
 					}
-				} else T === 1 ? c.push(Z, he, -Me, Se, $e, -Me + j * 1.32, .241 * Ae, 16742922, .97, 0, 16774036) : T === 0 && c.push(Z, he, -Me, Se, $e, -Me + j, .155 * Ae, k, .97, 0, q);
+				} else localValue17 === 1 ? colorValue.push(difference, difference2, -difference3, difference4, difference5, -difference3 + product6 * 1.32, .241 * product5, 16742922, .97, 0, 16774036) : localValue17 === 0 && colorValue.push(difference, difference2, -difference3, difference4, difference5, -difference3 + product6, .155 * product5, chosenValue5, .97, 0, chosenValue6);
 			}
-			g && this.rich--;
-			let ce = f === "triBlade" || f === "cluster" ? a * 9 + u : f === "lance" ? .63 : p ? r * .42 + u : 0;
-			if (pushInstance(h, y, n, s, r, b, S, _, v, v * (f === "slug" && d ? 1.24 : 1), ce), f === "slug" && I && r < 24 && o > .06 && pushInstance(h, "spark", n - b * .009, s - S * .009, r - _ * .009, b, S, _, .081, .51, 0, Ap), !g || o < .08) return;
-			let Ne = v * 1.15 / Math.max(1, Math.hypot(b, S, _)), ut = p ? $l : Ql;
-			if (Ep(h, n - b * Ne, s - S * Ne, r - _ * Ne, b, S, _, x * .83, ut), !this.warnings && (h.at("shadow", n, .043, -r, x * 1.44, 1, x * 1.91), p)) for (let Ae = 0; Ae < 3; Ae++) {
-				let j = .94 + .33 * Ae, H = C_(Ae, r) * x;
-				h.at("fx-mist", n - b * Ne * j, s - S * Ne * j, -r + _ * Ne * j, H, H, H, 0, 0, r);
+			fallbackValue2 && this.rich--;
+			let chosenValue3 = factor === "triBlade" || factor === "cluster" ? numericValue22 * 9 + fallbackValue : factor === "lance" ? .63 : fallbackValue3 ? numericValue25 * .42 + fallbackValue : 0;
+			if (pushInstance(blueChannel, chosenValue, numericValue23, numericValue24, numericValue25, blueChannel2, localValue16, localValue15, chosenValue2, chosenValue2 * (factor === "slug" && conditionFlag2 ? 1.24 : 1), chosenValue3), factor === "slug" && front && numericValue25 < 24 && numericValue26 > .06 && pushInstance(blueChannel, "spark", numericValue23 - blueChannel2 * .009, numericValue24 - localValue16 * .009, numericValue25 - localValue15 * .009, blueChannel2, localValue16, localValue15, .081, .51, 0, constantValue40), !fallbackValue2 || numericValue26 < .08) return;
+			let ratio = chosenValue2 * 1.15 / Math.max(1, Math.hypot(blueChannel2, localValue16, localValue15)), chosenValue4 = fallbackValue3 ? constantValue39 : constantValue41;
+			if (helperFunction60(blueChannel, numericValue23 - blueChannel2 * ratio, numericValue24 - localValue16 * ratio, numericValue25 - localValue15 * ratio, blueChannel2, localValue16, localValue15, xCoord * .83, chosenValue4), !this.warnings && (blueChannel.at("shadow", numericValue23, .043, -numericValue25, xCoord * 1.44, 1, xCoord * 1.91), fallbackValue3)) for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
+				let total2 = .94 + .33 * numericValue22, product3 = productHelper8(numericValue22, numericValue25) * xCoord;
+				blueChannel.at("fx-mist", numericValue23 - blueChannel2 * ratio * total2, numericValue24 - localValue16 * ratio * total2, -numericValue25 + localValue15 * ratio * total2, product3, product3, product3, 0, 0, numericValue25);
 			}
 		}
-		ion(e, t, n, s, r, a, o, c, l) {
-			let h = this.b, f = 1, u = Math.floor(c * 14) + o * 17, d = Math.min(s - .84, l ? 3.42 : 2.2);
-			if (d < .42) return;
-			let m = o & 1 ? 1 : -1, g = t, x = n, p = s;
-			for (let y = 1; y <= 5; y++) {
-				let v = y * .2, b = v * d, _ = y === 5 ? 0 : (y % 2 ? 1 : -1) * (.213 + .22 * hash01(u * 5 + y)) * f * m, S = t - b * r + _, w = n - b * a + _ * .42, A = s - b;
-				if (e.push(g, x, -p, S, w, -A, .107 * f, 5815551, .96 * f, 7.14, 15269887), y === 2 || y === 4) {
-					let T = S + m * (.21 + .24 * hash01(u + y)) * f;
-					e.push(S, w, -A, T, w + .14, -A + .28, .051 * f, 10214655, .88 * f, 6.3, 16580607);
-					h.at("spark", T, w + .14, -A + .28, .046 * f, .071 * f, .053 * f, c * 5, 0, c, 11534335);
+		ion(entry, numericValue23, numericValue24, numericValue25, numericValue26, numericValue27, numericValue22, numericValue28, lengthValue) {
+			let blueChannel = this.b, numericValue29 = 1, total5 = Math.floor(numericValue28 * 14) + numericValue22 * 17, computedValue = Math.min(numericValue25 - .84, lengthValue ? 3.42 : 2.2);
+			if (computedValue < .42) return;
+			let chosenValue2 = numericValue22 & 1 ? 1 : -1, numericValue23Value = numericValue23, numericValue24Value = numericValue24, numericValue25Value = numericValue25;
+			for (let numericValue22 = 1; numericValue22 <= 5; numericValue22++) {
+				let product3 = numericValue22 * .2, product5 = product3 * computedValue, chosenValue = numericValue22 === 5 ? 0 : (numericValue22 % 2 ? 1 : -1) * (.213 + .22 * hash01(total5 * 5 + numericValue22)) * numericValue29 * chosenValue2, total3 = numericValue23 - product5 * numericValue26 + chosenValue, total4 = numericValue24 - product5 * numericValue27 + chosenValue * .42, difference = numericValue25 - product5;
+				if (entry.push(numericValue23Value, numericValue24Value, -numericValue25Value, total3, total4, -difference, .107 * numericValue29, 5815551, .96 * numericValue29, 7.14, 15269887), numericValue22 === 2 || numericValue22 === 4) {
+					let total2 = total3 + chosenValue2 * (.21 + .24 * hash01(total5 + numericValue22)) * numericValue29;
+					entry.push(total3, total4, -difference, total2, total4 + .14, -difference + .28, .051 * numericValue29, 10214655, .88 * numericValue29, 6.3, 16580607);
+					blueChannel.at("spark", total2, total4 + .14, -difference + .28, .046 * numericValue29, .071 * numericValue29, .053 * numericValue29, numericValue28 * 5, 0, numericValue28, 11534335);
 				}
-				g = S;
-				x = w;
-				p = A;
+				numericValue23Value = total3;
+				numericValue24Value = total4;
+				numericValue25Value = difference;
 			}
 		}
-		wisp(e, t, n, s, r, a, o, c) {
-			let l = this.b, h = 1;
-			for (let f = 0; f < 2; f++) {
-				let u = c * 1.37 + f * Hf + o * 6, d = .3 + (o * 3 + c * .32 + f * .5) % 1 * .83, m = t - r * d + Er(u) * d * .27 * h, g = n - a * d + sinFn13(u) * d * .23 * h;
-				e === "ember" ? l.at("fx-hot", m, g, -s + d, .065 * h, .058 * h, .121 * h, u, 0, o, f ? $l : Ap) : e === "frost" ? pushInstance(l, "prong", m, g, s - d, r, a, 1, .169 * h, .156 * h, u) : l.at("spark", m, g, -s + d, .043 * h, .056 * h, .143 * h, u, 0, o, Ql);
+		wisp(wisp, wisp2, wisp3, wisp4, wisp5, wisp6, wisp7, wisp8) {
+			let blueChannel = this.b, wispNumericValue2 = 1;
+			for (let wispNumericValue = 0; wispNumericValue < 2; wispNumericValue++) {
+				let wispTotal = wisp8 * 1.37 + wispNumericValue * math57 + wisp7 * 6, wispTotal2 = .3 + (wisp7 * 3 + wisp8 * .32 + wispNumericValue * .5) % 1 * .83, wispTotal3 = wisp2 - wisp5 * wispTotal2 + math55(wispTotal) * wispTotal2 * .27 * wispNumericValue2, wispTotal4 = wisp3 - wisp6 * wispTotal2 + sinFn13(wispTotal) * wispTotal2 * .23 * wispNumericValue2;
+				wisp === "ember" ? blueChannel.at("fx-hot", wispTotal3, wispTotal4, -wisp4 + wispTotal2, .065 * wispNumericValue2, .058 * wispNumericValue2, .121 * wispNumericValue2, wispTotal, 0, wisp7, wispNumericValue ? constantValue39 : constantValue40) : wisp === "frost" ? pushInstance(blueChannel, "prong", wispTotal3, wispTotal4, wisp4 - wispTotal2, wisp5, wisp6, 1, .169 * wispNumericValue2, .156 * wispNumericValue2, wispTotal) : blueChannel.at("spark", wispTotal3, wispTotal4, -wisp4 + wispTotal2, .043 * wispNumericValue2, .056 * wispNumericValue2, .143 * wispNumericValue2, wispTotal, 0, wisp7, constantValue41);
 			}
 		}
-		draw(e, t, n, s, r, a) {
-			if (s > 0) {
-				this.gaps && this.bridge(a, s, n);
-				let c = e.fusion.cast;
-				c && c.at !== this.last && (this.last = c.at, c.combo.recipe.shape === "ring" && this.push(c.combo.recipe.bonus === "break" ? "smash" : "fire", c.x, c.y, c.d, 1.07));
-				c && e.elapsed - c.at < .29 && this.combination(c, e.elapsed - c.at);
+		draw(draw, draw2, draw3, draw4, draw5, draw6) {
+			if (draw4 > 0) {
+				this.gaps && this.bridge(draw6, draw4, draw3);
+				let cast = draw.fusion.cast;
+				cast && cast.at !== this.last && (this.last = cast.at, cast.combo.recipe.shape === "ring" && this.push(cast.combo.recipe.bonus === "break" ? "smash" : "fire", cast.x, cast.y, cast.d, 1.07));
+				cast && draw.elapsed - cast.at < .29 && this.combination(cast, draw.elapsed - cast.at);
 			}
-			let o = 0;
-			for (let c = 0; c < this.strikes.length; c++) {
-				let l = this.strikes[c];
-				l.age += t;
-				!(l.age > .65) && (this.strikes[o++] = l, s > 0 && this.strikes.length - c <= (this.warnings ? 2 : r ? 4 : 7) && this.burst(l, s, r, a));
+			let drawConstantValue = 0;
+			for (let drawNumericValue = 0; drawNumericValue < this.strikes.length; drawNumericValue++) {
+				let strike = this.strikes[drawNumericValue];
+				strike.age += draw2;
+				!(strike.age > .65) && (this.strikes[drawConstantValue++] = strike, draw4 > 0 && this.strikes.length - drawNumericValue <= (this.warnings ? 2 : draw5 ? 4 : 7) && this.burst(strike, draw4, draw5, draw6));
 			}
-			this.strikes.length = o;
-			this.inbound(e, n);
+			this.strikes.length = drawConstantValue;
+			this.inbound(draw, draw3);
 		}
-		combination(e, t) {
-			if (e.d < 2 || this.warnings && t > .12) return;
-			let n = this.b, s = e.combo.recipe.shape, r = Jl(t / .31), a = Math.min(this.warnings ? 2 : 9, e.lines.length);
-			for (let o = 0; o < a; o++) {
-				let c = e.lines[o], l = s === "relay" ? kr((t - o * .025) * 7) : r, h = c.x + (c.tx - c.x) * l, f = c.d + (c.td - c.d) * l, u = c.y + (c.ty - c.y) * l, d = c.tx - c.x, m = c.td - c.d;
-				if (f < 2.3 || l <= 0) continue;
-				let g = (this.warnings ? .21 : .398) * (1 - .49 * l), x = s === "rail" || s === "cross" ? "lance" : s === "fork" || s === "relay" ? "wingDart" : e.combo.recipe.bonus === "slow" ? "prong" : "shellLite";
-				pushInstance(n, x, h, u, f, d, c.ty - c.y, m, g, g, t * 13 + o);
-				this.warnings || n.at("light", h, u, -f, g * 1.47, g * 1.47, 1, 0, -.6, 0, x === "shellLite" ? $l : Ql);
+		combination(combination, combination2) {
+			if (combination.d < 2 || this.warnings && combination2 > .12) return;
+			let blueChannel = this.b, shape = combination.combo.recipe.shape, radius = handler62(combination2 / .31), combinationComputedValue = Math.min(this.warnings ? 2 : 9, combination.lines.length);
+			for (let combinationNumericValue = 0; combinationNumericValue < combinationComputedValue; combinationNumericValue++) {
+				let line = combination.lines[combinationNumericValue], combinationChosenValue = shape === "relay" ? handler61((combination2 - combinationNumericValue * .025) * 7) : radius, combinationTotal = line.x + (line.tx - line.x) * combinationChosenValue, combinationTotal2 = line.d + (line.td - line.d) * combinationChosenValue, combinationTotal3 = line.y + (line.ty - line.y) * combinationChosenValue, combinationDifference = line.tx - line.x, combinationDifference2 = line.td - line.d;
+				if (combinationTotal2 < 2.3 || combinationChosenValue <= 0) continue;
+				let combinationProduct = (this.warnings ? .21 : .398) * (1 - .49 * combinationChosenValue), combinationChosenValue2 = shape === "rail" || shape === "cross" ? "lance" : shape === "fork" || shape === "relay" ? "wingDart" : combination.combo.recipe.bonus === "slow" ? "prong" : "shellLite";
+				pushInstance(blueChannel, combinationChosenValue2, combinationTotal, combinationTotal3, combinationTotal2, combinationDifference, line.ty - line.y, combinationDifference2, combinationProduct, combinationProduct, combination2 * 13 + combinationNumericValue);
+				this.warnings || blueChannel.at("light", combinationTotal, combinationTotal3, -combinationTotal2, combinationProduct * 1.47, combinationProduct * 1.47, 1, 0, -.6, 0, combinationChosenValue2 === "shellLite" ? constantValue39 : constantValue41);
 			}
 		}
-		burst(e, t, n, s) {
-			let { x: r, y: a, d: o, age: c, kind: l } = e, h = this.b, f = this.warnings, u = e.size * minFn3(1, t) * (f ? .53 : 1), d = e.recipe, m = d & oneConst ? 1 : d & twoConst ? 2 : d & fourConst ? 3 : d & eightConst ? 4 : d & zf ? 5 : e.stamp;
-			if (m >= 0 && c < .171) {
-				let S = c / .171, w = 1 - S, A = (.74 + u * 1.64) * (.88 + .32 * Jl(S * 1.93)) * (f ? .73 : 1);
-				if (s.push(r, a, -o + .12, r, a, -o + .12, A, jl[m], (f ? .62 : .98) * Math.min(1, t), 24 + m + S, Yl[m]), d && c < .145) {
-					let M = (d & Mp && e.critical ? 1.6 : 1) * A * (f ? .45 : .78), k = r + S * 1.75, I = f ? 2 : d & eightConst ? 5 : 3;
-					for (let B = 0; B < I; B++) {
-						let D = k + 2 * Hf * B / I, L = Er(D), F = sinFn13(D), q = o - .22 - B * .027, U = (.35 + S * .83) * M, J = (.09 + .21 * S) * M;
-						d & twoConst ? pushInstance(h, "prong", r + L * U, a + F * U * .75, q, L, F, .14, .35 * M * w, .39 * M * w, D) : s.push(r + L * U, a + F * U * .73, -q, r + L * J, a + F * J * .73, -q, .114 * M * w, d & eightConst ? 3473368 : 16768352, w, 0, 16776170);
-					}
-				}
-				if ((m === 3 || d & fourConst) && c < .114 && !f) {
-					let T = .83 + u * .86;
-					for (let M = 0; M < 3; M++) {
-						let k = M * 2.094 + r * .6, I = Er(k), B = sinFn13(k), D = r + I * T * .59 - B * .14, L = a + B * T * .51 + I * .14;
-						s.push(r, a, -o + .13, D, L, -o + .14, .098, jl[3], w, 7.1, Yl[3]);
-						s.push(D, L, -o + .14, r + I * T, a + B * T, -o + .2, .077, jl[3], w, 7.1, Yl[3]);
+		burst(burst, burst2, burst3, burst4) {
+			let { x: burstValue2, y: burstValue3, d: burstValue4, age: burstValue5, kind: burstValue } = burst, blueChannel = this.b, warnings = this.warnings, burstProduct3 = burst.size * minFn3(1, burst2) * (warnings ? .53 : 1), recipe = burst.recipe, burstChosenValue = recipe & oneConst ? 1 : recipe & twoConst ? 2 : recipe & fourConst ? 3 : recipe & eightConst ? 4 : recipe & constantValue35 ? 5 : burst.stamp;
+			if (burstChosenValue >= 0 && burstValue5 < .171) {
+				let burstRatio = burstValue5 / .171, burstDifference2 = 1 - burstRatio, burstProduct = (.74 + burstProduct3 * 1.64) * (.88 + .32 * handler62(burstRatio * 1.93)) * (warnings ? .73 : 1);
+				if (burst4.push(burstValue2, burstValue3, -burstValue4 + .12, burstValue2, burstValue3, -burstValue4 + .12, burstProduct, items85[burstChosenValue], (warnings ? .62 : .98) * Math.min(1, burst2), 24 + burstChosenValue + burstRatio, items86[burstChosenValue]), recipe && burstValue5 < .145) {
+					let burstProduct3 = (recipe & constantValue36 && burst.critical ? 1.6 : 1) * burstProduct * (warnings ? .45 : .78), burstTotal2 = burstValue2 + burstRatio * 1.75, burstChosenValue = warnings ? 2 : recipe & eightConst ? 5 : 3;
+					for (let burstNumericValue = 0; burstNumericValue < burstChosenValue; burstNumericValue++) {
+						let burstTotal = burstTotal2 + 2 * math57 * burstNumericValue / burstChosenValue, burstValue = math55(burstTotal), sinFn13Result = sinFn13(burstTotal), burstDifference = burstValue4 - .22 - burstNumericValue * .027, burstProduct = (.35 + burstRatio * .83) * burstProduct3, burstProduct2 = (.09 + .21 * burstRatio) * burstProduct3;
+						recipe & twoConst ? pushInstance(blueChannel, "prong", burstValue2 + burstValue * burstProduct, burstValue3 + sinFn13Result * burstProduct * .75, burstDifference, burstValue, sinFn13Result, .14, .35 * burstProduct3 * burstDifference2, .39 * burstProduct3 * burstDifference2, burstTotal) : burst4.push(burstValue2 + burstValue * burstProduct, burstValue3 + sinFn13Result * burstProduct * .73, -burstDifference, burstValue2 + burstValue * burstProduct2, burstValue3 + sinFn13Result * burstProduct2 * .73, -burstDifference, .114 * burstProduct3 * burstDifference2, recipe & eightConst ? 3473368 : 16768352, burstDifference2, 0, 16776170);
 					}
 				}
-			}
-			let g = l === "smash", x = l === "ice" || g || !!(d & twoConst), p = g ? .127 : 0, y = c - p;
-			if (x && c < .48) {
-				let S = Jl(c / .09) * (1 - kr((c - (g ? .134 : .245)) / .21)) * u;
-				for (let w = 0; w < (f ? 3 : n ? 6 : 9); w++) {
-					let A = w * 2.4, T = .77 + .52 * hash01(w);
-					pushInstance(h, "prong", r + Er(A) * S, .086, -sinFn13(A) * S + o, Er(A) * .55, .86, sinFn13(A) * .52, S * .87, S * T, A);
-				}
-			}
-			if (y < 0) return;
-			let v = l === "fire" || g || l === "dust" || !!(d & oneConst), b = 1 - kr(y / .45), _ = u * Jl(y / .085) * b;
-			if (v && b > 0) {
-				let S = f ? 3 : n ? 4 : 7;
-				for (let w = 0; w < S; w++) {
-					let A = w * 2.4 + r, T = hash01(w + 57), M = _ * (.79 + T * .42), k = r + Er(A) * u * (.39 + 2 * y), I = -o + sinFn13(A) * u * (.61 + y), B = a * .57 + u * (.24 + T * .97 + y * 1.9);
-					h.at(y < .204 ? "fx-cloud" : "fx-smoke", k, B, I, M, M * .93, M, A, y, A);
-					y < .211 && h.at("fx-flame", k - .09, B - .11, I + .15, M * .91, M * .83, M * .93, A, A, 0);
-				}
-				if (!f) {
-					let w = u * (.36 + 2.9 * Jl(y / .44));
-					for (let A = 0; A < 5; A++) h.at("fx-arc", r, .12, -o, w * b + .57 * w, w * b, w * b + .57 * w, A * 1.257 + y, 0, 0, 16766856);
-				}
-			}
-			if (c < .29) {
-				let S = u * 3.38 * (1 - c / .29);
-				h.at("light", r, a, -o + .26, S, S, 1, 0, -.59, 0, v ? $l : Ql);
-			}
-			if (y < .411) for (let S = 0; S < (f ? 4 : n ? 7 : 13); S++) {
-				let w = S * 2.4 + r, A = hash01(S + 61), T = (.4 + y * (3 + 5 * A)) * u, M = Er(w), k = sinFn13(w), I = a + (y * (3.54 + 6.2 * A) - y * y * 16) * u;
-				if (I < .06) continue;
-				let B = u * (1 - y / .42);
-				S % 4 === 0 ? pushInstance(h, x ? "prong" : "shellFlake", r + M * T, I, o + k * T, M, sinFn13(c * 27), k, .39 * B, .26 * B, w + c * 7, x ? 15073279 : 7355189) : pushInstance(h, "spark", r + M * T, I, o + k * T, M, .6 - c * 2, k, .081 * B, .56 * B, 0, x ? Ql : S % 2 ? Ap : $l);
-			}
-		}
-		floor(e, t, n, s) {
-			let r = this.b, a = clamp(t, .29, 5.7), o = maxFn6(.6, n);
-			r.at("threatPath", e, .066, -o * .5, a * 2, 1, o);
-			let c = Math.min(4, 1 + Math.floor(o / 2.85));
-			for (let h of [-1, 1]) for (let f = 0; f < c; f++) {
-				let u = clamp(a * .48, .25, .5);
-				r.at("roadStud", e + a * h, .079, -(f + .23) * o / c, u, u, u);
-			}
-			let l = 1 - kr(s);
-			r.at("light", e, .12, -o * l, a * 2.4, .63, .9, 0, -1.47, 0, 16738851);
-		}
-		contactLight(e, t, n, s = false) {
-			let r = 2.29 * t, a = 1 - kr(n / (s ? 2.91 : 1.83));
-			this.b.at("landing", e, .073, .09, r, 1, r * (s ? .92 : .91), 0, 0, 0, 16777215);
-			let o = 1.76 + 2.82 * a;
-			this.b.at("emberCast", e, .055, .38 - o * .5, r * .81, 1, o);
-			let c = t * (.48 + a * 1.66);
-			this.b.at("heat", e, .087, 0, c, 1, c * .76, 0, 0, 0, 16757388);
-		}
-		shade(e, t, n, s, r) {
-			if (n < .36 || n > 15) return;
-			let a = s * (2.68 + Math.min(1, t * .21));
-			this.b.at("shadow", e, .046, -n, a, 1, a * 1.43);
-			let o = a * (r ? 1.16 : .87) / (1 + .12 * t);
-			this.b.at("heat", e, .056, -n, o, 1, o * 1.64, 0, 0, 0, r ? 16751201 : 14967859);
-		}
-		attackPass(e, t, n) {
-			let s = this.b, r = this.raid;
-			if (r.start(e, t), !e.boss) {
-				s.at("raider", r.x0, r.y0, -r.d0, 1, 1, 1, r.bank * .63, .08, r.bank * .4);
-				s.at("shadow", r.x0, .04, -r.d0, 5.36, 1, 2.62);
-				for (let a of [-1, 1]) {
-					let o = r.x0 + a * 1.82;
-					s.at("flareHot", o, r.y0, -r.d0 - .76, 1.08, 1.24, 1, 0, -.55, 0, 16733227);
-					s.at("fx-plume", o, r.y0, -r.d0 - 1.52, .29, 1.77, .29, 0, Hf * .5, 0, 16749862);
-				}
-			}
-			for (let a = 0; a < t.spots.length; a++) {
-				let o = r.shot(e, t, a), { x: c, y: l, d: h, x0: f, y0: u, d0: d, vx: m, vy: g, u: x } = o, y = clamp(t.radius * .45, .51, .87) * (.24 + .76 * kr(r.u / .24));
-				if (r.u < .46) {
-					let v = r.power * (o.meteor ? 2.64 : 1.92);
-					s.at("flareHot", r.x0 + o.dx, r.y0, -r.d0 + 1.24, v, v, 1, 0, -.52, 0, 16764002);
-				}
-				if (o.beam) {
-					let v = -d * (1 - x);
-					s.segment("tracer", f, u, -d, c, l, v, x > 0 ? .17 : .04, 16738863);
-					x > 0 && s.segment("tracer", f, u + .09, -d, c, l + .09, v, .066, 16771492);
-					s.at("flareHot", c, l, v, 1.34, 1.34, 1, 0, -.6, 0, 16759623);
-				} else if (o.meteor) {
-					if (s.at("cinder", c, l, -h, y, y, y, n * 2.7, n * 3.6, 0), s.at("flareHot", c, l, -h, y * 3.5, y * 3.5, 1, 0, -.6, 0, 16749112), x > 0) for (let v = 1; v <= 5; v++) {
-						let b = v * .39, _ = (.57 - v * .064) * y;
-						s.at(v < 3 ? "fx-flame" : "fx-smoke", c - b * m + .11 * sinFn13(n * 12 + v), maxFn6(l - b * g, _ + .08), -h - b, _, _, _ * 1.38, n, v, n);
+				if ((burstChosenValue === 3 || recipe & fourConst) && burstValue5 < .114 && !warnings) {
+					let burstTotal3 = .83 + burstProduct3 * .86;
+					for (let burstNumericValue = 0; burstNumericValue < 3; burstNumericValue++) {
+						let burstTotal = burstNumericValue * 2.094 + burstValue2 * .6, burstValue = math55(burstTotal), sinFn13Result = sinFn13(burstTotal), burstDifference = burstValue2 + burstValue * burstTotal3 * .59 - sinFn13Result * .14, burstTotal2 = burstValue3 + sinFn13Result * burstTotal3 * .51 + burstValue * .14;
+						burst4.push(burstValue2, burstValue3, -burstValue4 + .13, burstDifference, burstTotal2, -burstValue4 + .14, .098, items85[3], burstDifference2, 7.1, items86[3]);
+						burst4.push(burstDifference, burstTotal2, -burstValue4 + .14, burstValue2 + burstValue * burstTotal3, burstValue3 + sinFn13Result * burstTotal3, -burstValue4 + .2, .077, items85[3], burstDifference2, 7.1, items86[3]);
 					}
-				} else if (pushInstance(s, t.heavy ? "hunter" : "dive", c, l, h, m, g, -1, y * 1.16, y * 1.24, n * 4), x > 0) {
-					let v = y * 1.48 / Math.hypot(1, m, g);
-					pushInstance(s, "fx-plume", c - v * m, l - v * g, h + v, m, g, -1, y * .33, y * 1.86, 0, 16740387);
-					pushInstance(s, "fx-flame", c - m * v * .86, l - g * v * .86, h + v * .86, m, g, -1, y * .24, y * .67);
-					s.at("flareHot", c, l, -h - v, y * 2.12, y * 2.12, 1, 0, -.62, 0, 16752213);
 				}
-				x > 0 && this.shade(c, l, h, y, o.meteor);
-				this.contactLight(o.goal, t.radius, t.ttl, o.meteor);
+			}
+			let burstConditionFlag = burstValue === "smash", burstFallbackValue = burstValue === "ice" || burstConditionFlag || !!(recipe & twoConst), burstChosenValue2 = burstConditionFlag ? .127 : 0, burstDifference = burstValue5 - burstChosenValue2;
+			if (burstFallbackValue && burstValue5 < .48) {
+				let burstProduct2 = handler62(burstValue5 / .09) * (1 - handler61((burstValue5 - (burstConditionFlag ? .134 : .245)) / .21)) * burstProduct3;
+				for (let burstNumericValue = 0; burstNumericValue < (warnings ? 3 : burst3 ? 6 : 9); burstNumericValue++) {
+					let burstProduct = burstNumericValue * 2.4, burstTotal = .77 + .52 * hash01(burstNumericValue);
+					pushInstance(blueChannel, "prong", burstValue2 + math55(burstProduct) * burstProduct2, .086, -sinFn13(burstProduct) * burstProduct2 + burstValue4, math55(burstProduct) * .55, .86, sinFn13(burstProduct) * .52, burstProduct2 * .87, burstProduct2 * burstTotal, burstProduct);
+				}
+			}
+			if (burstDifference < 0) return;
+			let burstFallbackValue2 = burstValue === "fire" || burstConditionFlag || burstValue === "dust" || !!(recipe & oneConst), burstDifference2 = 1 - handler61(burstDifference / .45), burstProduct2 = burstProduct3 * handler62(burstDifference / .085) * burstDifference2;
+			if (burstFallbackValue2 && burstDifference2 > 0) {
+				let burstChosenValue = warnings ? 3 : burst3 ? 4 : 7;
+				for (let burstNumericValue = 0; burstNumericValue < burstChosenValue; burstNumericValue++) {
+					let burstTotal = burstNumericValue * 2.4 + burstValue2, hash01Flag = hash01(burstNumericValue + 57), burstProduct = burstProduct2 * (.79 + hash01Flag * .42), burstTotal2 = burstValue2 + math55(burstTotal) * burstProduct3 * (.39 + 2 * burstDifference), burstTotal3 = -burstValue4 + sinFn13(burstTotal) * burstProduct3 * (.61 + burstDifference), burstTotal4 = burstValue3 * .57 + burstProduct3 * (.24 + hash01Flag * .97 + burstDifference * 1.9);
+					blueChannel.at(burstDifference < .204 ? "fx-cloud" : "fx-smoke", burstTotal2, burstTotal4, burstTotal3, burstProduct, burstProduct * .93, burstProduct, burstTotal, burstDifference, burstTotal);
+					burstDifference < .211 && blueChannel.at("fx-flame", burstTotal2 - .09, burstTotal4 - .11, burstTotal3 + .15, burstProduct * .91, burstProduct * .83, burstProduct * .93, burstTotal, burstTotal, 0);
+				}
+				if (!warnings) {
+					let burstProduct = burstProduct3 * (.36 + 2.9 * handler62(burstDifference / .44));
+					for (let burstNumericValue = 0; burstNumericValue < 5; burstNumericValue++) blueChannel.at("fx-arc", burstValue2, .12, -burstValue4, burstProduct * burstDifference2 + .57 * burstProduct, burstProduct * burstDifference2, burstProduct * burstDifference2 + .57 * burstProduct, burstNumericValue * 1.257 + burstDifference, 0, 0, 16766856);
+				}
+			}
+			if (burstValue5 < .29) {
+				let burstProduct = burstProduct3 * 3.38 * (1 - burstValue5 / .29);
+				blueChannel.at("light", burstValue2, burstValue3, -burstValue4 + .26, burstProduct, burstProduct, 1, 0, -.59, 0, burstFallbackValue2 ? constantValue39 : constantValue41);
+			}
+			if (burstDifference < .411) for (let burstNumericValue = 0; burstNumericValue < (warnings ? 4 : burst3 ? 7 : 13); burstNumericValue++) {
+				let burstTotal = burstNumericValue * 2.4 + burstValue2, hash01Flag = hash01(burstNumericValue + 61), burstProduct = (.4 + burstDifference * (3 + 5 * hash01Flag)) * burstProduct3, burstValue = math55(burstTotal), sinFn13Result = sinFn13(burstTotal), burstTotal2 = burstValue3 + (burstDifference * (3.54 + 6.2 * hash01Flag) - burstDifference * burstDifference * 16) * burstProduct3;
+				if (burstTotal2 < .06) continue;
+				let burstProduct2 = burstProduct3 * (1 - burstDifference / .42);
+				burstNumericValue % 4 === 0 ? pushInstance(blueChannel, burstFallbackValue ? "prong" : "shellFlake", burstValue2 + burstValue * burstProduct, burstTotal2, burstValue4 + sinFn13Result * burstProduct, burstValue, sinFn13(burstValue5 * 27), sinFn13Result, .39 * burstProduct2, .26 * burstProduct2, burstTotal + burstValue5 * 7, burstFallbackValue ? 15073279 : 7355189) : pushInstance(blueChannel, "spark", burstValue2 + burstValue * burstProduct, burstTotal2, burstValue4 + sinFn13Result * burstProduct, burstValue, .6 - burstValue5 * 2, sinFn13Result, .081 * burstProduct2, .56 * burstProduct2, 0, burstFallbackValue ? constantValue41 : burstNumericValue % 2 ? constantValue40 : constantValue39);
 			}
 		}
-		inbound(e, t) {
-			let n = this.b;
-			for (let o of e.hazards) {
-				if (o.spd <= 0 || o.d < 0) continue;
-				let c = up(o), l = So(o), h = l.vx, f = l.vy, { x: u, y: d, release: m } = l, g = Js(l.d, u, e.x, enemyOuterRadius(o)), x = o.origin;
-				l.eta <= 1.38 && this.contactLight(l.tx, enemyOuterRadius(o), l.eta);
-				this.shade(u, d, l.d, c, false);
-				let p = maxFn6(.78, c * 1.93) * (.14 + .86 * m);
-				m > .27 && pushInstance(n, o.rad > .58 ? "hunter" : "dive", u, d, g, h, f, -1, p, p, t * 4);
-				let y = .81 * p / Math.hypot(1, h, f);
-				if (x && m < 1 && x.id) {
-					let v = .46 + .81 * m, b = x.boss ? 1.44 : 1;
-					n.at("flareHot", x.x, x.y, -x.d + .08, 2 * b * v, 2 * b * v, 1, 0, -.52, 0, 16757609);
-					n.at("ring", x.x, x.y, -x.d + .06, b * (.53 - .19 * m), 1, b * (.53 - .19 * m), 0, 1.57, t, 16758335);
-					n.segment("tracer", x.x, x.y, -x.d, u, d, -g, .064, 16764027);
-				}
-				if (m > .24) {
-					let v = y * 1.89;
-					pushInstance(n, "fx-plume", u - h * v, d - f * v, g + v, h, f, -1, .22 * m, 1.12 * m, t, 16741422);
-					pushInstance(n, "fx-flame", u - h * v, d - f * v, g + v, h, f, -1, .14 * m, .54 * m);
-					n.at("flareHot", u - h * y, d - f * y, -g - y, 1.18, 1.18, 1, 0, -.54, 0, 16752707);
+		floor(floor, floor2, floor3, floor4) {
+			let blueChannel = this.b, clampedValue2 = clamp(floor2, .29, 5.7), maxFn6Result = maxFn6(.6, floor3);
+			blueChannel.at("threatPath", floor, .066, -maxFn6Result * .5, clampedValue2 * 2, 1, maxFn6Result);
+			let floorComputedValue = Math.min(4, 1 + Math.floor(maxFn6Result / 2.85));
+			for (let floorItem of [-1, 1]) for (let floorNumericValue = 0; floorNumericValue < floorComputedValue; floorNumericValue++) {
+				let clampedValue = clamp(clampedValue2 * .48, .25, .5);
+				blueChannel.at("roadStud", floor + clampedValue2 * floorItem, .079, -(floorNumericValue + .23) * maxFn6Result / floorComputedValue, clampedValue, clampedValue, clampedValue);
+			}
+			let floorDifference = 1 - handler61(floor4);
+			blueChannel.at("light", floor, .12, -maxFn6Result * floorDifference, clampedValue2 * 2.4, .63, .9, 0, -1.47, 0, 16738851);
+		}
+		contactLight(contactLight, contactLight2, contactLight3, contactLight4 = false) {
+			let contactLightProduct = 2.29 * contactLight2, contactLightDifference = 1 - handler61(contactLight3 / (contactLight4 ? 2.91 : 1.83));
+			this.b.at("landing", contactLight, .073, .09, contactLightProduct, 1, contactLightProduct * (contactLight4 ? .92 : .91), 0, 0, 0, 16777215);
+			let contactLightTotal = 1.76 + 2.82 * contactLightDifference;
+			this.b.at("emberCast", contactLight, .055, .38 - contactLightTotal * .5, contactLightProduct * .81, 1, contactLightTotal);
+			let contactLightProduct2 = contactLight2 * (.48 + contactLightDifference * 1.66);
+			this.b.at("heat", contactLight, .087, 0, contactLightProduct2, 1, contactLightProduct2 * .76, 0, 0, 0, 16757388);
+		}
+		shade(shade, shade2, shade3, shade4, shade5) {
+			if (shade3 < .36 || shade3 > 15) return;
+			let shadeProduct = shade4 * (2.68 + Math.min(1, shade2 * .21));
+			this.b.at("shadow", shade, .046, -shade3, shadeProduct, 1, shadeProduct * 1.43);
+			let shadeRatio = shadeProduct * (shade5 ? 1.16 : .87) / (1 + .12 * shade2);
+			this.b.at("heat", shade, .056, -shade3, shadeRatio, 1, shadeRatio * 1.64, 0, 0, 0, shade5 ? 16751201 : 14967859);
+		}
+		attackPass(attackPass, attackPass2, attackPass3) {
+			let blueChannel = this.b, raid = this.raid;
+			if (raid.start(attackPass, attackPass2), !attackPass.boss) {
+				blueChannel.at("raider", raid.x0, raid.y0, -raid.d0, 1, 1, 1, raid.bank * .63, .08, raid.bank * .4);
+				blueChannel.at("shadow", raid.x0, .04, -raid.d0, 5.36, 1, 2.62);
+				for (let attackPassItem of [-1, 1]) {
+					let attackPassTotal = raid.x0 + attackPassItem * 1.82;
+					blueChannel.at("flareHot", attackPassTotal, raid.y0, -raid.d0 - .76, 1.08, 1.24, 1, 0, -.55, 0, 16733227);
+					blueChannel.at("fx-plume", attackPassTotal, raid.y0, -raid.d0 - 1.52, .29, 1.77, .29, 0, math57 * .5, 0, 16749862);
 				}
 			}
-			let s = e.warning;
-			if (!s) {
+			for (let attackPassConstantValue = 0; attackPassConstantValue < attackPass2.spots.length; attackPassConstantValue++) {
+				let shotResult = raid.shot(attackPass, attackPass2, attackPassConstantValue), { x: shotResultValue, y: shotResultValue2, d: shotResultValue3, x0: shotResultValue4, y0: shotResultValue5, d0: shotResultValue6, vx: shotResultValue7, vy: shotResultValue8, u: shotResultValue9 } = shotResult, attackPassProduct3 = clamp(attackPass2.radius * .45, .51, .87) * (.24 + .76 * handler61(raid.u / .24));
+				if (raid.u < .46) {
+					let attackPassProduct = raid.power * (shotResult.meteor ? 2.64 : 1.92);
+					blueChannel.at("flareHot", raid.x0 + shotResult.dx, raid.y0, -raid.d0 + 1.24, attackPassProduct, attackPassProduct, 1, 0, -.52, 0, 16764002);
+				}
+				if (shotResult.beam) {
+					let attackPassProduct = -shotResultValue6 * (1 - shotResultValue9);
+					blueChannel.segment("tracer", shotResultValue4, shotResultValue5, -shotResultValue6, shotResultValue, shotResultValue2, attackPassProduct, shotResultValue9 > 0 ? .17 : .04, 16738863);
+					shotResultValue9 > 0 && blueChannel.segment("tracer", shotResultValue4, shotResultValue5 + .09, -shotResultValue6, shotResultValue, shotResultValue2 + .09, attackPassProduct, .066, 16771492);
+					blueChannel.at("flareHot", shotResultValue, shotResultValue2, attackPassProduct, 1.34, 1.34, 1, 0, -.6, 0, 16759623);
+				} else if (shotResult.meteor) {
+					if (blueChannel.at("cinder", shotResultValue, shotResultValue2, -shotResultValue3, attackPassProduct3, attackPassProduct3, attackPassProduct3, attackPass3 * 2.7, attackPass3 * 3.6, 0), blueChannel.at("flareHot", shotResultValue, shotResultValue2, -shotResultValue3, attackPassProduct3 * 3.5, attackPassProduct3 * 3.5, 1, 0, -.6, 0, 16749112), shotResultValue9 > 0) for (let attackPassNumericValue = 1; attackPassNumericValue <= 5; attackPassNumericValue++) {
+						let attackPassProduct = attackPassNumericValue * .39, attackPassProduct2 = (.57 - attackPassNumericValue * .064) * attackPassProduct3;
+						blueChannel.at(attackPassNumericValue < 3 ? "fx-flame" : "fx-smoke", shotResultValue - attackPassProduct * shotResultValue7 + .11 * sinFn13(attackPass3 * 12 + attackPassNumericValue), maxFn6(shotResultValue2 - attackPassProduct * shotResultValue8, attackPassProduct2 + .08), -shotResultValue3 - attackPassProduct, attackPassProduct2, attackPassProduct2, attackPassProduct2 * 1.38, attackPass3, attackPassNumericValue, attackPass3);
+					}
+				} else if (pushInstance(blueChannel, attackPass2.heavy ? "hunter" : "dive", shotResultValue, shotResultValue2, shotResultValue3, shotResultValue7, shotResultValue8, -1, attackPassProduct3 * 1.16, attackPassProduct3 * 1.24, attackPass3 * 4), shotResultValue9 > 0) {
+					let attackPassRatio = attackPassProduct3 * 1.48 / Math.hypot(1, shotResultValue7, shotResultValue8);
+					pushInstance(blueChannel, "fx-plume", shotResultValue - attackPassRatio * shotResultValue7, shotResultValue2 - attackPassRatio * shotResultValue8, shotResultValue3 + attackPassRatio, shotResultValue7, shotResultValue8, -1, attackPassProduct3 * .33, attackPassProduct3 * 1.86, 0, 16740387);
+					pushInstance(blueChannel, "fx-flame", shotResultValue - shotResultValue7 * attackPassRatio * .86, shotResultValue2 - shotResultValue8 * attackPassRatio * .86, shotResultValue3 + attackPassRatio * .86, shotResultValue7, shotResultValue8, -1, attackPassProduct3 * .24, attackPassProduct3 * .67);
+					blueChannel.at("flareHot", shotResultValue, shotResultValue2, -shotResultValue3 - attackPassRatio, attackPassProduct3 * 2.12, attackPassProduct3 * 2.12, 1, 0, -.62, 0, 16752213);
+				}
+				shotResultValue9 > 0 && this.shade(shotResultValue, shotResultValue2, shotResultValue3, attackPassProduct3, shotResult.meteor);
+				this.contactLight(shotResult.goal, attackPass2.radius, attackPass2.ttl, shotResult.meteor);
+			}
+		}
+		inbound(inbound, inbound2) {
+			let blueChannel = this.b;
+			for (let hazard of inbound.hazards) {
+				if (hazard.spd <= 0 || hazard.d < 0) continue;
+				let colorValue = handler47(hazard), lengthValue = dataObjectHelper23(hazard), height = lengthValue.vx, factor = lengthValue.vy, { x: lengthValueValue, y: lengthValueValue2, release: lengthValueValue3 } = lengthValue, greenChannel = totalHelper12(lengthValue.d, lengthValueValue, inbound.x, enemyOuterRadius(hazard)), origin = hazard.origin;
+				lengthValue.eta <= 1.38 && this.contactLight(lengthValue.tx, enemyOuterRadius(hazard), lengthValue.eta);
+				this.shade(lengthValueValue, lengthValueValue2, lengthValue.d, colorValue, false);
+				let inboundProduct = maxFn6(.78, colorValue * 1.93) * (.14 + .86 * lengthValueValue3);
+				lengthValueValue3 > .27 && pushInstance(blueChannel, hazard.rad > .58 ? "hunter" : "dive", lengthValueValue, lengthValueValue2, greenChannel, height, factor, -1, inboundProduct, inboundProduct, inbound2 * 4);
+				let inboundRatio = .81 * inboundProduct / Math.hypot(1, height, factor);
+				if (origin && lengthValueValue3 < 1 && origin.id) {
+					let inboundTotal = .46 + .81 * lengthValueValue3, inboundChosenValue = origin.boss ? 1.44 : 1;
+					blueChannel.at("flareHot", origin.x, origin.y, -origin.d + .08, 2 * inboundChosenValue * inboundTotal, 2 * inboundChosenValue * inboundTotal, 1, 0, -.52, 0, 16757609);
+					blueChannel.at("ring", origin.x, origin.y, -origin.d + .06, inboundChosenValue * (.53 - .19 * lengthValueValue3), 1, inboundChosenValue * (.53 - .19 * lengthValueValue3), 0, 1.57, inbound2, 16758335);
+					blueChannel.segment("tracer", origin.x, origin.y, -origin.d, lengthValueValue, lengthValueValue2, -greenChannel, .064, 16764027);
+				}
+				if (lengthValueValue3 > .24) {
+					let inboundProduct = inboundRatio * 1.89;
+					pushInstance(blueChannel, "fx-plume", lengthValueValue - height * inboundProduct, lengthValueValue2 - factor * inboundProduct, greenChannel + inboundProduct, height, factor, -1, .22 * lengthValueValue3, 1.12 * lengthValueValue3, inbound2, 16741422);
+					pushInstance(blueChannel, "fx-flame", lengthValueValue - height * inboundProduct, lengthValueValue2 - factor * inboundProduct, greenChannel + inboundProduct, height, factor, -1, .14 * lengthValueValue3, .54 * lengthValueValue3);
+					blueChannel.at("flareHot", lengthValueValue - height * inboundRatio, lengthValueValue2 - factor * inboundRatio, -greenChannel - inboundRatio, 1.18, 1.18, 1, 0, -.54, 0, 16752707);
+				}
+			}
+			let warning = inbound.warning;
+			if (!warning) {
 				this.raid.reset();
 				return;
 			}
-			let r = s.weapon;
-			if (!r) {
-				if (Ff(s)) this.attackPass(e, s, t);
-				else for (let o of s.spots) this.floor(o, s.radius, 15, 1 - s.ttl / s.time);
+			let weapon = warning.weapon;
+			if (!weapon) {
+				if (fallbackHelper9(warning)) this.attackPass(inbound, warning, inbound2);
+				else for (let spot of warning.spots) this.floor(spot, warning.radius, 15, 1 - warning.ttl / warning.time);
 				return;
 			}
 			this.raid.reset();
-			isBossA(r.id) && this.floor(r.at, r.id === 3 ? 1.94 : 1.31, 14, 1 - vp(r) / r.time);
-			r.id === 15 && this.floor(r.from, 1.21, 4.6, 1 - vp(r) / r.time);
-			r.id === 9 && this.floor(r.at, .67, 4.6, r.charge);
-			let a = isBossC(r.id) || ua(r.id) || r.id === 10;
-			for (let o of r.parts) {
-				if (o.gone || o.decoy || !o.port && a) continue;
-				if (o.port || !isBossA(r.id)) {
-					let l = To(r, o), h = isEliteA(r.id) && !o.port;
-					!(r.id === 22 && r.parts.some((u) => u.index < o.index && !u.gone && W2(u.tx - o.tx) < .2)) && _p(r, o) && this.contactLight(o.tx, da(o), o.delay + o.life - r.age, h);
-					o.clock > 0 && this.shade(l.x, l.y, l.d, o.r, h);
+			isBossA(weapon.id) && this.floor(weapon.at, weapon.id === 3 ? 1.94 : 1.31, 14, 1 - chosenHelper51(weapon) / weapon.time);
+			weapon.id === 15 && this.floor(weapon.from, 1.21, 4.6, 1 - chosenHelper51(weapon) / weapon.time);
+			weapon.id === 9 && this.floor(weapon.at, .67, 4.6, weapon.charge);
+			let inboundFallbackValue = isBossC(weapon.id) || handler52(weapon.id) || weapon.id === 10;
+			for (let part2 of weapon.parts) {
+				if (part2.gone || part2.decoy || !part2.port && inboundFallbackValue) continue;
+				if (part2.port || !isBossA(weapon.id)) {
+					let lengthValue = dataObjectHelper25(weapon, part2), inboundFallbackValue = isEliteA(weapon.id) && !part2.port;
+					!(weapon.id === 22 && weapon.parts.some((part) => part.index < part2.index && !part.gone && math56(part.tx - part2.tx) < .2)) && handler59(weapon, part2) && this.contactLight(part2.tx, handler57(part2), part2.delay + part2.life - weapon.age, inboundFallbackValue);
+					part2.clock > 0 && this.shade(lengthValue.x, lengthValue.y, lengthValue.d, part2.r, inboundFallbackValue);
 				}
-				if (!o.port && (isEliteA(r.id) || isEliteB(r.id) || r.id === 22 || r.id === 2 || r.id === 5)) continue;
-				let c = o.clock;
-				if (c === 0) {
-					let l = clamp((r.age - o.delay + .65) * 2.12, .21, 1.35);
-					n.at("light", o.x, o.y, -o.d + .16, l * 2.36, l * 2.36, 1, 0, -.3, 0, 16736539);
-					for (let h = 0; h < 4; h++) {
-						let f = t * 5 + h * Hf * .5, u = o.r * (1.95 - l * .66);
-						n.at("spark", o.x + u * Er(f), o.y + u * sinFn13(f), -o.d + .26, .064, .16, .083, 0, 0, f, 16770212);
+				if (!part2.port && (isEliteA(weapon.id) || isEliteB(weapon.id) || weapon.id === 22 || weapon.id === 2 || weapon.id === 5)) continue;
+				let clock = part2.clock;
+				if (clock === 0) {
+					let clampedValue = clamp((weapon.age - part2.delay + .65) * 2.12, .21, 1.35);
+					blueChannel.at("light", part2.x, part2.y, -part2.d + .16, clampedValue * 2.36, clampedValue * 2.36, 1, 0, -.3, 0, 16736539);
+					for (let inboundNumericValue = 0; inboundNumericValue < 4; inboundNumericValue++) {
+						let inboundTotal = inbound2 * 5 + inboundNumericValue * math57 * .5, inboundProduct = part2.r * (1.95 - clampedValue * .66);
+						blueChannel.at("spark", part2.x + inboundProduct * math55(inboundTotal), part2.y + inboundProduct * sinFn13(inboundTotal), -part2.d + .26, .064, .16, .083, 0, 0, inboundTotal, 16770212);
 					}
 				}
-				if (c > 0 && o.d > 0) {
-					let l = 1 - c;
-					if (n.at("light", o.x, o.y, -o.d + .12, o.r * 3.3, o.r * 3.3, 1, 0, -.52, 0, 16732693), o.d > 1.4 && l > .025) {
-						let h = (o.sx - o.x) / Math.max(.7, o.sd - o.d);
-						for (let f = 1; f <= 3; f++) {
-							let u = f * .39, d = (1 - f * .19) * o.r;
-							n.at(f === 1 ? "fx-flame" : "fx-smoke", o.x + h * u, o.y + .045 * f, -o.d - u, d, d, d * 1.4, t, f, t);
+				if (clock > 0 && part2.d > 0) {
+					let inboundDifference = 1 - clock;
+					if (blueChannel.at("light", part2.x, part2.y, -part2.d + .12, part2.r * 3.3, part2.r * 3.3, 1, 0, -.52, 0, 16732693), part2.d > 1.4 && inboundDifference > .025) {
+						let inboundRatio = (part2.sx - part2.x) / Math.max(.7, part2.sd - part2.d);
+						for (let inboundNumericValue = 1; inboundNumericValue <= 3; inboundNumericValue++) {
+							let inboundProduct = inboundNumericValue * .39, inboundProduct2 = (1 - inboundNumericValue * .19) * part2.r;
+							blueChannel.at(inboundNumericValue === 1 ? "fx-flame" : "fx-smoke", part2.x + inboundRatio * inboundProduct, part2.y + .045 * inboundNumericValue, -part2.d - inboundProduct, inboundProduct2, inboundProduct2, inboundProduct2 * 1.4, inbound2, inboundNumericValue, inbound2);
 						}
 					}
 				}
 			}
 		}
 	};
-	function C_(i, e) {
-		return (.19 - .032 * i) * (.9 + .12 * Math.sin(e * 3 + i));
+	function productHelper8(numericValue22, numericValue23) {
+		return (.19 - .032 * numericValue22) * (.9 + .12 * Math.sin(numericValue23 * 3 + numericValue22));
 	}
-	var { PI: PI, cos: cosFn, sin: sinFn12, abs: kp } = Math, ec = 2 * PI, sidesLR7 = [-1, 1], upAxis3 = [
-		Be,
+	var { PI: math58, cos: cosFn, sin: sinFn12, abs: math59 } = Math, product6 = 2 * math58, sidesLR7 = [-1, 1], upAxis3 = [
+		ratio2,
 		0,
 		0
 	], zeroVec = [
 		0,
 		0,
 		0
-	], colorF = 6881267, colorBright = 16762946, tc = 16738095;
-	function Y2(i) {
-		let e = (d, m, g = 8) => i.define(d, m.done(), g, true, false, false), t = new W(true);
-		t.fin([
+	], colorF = 6881267, colorBright = 16762946, constantValue42 = 16738095;
+	function helperFunction61(index) {
+		let handler37 = (distance, measure, greenChannel = 8) => index.define(distance, measure.done(), greenChannel, true, false, false), meshBuilder = new MeshBuilder(true);
+		meshBuilder.fin([
 			[
 				0,
 				0,
@@ -2532,39 +2532,39 @@
 			.16,
 			0
 		]);
-		for (let d of sidesLR7) t.fin([
+		for (let sidesLR72 of sidesLR7) meshBuilder.fin([
 			[
 				0,
 				.16,
 				1.72
 			],
 			[
-				d * .58,
+				sidesLR72 * .58,
 				.16,
 				-.28
 			],
 			[
-				d * .19,
+				sidesLR72 * .19,
 				.16,
 				-.68
 			]
-		], ae, [
+		], constantValue21, [
 			0,
 			.11,
 			0
-		], 2.2), t.fin([
+		], 2.2), meshBuilder.fin([
 			[
-				d * .1,
+				sidesLR72 * .1,
 				.03,
 				.2
 			],
 			[
-				d * 1.04,
+				sidesLR72 * 1.04,
 				.07,
 				-1.02
 			],
 			[
-				d * .13,
+				sidesLR72 * .13,
 				.05,
 				-.7
 			]
@@ -2573,7 +2573,7 @@
 			.14,
 			0
 		], 1.9);
-		t.bar([
+		meshBuilder.bar([
 			0,
 			.34,
 			-1.5
@@ -2581,10 +2581,10 @@
 			0,
 			.34,
 			1.62
-		], .125, ae, .032, 6, 3.7);
-		e("quill", t);
-		let n = new W(true);
-		n.ball([
+		], .125, constantValue21, .032, 6, 3.7);
+		handler37("quill", meshBuilder);
+		let meshBuilder2 = new MeshBuilder(true);
+		meshBuilder2.ball([
 			0,
 			0,
 			0
@@ -2593,25 +2593,25 @@
 			.86,
 			.88
 		], 16740893, zeroVec, 2, 7);
-		for (let d = 0; d < 8; d++) {
-			let m = d * PI / 4;
-			n.box([
-				.6 * sinFn12(m),
-				.6 * cosFn(m),
-				.25 * sinFn12(4.3 * m)
+		for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
+			let ratio = numericValue22 * math58 / 4;
+			meshBuilder2.box([
+				.6 * sinFn12(ratio),
+				.6 * cosFn(ratio),
+				.25 * sinFn12(4.3 * ratio)
 			], [
 				.59,
 				.53,
 				.93
-			], d % 2 ? 5251641 : 8072485, .22, [
-				m * .12,
+			], numericValue22 % 2 ? 5251641 : 8072485, .22, [
+				ratio * .12,
 				0,
-				-m
+				-ratio
 			]);
 		}
-		e("cinder", n);
-		let s = new W(true);
-		s.ball([
+		handler37("cinder", meshBuilder2);
+		let meshBuilder3 = new MeshBuilder(true);
+		meshBuilder3.ball([
 			0,
 			0,
 			0
@@ -2620,7 +2620,7 @@
 			.68,
 			.94
 		], 2236733);
-		s.tube([
+		meshBuilder3.tube([
 			0,
 			0,
 			.63
@@ -2632,55 +2632,55 @@
 			.25,
 			.26,
 			.25
-		], ae, zeroVec, 2.4);
-		for (let d of sidesLR7) s.bar([
-			d * .32,
+		], constantValue21, zeroVec, 2.4);
+		for (let sidesLR72 of sidesLR7) meshBuilder3.bar([
+			sidesLR72 * .32,
 			.16,
 			.22
 		], [
-			d * 1.24,
+			sidesLR72 * 1.24,
 			.09,
 			-.15
-		], .21, te, .16), s.hoop([
-			d * 1.11,
+		], .21, constantValue27, .16), meshBuilder3.hoop([
+			sidesLR72 * 1.11,
 			.21,
 			-.13
-		], .61, .134, te, upAxis3), s.box([
-			d * .4,
+		], .61, .134, constantValue27, upAxis3), meshBuilder3.box([
+			sidesLR72 * .4,
 			-.23,
 			.64
 		], [
 			.094,
 			.18,
 			.73
-		], Oe, .1);
-		e("hiveDrone", s);
-		let r = new W(true);
-		for (let d of sidesLR7) r.tube([
+		], constantValue20, .1);
+		handler37("hiveDrone", meshBuilder3);
+		let meshBuilder4 = new MeshBuilder(true);
+		for (let sidesLR72 of sidesLR7) meshBuilder4.tube([
 			0,
-			d * .71,
+			sidesLR72 * .71,
 			0
-		], .86, 1.44, ae, d === 1 ? zeroVec : [
+		], .86, 1.44, constantValue21, sidesLR72 === 1 ? zeroVec : [
 			0,
 			0,
-			PI
-		], .055, 5, 1.53), r.bar([
+			math58
+		], .055, 5, 1.53), meshBuilder4.bar([
 			-.65,
 			0,
 			.46
 		], [
 			0,
-			d * 1.44,
+			sidesLR72 * 1.44,
 			0
-		], .068, ae, .045, 6, 2.9);
-		r.hoop([
+		], .068, constantValue21, .045, 6, 2.9);
+		meshBuilder4.hoop([
 			0,
 			0,
 			0
-		], 1, .09, Oe, upAxis3);
-		e("facet", r, 24);
-		let a = new W(true);
-		a.box([
+		], 1, .09, constantValue20, upAxis3);
+		handler37("facet", meshBuilder4, 24);
+		let meshBuilder5 = new MeshBuilder(true);
+		meshBuilder5.box([
 			0,
 			.22,
 			0
@@ -2689,7 +2689,7 @@
 			1.1,
 			1.8
 		], 1402734, .21);
-		a.box([
+		meshBuilder5.box([
 			0,
 			-.37,
 			.35
@@ -2697,9 +2697,9 @@
 			1.28,
 			.31,
 			1.53
-		], ee, .18);
-		for (let d of sidesLR7) a.box([
-			d * .48,
+		], constantValue18, .18);
+		for (let sidesLR72 of sidesLR7) meshBuilder5.box([
+			sidesLR72 * .48,
 			.33,
 			.88
 		], [
@@ -2709,37 +2709,37 @@
 		], 11206623, .1, [
 			0,
 			0,
-			d * .28
-		], 3.5), a.bar([
-			d * .61,
+			sidesLR72 * .28
+		], 3.5), meshBuilder5.bar([
+			sidesLR72 * .61,
 			.02,
 			.86
 		], [
-			d * .5,
+			sidesLR72 * .5,
 			-.75,
 			1.37
-		], .175, ae, .025), a.bar([
-			d * .59,
+		], .175, constantValue21, .025), meshBuilder5.bar([
+			sidesLR72 * .59,
 			.55,
 			-.14
 		], [
-			d * 1.05,
+			sidesLR72 * 1.05,
 			1.14,
 			-.72
 		], .22, 4718537, .029, 6, 1.5);
-		e("viper", a, 2);
-		let o = new W(true);
-		o.tube([
+		handler37("viper", meshBuilder5, 2);
+		let meshBuilder6 = new MeshBuilder(true);
+		meshBuilder6.tube([
 			0,
 			0,
 			0
 		], .83, .92, 1065311, upAxis3, .9, 9);
-		o.tube([
+		meshBuilder6.tube([
 			0,
 			0,
 			.27
 		], .92, .23, 4451022, upAxis3, .86, 9, 1.83);
-		o.fin([
+		meshBuilder6.fin([
 			[
 				-.24,
 				.65,
@@ -2755,28 +2755,28 @@
 				.65,
 				-.28
 			]
-		], Oe, [
+		], constantValue20, [
 			0,
 			0,
 			.41
 		]);
-		e("vertebra", o, 30);
-		let c = new W(true);
-		c.tube([
+		handler37("vertebra", meshBuilder6, 30);
+		let meshBuilder7 = new MeshBuilder(true);
+		meshBuilder7.tube([
 			0,
 			.21,
 			0
-		], .72, .36, ee, zeroVec, .5, 8).tube([
+		], .72, .36, constantValue18, zeroVec, .5, 8).tube([
 			0,
 			1.09,
 			0
-		], .18, 1.77, Oe);
-		for (let d = 0; d < 4; d++) c.tube([
+		], .18, 1.77, constantValue20);
+		for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) meshBuilder7.tube([
 			0,
-			.69 + d * .32,
+			.69 + numericValue22 * .32,
 			0
 		], .46, .135, 6488057, zeroVec, .46, 10, 2.2);
-		c.ball([
+		meshBuilder7.ball([
 			0,
 			1.98,
 			0
@@ -2784,37 +2784,37 @@
 			.36,
 			.36,
 			.36
-		], ae, zeroVec, 1.83);
-		e("conductor", c, 3);
-		let l = new W(true);
-		l.hoop([
+		], constantValue21, zeroVec, 1.83);
+		handler37("conductor", meshBuilder7, 3);
+		let meshBuilder8 = new MeshBuilder(true);
+		meshBuilder8.hoop([
 			0,
 			.33,
 			0
 		], .62, .22, 16741927, upAxis3, 1.36);
-		for (let d = 0; d < 4; d++) {
-			let m = d * Be;
-			l.box([
-				.62 * sinFn12(m),
+		for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
+			let product3 = numericValue22 * ratio2;
+			meshBuilder8.box([
+				.62 * sinFn12(product3),
 				.33,
-				.62 * cosFn(m)
+				.62 * cosFn(product3)
 			], [
 				.33,
 				.43,
 				.45
-			], ae, .18, [
+			], constantValue21, .18, [
 				0,
-				m,
+				product3,
 				0
 			]);
 		}
-		e("lifebuoy", l, 2);
-		let h = new W(true);
-		h.hoop([
+		handler37("lifebuoy", meshBuilder8, 2);
+		let meshBuilder9 = new MeshBuilder(true);
+		meshBuilder9.hoop([
 			0,
 			0,
 			0
-		], .83, .15, te).ball([
+		], .83, .15, constantValue27).ball([
 			0,
 			0,
 			0
@@ -2823,366 +2823,366 @@
 			.64,
 			.64
 		], 7872824);
-		h.tube([
+		meshBuilder9.tube([
 			0,
 			0,
 			.64
 		], .42, .26, 16751159, upAxis3, .34, 8, 2.34);
-		for (let d = 0; d < 8; d++) {
-			let m = d * PI / 4;
-			h.box([
-				.95 * sinFn12(m),
-				.95 * cosFn(m),
+		for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
+			let ratio = numericValue22 * math58 / 4;
+			meshBuilder9.box([
+				.95 * sinFn12(ratio),
+				.95 * cosFn(ratio),
 				0
 			], [
 				.24,
 				.42,
 				.48
-			], ee, .08, [
+			], constantValue18, .08, [
 				0,
 				0,
-				-m
+				-ratio
 			]);
 		}
-		e("hammerOrb", h, 3);
-		let f = new W(true);
-		f.tube([
+		handler37("hammerOrb", meshBuilder9, 3);
+		let meshBuilder10 = new MeshBuilder(true);
+		meshBuilder10.tube([
 			0,
 			0,
 			-.32
-		], .73, 1, ue, upAxis3, .65, 8).tube([
+		], .73, 1, constantValue17, upAxis3, .65, 8).tube([
 			0,
 			0,
 			.17
-		], .71, .18, Oe, upAxis3, .69, 8).tube([
+		], .71, .18, constantValue20, upAxis3, .69, 8).tube([
 			0,
 			0,
 			.31
-		], .53, .14, ue, upAxis3, .54, 8).tube([
+		], .53, .14, constantValue17, upAxis3, .54, 8).tube([
 			0,
 			0,
 			.39
-		], .34, .16, ae, upAxis3, .31, 8, 3.2);
-		for (let d = 0; d < 3; d++) {
-			let m = d * ec / 3;
-			f.box([
-				.74 * sinFn12(m),
-				.74 * cosFn(m),
+		], .34, .16, constantValue21, upAxis3, .31, 8, 3.2);
+		for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
+			let ratio = numericValue22 * product6 / 3;
+			meshBuilder10.box([
+				.74 * sinFn12(ratio),
+				.74 * cosFn(ratio),
 				0
 			], [
 				.42,
 				.33,
 				1.61
-			], ee, .1, [
+			], constantValue18, .1, [
 				0,
 				0,
-				-m
+				-ratio
 			]).box([
-				.74 * sinFn12(m),
-				.74 * cosFn(m),
+				.74 * sinFn12(ratio),
+				.74 * cosFn(ratio),
 				.83
 			], [
 				.27,
 				.16,
 				.16
-			], ae, 0, [
+			], constantValue21, 0, [
 				0,
 				0,
-				-m
+				-ratio
 			], 2.4);
 		}
-		e("hardpoint", f, 12);
-		let u = new W(true);
-		u.hoop([
+		handler37("hardpoint", meshBuilder10, 12);
+		let meshBuilder11 = new MeshBuilder(true);
+		meshBuilder11.hoop([
 			0,
 			0,
 			0
-		], .65, .12, ae, zeroVec, 1.94);
-		u.tube([
+		], .65, .12, constantValue21, zeroVec, 1.94);
+		meshBuilder11.tube([
 			0,
 			0,
 			0
-		], .45, .22, ue, upAxis3, .32, 8);
-		for (let d = 0; d < 8; d++) {
-			let m = d * PI / 4;
-			u.bar([
-				.27 * sinFn12(m),
-				.27 * cosFn(m),
+		], .45, .22, constantValue17, upAxis3, .32, 8);
+		for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
+			let ratio = numericValue22 * math58 / 4;
+			meshBuilder11.bar([
+				.27 * sinFn12(ratio),
+				.27 * cosFn(ratio),
 				0
 			], [
-				1.12 * sinFn12(m + .42),
-				1.12 * cosFn(m + .42),
+				1.12 * sinFn12(ratio + .42),
+				1.12 * cosFn(ratio + .42),
 				0
-			], .19, ae, .01, 4, 1.84);
+			], .19, constantValue21, .01, 4, 1.84);
 		}
-		e("rimShot", u, 2);
+		handler37("rimShot", meshBuilder11, 2);
 	}
-	function Gf(i, e, t, n, s, r, a, o, c) {
-		let l = e, h = t, f = n;
-		for (let u = 1; u <= 11; u++) {
-			let d = u / 11, m = sinFn12(d * PI), g = lerp(e, s, d) + m * .34 * sinFn12(u * 5.42 + c * 26), x = lerp(t, r, d) + m * .31 * cosFn(u * 3.5 + c * 33), p = lerp(n, a, d);
-			i.segment("tracer", l, h, -f, g, x, -p, .113, o);
-			i.segment("tracer", l, h + .041, -f, g, x + .041, -p, .047, 16776148);
-			l = g;
-			h = x;
-			f = p;
+	function helperFunction62(index, entry, timeValue, count, state, radius, alphaValue, options, numericValue23) {
+		let entryValue = entry, timeValueValue = timeValue, countValue = count;
+		for (let numericValue22 = 1; numericValue22 <= 11; numericValue22++) {
+			let ratio = numericValue22 / 11, sinFn12Result = sinFn12(ratio * math58), total2 = lerp(entry, state, ratio) + sinFn12Result * .34 * sinFn12(numericValue22 * 5.42 + numericValue23 * 26), total3 = lerp(timeValue, radius, ratio) + sinFn12Result * .31 * cosFn(numericValue22 * 3.5 + numericValue23 * 33), lerpResult = lerp(count, alphaValue, ratio);
+			index.segment("tracer", entryValue, timeValueValue, -countValue, total2, total3, -lerpResult, .113, options);
+			index.segment("tracer", entryValue, timeValueValue + .041, -countValue, total2, total3 + .041, -lerpResult, .047, 16776148);
+			entryValue = total2;
+			timeValueValue = total3;
+			countValue = lerpResult;
 		}
 	}
-	function P_(i, e, t, n) {
-		let s = e.id, r = e.age, a = e.tint, o = e.to, c = clamp(r / e.arm, 0, 1);
-		if (isBossC(s)) {
-			let l = s === 13 ? 16742120 : colorF;
-			for (let h of sidesLR7) {
-				let f = t.x + h * 2.1, u = t.y + 2.39;
-				i.at("light", f, u, -t.d, .76 + c, .76 + c, .8, 0, 0, 0, a);
-				Gf(i, f, u, t.d, t.x, t.y + .14, t.d - 2.16, a, r + h);
+	function helperFunction63(index, entry, timeValue, count) {
+		let entryIdentifier = entry.id, radius = entry.age, tint = entry.tint, options = entry.to, clampedValue = clamp(radius / entry.arm, 0, 1);
+		if (isBossC(entryIdentifier)) {
+			let chosenValue = entryIdentifier === 13 ? 16742120 : colorF;
+			for (let sidesLR72 of sidesLR7) {
+				let total2 = timeValue.x + sidesLR72 * 2.1, total3 = timeValue.y + 2.39;
+				index.at("light", total2, total3, -timeValue.d, .76 + clampedValue, .76 + clampedValue, .8, 0, 0, 0, tint);
+				helperFunction62(index, total2, total3, timeValue.d, timeValue.x, timeValue.y + .14, timeValue.d - 2.16, tint, radius + sidesLR72);
 			}
-			i.at("conductor", o, .03, -1.98);
-			for (let h = 0; h < 4; h++) i.at("fx-arc", o, .126, -1.98, 1.6, 1.2, 1.6, h * Be + r * 1.7, 0, 0, colorF);
-			if (i.at("ring", o, .08, -1.98, 1.24, 1, 1.24, 0, 0, 0, colorF), i.at("ring", o, .13, -1.98, 1.25 - e.charge * .8, 1, 1.25 - e.charge * .8, 0, 0, 0, ae), s === 13) {
-				let h = 1 - e.charge;
-				i.segment("tracer", t.x, t.y, -t.d, n, 1, -.3, .128, l);
-				for (let f = 0; f < 8; f++) {
-					let u = f / 8, d = lerp(n, t.x, u);
-					i.at("hammerOrb", d, 1 + u * (t.y - 1), -lerp(.4, t.d, u), .18 + .16 * h, .21 + .11 * h, .21, 0, 0, r * 3, l);
+			index.at("conductor", options, .03, -1.98);
+			for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) index.at("fx-arc", options, .126, -1.98, 1.6, 1.2, 1.6, numericValue22 * ratio2 + radius * 1.7, 0, 0, colorF);
+			if (index.at("ring", options, .08, -1.98, 1.24, 1, 1.24, 0, 0, 0, colorF), index.at("ring", options, .13, -1.98, 1.25 - entry.charge * .8, 1, 1.25 - entry.charge * .8, 0, 0, 0, constantValue21), entryIdentifier === 13) {
+				let difference = 1 - entry.charge;
+				index.segment("tracer", timeValue.x, timeValue.y, -timeValue.d, count, 1, -.3, .128, chosenValue);
+				for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
+					let ratio = numericValue22 / 8, lerpResult = lerp(count, timeValue.x, ratio);
+					index.at("hammerOrb", lerpResult, 1 + ratio * (timeValue.y - 1), -lerp(.4, timeValue.d, ratio), .18 + .16 * difference, .21 + .11 * difference, .21, 0, 0, radius * 3, chosenValue);
 				}
-			} else if (e.fired) {
-				let h = lerp(n, t.x, e.front / 15);
-				Gf(i, t.x, t.y + .14, t.d - 2.16, h, 1.18, e.front, a, r);
-				i.at("light", h, 1.18, -e.front, 2.31, 2.31, 1, 0, 0, 0, a);
-				i.at("spark", h, 1.18, -e.front, .51, .94, .6, r * 7, 0, r * 12, ae);
-				i.at("ring", h, 1.18, -e.front, .74, 1, .74, 0, Be, r, a);
+			} else if (entry.fired) {
+				let lerpResult = lerp(count, timeValue.x, entry.front / 15);
+				helperFunction62(index, timeValue.x, timeValue.y + .14, timeValue.d - 2.16, lerpResult, 1.18, entry.front, tint, radius);
+				index.at("light", lerpResult, 1.18, -entry.front, 2.31, 2.31, 1, 0, 0, 0, tint);
+				index.at("spark", lerpResult, 1.18, -entry.front, .51, .94, .6, radius * 7, 0, radius * 12, constantValue21);
+				index.at("ring", lerpResult, 1.18, -entry.front, .74, 1, .74, 0, ratio2, radius, tint);
 			}
-			e.charge > 0 && Gf(i, t.x, t.y, t.d, o, 2.04, 1.98, colorF, -r);
-		} else if (ua(s)) {
-			s === 19 ? i.at("shell", o, 1.02, -.04, 1.61, 2.05, 1.61) : s === 11 ? i.at("lifebuoy", o, .38 + .16 * sinFn12(r * 6), -2.3, .94, .94, .94, 0, 0, .22 * sinFn12(r * 6)) : i.at("facet", o, 1.12 + .12 * sinFn12(r * 5), -2.4, .63, .71, .63, r * 3, 0, 0, s === 7 ? colorBright : colorF);
-			i.at("ring", o, .12, s === 19 ? 0 : -2.4, s === 19 ? 1.57 : 1.23, 1, s === 19 ? 1.57 : 1.23, 0, 0, 0, s === 7 ? colorBright : colorF);
-			for (let l of sidesLR7) i.at("ring", t.x, t.y, -t.d + 2.16, 1 + c, 1, 1 + c, r * l, Be, r, a);
-			if (!e.fired) return;
-			if (s === 19) for (let l = 0; l < 4; l++) {
-				let h = 15 - e.front - l * .82;
-				h > .04 && i.at("ring", t.x * (1 - h / 15), .14, -15, h, 1, h, 0, 0, 0, l === 0 ? ae : a);
+			entry.charge > 0 && helperFunction62(index, timeValue.x, timeValue.y, timeValue.d, options, 2.04, 1.98, colorF, -radius);
+		} else if (handler52(entryIdentifier)) {
+			entryIdentifier === 19 ? index.at("shell", options, 1.02, -.04, 1.61, 2.05, 1.61) : entryIdentifier === 11 ? index.at("lifebuoy", options, .38 + .16 * sinFn12(radius * 6), -2.3, .94, .94, .94, 0, 0, .22 * sinFn12(radius * 6)) : index.at("facet", options, 1.12 + .12 * sinFn12(radius * 5), -2.4, .63, .71, .63, radius * 3, 0, 0, entryIdentifier === 7 ? colorBright : colorF);
+			index.at("ring", options, .12, entryIdentifier === 19 ? 0 : -2.4, entryIdentifier === 19 ? 1.57 : 1.23, 1, entryIdentifier === 19 ? 1.57 : 1.23, 0, 0, 0, entryIdentifier === 7 ? colorBright : colorF);
+			for (let sidesLR72 of sidesLR7) index.at("ring", timeValue.x, timeValue.y, -timeValue.d + 2.16, 1 + clampedValue, 1, 1 + clampedValue, radius * sidesLR72, ratio2, radius, tint);
+			if (!entry.fired) return;
+			if (entryIdentifier === 19) for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
+				let difference = 15 - entry.front - numericValue22 * .82;
+				difference > .04 && index.at("ring", timeValue.x * (1 - difference / 15), .14, -15, difference, 1, difference, 0, 0, 0, numericValue22 === 0 ? constantValue21 : tint);
 			}
-			else for (let l = -8; l <= 8; l++) {
-				let h = .74 * l, f = sinFn12(r * 8 + l * .61);
-				s === 11 ? (i.at("ring", h, .62, -e.front - .39 * f, .68, 1, .83, .13, Be, r, a), i.at("tracer", h, .44, -e.front - .39 * f, .78, .59 + .2 * f, .29, .11, .09, .09, 1415903), i.at("light", h, .69, -e.front - .39 * f, 1.55, 1.82, 1, 0, 0, 0, a), i.at("spark", h, 1 + .19 * f, -e.front, .22, .23, .35, 0, r, 0, ae)) : i.at("facet", h, .41 + .17 * f, -e.front - .19 * f, .33, .72 + .21 * f, .34, r, .14, .18 * sinFn12(l), l % 2 ? a : ae);
+			else for (let computedValue = -8; computedValue <= 8; computedValue++) {
+				let product3 = .74 * computedValue, sinFn12Result = sinFn12(radius * 8 + computedValue * .61);
+				entryIdentifier === 11 ? (index.at("ring", product3, .62, -entry.front - .39 * sinFn12Result, .68, 1, .83, .13, ratio2, radius, tint), index.at("tracer", product3, .44, -entry.front - .39 * sinFn12Result, .78, .59 + .2 * sinFn12Result, .29, .11, .09, .09, 1415903), index.at("light", product3, .69, -entry.front - .39 * sinFn12Result, 1.55, 1.82, 1, 0, 0, 0, tint), index.at("spark", product3, 1 + .19 * sinFn12Result, -entry.front, .22, .23, .35, 0, radius, 0, constantValue21)) : index.at("facet", product3, .41 + .17 * sinFn12Result, -entry.front - .19 * sinFn12Result, .33, .72 + .21 * sinFn12Result, .34, radius, .14, .18 * sinFn12(computedValue), computedValue % 2 ? tint : constantValue21);
 			}
 		} else {
-			i.at("ring", t.x, t.y, -t.d + 1.75, 2.06, 1, 2.06, 0, Be, 0, a);
-			for (let h = 0; h < 12; h++) {
-				let f = h * PI / 6, u = 1.85;
-				i.at("tracer", t.x + u * sinFn12(f), t.y + u * cosFn(f), -t.d + 1.79, .12, .38, .11, 0, 0, -f, a);
-				let d = (h / 12 + r * .83) % 1;
-				i.at("spark", t.x + .75 * cosFn(f) * (kp(d - .5) + .1), t.y + 3 * (.5 - d), -t.d + 1.35, .13, .17, .13, r, 0, 0, colorBright);
+			index.at("ring", timeValue.x, timeValue.y, -timeValue.d + 1.75, 2.06, 1, 2.06, 0, ratio2, 0, tint);
+			for (let numericValue23 = 0; numericValue23 < 12; numericValue23++) {
+				let ratio = numericValue23 * math58 / 6, numericValue22 = 1.85;
+				index.at("tracer", timeValue.x + numericValue22 * sinFn12(ratio), timeValue.y + numericValue22 * cosFn(ratio), -timeValue.d + 1.79, .12, .38, .11, 0, 0, -ratio, tint);
+				let remainder = (numericValue23 / 12 + radius * .83) % 1;
+				index.at("spark", timeValue.x + .75 * cosFn(ratio) * (math59(remainder - .5) + .1), timeValue.y + 3 * (.5 - remainder), -timeValue.d + 1.35, .13, .17, .13, radius, 0, 0, colorBright);
 			}
-			let l = ec * r / (e.time - .39);
-			i.segment("tracer", t.x, t.y, -t.d + 1.94, t.x + 1.63 * sinFn12(l), t.y + 1.63 * cosFn(l), -t.d + 1.94, .143, ae);
-			e.fired && i.at("ring", 0, .12, -e.front, 6.35, 1, .48, 0, 0, 0, colorBright);
+			let ratio = product6 * radius / (entry.time - .39);
+			index.segment("tracer", timeValue.x, timeValue.y, -timeValue.d + 1.94, timeValue.x + 1.63 * sinFn12(ratio), timeValue.y + 1.63 * cosFn(ratio), -timeValue.d + 1.94, .143, constantValue21);
+			entry.fired && index.at("ring", 0, .12, -entry.front, 6.35, 1, .48, 0, 0, 0, colorBright);
 		}
 	}
-	function I_(i, e, t) {
-		let n = e.id, s = e.age, r = e.tint, a = e.at;
-		if (n === 3) {
-			for (let c of sidesLR7) {
-				let l = a + c * 1.61;
-				i.segment("tracer", l, .07, 1, l, .07, -19, .108, 13807221);
-				for (let h = 0; h < 9; h++) i.at("tracer", l, .1, -2 * h, .48, .081, .12, 0, 0, 0, colorBright);
-				for (let h = 0; h < 6; h++) i.at("spark", t.x + c * (1.84 + h * .11), .33 + .35 * kp(sinFn12(h + s * 7)), -t.d + 2.1 - h * .56, .146, .18, .63, 0, 0, 0, colorBright);
+	function helperFunction64(index, entry, timeValue) {
+		let entryIdentifier = entry.id, state = entry.age, tint = entry.tint, alphaValue = entry.at;
+		if (entryIdentifier === 3) {
+			for (let sidesLR72 of sidesLR7) {
+				let total2 = alphaValue + sidesLR72 * 1.61;
+				index.segment("tracer", total2, .07, 1, total2, .07, -19, .108, 13807221);
+				for (let numericValue22 = 0; numericValue22 < 9; numericValue22++) index.at("tracer", total2, .1, -2 * numericValue22, .48, .081, .12, 0, 0, 0, colorBright);
+				for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) index.at("spark", timeValue.x + sidesLR72 * (1.84 + numericValue22 * .11), .33 + .35 * math59(sinFn12(numericValue22 + state * 7)), -timeValue.d + 2.1 - numericValue22 * .56, .146, .18, .63, 0, 0, 0, colorBright);
 			}
-			let o = e.parts[0];
-			if (!o.gone) {
-				i.at("hammerOrb", o.x, o.y, -o.d, .695, .695, .695, 0, 0, s * 3, colorBright);
-				for (let c of sidesLR7) {
-					i.at("claw", o.x + c * .57, o.y, -o.d + .05, .32, .32, .42, 0, 0, c * .4);
-					for (let l = 0; l < 7; l++) {
-						let h = l / 7;
-						i.at("shellFlake", lerp(t.x, o.x, h) + c * .11, lerp(t.y, o.y, h), -lerp(t.d, o.d, h), .27, .25, .81, l * .4, .1, s + l, 16761702);
+			let part = entry.parts[0];
+			if (!part.gone) {
+				index.at("hammerOrb", part.x, part.y, -part.d, .695, .695, .695, 0, 0, state * 3, colorBright);
+				for (let sidesLR72 of sidesLR7) {
+					index.at("claw", part.x + sidesLR72 * .57, part.y, -part.d + .05, .32, .32, .42, 0, 0, sidesLR72 * .4);
+					for (let numericValue22 = 0; numericValue22 < 7; numericValue22++) {
+						let ratio = numericValue22 / 7;
+						index.at("shellFlake", lerp(timeValue.x, part.x, ratio) + sidesLR72 * .11, lerp(timeValue.y, part.y, ratio), -lerp(timeValue.d, part.d, ratio), .27, .25, .81, numericValue22 * .4, .1, state + numericValue22, 16761702);
 					}
 				}
 			}
 		} else {
-			let o = -t.d + 1.67;
-			for (let c of sidesLR7) {
-				for (let l = 0; l < 4; l++) {
-					let h = (s * 1.42 + .25 * l) % 1;
-					i.at("fx-arc", a, .08, -1.2 - 6 * h, .91 + h, .44, .62, PI * .5 + h, .1, c * 1.3, tc);
+			let total3 = -timeValue.d + 1.67;
+			for (let sidesLR72 of sidesLR7) {
+				for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
+					let remainder = (state * 1.42 + .25 * numericValue22) % 1;
+					index.at("fx-arc", alphaValue, .08, -1.2 - 6 * remainder, .91 + remainder, .44, .62, math58 * .5 + remainder, .1, sidesLR72 * 1.3, constantValue42);
 				}
-				for (let l = -1; l <= 1; l++) {
-					let h = t.x + c * (1.08 + l * .33);
-					i.segment("tracer", h, t.y - .14, o, h + c * .24, t.y - .98, o + 1.29, .115, r);
+				for (let computedValue = -1; computedValue <= 1; computedValue++) {
+					let total2 = timeValue.x + sidesLR72 * (1.08 + computedValue * .33);
+					index.segment("tracer", total2, timeValue.y - .14, total3, total2 + sidesLR72 * .24, timeValue.y - .98, total3 + 1.29, .115, tint);
 				}
-				i.at("ring", a, .08, -.13, 1.34, 1, 1.34, 0, 0, 0, s < 1.22 ? colorBright : r);
-				(n === 17 || e.up?.main && n === 6) && i.at("crestBlade", -a + c * .88, 1.12, o, .77, 1.19, .7, 0, 0, -c * .95, 6912946);
+				index.at("ring", alphaValue, .08, -.13, 1.34, 1, 1.34, 0, 0, 0, state < 1.22 ? colorBright : tint);
+				(entryIdentifier === 17 || entry.up?.main && entryIdentifier === 6) && index.at("crestBlade", -alphaValue + sidesLR72 * .88, 1.12, total3, .77, 1.19, .7, 0, 0, -sidesLR72 * .95, 6912946);
 			}
 		}
 	}
-	function D_(i, e, t) {
-		let n = t.up, s = v2[n.wing], r = t.age, a = Math.min(1, Math.max(0, (e.d - 4) * .24));
-		for (let o of sidesLR7) {
-			let c = e.x + o * 2.85, l = e.y + 1.4, h = -e.d + .62, f = t.parts.find((y) => y.port === o), u = f && !f.gone && f.clock === 0, m = a * (u ? .87 : .61);
-			if (m > .03) {
-				i.segment("tracer", e.x + o * 1.14, e.y + .43, h - .64, c, l, h, .116, s);
-				i.at("hardpoint", c, l, h, m, m, m, 0, 0, o * (r * 1.92 + .68), s);
-				i.at("light", c, l, h + m * .52, m * (u ? 2.9 : 1.17), m * (u ? 2.9 : 1.17), 1, 0, 0, 0, s);
-				for (let y = 0; y < Math.min(3, n.rank); y++) {
-					let v = o * (r * 1.9 + y * ec / 3);
-					i.at("spark", c + sinFn12(v) * m * 1.23, l + cosFn(v) * m * 1.23, h + .13, .112, .25, .12, 0, 0, -v, s);
+	function helperFunction65(index, entry, timeValue) {
+		let count = timeValue.up, item = items80[count.wing], radius = timeValue.age, computedValue = Math.min(1, Math.max(0, (entry.d - 4) * .24));
+		for (let sidesLR72 of sidesLR7) {
+			let total2 = entry.x + sidesLR72 * 2.85, total3 = entry.y + 1.4, total4 = -entry.d + .62, foundItem = timeValue.parts.find((part) => part.port === sidesLR72), fallbackValue = foundItem && !foundItem.gone && foundItem.clock === 0, product5 = computedValue * (fallbackValue ? .87 : .61);
+			if (product5 > .03) {
+				index.segment("tracer", entry.x + sidesLR72 * 1.14, entry.y + .43, total4 - .64, total2, total3, total4, .116, item);
+				index.at("hardpoint", total2, total3, total4, product5, product5, product5, 0, 0, sidesLR72 * (radius * 1.92 + .68), item);
+				index.at("light", total2, total3, total4 + product5 * .52, product5 * (fallbackValue ? 2.9 : 1.17), product5 * (fallbackValue ? 2.9 : 1.17), 1, 0, 0, 0, item);
+				for (let numericValue22 = 0; numericValue22 < Math.min(3, count.rank); numericValue22++) {
+					let product3 = sidesLR72 * (radius * 1.9 + numericValue22 * product6 / 3);
+					index.at("spark", total2 + sinFn12(product3) * product5 * 1.23, total3 + cosFn(product3) * product5 * 1.23, total4 + .13, .112, .25, .12, 0, 0, -product3, item);
 				}
 			}
-			if (!f || f.gone || f.clock === 0) continue;
-			let g = f, x = g.r, p = o * r * 13;
-			if (n.wing === 0) i.at("rimShot", g.x, g.y, -g.d, x, x, x, .24 * o, .18, p, s);
-			else if (n.wing === 1) pushInstance(i, "hunter", g.x, g.y, g.d, g.tx - g.sx, -.28, -g.sd, x * 1.3, x * 1.34, r * 4), Ep(i, g.x, g.y, g.d + x, g.tx - g.sx, -.28, -g.sd, x * 1.86, tc);
-			else if (n.wing === 2) {
-				i.at("hiveDrone", g.x, g.y, -g.d, .46, .46, .46, .19 * cosFn(r * 6), .1, .33 * sinFn12(r * 6), s);
-				for (let y of sidesLR7) i.at("tracer", g.x + y * .46, g.y + .14, -g.d, .72, .04, .07, r * 33, 0, 0, ae);
-			} else i.at("facet", g.x, g.y, -g.d, x, x * 1.6, x, r * 5, 1.17, p, s);
-			i.at("light", g.x, g.y, -g.d + .13, x * 2.6, x * 2.6, 1, 0, 0, 0, s);
-			for (let y = 0; y < 3; y++) {
-				let v = Math.sin(r * 14 + y * ec / 3) * x * .36;
-				i.segment("tracer", g.x + v, g.y + .043 * y, -g.d, g.x + (g.sx - g.x) * .11 + v, g.y + .36, -g.d - 1.54 - y * .26, .069, y ? s : ae);
+			if (!foundItem || foundItem.gone || foundItem.clock === 0) continue;
+			let foundItemValue = foundItem, foundItemValueRadius = foundItemValue.r, product3 = sidesLR72 * radius * 13;
+			if (count.wing === 0) index.at("rimShot", foundItemValue.x, foundItemValue.y, -foundItemValue.d, foundItemValueRadius, foundItemValueRadius, foundItemValueRadius, .24 * sidesLR72, .18, product3, item);
+			else if (count.wing === 1) pushInstance(index, "hunter", foundItemValue.x, foundItemValue.y, foundItemValue.d, foundItemValue.tx - foundItemValue.sx, -.28, -foundItemValue.sd, foundItemValueRadius * 1.3, foundItemValueRadius * 1.34, radius * 4), helperFunction60(index, foundItemValue.x, foundItemValue.y, foundItemValue.d + foundItemValueRadius, foundItemValue.tx - foundItemValue.sx, -.28, -foundItemValue.sd, foundItemValueRadius * 1.86, constantValue42);
+			else if (count.wing === 2) {
+				index.at("hiveDrone", foundItemValue.x, foundItemValue.y, -foundItemValue.d, .46, .46, .46, .19 * cosFn(radius * 6), .1, .33 * sinFn12(radius * 6), item);
+				for (let sidesLR72 of sidesLR7) index.at("tracer", foundItemValue.x + sidesLR72 * .46, foundItemValue.y + .14, -foundItemValue.d, .72, .04, .07, radius * 33, 0, 0, constantValue21);
+			} else index.at("facet", foundItemValue.x, foundItemValue.y, -foundItemValue.d, foundItemValueRadius, foundItemValueRadius * 1.6, foundItemValueRadius, radius * 5, 1.17, product3, item);
+			index.at("light", foundItemValue.x, foundItemValue.y, -foundItemValue.d + .13, foundItemValueRadius * 2.6, foundItemValueRadius * 2.6, 1, 0, 0, 0, item);
+			for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
+				let product3 = Math.sin(radius * 14 + numericValue22 * product6 / 3) * foundItemValueRadius * .36;
+				index.segment("tracer", foundItemValue.x + product3, foundItemValue.y + .043 * numericValue22, -foundItemValue.d, foundItemValue.x + (foundItemValue.sx - foundItemValue.x) * .11 + product3, foundItemValue.y + .36, -foundItemValue.d - 1.54 - numericValue22 * .26, .069, numericValue22 ? item : constantValue21);
 			}
 		}
 	}
-	function j2(i, e) {
-		return Math.max(e + .07, i);
+	function computedHelper8(index, numericValue22) {
+		return Math.max(numericValue22 + .07, index);
 	}
-	function L_(i, e, t) {
-		let n = e.id, s = e.age;
-		if (!(!isEliteB(n) && !isEliteA(n) && n !== 22 && n !== 5 && n !== 2)) for (let r of e.parts) {
-			if (r.port || r.decoy || r.gone) continue;
-			let a = Df(e, r), o = isEliteA(n), c = isEliteB(n), l = r.clock === 0, h = clamp(1 - (s - r.delay) / .22, 0, 1);
-			if (!l && !h) continue;
-			let f = a.x, u = a.y, d = a.d, m = l ? clamp(1 + (s - r.delay) / .86, .03, 1) : h, g = o ? .97 : c ? .66 : n === 5 ? .41 : .61, x = o ? tc : c ? 16730162 : e.tint;
-			if (!r.emitter && l && (o || c)) {
-				let p = f - t.x;
-				i.segment("tracer", t.x + p * .81, t.y + (u - t.y) * .56, -t.d + .16, f, u, -d - .43, .34, 2568522);
-				i.segment("tracer", t.x + p * .84, t.y + (u - t.y) * .67, -t.d + .41, f, u, -d - .38, .095, x);
-				i.at("hardpoint", f, u, -d - .39 * g, g, g, g, 0, 0, s * .74, x);
+	function helperFunction66(index, entry, timeValue) {
+		let entryIdentifier = entry.id, state = entry.age;
+		if (!(!isEliteB(entryIdentifier) && !isEliteA(entryIdentifier) && entryIdentifier !== 22 && entryIdentifier !== 5 && entryIdentifier !== 2)) for (let part of entry.parts) {
+			if (part.port || part.decoy || part.gone) continue;
+			let alphaValue = dataObjectHelper24(entry, part), isEliteAFlag = isEliteA(entryIdentifier), isEliteBFlag = isEliteB(entryIdentifier), conditionFlag2 = part.clock === 0, clampedValue = clamp(1 - (state - part.delay) / .22, 0, 1);
+			if (!conditionFlag2 && !clampedValue) continue;
+			let alphaValueXCoord = alphaValue.x, alphaValueYCoord = alphaValue.y, alphaValueDistance = alphaValue.d, chosenValue = conditionFlag2 ? clamp(1 + (state - part.delay) / .86, .03, 1) : clampedValue, chosenValue2 = isEliteAFlag ? .97 : isEliteBFlag ? .66 : entryIdentifier === 5 ? .41 : .61, chosenValue3 = isEliteAFlag ? constantValue42 : isEliteBFlag ? 16730162 : entry.tint;
+			if (!part.emitter && conditionFlag2 && (isEliteAFlag || isEliteBFlag)) {
+				let difference = alphaValueXCoord - timeValue.x;
+				index.segment("tracer", timeValue.x + difference * .81, timeValue.y + (alphaValueYCoord - timeValue.y) * .56, -timeValue.d + .16, alphaValueXCoord, alphaValueYCoord, -alphaValueDistance - .43, .34, 2568522);
+				index.segment("tracer", timeValue.x + difference * .84, timeValue.y + (alphaValueYCoord - timeValue.y) * .67, -timeValue.d + .41, alphaValueXCoord, alphaValueYCoord, -alphaValueDistance - .38, .095, chosenValue3);
+				index.at("hardpoint", alphaValueXCoord, alphaValueYCoord, -alphaValueDistance - .39 * chosenValue2, chosenValue2, chosenValue2, chosenValue2, 0, 0, state * .74, chosenValue3);
 			}
-			if (i.at("flareHot", f, u, -d + .72, g * (1.8 + 1.68 * m), g * (1.8 + 1.68 * m), 1, 0, -.54, 0, 16756339), !l) i.at("ring", f, u, -d + .38, g * (1.68 - h), 1, g * (1.68 - h), 0, Be, 0, 16764519), i.at("spark", f, u, -d + .34, g * h * .64, g * h * .63, g * h * 1.52, 0, 0, s, ae);
-			else for (let p = 0; p < 4; p++) {
-				let y = s * 4 + p * Be, v = g * (1.47 - m * .56);
-				i.at("spark", f + cosFn(y) * v, u + sinFn12(y) * v, -d + .49, .066, .19, .12, 0, 0, y, 16770464);
+			if (index.at("flareHot", alphaValueXCoord, alphaValueYCoord, -alphaValueDistance + .72, chosenValue2 * (1.8 + 1.68 * chosenValue), chosenValue2 * (1.8 + 1.68 * chosenValue), 1, 0, -.54, 0, 16756339), !conditionFlag2) index.at("ring", alphaValueXCoord, alphaValueYCoord, -alphaValueDistance + .38, chosenValue2 * (1.68 - clampedValue), 1, chosenValue2 * (1.68 - clampedValue), 0, ratio2, 0, 16764519), index.at("spark", alphaValueXCoord, alphaValueYCoord, -alphaValueDistance + .34, chosenValue2 * clampedValue * .64, chosenValue2 * clampedValue * .63, chosenValue2 * clampedValue * 1.52, 0, 0, state, constantValue21);
+			else for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
+				let total2 = state * 4 + numericValue22 * ratio2, product3 = chosenValue2 * (1.47 - chosenValue * .56);
+				index.at("spark", alphaValueXCoord + cosFn(total2) * product3, alphaValueYCoord + sinFn12(total2) * product3, -alphaValueDistance + .49, .066, .19, .12, 0, 0, total2, 16770464);
 			}
 		}
 	}
-	function K2(i, e, t, n) {
-		let s = n.id, r = n.age, a = n.tint;
-		if (n.up && (D_(i, t, n), n.up.main && s === 10 && !n.phase && (i.at("ring", n.to, .088, -1.82, 1.22, 1, 1.22, 0, 0, 0, colorBright), i.at("hammerOrb", n.to, 1.05, -1.82, .57, .57, .57, 0, 0, r * 3), i.at("light", n.to, 1.05, -1.52, 1.78, 1.78, 1, 0, 0, 0, colorBright))), L_(i, n, t), isBossA(s)) {
-			I_(i, n, t);
+	function helperFunction67(index2, entry, timeValue, count) {
+		let countIdentifier = count.id, radius2 = count.age, tint = count.tint;
+		if (count.up && (helperFunction65(index2, timeValue, count), count.up.main && countIdentifier === 10 && !count.phase && (index2.at("ring", count.to, .088, -1.82, 1.22, 1, 1.22, 0, 0, 0, colorBright), index2.at("hammerOrb", count.to, 1.05, -1.82, .57, .57, .57, 0, 0, radius2 * 3), index2.at("light", count.to, 1.05, -1.52, 1.78, 1.78, 1, 0, 0, 0, colorBright))), helperFunction66(index2, count, timeValue), isBossA(countIdentifier)) {
+			helperFunction64(index2, count, timeValue);
 			return;
 		}
-		if (ua(s) || isBossC(s) || s === 10) {
-			P_(i, n, t, e.x);
+		if (handler52(countIdentifier) || isBossC(countIdentifier) || countIdentifier === 10) {
+			helperFunction63(index2, count, timeValue, entry.x);
 			return;
 		}
-		if (Gl(s)) {
-			let o = s === 15 ? 1.06 : .96, c = -t.d + (s === 15 ? 1 : 2.32);
-			if (i.at("ring", t.x, t.y, c, 1 + .5 * sinFn12(r * 4), 1, 1 + .5 * sinFn12(r * 4), 0, Be, r, a), s === 9) {
-				if (n.fired) for (let l = 0; l < 7; l++) {
-					let h = (l + r * 6) % 7 / 7;
-					i.at("fx-arc", lerp(t.x, n.at, h), lerp(t.y, o, h), lerp(c, .05, h), .53, .46, .53, r * 4 + h, Be, 0, colorBright);
+		if (handler51(countIdentifier)) {
+			let chosenValue = countIdentifier === 15 ? 1.06 : .96, total3 = -timeValue.d + (countIdentifier === 15 ? 1 : 2.32);
+			if (index2.at("ring", timeValue.x, timeValue.y, total3, 1 + .5 * sinFn12(radius2 * 4), 1, 1 + .5 * sinFn12(radius2 * 4), 0, ratio2, radius2, tint), countIdentifier === 9) {
+				if (count.fired) for (let numericValue22 = 0; numericValue22 < 7; numericValue22++) {
+					let ratio = (numericValue22 + radius2 * 6) % 7 / 7;
+					index2.at("fx-arc", lerp(timeValue.x, count.at, ratio), lerp(timeValue.y, chosenValue, ratio), lerp(total3, .05, ratio), .53, .46, .53, radius2 * 4 + ratio, ratio2, 0, colorBright);
 				}
-				if (i.segment("tracer", t.x, t.y, c, n.at, o, .05, n.fired ? .36 : .048, tc), i.segment("tracer", t.x, t.y + .19, c, n.at, o + .19, .05, n.fired ? .126 : .03, ae), n.fired) for (let l = 0; l < 12; l++) {
-					let h = (l / 12 + r * 1.62) % 1, f = lerp(t.x, n.at, h), u = lerp(t.y, o, h), d = lerp(c, .05, h);
-					i.at("light", f, u, d, .94, 1.27, 1, 0, 0, 0, 16744742);
-					l % 4 === 0 && i.at("ring", f, u, d, .38, 1, .38, 0, Be, 0, a);
+				if (index2.segment("tracer", timeValue.x, timeValue.y, total3, count.at, chosenValue, .05, count.fired ? .36 : .048, constantValue42), index2.segment("tracer", timeValue.x, timeValue.y + .19, total3, count.at, chosenValue + .19, .05, count.fired ? .126 : .03, constantValue21), count.fired) for (let numericValue22 = 0; numericValue22 < 12; numericValue22++) {
+					let remainder = (numericValue22 / 12 + radius2 * 1.62) % 1, lerpResult = lerp(timeValue.x, count.at, remainder), lerpResult2 = lerp(timeValue.y, chosenValue, remainder), lerpResult3 = lerp(total3, .05, remainder);
+					index2.at("light", lerpResult, lerpResult2, lerpResult3, .94, 1.27, 1, 0, 0, 0, 16744742);
+					numericValue22 % 4 === 0 && index2.at("ring", lerpResult, lerpResult2, lerpResult3, .38, 1, .38, 0, ratio2, 0, tint);
 				}
-				for (let l = 0; l < 5; l++) i.at("spark", n.at + .34 * sinFn12(r * 11 + l * 3), o + .32 * cosFn(l + r * 7), .07, .14, .35, .18, r, 0, 0, a);
+				for (let numericValue22 = 0; numericValue22 < 5; numericValue22++) index2.at("spark", count.at + .34 * sinFn12(radius2 * 11 + numericValue22 * 3), chosenValue + .32 * cosFn(numericValue22 + radius2 * 7), .07, .14, .35, .18, radius2, 0, 0, tint);
 			} else {
-				let l = o + Math.min(2.4, n.front * .34), h = -n.front * .68;
-				i.segment("tracer", t.x, t.y, c, n.at, l, h, .122, te);
-				for (let f = 0; f < 9; f++) {
-					let u = f / 9;
-					i.at("ring", lerp(t.x, n.at, u), lerp(t.y, l, u), lerp(c, h, u), .15, 1, .22, f % 2 * Be, Be, 0, te);
+				let total2 = chosenValue + Math.min(2.4, count.front * .34), product3 = -count.front * .68;
+				index2.segment("tracer", timeValue.x, timeValue.y, total3, count.at, total2, product3, .122, constantValue27);
+				for (let numericValue22 = 0; numericValue22 < 9; numericValue22++) {
+					let ratio = numericValue22 / 9;
+					index2.at("ring", lerp(timeValue.x, count.at, ratio), lerp(timeValue.y, total2, ratio), lerp(total3, product3, ratio), .15, 1, .22, numericValue22 % 2 * ratio2, ratio2, 0, constantValue27);
 				}
-				i.at("hammerOrb", n.at, l, h, .96, .96, .96, 0, 0, r * 2);
-				i.at("ring", n.from, .1, 0, 1.21, 1, 1.21, 0, 0, r, colorBright);
+				index2.at("hammerOrb", count.at, total2, product3, .96, .96, .96, 0, 0, radius2 * 2);
+				index2.at("ring", count.from, .1, 0, 1.21, 1, 1.21, 0, 0, radius2, colorBright);
 			}
-			s === 9 && i.at("light", n.at, o, .3, 1.6, 1.6, 1, 0, 0, 0, a);
+			countIdentifier === 9 && index2.at("light", count.at, chosenValue, .3, 1.6, 1.6, 1, 0, 0, 0, tint);
 			return;
 		}
-		for (let o of n.parts) {
-			if (o.gone || o.port) continue;
-			let c = To(n, o), l = c.x, h = c.y, f = o.r, u = o.index, d = o.clock, m = Js(c.d, l, e.x, da(o)), g = -m;
-			if (s === 0 || s === 18) {
-				let x = clamp((r - o.delay + .85) / .85, 0, 1), p = f * (d > 0 ? .91 : .21 + .7 * x);
-				i.at("cinder", l, h, g + .15 * (1 - clamp(d * 7, 0, 1)), p, p, p, r * 3, r * 4, 0);
-				i.at("flareHot", l, h, g + .02, p * 3.35, p * 3.35, 1, 0, -.58, 0, 16750387);
-				for (let y = 0; y < 4; y++) {
-					let v = r * 2.8 + y * Be;
-					i.at("fx-flame", l + p * .83 * cosFn(v), h + p * .84 * sinFn12(v), g + .27 * p, p * .24, p * .24, p * .21, r, y, v);
+		for (let part of count.parts) {
+			if (part.gone || part.port) continue;
+			let colorValue = dataObjectHelper25(count, part), colorValueXCoord = colorValue.x, colorValueYCoord = colorValue.y, radius = part.r, index = part.index, clock = part.clock, measure = totalHelper12(colorValue.d, colorValueXCoord, entry.x, handler57(part)), computedValue = -measure;
+			if (countIdentifier === 0 || countIdentifier === 18) {
+				let clampedValue = clamp((radius2 - part.delay + .85) / .85, 0, 1), product3 = radius * (clock > 0 ? .91 : .21 + .7 * clampedValue);
+				index2.at("cinder", colorValueXCoord, colorValueYCoord, computedValue + .15 * (1 - clamp(clock * 7, 0, 1)), product3, product3, product3, radius2 * 3, radius2 * 4, 0);
+				index2.at("flareHot", colorValueXCoord, colorValueYCoord, computedValue + .02, product3 * 3.35, product3 * 3.35, 1, 0, -.58, 0, 16750387);
+				for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
+					let total2 = radius2 * 2.8 + numericValue22 * ratio2;
+					index2.at("fx-flame", colorValueXCoord + product3 * .83 * cosFn(total2), colorValueYCoord + product3 * .84 * sinFn12(total2), computedValue + .27 * product3, product3 * .24, product3 * .24, product3 * .21, radius2, numericValue22, total2);
 				}
-				if (d > 0) {
-					let y = 1 / Math.hypot(c.vx, c.vy, 1);
-					for (let v = 1; v <= 6; v++) {
-						let b = .42 * v * y, _ = f * (.69 - v * .082);
-						i.at("spark", l - c.vx * b + .082 * sinFn12(v + r * 10), j2(h - c.vy * b, _), g - b, _, _, _ * 1.45, 0, 0, r, v % 2 ? colorBright : tc);
+				if (clock > 0) {
+					let ratio = 1 / Math.hypot(colorValue.vx, colorValue.vy, 1);
+					for (let numericValue22 = 1; numericValue22 <= 6; numericValue22++) {
+						let product3 = .42 * numericValue22 * ratio, product5 = radius * (.69 - numericValue22 * .082);
+						index2.at("spark", colorValueXCoord - colorValue.vx * product3 + .082 * sinFn12(numericValue22 + radius2 * 10), computedHelper8(colorValueYCoord - colorValue.vy * product3, product5), computedValue - product3, product5, product5, product5 * 1.45, 0, 0, radius2, numericValue22 % 2 ? colorBright : constantValue42);
 					}
-					for (let v = 0; v < 3; v++) {
-						let b = (v / 3 + r * 2) % 1, _ = f * (.24 + b * .3), S = (.78 + b * 1.77) * y;
-						i.at(b < .48 ? "fx-flame" : "fx-smoke", l - c.vx * S + .14 * cosFn(v * 7 + r * 9), j2(h - c.vy * S, _), g - S, _, _, _, r, v, r);
+					for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
+						let remainder = (numericValue22 / 3 + radius2 * 2) % 1, product3 = radius * (.24 + remainder * .3), product5 = (.78 + remainder * 1.77) * ratio;
+						index2.at(remainder < .48 ? "fx-flame" : "fx-smoke", colorValueXCoord - colorValue.vx * product5 + .14 * cosFn(numericValue22 * 7 + radius2 * 9), computedHelper8(colorValueYCoord - colorValue.vy * product5, product3), computedValue - product5, product3, product3, product3, radius2, numericValue22, radius2);
 					}
 				}
-			} else if (isEliteB(s) || s === 22) {
-				let x = clamp(f * 1.51, .61, .94) * (d > 0 ? 1 : clamp((r - o.delay + .73) / .86, .13, .87)), p = c.vx, y = c.vy;
-				if (s === 14 ? i.at("quill", l, h, g, x, x, x, Math.atan2(-p, 1), .12, (u % 2 ? 1 : -1) * .52 * sinFn12(r * 5), a) : pushInstance(i, s === 22 ? "hunter" : "dive", l, h, m, p, y, -1, x, x * 1.12, r * (s === 1 ? 4 : 3)), d > 0) {
-					let v = .79 * x / Math.hypot(p, y, 1), b = v * 2.98;
-					pushInstance(i, "fx-plume", l - b * p, h - b * y, m + b, p, y, -1, x * .31, x * 1.96, r, 16741926);
-					pushInstance(i, "fx-flame", l - v * p * 1.63, h - v * y * 1.63, m + v * 1.63, p, y, -1, x * .23, x * .91);
-					i.at("flareHot", l - v * p, h - v * y, g - v, x * 2.3, x * 2.3, 1, 0, -.61, 0, 16757094);
+			} else if (isEliteB(countIdentifier) || countIdentifier === 22) {
+				let product5 = clamp(radius * 1.51, .61, .94) * (clock > 0 ? 1 : clamp((radius2 - part.delay + .73) / .86, .13, .87)), point = colorValue.vx, yCoord = colorValue.vy;
+				if (countIdentifier === 14 ? index2.at("quill", colorValueXCoord, colorValueYCoord, computedValue, product5, product5, product5, Math.atan2(-point, 1), .12, (index % 2 ? 1 : -1) * .52 * sinFn12(radius2 * 5), tint) : pushInstance(index2, countIdentifier === 22 ? "hunter" : "dive", colorValueXCoord, colorValueYCoord, measure, point, yCoord, -1, product5, product5 * 1.12, radius2 * (countIdentifier === 1 ? 4 : 3)), clock > 0) {
+					let ratio = .79 * product5 / Math.hypot(point, yCoord, 1), product3 = ratio * 2.98;
+					pushInstance(index2, "fx-plume", colorValueXCoord - product3 * point, colorValueYCoord - product3 * yCoord, measure + product3, point, yCoord, -1, product5 * .31, product5 * 1.96, radius2, 16741926);
+					pushInstance(index2, "fx-flame", colorValueXCoord - ratio * point * 1.63, colorValueYCoord - ratio * yCoord * 1.63, measure + ratio * 1.63, point, yCoord, -1, product5 * .23, product5 * .91);
+					index2.at("flareHot", colorValueXCoord - ratio * point, colorValueYCoord - ratio * yCoord, computedValue - ratio, product5 * 2.3, product5 * 2.3, 1, 0, -.61, 0, 16757094);
 				}
-			} else if (s === 2) {
-				for (let x = 0; x < 14; x++) {
-					let p = x / 14, y = lerp(t.x, l, p) + 1.86 * sinFn12(r * 4 + p * PI * 2 + u * PI) * sinFn12(PI * p), v = lerp(t.y, h, p) + .54 * sinFn12(PI * 3 * p + r * 4) * sinFn12(p * PI);
-					i.at("vertebra", y, v, lerp(-t.d, g, p), .61, .61, .49 + kp(t.d - o.d) * .061, .45 * cosFn(p * ec + r * 4));
+			} else if (countIdentifier === 2) {
+				for (let numericValue22 = 0; numericValue22 < 14; numericValue22++) {
+					let ratio = numericValue22 / 14, total2 = lerp(timeValue.x, colorValueXCoord, ratio) + 1.86 * sinFn12(radius2 * 4 + ratio * math58 * 2 + index * math58) * sinFn12(math58 * ratio), total3 = lerp(timeValue.y, colorValueYCoord, ratio) + .54 * sinFn12(math58 * 3 * ratio + radius2 * 4) * sinFn12(ratio * math58);
+					index2.at("vertebra", total2, total3, lerp(-timeValue.d, computedValue, ratio), .61, .61, .49 + math59(timeValue.d - part.d) * .061, .45 * cosFn(ratio * product6 + radius2 * 4));
 				}
-				i.at("viper", l, h, g, 1, 1, 1, .27 * sinFn12(r * 4), .16, 0);
-				i.at("spark", l, h + .75, g + .81, .32, .45, .36, r, 0, 0, colorBright);
-				i.at("light", l, h + .75, g + .81, 1.54, 1.72, 1, 0, 0, 0, colorBright);
-			} else if (s === 4 || s === 12) {
-				let x = !o.decoy;
-				i.at("facet", l, h, g, .79, .87, .79, r * 2.35, 0, .11 * sinFn12(r * 3), x ? 16741071 : 8555183);
-				x && d < .6 && (s === 12 ? Gf(i, t.x, t.y, t.d, l, h, o.d, 16750587, r + u) : i.segment("tracer", t.x, t.y, -t.d + 1.18, l, h, g, .096, colorBright), i.at("ring", l, h, g, .99, 1, .99, 0, Be, r, colorBright));
-			} else if (s === 5) {
-				i.at("hiveDrone", l, h, g, .58, .58, .58, .17 * cosFn(r * 3), .19, .24 * sinFn12(u + r * 7));
-				for (let x of sidesLR7) i.at("tracer", l + x * .65, h + .15, g, .75, .064, .09, r * 34 * x, 0, 0, ae);
-			} else if (s === 16) {
-				for (let x = 0; x < 6; x++) {
-					let p = r * 7 + x * 1.047, y = .52 + .073 * x;
-					i.at("shellFlake", l + y * sinFn12(p), .61 + .41 * x, g + y * cosFn(p), .49, .31, .29, p, p, r * 6, 4215404);
+				index2.at("viper", colorValueXCoord, colorValueYCoord, computedValue, 1, 1, 1, .27 * sinFn12(radius2 * 4), .16, 0);
+				index2.at("spark", colorValueXCoord, colorValueYCoord + .75, computedValue + .81, .32, .45, .36, radius2, 0, 0, colorBright);
+				index2.at("light", colorValueXCoord, colorValueYCoord + .75, computedValue + .81, 1.54, 1.72, 1, 0, 0, 0, colorBright);
+			} else if (countIdentifier === 4 || countIdentifier === 12) {
+				let negatedFlag = !part.decoy;
+				index2.at("facet", colorValueXCoord, colorValueYCoord, computedValue, .79, .87, .79, radius2 * 2.35, 0, .11 * sinFn12(radius2 * 3), negatedFlag ? 16741071 : 8555183);
+				negatedFlag && clock < .6 && (countIdentifier === 12 ? helperFunction62(index2, timeValue.x, timeValue.y, timeValue.d, colorValueXCoord, colorValueYCoord, part.d, 16750587, radius2 + index) : index2.segment("tracer", timeValue.x, timeValue.y, -timeValue.d + 1.18, colorValueXCoord, colorValueYCoord, computedValue, .096, colorBright), index2.at("ring", colorValueXCoord, colorValueYCoord, computedValue, .99, 1, .99, 0, ratio2, radius2, colorBright));
+			} else if (countIdentifier === 5) {
+				index2.at("hiveDrone", colorValueXCoord, colorValueYCoord, computedValue, .58, .58, .58, .17 * cosFn(radius2 * 3), .19, .24 * sinFn12(index + radius2 * 7));
+				for (let sidesLR72 of sidesLR7) index2.at("tracer", colorValueXCoord + sidesLR72 * .65, colorValueYCoord + .15, computedValue, .75, .064, .09, radius2 * 34 * sidesLR72, 0, 0, constantValue21);
+			} else if (countIdentifier === 16) {
+				for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) {
+					let total2 = radius2 * 7 + numericValue22 * 1.047, total3 = .52 + .073 * numericValue22;
+					index2.at("shellFlake", colorValueXCoord + total3 * sinFn12(total2), .61 + .41 * numericValue22, computedValue + total3 * cosFn(total2), .49, .31, .29, total2, total2, radius2 * 6, 4215404);
 				}
-				for (let x = 0; x < 9; x++) {
-					let p = x / 9, y = l + .22 * sinFn12(r * 11 - p * 5);
-					i.at("ring", y, .3 + p * 2.82, g, .28 + p * .64, 1, .28 + p * .68, r + x, .19, .23, x % 3 ? a : ae);
+				for (let numericValue22 = 0; numericValue22 < 9; numericValue22++) {
+					let ratio = numericValue22 / 9, total2 = colorValueXCoord + .22 * sinFn12(radius2 * 11 - ratio * 5);
+					index2.at("ring", total2, .3 + ratio * 2.82, computedValue, .28 + ratio * .64, 1, .28 + ratio * .68, radius2 + numericValue22, .19, .23, numericValue22 % 3 ? tint : constantValue21);
 				}
-			} else if (s === 21) {
-				let x = (u - 1) * 3.14;
-				i.at("ring", x, 1.32, -8.42, .94, 1, 1.27, 0, Be, r, a);
-				i.at("hammerOrb", l, h, g, .48, .48, .48, 0, r, r * 6, a);
-			} else i.at("quill", l, h, g, .46 * 1.39, .64, .65, Math.atan2(o.tx - o.sx, o.sd), .12, (u % 2 ? 1 : -1) * .65 * sinFn12(r * 5), a), d > 0 && (i.segment("tracer", l, h + .12, g, l + (o.sx - l) * .15, h + .22, g - 2.7, .126, a), i.at("spark", l, h + .16, g + .68, .18, .19, .47, r, 0, r, a));
-			d > 0 && !isEliteA(s) && !isEliteB(s) && s !== 22 && i.segment("tracer", l, h, g, l + .06 * (o.sx - l), h + .08, g - 1.48, .082, a);
-			i.at("light", l, h, g + .14, f * 2.61, f * 2.36, 1, 0, 0, 0, o.decoy ? 6121369 : a);
+			} else if (countIdentifier === 21) {
+				let product3 = (index - 1) * 3.14;
+				index2.at("ring", product3, 1.32, -8.42, .94, 1, 1.27, 0, ratio2, radius2, tint);
+				index2.at("hammerOrb", colorValueXCoord, colorValueYCoord, computedValue, .48, .48, .48, 0, radius2, radius2 * 6, tint);
+			} else index2.at("quill", colorValueXCoord, colorValueYCoord, computedValue, .46 * 1.39, .64, .65, Math.atan2(part.tx - part.sx, part.sd), .12, (index % 2 ? 1 : -1) * .65 * sinFn12(radius2 * 5), tint), clock > 0 && (index2.segment("tracer", colorValueXCoord, colorValueYCoord + .12, computedValue, colorValueXCoord + (part.sx - colorValueXCoord) * .15, colorValueYCoord + .22, computedValue - 2.7, .126, tint), index2.at("spark", colorValueXCoord, colorValueYCoord + .16, computedValue + .68, .18, .19, .47, radius2, 0, radius2, tint));
+			clock > 0 && !isEliteA(countIdentifier) && !isEliteB(countIdentifier) && countIdentifier !== 22 && index2.segment("tracer", colorValueXCoord, colorValueYCoord, computedValue, colorValueXCoord + .06 * (part.sx - colorValueXCoord), colorValueYCoord + .08, computedValue - 1.48, .082, tint);
+			index2.at("light", colorValueXCoord, colorValueYCoord, computedValue + .14, radius * 2.61, radius * 2.36, 1, 0, 0, 0, part.decoy ? 6121369 : tint);
 		}
 	}
-	function statCapFor(i, e) {
-		if (i.rules !== 790) return statCaps[e];
-		switch (e) {
-			case "rounds": return Math.min(16, 4 + Math.ceil(i.round / 4));
-			case "rate": return Math.min(820, 220 + Math.floor(i.round / 2) * 24);
-			case "reach": return Math.min(23, 9 + Math.floor(i.round / 3));
-			case "squadRounds": return Math.min(7, 3 + Math.ceil(i.round / 11));
-			case "effect": return Math.min(8, 4 + Math.floor(i.round / 6));
-			default: return statCaps[e];
+	function statCapFor(statCapFor2, statCapFor3) {
+		if (statCapFor2.rules !== 790) return statCaps[statCapFor3];
+		switch (statCapFor3) {
+			case "rounds": return Math.min(16, 4 + Math.ceil(statCapFor2.round / 4));
+			case "rate": return Math.min(820, 220 + Math.floor(statCapFor2.round / 2) * 24);
+			case "reach": return Math.min(23, 9 + Math.floor(statCapFor2.round / 3));
+			case "squadRounds": return Math.min(7, 3 + Math.ceil(statCapFor2.round / 11));
+			case "effect": return Math.min(8, 4 + Math.floor(statCapFor2.round / 6));
+			default: return statCaps[statCapFor3];
 		}
 	}
-	var bossCountCap = (i) => i.rules === 790 ? 44 : 28;
-	function Z2(i, e, t, n) {
-		let s = e / (t * .01 * (n ? 1.42 : 1));
-		return i.rules === 790 && s < .032 ? .021 + .011 * (s / .032) ** 1.55 : s;
+	var bossCountCap = (bossCountCap2) => bossCountCap2.rules === 790 ? 44 : 28;
+	function chosenHelper58(index, numericValue22, numericValue23, count) {
+		let ratio = numericValue22 / (numericValue23 * .01 * (count ? 1.42 : 1));
+		return index.rules === 790 && ratio < .032 ? .021 + .011 * (ratio / .032) ** 1.55 : ratio;
 	}
-	var Wf = [
+	var items87 = [
 		0,
 		1,
 		2,
@@ -3192,7 +3192,7 @@
 		32,
 		64,
 		128
-	], wn = [
+	], items88 = [
 		[
 			"新兵",
 			"单列点射",
@@ -3256,41 +3256,41 @@
 		15618625,
 		16100133
 	];
-	function J2(i) {
-		if (i.warning) return true;
-		for (let e of i.hazards) if (e.d < 9 && Math.abs(e.x - i.x) < 3.3) return true;
+	function flagHelper5(index) {
+		if (index.warning) return true;
+		for (let hazard of index.hazards) if (hazard.d < 9 && Math.abs(hazard.x - index.x) < 3.3) return true;
 		return false;
 	}
-	function ic(i) {
-		return i < 1 ? 0 : i < 2 ? 1 : i < 4 ? 2 : i < 8 ? 3 : i < 16 ? 4 : i < 32 ? 5 : i < 64 ? 6 : i < 128 ? 7 : 8;
+	function chosenHelper59(numericValue22) {
+		return numericValue22 < 1 ? 0 : numericValue22 < 2 ? 1 : numericValue22 < 4 ? 2 : numericValue22 < 8 ? 3 : numericValue22 < 16 ? 4 : numericValue22 < 32 ? 5 : numericValue22 < 64 ? 6 : numericValue22 < 128 ? 7 : 8;
 	}
-	function qf(i, e, t) {
-		let n = Wf[e + 1];
-		return !n || !t || i === Wf[e] ? 0 : Math.min(t, Math.ceil(t * (i - Wf[e]) / (n - Wf[e])));
+	function chosenHelper60(numericValue22, numericValue23, numericValue24) {
+		let item = items87[numericValue23 + 1];
+		return !item || !numericValue24 || numericValue22 === items87[numericValue23] ? 0 : Math.min(numericValue24, Math.ceil(numericValue24 * (numericValue22 - items87[numericValue23]) / (item - items87[numericValue23])));
 	}
-	function B_(i, e) {
-		let t = e === "gun" ? i.gearLevel.gun : e === "mech" ? i.gearLevel.suit + i.shell : e === "pet" ? i.gearLevel.pet + i.companion : i.gearLevel.side + i.mount;
-		return Math.max(i.levels[e], t);
+	function computedHelper9(index, textValue13) {
+		let chosenValue = textValue13 === "gun" ? index.gearLevel.gun : textValue13 === "mech" ? index.gearLevel.suit + index.shell : textValue13 === "pet" ? index.gearLevel.pet + index.companion : index.gearLevel.side + index.mount;
+		return Math.max(index.levels[textValue13], chosenValue);
 	}
-	function talentTier(i, e) {
-		let t = B_(i, e);
-		return t < 2 ? 0 : t < 3 ? 1 : t < 5 ? 2 : t < 8 ? 3 : t < 12 ? 4 : 5;
+	function talentTier(talentTier2, talentTier3) {
+		let talentTierTimeValue = computedHelper9(talentTier2, talentTier3);
+		return talentTierTimeValue < 2 ? 0 : talentTierTimeValue < 3 ? 1 : talentTierTimeValue < 5 ? 2 : talentTierTimeValue < 8 ? 3 : talentTierTimeValue < 12 ? 4 : 5;
 	}
-	function $2(i, e, t) {
-		if (i < 2) return "rifle";
-		let n = e + t & 7;
-		return n !== 0 && !(i >= 4 && n === 4) && !(i >= 7 && n === 2) ? "rifle" : i === 8 ? n === 0 ? "arc" : n === 4 ? "glacier" : "nova" : i === 7 ? "seeker" : i === 6 ? "glacier" : i === 5 ? "nova" : i === 3 ? "arc" : "rail";
+	function chosenHelper61(numericValue22, numericValue23, numericValue24) {
+		if (numericValue22 < 2) return "rifle";
+		let computedValue = numericValue23 + numericValue24 & 7;
+		return computedValue !== 0 && !(numericValue22 >= 4 && computedValue === 4) && !(numericValue22 >= 7 && computedValue === 2) ? "rifle" : numericValue22 === 8 ? computedValue === 0 ? "arc" : computedValue === 4 ? "glacier" : "nova" : numericValue22 === 7 ? "seeker" : numericValue22 === 6 ? "glacier" : numericValue22 === 5 ? "nova" : numericValue22 === 3 ? "arc" : "rail";
 	}
-	function makeEvent(i, e, t, n, s) {
+	function makeEvent(event, event2, event3, event4, event5) {
 		return {
-			at: i,
-			name: e,
-			action: t,
-			names: n.split(" "),
-			threat: s
+			at: event,
+			name: event2,
+			action: event3,
+			names: event4.split(" "),
+			threat: event5
 		};
 	}
-	var xa = [
+	var items89 = [
 		makeEvent(10, "裂光海", "分裂成三束折光，扫过敌阵", "三相日轮 银翼突阵 钻石外壳 霜牙分身 双星折跃 极昼航线 光合作用", "镜鳐绕行，侧翼聚拢"),
 		makeEvent(20, "引力井", "展开漩涡减速敌群，再向内爆破", "坍缩之眼 重力围城 深渊磁极 虚空蛛巢 漩涡飞轮 黑潮空投 引力虹吸", "甲虫列阵，横向封锁"),
 		makeEvent(32, "雷云塔", "落下三列雷暴，向两翼放电", "天穹电轨 雷矛哨兵 雷鸣之锤 云端雷兽 九霄电环 暴雨中队 雷霆心跳", "雷塔停步，射出散弹"),
@@ -3302,12 +3302,12 @@
 		makeEvent(104, "镜像界", "两翼射线反射成菱形包围圈", "万象镜面 镜中铁骑 反物质盾 双生灵兽 四极影刃 极光投影 镜湖重生", "幻影蝶交错换位"),
 		makeEvent(116, "终星核", "中心光柱引爆两翼，再落下星雨", "超新星核 破晓军魂 创世巨神 星界凤凰 终焉之轮 黎明天网 世界之心", "星核巨像带队突围")
 	];
-	function tx(i) {
-		let e = -1;
-		for (let t = 0; t < xa.length && i > xa[t].at; t++) e = t;
-		return e;
+	function computedValueHelper3(index) {
+		let computedValue = -1;
+		for (let constantValue17 = 0; constantValue17 < items89.length && index > items89[constantValue17].at; constantValue17++) computedValue = constantValue17;
+		return computedValue;
 	}
-	var U_ = {
+	var dataObject39 = {
 		gun: "贯星轨道",
 		troop: "先锋连队",
 		mech: "地脉装甲",
@@ -3316,17 +3316,17 @@
 		support: "净空机群",
 		life: "心脉共振"
 	};
-	function makeBuild(i, e, t, n, s, r) {
+	function makeBuild(build, build2, build3, build4, build5, build6) {
 		return {
-			title: i,
-			icon: e,
-			color: t,
-			detail: n,
-			final: s,
-			ultimate: r
+			title: build,
+			icon: build2,
+			color: build3,
+			detail: build4,
+			final: build5,
+			ultimate: build6
 		};
 	}
-	var Rp = {
+	var dataObject40 = {
 		gun: [makeBuild("折光游侠", "prism", "#45eeff", "肩部展开晶翼，三束折射光横切敌阵。", "七曜棱镜", "折射扩大成七束，中心再分裂出横向光刃。"), makeBuild("陨星猎手", "nova", "#ffb047", "背部升起熔核，连续标记两处落星。", "恒星风暴", "五颗陨星连落，在着陆区留下持续灼烧。")],
 		troop: [makeBuild("疾风先锋", "ranger", "#6fffe1", "全队亮起青色翼旗，左右两路先锋斜线冲锋。", "千骑破阵", "增至四路冲锋，随后中央纵队贯穿战场。"), makeBuild("寒铁卫队", "veteran", "#90bcff", "前排换装冰蓝盾徽，沿路展开减速冰墙。", "永冻堡垒", "三重冰墙逐排推进，冻住命中的敌群。")],
 		mech: [makeBuild("雷铸巨像", "tesla", "#c699ff", "双肩树起导电角，落雷后向两侧分叉。", "天罚雷神", "连续雷击三处，每次都能沿横向传导。"), makeBuild("引力重装", "reactor", "#6bf4ff", "背部磁环旋转，目标脚下形成持续减速力场。", "双星引擎", "两处力场同时压制，能量桥贯穿两个中心。")],
@@ -3334,15 +3334,15 @@
 		side: [makeBuild("环月卫星", "disk", "#87e6ff", "双侧装配环刃，向前投放一组持续旋切的月轮。", "月蚀星环", "三轮在敌阵交错旋切，外圈附加冰冻。"), makeBuild("猎隼阵列", "drill", "#ffa065", "两翼展开定向浮游炮，锁定精英交叉集火。", "天网封锁", "增至四翼，交叉集火后再追击纵深目标。")],
 		support: [makeBuild("星标指挥", "npc-jet", "#83afff", "蓝色侦察机在上空巡航，依次轰击三处地标。", "北斗天阵", "七个地标接力引爆，照亮整条战线。"), makeBuild("风暴航队", "chopper", "#5affde", "两艘绿色飞行器掠过，一道电幕横扫前排。", "极光舰队", "三道电幕交替横扫，命中后减速并放电。")],
 		life: [makeBuild("翠心守卫", "medic", "#58ffae", "双肩长出护翼，生命脉冲扩大并回复生命。", "常青之盾", "双重脉冲清场，每次恢复生命和一层护甲。"), makeBuild("赤心斗士", "core", "#ff9577", "脊背展开赤色晶刺，损失生命会强化反震。", "不屈之心", "三次连续反震，低血量时冲击更强。")]
-	}, makeSynergy = (i, e, t, n, s, r, a) => ({
-		a: i,
-		b: e,
-		id: t,
-		name: n,
-		desc: s,
-		icon: r,
-		color: a
-	}), Cp = [
+	}, makeSynergy = (synergy, synergy2, synergy3, synergy4, synergy5, synergy6, synergy7) => ({
+		a: synergy,
+		b: synergy2,
+		id: synergy3,
+		name: synergy4,
+		desc: synergy5,
+		icon: synergy6,
+		color: synergy7
+	}), items90 = [
 		makeSynergy("gun", "troop", "salute", "百步齐鸣", "弧形散射与两翼突击交汇。", "scatter", "#ffd25e"),
 		makeSynergy("gun", "mech", "railcut", "裂地光轨", "纵向光轨犁开地面，沿线爆发三次震荡。", "rail", "#ffd479"),
 		makeSynergy("gun", "pet", "comet", "追星兽群", "兽影飞扑后，星火在目标背后分裂。", "wolf", "#dafe62"),
@@ -3365,19 +3365,19 @@
 		makeSynergy("side", "life", "petal", "生命飞轮", "飞轮扫过目标，回复少量生命。", "disk", "#67ffc5"),
 		makeSynergy("support", "life", "rain", "再生空投", "支援空投造成震荡并充能。双修成型后，空袭留下由生命驱动的拦截带。", "core", "#57ffad")
 	];
-	function Pp(i) {
-		return Cp.filter((e) => i[e.a] >= 2 && i[e.b] >= 2);
+	function itemsHelper9(index) {
+		return items90.filter((item) => index[item.a] >= 2 && index[item.b] >= 2);
 	}
-	var Ip = (i, e) => i[e] ? Rp[e][i[e] - 1] : undefined;
-	function Xf(i, e, t) {
-		let n = Ip(e, t);
-		return i[t] >= 5 && n ? i[t] >= 8 ? n.final : n.title : i[t] >= 3 ? U_[t] : "";
+	var handler64 = (index, entry) => index[entry] ? dataObject40[entry][index[entry] - 1] : undefined;
+	function chosenHelper62(index, entry, timeValue) {
+		let count = handler64(entry, timeValue);
+		return index[timeValue] >= 5 && count ? index[timeValue] >= 8 ? count.final : count.title : index[timeValue] >= 3 ? dataObject39[timeValue] : "";
 	}
-	function Dp(i, e, t) {
-		let n = i[t];
-		return n < 3 ? 0 : n < 5 || !e[t] ? 1 : e[t] + (n < 8 ? 1 : 3);
+	function chosenHelper63(index, entry, timeValue) {
+		let index2 = index[timeValue];
+		return index2 < 3 ? 0 : index2 < 5 || !entry[timeValue] ? 1 : entry[timeValue] + (index2 < 8 ? 1 : 3);
 	}
-	var nx = (i) => 16 - 2 * Math.min(3, Math.max(0, i)), buildSlots = [
+	var handler65 = (index) => 16 - 2 * Math.min(3, Math.max(0, index)), buildSlots = [
 		"gun",
 		"troop",
 		"mech",
@@ -3385,7 +3385,7 @@
 		"side",
 		"support",
 		"life"
-	], Rr = {
+	], dataObject41 = {
 		gun: {
 			title: "主武器",
 			icon: "gatling",
@@ -3429,25 +3429,25 @@
 			summary: "提升生命上限、恢复生命，以最大生命驱动脉冲。"
 		}
 	};
-	function makePathNode(i, e, t, n, s) {
+	function makePathNode(pathNode, pathNode2, pathNode3, pathNode4, pathNode5) {
 		return {
-			key: i,
-			path: e,
-			name: t,
-			effect: n,
-			icon: s
+			key: pathNode,
+			path: pathNode2,
+			name: pathNode3,
+			effect: pathNode4,
+			icon: pathNode5
 		};
 	}
-	function makeKitTalent(i, e, t, n, s) {
+	function makeKitTalent(kitTalent, kitTalent2, kitTalent3, kitTalent4, kitTalent5) {
 		return {
-			key: "kit_" + i,
-			path: e,
-			name: t,
-			effect: n,
-			icon: i,
-			art: s,
+			key: "kit_" + kitTalent,
+			path: kitTalent2,
+			name: kitTalent3,
+			effect: kitTalent4,
+			icon: kitTalent,
+			art: kitTalent5,
 			basic: true,
-			item: i,
+			item: kitTalent,
 			entry: true
 		};
 	}
@@ -3459,7 +3459,7 @@
 		side: 0,
 		support: 0,
 		life: 0
-	}), rx = () => ({
+	}), handler66 = () => ({
 		gun: "rifle",
 		troop: "gunner",
 		ammo: "fire",
@@ -3467,7 +3467,7 @@
 		suit: "plate",
 		pet: "dragon"
 	});
-	var H_ = [
+	var items91 = [
 		1,
 		3,
 		6,
@@ -3476,24 +3476,24 @@
 		33,
 		56,
 		88
-	], Bp = (i) => i < 88 ? H_.findIndex((e) => i < e) : Math.floor((Math.sqrt(1 + 8 * (i - 52)) - 1) / 2);
-	function Co(i, e, t, n, s = false) {
-		let r = buildSlots.filter((c) => !n.includes(c)), a = r.map((c) => {
-			let l = t.reduce((f, u, d) => f + (u === c ? .35 + .65 * (d + 1) / t.length : 0), 0), h = (c === "gun" ? 1.42 : c === "troop" || c === "life" ? 1.06 : .72) + .74 * Math.sqrt(Math.min(45, e[c])) + 1.05 * l;
+	], handler67 = (numericValue22) => numericValue22 < 88 ? items91.findIndex((item) => numericValue22 < item) : Math.floor((Math.sqrt(1 + 8 * (numericValue22 - 52)) - 1) / 2);
+	function items68Helper2(callback, entry, timeValue, count, state = false) {
+		let items68 = buildSlots.filter((buildSlot) => !count.includes(buildSlot)), items69 = items68.map((item2) => {
+			let reduceResult = timeValue.reduce((accumulator, item, index) => accumulator + (item === item2 ? .35 + .65 * (index + 1) / timeValue.length : 0), 0), total2 = (item2 === "gun" ? 1.42 : item2 === "troop" || item2 === "life" ? 1.06 : .72) + .74 * Math.sqrt(Math.min(45, entry[item2])) + 1.05 * reduceResult;
 			return {
-				k: c,
-				w: s ? 1 : h
+				k: item2,
+				w: state ? 1 : total2
 			};
-		}), o = i() * a.reduce((c, l) => c + l.w, 0);
-		for (let c of a) if (o -= c.w, o <= 0) return c.k;
-		return r[0];
+		}), product3 = callback() * items69.reduce((accumulator, item) => accumulator + item.w, 0);
+		for (let item of items69) if (product3 -= item.w, product3 <= 0) return item.k;
+		return items68[0];
 	}
-	function Fp(i) {
-		let e = buildSlots.filter((t) => i[t] > 0);
-		return e.length === 1 && i[e[0]] >= 4 ? e[0] : undefined;
+	function chosenHelper64(index) {
+		let items68 = buildSlots.filter((buildSlot) => index[buildSlot] > 0);
+		return items68.length === 1 && index[items68[0]] >= 4 ? items68[0] : undefined;
 	}
-	function V_(i) {
-		return i.branch || i.key === "flankLine" ? 1 : i.basic ? i.stat === "force" || i.stat === "maxHP" ? 1 / 0 : 3 : i.tiers ? 3 : i.chapter !== undefined ? 1 / 0 : [
+	function chosenHelper65(event) {
+		return event.branch || event.key === "flankLine" ? 1 : event.basic ? event.stat === "force" || event.stat === "maxHP" ? 1 / 0 : 3 : event.tiers ? 3 : event.chapter !== undefined ? 1 / 0 : [
 			"fang",
 			"feast",
 			"brood",
@@ -3516,9 +3516,9 @@
 			"laststand",
 			"brake",
 			"boost"
-		].includes(i.key) ? 1 : i.key === "rind" ? 4 : 3;
+		].includes(event.key) ? 1 : event.key === "rind" ? 4 : 3;
 	}
-	var ix = new Set([
+	var localValue19 = new Set([
 		"focus",
 		"pierce",
 		"oath",
@@ -3540,64 +3540,64 @@
 		"renew",
 		"rind"
 	]);
-	function ax(i, e, t, n, s = [], r = [], a = [], o = false, c = {}, l) {
-		let h = seededRng(i ^ Math.imul(e, 39217) ^ Math.imul(n, 193331)), f = xa.some((w) => w.at === e) && !n, u = (w) => w === "gun" || w === "life" || (w === "troop" && l ? l.soldiers > 0 : t[w] > 0), d = buildSlots.slice().sort((w, A) => m(A) - m(w));
-		function m(w) {
-			return (l?.lastPick === w ? 5 : 0) + Math.sqrt(t[w]) + a.slice(-9).reduce((A, T, M) => A + (T === w ? 1 + M * .26 : 0), 0);
+	function itemsHelper10(index, numericValue22, timeValue, count, state = [], text = [], alphaValue = [], options = false, colorValue = {}, lengthValue) {
+		let seededRngResult = seededRng(index ^ Math.imul(numericValue22, 39217) ^ Math.imul(count, 193331)), fallbackValue = items89.some((item) => item.at === numericValue22) && !count, handler38 = (textValue13) => textValue13 === "gun" || textValue13 === "life" || (textValue13 === "troop" && lengthValue ? lengthValue.soldiers > 0 : timeValue[textValue13] > 0), sortResult = buildSlots.slice().sort((leftItem, rightItem) => totalHelper10(rightItem) - totalHelper10(leftItem));
+		function totalHelper10(width) {
+			return (lengthValue?.lastPick === width ? 5 : 0) + Math.sqrt(timeValue[width]) + alphaValue.slice(-9).reduce((accumulator, item, index) => accumulator + (item === width ? 1 + index * .26 : 0), 0);
 		}
-		let g = (w) => {
-			let A = w.path;
-			return w.branch || s.includes(w.key) || (c[w.key] || 0) >= V_(w) || (w.since || 0) > e ? false : w.key === "flankLine" ? !!l && l.soldiers >= 2 : w.key === "refuel" ? !!l?.casts || t.support > 0 : !u(A) && !w.entry ? false : w.basic ? !(w.stat === "reach" && l && l.engagement >= bossCountCap(l) || w.stat === "rate" && l?.rules === 790 && l.rate > statCapFor(l, "rate") - 5 || w.stat && l && w.stat !== "men" && (w.stat === "hp" ? l.hp >= l.maxHP : l[w.stat] >= statCapFor(l, w.stat)) || w.item && l?.rank(w.item) && e < 3) : e === 1 || e === 2 && (!ix.has(w.key) || !t[A]) || w.key === "fang" && l && !l.rank("ice") && !l.rank("warden") && !l.skill("tundra") && !l.skill("cryo") && l.load.gun !== "glacier" || c.oath >= 3 && ["bastion", "laststand"].includes(w.key) ? false : e > 3 || ix.has(w.key) || !!w.tiers;
-		}, x = tl.filter(g), p = [], y = new Set(), v = (w) => {
-			p.push(w);
-			w.chapter !== undefined && y.add(w.chapter);
-		}, b = d.find((w) => u(w) && t[w] && x.some((A) => A.path === w)), _ = l && d.find((w) => u(w) && t[w] >= 11 && !l.forms[w] && (w === b || e % 4 === 0 && !r.includes("route_" + w + "0")) && !r.slice(-6).includes("route_" + w + "0"));
-		if (e >= 3 && !n && !f && _) for (let w of Hc) w.path === _ && v(w);
-		let S = tl.filter((w) => w.tiers).filter((w) => c[w.key] > 0 && c[w.key] < 3 && x.includes(w)).sort((w, A) => r.indexOf(w.key) - r.indexOf(A.key)).find((w) => r.length - r.indexOf(w.key) > 4);
-		for (; p.length < 3;) {
-			let w = buildSlots.filter((q) => !p.some((U) => U.path === q) && x.some((U) => U.path === q));
-			if (!w.length) throw Error("No distinct reward left");
-			let A = (q) => q && w.includes(q) ? q : undefined, T = e >= 3, M = w.filter((q) => u(q) && t[q] > 0), k;
-			if (p.length || (k = A(b)), !k && p.length === 2 && p[0].branch && (k = A(b)), !k && e === 2 && !n && p.length === 2 && l?.casts && x.some((q) => q.key === "refuel") && (k = A("support")), !k && S && !f && (k = A(S.path)), !k && o && p.length === 2 && h() < .82 && (k = A("life")), !k && e === 2 && !n && u("troop") && t.troop && (k = A("troop")), !k && e <= 2 && p.length === 1) {
-				let q = w.filter((U) => !u(U) && U !== "troop");
-				q.length && (k = q[Math.floor(h() * q.length)]);
+		let handler37 = (event) => {
+			let path = event.path;
+			return event.branch || state.includes(event.key) || (colorValue[event.key] || 0) >= chosenHelper65(event) || (event.since || 0) > numericValue22 ? false : event.key === "flankLine" ? !!lengthValue && lengthValue.soldiers >= 2 : event.key === "refuel" ? !!lengthValue?.casts || timeValue.support > 0 : !handler38(path) && !event.entry ? false : event.basic ? !(event.stat === "reach" && lengthValue && lengthValue.engagement >= bossCountCap(lengthValue) || event.stat === "rate" && lengthValue?.rules === 790 && lengthValue.rate > statCapFor(lengthValue, "rate") - 5 || event.stat && lengthValue && event.stat !== "men" && (event.stat === "hp" ? lengthValue.hp >= lengthValue.maxHP : lengthValue[event.stat] >= statCapFor(lengthValue, event.stat)) || event.item && lengthValue?.rank(event.item) && numericValue22 < 3) : numericValue22 === 1 || numericValue22 === 2 && (!localValue19.has(event.key) || !timeValue[path]) || event.key === "fang" && lengthValue && !lengthValue.rank("ice") && !lengthValue.rank("warden") && !lengthValue.skill("tundra") && !lengthValue.skill("cryo") && lengthValue.load.gun !== "glacier" || colorValue.oath >= 3 && ["bastion", "laststand"].includes(event.key) ? false : numericValue22 > 3 || localValue19.has(event.key) || !!event.tiers;
+		}, items73 = items13.filter(handler37), items74 = [], localValue15 = new Set(), handler39 = (width) => {
+			items74.push(width);
+			width.chapter !== undefined && localValue15.add(width.chapter);
+		}, foundItem = sortResult.find((item2) => handler38(item2) && timeValue[item2] && items73.some((item) => item.path === item2)), fallbackValue2 = lengthValue && sortResult.find((item) => handler38(item) && timeValue[item] >= 11 && !lengthValue.forms[item] && (item === foundItem || numericValue22 % 4 === 0 && !text.includes("route_" + item + "0")) && !text.slice(-6).includes("route_" + item + "0"));
+		if (numericValue22 >= 3 && !count && !fallbackValue && fallbackValue2) for (let items122 of items12) items122.path === fallbackValue2 && handler39(items122);
+		let foundItem2 = items13.filter((items132) => items132.tiers).filter((item) => colorValue[item.key] > 0 && colorValue[item.key] < 3 && items73.includes(item)).sort((leftItem, rightItem) => text.indexOf(leftItem.key) - text.indexOf(rightItem.key)).find((item) => text.length - text.indexOf(item.key) > 4);
+		for (; items74.length < 3;) {
+			let items69 = buildSlots.filter((buildSlot) => !items74.some((item) => item.path === buildSlot) && items73.some((item) => item.path === buildSlot));
+			if (!items69.length) throw Error("No distinct reward left");
+			let handler37 = (queueItem) => queueItem && items69.includes(queueItem) ? queueItem : undefined, conditionFlag2 = numericValue22 >= 3, items70 = items69.filter((item) => handler38(item) && timeValue[item] > 0), keyIndex;
+			if (items74.length || (keyIndex = handler37(foundItem)), !keyIndex && items74.length === 2 && items74[0].branch && (keyIndex = handler37(foundItem)), !keyIndex && numericValue22 === 2 && !count && items74.length === 2 && lengthValue?.casts && items73.some((item) => item.key === "refuel") && (keyIndex = handler37("support")), !keyIndex && foundItem2 && !fallbackValue && (keyIndex = handler37(foundItem2.path)), !keyIndex && options && items74.length === 2 && seededRngResult() < .82 && (keyIndex = handler37("life")), !keyIndex && numericValue22 === 2 && !count && handler38("troop") && timeValue.troop && (keyIndex = handler37("troop")), !keyIndex && numericValue22 <= 2 && items74.length === 1) {
+				let items68 = items69.filter((item) => !handler38(item) && item !== "troop");
+				items68.length && (keyIndex = items68[Math.floor(seededRngResult() * items68.length)]);
 			}
-			if (!k && T && p.length < 2 && M.length && h() < .82) {
-				let q = buildSlots.filter((U) => !M.includes(U));
-				k = Co(h, t, a, q);
+			if (!keyIndex && conditionFlag2 && items74.length < 2 && items70.length && seededRngResult() < .82) {
+				let items68 = buildSlots.filter((buildSlot) => !items70.includes(buildSlot));
+				keyIndex = items68Helper2(seededRngResult, timeValue, alphaValue, items68);
 			}
-			if (!k) {
-				let q = w.filter((J) => x.some((ie) => ie.path === J && !r.includes(ie.key))), U = T && p.length === 2 && q.length && h() < .68 ? q : w;
-				k = Co(h, t, a, buildSlots.filter((J) => !U.includes(J)), e <= 2 || h() < .64);
+			if (!keyIndex) {
+				let items68 = items69.filter((item2) => items73.some((item) => item.path === item2 && !text.includes(item.key))), chosenValue = conditionFlag2 && items74.length === 2 && items68.length && seededRngResult() < .68 ? items68 : items69;
+				keyIndex = items68Helper2(seededRngResult, timeValue, alphaValue, buildSlots.filter((buildSlot) => !chosenValue.includes(buildSlot)), numericValue22 <= 2 || seededRngResult() < .64);
 			}
-			let I = x.filter((q) => q.path === k), B = I.filter((q) => q.chapter === undefined || !y.has(q.chapter)), D = B.length ? B : I, L = D.filter((q) => !r.includes(q.key)), F = f && !p.length ? D.find((q) => q.since === e) : undefined;
-			if (!F && S && D.includes(S) && (F = S), !F && e === 2 && !n && l?.casts && k === "support" && (F = D.find((q) => q.key === "refuel")), !F && !n && e >= 2 && e <= 5 && k === "troop" && !c.oath && (F = D.find((q) => q.key === "oath")), !F) {
-				let q = L.length ? L : D, U = e === 1 || !u(k) || e === 2 && h() < .65 || e <= 5 && h() < .28, J = q.filter((fe) => !!fe.basic === U), ie = J.length ? J : q;
-				F = L.length ? ie[Math.floor(h() * ie.length)] : ie.slice().sort((fe, ce) => r.indexOf(fe.key) - r.indexOf(ce.key))[0];
+			let items68 = items73.filter((item) => item.path === keyIndex), items71 = items68.filter((item) => item.chapter === undefined || !localValue15.has(item.chapter)), chosenValue3 = items71.length ? items71 : items68, items72 = chosenValue3.filter((item) => !text.includes(item.key)), chosenValue = fallbackValue && !items74.length ? chosenValue3.find((item) => item.since === numericValue22) : undefined;
+			if (!chosenValue && foundItem2 && chosenValue3.includes(foundItem2) && (chosenValue = foundItem2), !chosenValue && numericValue22 === 2 && !count && lengthValue?.casts && keyIndex === "support" && (chosenValue = chosenValue3.find((item) => item.key === "refuel")), !chosenValue && !count && numericValue22 >= 2 && numericValue22 <= 5 && keyIndex === "troop" && !colorValue.oath && (chosenValue = chosenValue3.find((item) => item.key === "oath")), !chosenValue) {
+				let chosenValue = items72.length ? items72 : chosenValue3, fallbackValue = numericValue22 === 1 || !handler38(keyIndex) || numericValue22 === 2 && seededRngResult() < .65 || numericValue22 <= 5 && seededRngResult() < .28, items68 = chosenValue.filter((item) => !!item.basic === fallbackValue), chosenValue2 = items68.length ? items68 : chosenValue;
+				chosenValue = items72.length ? chosenValue2[Math.floor(seededRngResult() * chosenValue2.length)] : chosenValue2.slice().sort((leftItem, rightItem) => text.indexOf(leftItem.key) - text.indexOf(rightItem.key))[0];
 			}
-			v(F);
+			handler39(chosenValue);
 		}
-		e === 5 && !n && l && l.soldiers >= 2 && !c.flankLine && !p.some((w) => w.key === "flankLine") && (p[2] = talentByKey.flankLine);
-		for (let { key: w } of p) {
-			let A = r.indexOf(w);
-			A >= 0 && r.splice(A, 1);
-			r.push(w);
+		numericValue22 === 5 && !count && lengthValue && lengthValue.soldiers >= 2 && !colorValue.flankLine && !items74.some((item) => item.key === "flankLine") && (items74[2] = talentByKey.flankLine);
+		for (let { key: item } of items74) {
+			let indexOfResult = text.indexOf(item);
+			indexOfResult >= 0 && text.splice(indexOfResult, 1);
+			text.push(item);
 		}
-		return p.map((w) => w.key);
+		return items74.map((item) => item.key);
 	}
-	function ox(i) {
-		let t = i.round === 1 ? Math.min(i.passed, 16) * 3 + i.defense.rewards + (i.clearedRound ? 16 : 0) : Math.floor(i.passed / 10) + i.defense.rewards + (i.clearedRound ? 8 : 0);
-		return Math.max(t, i.t >= 3 ? 1 : 0);
+	function computedHelper10(index) {
+		let chosenValue = index.round === 1 ? Math.min(index.passed, 16) * 3 + index.defense.rewards + (index.clearedRound ? 16 : 0) : Math.floor(index.passed / 10) + index.defense.rewards + (index.clearedRound ? 8 : 0);
+		return Math.max(chosenValue, index.t >= 3 ? 1 : 0);
 	}
-	function Po(i) {
-		let e = i - 1;
-		return 1 + 1.82 * e + .365 * e * e + .037 * e * e * e;
+	function totalHelper14(numericValue22) {
+		let difference = numericValue22 - 1;
+		return 1 + 1.82 * difference + .365 * difference * difference + .037 * difference * difference * difference;
 	}
-	function nc(i) {
-		let e = i - 1;
-		return (i % 20 === 9 ? 240 : 0) + e % 10 * 6 + (Math.floor(e / 10) + e) % 6 + Math.min(3, Math.floor(e / 5)) * 60;
+	function totalHelper15(numericValue22) {
+		let difference = numericValue22 - 1;
+		return (numericValue22 % 20 === 9 ? 240 : 0) + difference % 10 * 6 + (Math.floor(difference / 10) + difference) % 6 + Math.min(3, Math.floor(difference / 5)) * 60;
 	}
-	var G_ = [
+	var items92 = [
 		"陨火落点",
 		"山谷横风",
 		"穿云箭雨",
@@ -3611,121 +3611,121 @@
 		"交替脉冲",
 		"星门回响"
 	];
-	function Up(i, e, t) {
-		if (e < 6) return;
-		let n = seededRng(t ^ Math.imul(21787, e)), s = [], r = 0, a = 0, o = Math.min(12, 3 + Math.max(0, Math.floor((e - 7) / 2)));
-		for (let c = e >= 9 ? 1 : 0; c < i.gates.length - 1; c++) {
-			let l = i.gates[c].time, h = i.gates[c + 1].time - l, f = l + .31 + n() * .34;
-			if (f < r || i.incidents.some((x) => x.time - 3 < f && x.end + 3 > f) || i.lockStops?.includes(l)) continue;
-			let d = a === 0 ? e === 6 ? 0 : e === 7 ? 1 : e === 8 ? 2 : o - 1 : a < 3 ? (e + a) % 3 : Math.floor(n() * o), m = n() < .5 ? -1 : 1, g = h < 8 ? 1 : e < 9 ? 2 : e >= 18 && c % 2 === 0 ? 3 : 2;
-			s.push({
-				time: f,
-				kind: d,
-				flip: m,
-				beats: g
+	function helperFunction68(index, numericValue22, timeValue) {
+		if (numericValue22 < 6) return;
+		let seededRngResult = seededRng(timeValue ^ Math.imul(21787, numericValue22)), items68 = [], constantValue17 = 0, numericValue23 = 0, computedValue = Math.min(12, 3 + Math.max(0, Math.floor((numericValue22 - 7) / 2)));
+		for (let chosenValue4 = numericValue22 >= 9 ? 1 : 0; chosenValue4 < index.gates.length - 1; chosenValue4++) {
+			let time = index.gates[chosenValue4].time, difference = index.gates[chosenValue4 + 1].time - time, total2 = time + .31 + seededRngResult() * .34;
+			if (total2 < constantValue17 || index.incidents.some((incident) => incident.time - 3 < total2 && incident.end + 3 > total2) || index.lockStops?.includes(time)) continue;
+			let chosenValue = numericValue23 === 0 ? numericValue22 === 6 ? 0 : numericValue22 === 7 ? 1 : numericValue22 === 8 ? 2 : computedValue - 1 : numericValue23 < 3 ? (numericValue22 + numericValue23) % 3 : Math.floor(seededRngResult() * computedValue), chosenValue2 = seededRngResult() < .5 ? -1 : 1, chosenValue3 = difference < 8 ? 1 : numericValue22 < 9 ? 2 : numericValue22 >= 18 && chosenValue4 % 2 === 0 ? 3 : 2;
+			items68.push({
+				time: total2,
+				kind: chosenValue,
+				flip: chosenValue2,
+				beats: chosenValue3
 			});
-			r = f + 12 + n() * 5;
-			a++;
+			constantValue17 = total2 + 12 + seededRngResult() * 5;
+			numericValue23++;
 		}
-		i.fronts = s;
-		i.raids = i.raids.filter((c) => s.every((l) => c < l.time - 2 || c > l.time + l.beats * 1.75 + .45));
+		index.fronts = items68;
+		index.raids = index.raids.filter((raid) => items68.every((item) => raid < item.time - 2 || raid > item.time + item.beats * 1.75 + .45));
 	}
-	function lx(i, e, t, n, s = 1, r = 0) {
-		let a = r % 2 ? -e : e, o = clamp(t, -4.65, 4.65), c = [o], l = 1.54, h = 0, f = 0;
-		switch (i) {
+	function dataObject27Helper2(numericValue22, entry, timeValue, numericValue23, state = 1, numericValue24 = 0) {
+		let chosenValue = numericValue24 % 2 ? -entry : entry, clampedValue = clamp(timeValue, -4.65, 4.65), items68 = [clampedValue], constantValue17 = 1.54, constantValue18 = 0, constantValue19 = 0;
+		switch (numericValue22) {
 			case 0:
-				n >= 7 && c.push(o > 0 ? -3.67 : 3.67);
+				numericValue23 >= 7 && items68.push(clampedValue > 0 ? -3.67 : 3.67);
 				break;
 			case 1:
-				h = a;
-				c = [a * 4.27, 0];
-				l = 1.43;
+				constantValue18 = chosenValue;
+				items68 = [chosenValue * 4.27, 0];
+				constantValue17 = 1.43;
 				break;
 			case 2:
-				c = r % 2 ? [-2.87, 2.87] : [
+				items68 = numericValue24 % 2 ? [-2.87, 2.87] : [
 					-4.47,
 					0,
 					4.47
 				];
-				l = 1.29;
+				constantValue17 = 1.29;
 				break;
 			case 3:
-				c = [
-					a * 5.05,
-					a * 1.61,
-					-a * 1.61
+				items68 = [
+					chosenValue * 5.05,
+					chosenValue * 1.61,
+					-chosenValue * 1.61
 				];
-				l = 1.42;
+				constantValue17 = 1.42;
 				break;
 			case 4:
-				h = -a;
-				c = [a * .57, -4.38 * a];
-				l = 1.64;
+				constantValue18 = -chosenValue;
+				items68 = [chosenValue * .57, -4.38 * chosenValue];
+				constantValue17 = 1.64;
 				break;
 			case 5:
-				h = a;
-				c = [a * 2.51, -a * 3.36];
-				l = 1.93;
+				constantValue18 = chosenValue;
+				items68 = [chosenValue * 2.51, -chosenValue * 3.36];
+				constantValue17 = 1.93;
 				break;
 			case 6:
-				f = .46;
-				c = [o];
-				l = 2.32;
+				constantValue19 = .46;
+				items68 = [clampedValue];
+				constantValue17 = 2.32;
 				break;
 			case 7:
-				c = [a * 4.43, a * .54];
-				l = 2.06;
+				items68 = [chosenValue * 4.43, chosenValue * .54];
+				constantValue17 = 2.06;
 				break;
 			case 8:
-				c = r === 1 ? [o] : [a * 3.25, -a * 2.26];
-				l = 1.78;
+				items68 = numericValue24 === 1 ? [clampedValue] : [chosenValue * 3.25, -chosenValue * 2.26];
+				constantValue17 = 1.78;
 				break;
 			case 9:
-				f = .57;
-				c = [o];
-				l = 2.16;
+				constantValue19 = .57;
+				items68 = [clampedValue];
+				constantValue17 = 2.16;
 				break;
 			case 10:
-				c = r % 2 ? [0] : [-4.13, 4.13];
-				l = r % 2 ? 2.69 : 2.29;
+				items68 = numericValue24 % 2 ? [0] : [-4.13, 4.13];
+				constantValue17 = numericValue24 % 2 ? 2.69 : 2.29;
 				break;
 			case 11:
-				c = [
-					a * 3.79,
+				items68 = [
+					chosenValue * 3.79,
 					0,
-					-a * 3.79
+					-chosenValue * 3.79
 				];
-				l = 1.14;
+				constantValue17 = 1.14;
 				break;
 		}
-		let u = (h ? 1.91 : f ? 1.82 : 1.61) - Math.min(.18, (n - 6) * .012), d = bestLaneSpot(c, l, t), m = {
-			weather: i,
-			wind: h,
-			tracking: f,
-			style: i === 0 || i === 9 ? 0 : i === 2 || i === 6 ? 1 : i === 3 ? 8 : i === 7 ? 4 : 2,
-			spots: c,
-			safe: d,
-			radius: l,
+		let difference = (constantValue18 ? 1.91 : constantValue19 ? 1.82 : 1.61) - Math.min(.18, (numericValue23 - 6) * .012), bestLaneSpotResult = bestLaneSpot(items68, constantValue17, timeValue), dataObject27 = {
+			weather: numericValue22,
+			wind: constantValue18,
+			tracking: constantValue19,
+			style: numericValue22 === 0 || numericValue22 === 9 ? 0 : numericValue22 === 2 || numericValue22 === 6 ? 1 : numericValue22 === 3 ? 8 : numericValue22 === 7 ? 4 : 2,
+			spots: items68,
+			safe: bestLaneSpotResult,
+			radius: constantValue17,
 			heavy: true,
-			time: u,
-			ttl: u,
+			time: difference,
+			ttl: difference,
 			power: 5,
-			label: G_[i],
-			step: r + 1,
-			total: s
+			label: items92[numericValue22],
+			step: numericValue24 + 1,
+			total: state
 		};
-		return r + 1 < s && (m.next = lx(i >= 8 && (n + r) % 2 === 0 ? (i + 3) % 8 : i, e, d, n, s, r + 1)), m;
+		return numericValue24 + 1 < state && (dataObject27.next = dataObject27Helper2(numericValue22 >= 8 && (numericValue23 + numericValue24) % 2 === 0 ? (numericValue22 + 3) % 8 : numericValue22, entry, bestLaneSpotResult, numericValue23, state, numericValue24 + 1)), dataObject27;
 	}
-	function Yf(i, e) {
-		let t = i.warning = lx(e.kind, e.flip, i.x, i.round, e.beats);
-		i.hazards.length = 0;
-		i.fx("alarm", i.x, 0, 1, 1, 16748601, t.label);
+	function helperFunction69(index, entry) {
+		let timeValue = index.warning = dataObject27Helper2(entry.kind, entry.flip, index.x, index.round, entry.beats);
+		index.hazards.length = 0;
+		index.fx("alarm", index.x, 0, 1, 1, 16748601, timeValue.label);
 	}
-	function cx(i) {
-		let e = i.warning;
-		if (!e?.wind) return;
-		let t = 1 - e.ttl / e.time;
-		if (t < .23 || t > .78) return;
-		let n = Math.sin((t - .23) * Math.PI / .55), s = e.weather === 5 && t > .51 ? -1 : 1;
-		i.steer.target = clamp(i.steer.target + e.wind * s * n * (e.weather === 4 ? 3.45 : 4.8) * simStep, -5.65, 5.65);
+	function helperFunction70(index) {
+		let warning = index.warning;
+		if (!warning?.wind) return;
+		let difference = 1 - warning.ttl / warning.time;
+		if (difference < .23 || difference > .78) return;
+		let computedValue = Math.sin((difference - .23) * Math.PI / .55), chosenValue = warning.weather === 5 && difference > .51 ? -1 : 1;
+		index.steer.target = clamp(index.steer.target + warning.wind * chosenValue * computedValue * (warning.weather === 4 ? 3.45 : 4.8) * simStep, -5.65, 5.65);
 	}
