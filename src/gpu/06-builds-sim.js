@@ -1149,7 +1149,7 @@ void main(){
 			this.settings = t;
 			this.mobile = n;
 			this.scene = new Yr();
-			this.rig = new gu();
+			this.rig = new CameraRig();
 			this.camera = new Di(48, 1, .19, 315);
 			this.jetSide = 1;
 			this.lastVolley = -1;
@@ -1246,7 +1246,7 @@ void main(){
 		resize() {
 			let e = this.settings.quality;
 			this.compact = e === 0 || this.mobile && (e === 1 || this.resolution < 1) || this.resolution < .85;
-			let t = Zx(innerWidth, innerHeight, devicePixelRatio, e, this.mobile, this.resolution);
+			let t = renderPixelScale(innerWidth, innerHeight, devicePixelRatio, e, this.mobile, this.resolution);
 			(this.canvas.width !== Math.floor(innerWidth * t) || this.canvas.height !== Math.floor(innerHeight * t)) && this.renderer.setDrawingBufferSize(innerWidth, innerHeight, t);
 			this.renderer.shadowMap.enabled = !this.compact && e > 0;
 			this.renderer.shadowMap.autoUpdate = false;
@@ -1505,7 +1505,7 @@ void main(){
 			this.arcs.start();
 			this.streaks.start();
 			this.alloy.start();
-			this.zone.update(e.info.zone, s ? this.homeScroll : e.distance, this.seconds, a.boss, this.compact, e.previousZone, e.roadBlend, this.camera, e.rail.deck, e.rail.on && e.round === 7, e.rail.on ? e.round : 0, ba(e), e.rail.arrival, _x(e), e.round, e.t);
+			this.zone.update(e.info.zone, s ? this.homeScroll : e.distance, this.seconds, a.boss, this.compact, e.previousZone, e.roadBlend, this.camera, e.rail.deck, e.rail.on && e.round === 7, e.rail.on ? e.round : 0, railTransition(e), e.rail.arrival, _x(e), e.round, e.t);
 			let o = this.batch;
 			o.start();
 			!s && (e.rail.on || e.rail.mode >= 0) && (e.round === 7 && Nx(e, o, Lo * (1 - e.rail.deck)), e.round === 8 && zx(e, o), Xx(e, o, this.compact));

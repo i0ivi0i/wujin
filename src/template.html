@@ -527,12 +527,56 @@ return function(param){
 };})();
 if(typeof window.matchMedia!=="function"){window.matchMedia=function(q){return{matches:String(q).indexOf("coarse")>=0,media:String(q),addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return true;}};};}
 window.__erDecode=function(img){try{if(img&&typeof img.decode==="function")return img.decode();}catch(e){}return Promise.resolve();};
-window.__dyStore=(function(){
- if(window.__erLocalStorage)return window.__erLocalStorage;
- var m={},dirty=false,loaded=false,timer=null;
- function flush(){if(!loaded||!dirty||!window.dy||!dy.saveArchive)return;dirty=false;try{dy.saveArchive(JSON.stringify(m))}catch(e){}}
- if(window.dy&&dy.loadArchive){dy.loadArchive().then(function(r){try{if(r&&r.ok&&r.exist&&r.data){var d=typeof r.data==="string"?JSON.parse(r.data):r.data;for(var k in d)if(!(k in m))m[k]=d[k]}}catch(e){}loaded=true;flush()}).catch(function(){loaded=true})}else loaded=true;
- return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v);dirty=true;clearTimeout(timer);timer=setTimeout(flush,3000)},removeItem:function(k){delete m[k];dirty=true;clearTimeout(timer);timer=setTimeout(flush,3000)},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}})();
+window.__dyStore = (function () {
+  if (window.__erLocalStorage) return window.__erLocalStorage;
+
+  const entries = Object.create(null);
+  const archive = window.dy;
+  let canSave = false, dirty = false, timer;
+
+  async function flush() {
+    if (!canSave || !dirty || typeof archive.saveArchive !== "function") return;
+    dirty = false;
+    try {
+      const result = await archive.saveArchive(JSON.stringify(entries));
+      if (result?.ok) return;
+    } catch (error) {
+      console.warn("云存档写入失败", error);
+    }
+    dirty = true;
+  }
+
+  function changed() {
+    dirty = true;
+    clearTimeout(timer);
+    timer = setTimeout(flush, 3000);
+  }
+
+  if (typeof archive?.loadArchive === "function") {
+    let timeout;
+    const deadline = new Promise((resolve) => { timeout = setTimeout(resolve, 1500); });
+    window.__erArchiveReady = Promise.race([Promise.resolve().then(() => archive.loadArchive()), deadline])
+      .then((result) => {
+        if (!result?.ok) return;
+        if (result.exist) {
+          const saved = JSON.parse(result.archive);
+          if (!saved || typeof saved !== "object" || Array.isArray(saved)) return;
+          Object.assign(entries, saved);
+        }
+        canSave = true;
+      })
+      .catch((error) => console.warn("云存档读取失败", error))
+      .finally(() => clearTimeout(timeout));
+  }
+
+  return {
+    getItem(key) { return entries[key] ?? null; },
+    setItem(key, value) { entries[key] = String(value); changed(); },
+    removeItem(key) { delete entries[key]; changed(); },
+    key(index) { return Object.keys(entries)[index] ?? null; },
+    get length() { return Object.keys(entries).length; }
+  };
+})();
 </script>
 </head>
 <body>
@@ -632,9 +676,9 @@ window.__dyStore=(function(){
 <div class="modalTitle"><div><small id="sub"></small><h1 id="popupTitle"></h1></div><button class="bezel" id="close" aria-label="关闭"><svg class="glyph"><use href="#i-close"/></svg></button></div>
 <div id="body"></div></div></div>
 <div id="boot"><div>ENDLESS ROAD</div><b>无尽公路</b><i></i></div>
-<script id="instrument-code" type="text/x-gatefront">/* douyin: synth worker removed; audio baked to audio/*.mp3, played via AudioLayer */</script>
 <script src="ui-canvas.js"></script>
 <script src="overlay.js"></script>
 {{HOST_ENTRY}}
 <script>{{MAIN_JS}}</script>
-<script id="railArt" type="application/json">{{ASSET_DATA:railArt}}</script><script id="gpu-code" type="text/x-gatefront"></script><script>document.dispatchEvent(new Event("gf-code"))</script><script id="sprites" type="application
+<script id="railArt" type="application/json">{{ASSET_DATA:railArt}}</script><script id="gpu-code" type="text/x-gatefront"></script><script>document.dispatchEvent(new Event("gf-code"))</script><script id="sprites" type="application/json">{{ASSET_DATA:sprites}}</script>
+</body></html>

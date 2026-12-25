@@ -32,9 +32,10 @@ def game_script():
     gpu = "var __gpuMain = (__host) => {\n" + scripts(SOURCE / "gpu") + "\n};\n"
     renderer = gpu + read(SOURCE / "gpu" / "renderer-host.js")
     main = scripts(SOURCE / "main")
-    if main.count("{{RENDERER_HOST}}") != 1:
-        raise ValueError("The shared main must have exactly one renderer entry")
-    main = main.replace("{{RENDERER_HOST}}", renderer)
+    for slot, code in (("{{SHARED_CODE}}", scripts(SOURCE / "shared")), ("{{RENDERER_HOST}}", renderer)):
+        if main.count(slot) != 1:
+            raise ValueError(f"The game script must have exactly one {slot}")
+        main = main.replace(slot, code)
     return JSON_SLOT.sub(asset_json, main), asset_json
 
 
@@ -42,6 +43,7 @@ def site_html(main, asset_json, mobile):
     html = read(SOURCE / "template.html")
     replacements = {
         "{{STYLE}}": read(SOURCE / "style.css"),
+        "{{GAME_VERSION}}": read(ROOT / "VERSION").strip(),
         "{{MAIN_JS}}": main,
         "{{HOST_SDK}}": '<script src="douyin-interact-bridge-sdk.js"></script>' if mobile else '<script src="browser.js"></script>',
         "{{HOST_ENTRY}}": '<script type="module" src="main.js"></script>' if mobile else "",

@@ -462,159 +462,6 @@
 		through: 4325336,
 		core: 16732556
 	};
-	var vo = [
-		{
-			name: "苍港高架",
-			theme: "bay",
-			sky: 2524394,
-			haze: 16772562,
-			sea: 1476282,
-			stone: 6916516,
-			accent: 16758568,
-			sun: 16772028
-		},
-		{
-			name: "赤岩矿区",
-			theme: "desert",
-			sky: 4825062,
-			haze: 16765849,
-			sea: 15304252,
-			stone: 10436647,
-			accent: 16759353,
-			sun: 16768414
-		},
-		{
-			name: "极地前哨",
-			theme: "ice",
-			sky: 5274325,
-			haze: 14351615,
-			sea: 3698349,
-			stone: 12179954,
-			accent: 123391,
-			sun: 12778239
-		},
-		{
-			name: "霓虹街区",
-			theme: "city",
-			sky: 1644112,
-			haze: 8870576,
-			sea: 2957393,
-			stone: 3883874,
-			accent: 16728703,
-			sun: 16749525
-		},
-		{
-			name: "浮空群岛",
-			theme: "forest",
-			sky: 2592206,
-			haze: 12516321,
-			sea: 490374,
-			stone: 5015688,
-			accent: 9437026,
-			sun: 16774335
-		},
-		{
-			name: "余烬熔炉",
-			theme: "lava",
-			sky: 5255254,
-			haze: 16155473,
-			sea: 15685417,
-			stone: 5324108,
-			accent: 16740913,
-			sun: 16750653
-		},
-		{
-			name: "沙海日落",
-			theme: "desert",
-			sky: 8211109,
-			haze: 16755825,
-			sea: 11946562,
-			stone: 9521994,
-			accent: 16734069,
-			sun: 16756824
-		},
-		{
-			name: "永夜冻原",
-			theme: "ice",
-			sky: 1055831,
-			haze: 3647151,
-			sea: 804730,
-			stone: 5277626,
-			accent: 3210988,
-			sun: 7854842
-		},
-		{
-			name: "风暴海堤",
-			theme: "bay",
-			sky: 3164565,
-			haze: 7515093,
-			sea: 1390454,
-			stone: 3891836,
-			accent: 16764731,
-			sun: 6392572
-		},
-		{
-			name: "天穹轨道",
-			theme: "orbit",
-			sky: 725044,
-			haze: 4736940,
-			sea: 1183542,
-			stone: 5592198,
-			accent: 12159999,
-			sun: 11571711
-		},
-		{
-			name: "日冕天桥",
-			theme: "corona",
-			sky: 2364227,
-			haze: 16750940,
-			sea: 5315925,
-			stone: 5653105,
-			accent: 16764784,
-			sun: 16761702
-		}
-	], r2 = [
-		"突破封锁",
-		"虫群奔袭",
-		"钢铁壁垒",
-		"空中来袭",
-		"精英追猎",
-		"核心决战"
-	], a2 = [
-		"先遣",
-		"强袭",
-		"风暴",
-		"极限"
-	], Qm = [
-		"巨钳堡垒",
-		"重装铁卫",
-		"风暴母舰",
-		"裂地巨兽",
-		"天眼主脑"
-	], e2 = 10 * r2.length * a2.length, Z5 = [
-		"精准通过 4 道门",
-		"击破 75 个单位",
-		"破解 1 道红门",
-		"召唤 2 次火力支援",
-		"保持 15 连击",
-		"剩余至少 12 人"
-	];
-	function stageInfo(i) {
-		let e = i % e2, t = i >= e2 ? 10 : Math.floor(e / 6) % 10, n = Math.floor(e / 60), s = e % 6, r = (t + s * 2 + (s === 5 ? 1 : 0) + n) % Qm.length;
-		return {
-			level: i,
-			zone: t,
-			map: vo[t],
-			tier: n,
-			part: s,
-			boss: r,
-			bossName: Qm[r],
-			name: r2[s],
-			section: a2[n],
-			target: Z5[s],
-			strength: 1 + .042 * t + .09 * s + .324 * n
-		};
-	}
 	var J5 = (i) => {
 		let e = zl[i] || 13213951, t = new W(), n = moduleById[i].index, s = n === 3 ? 4 : n === 0 ? 3 : n === 2 ? 2 : 1;
 		for (let r = 0; r < s; r++) {
@@ -872,71 +719,6 @@
 			return this.uid !== "";
 		}
 	};
-	var h2 = [
-		{
-			name: "钢翼督战官",
-			skill: "侧翼扫荡",
-			motif: 25,
-			road: "B",
-			finisher: "",
-			final: "",
-			guide: ""
-		},
-		{
-			name: "合金卫城",
-			skill: "双壁合围",
-			motif: 26,
-			road: "C",
-			finisher: "",
-			final: "",
-			guide: ""
-		},
-		{
-			name: "赤轨双锋",
-			skill: "折返扫射",
-			motif: 27,
-			road: "AD",
-			finisher: "",
-			final: "",
-			guide: ""
-		}
-	], Hl = [];
-	function registerBoss(i, e, t, n = "", s = "", r = "", a = "") {
-		Hl.push({
-			name: i,
-			skill: e,
-			motif: t,
-			road: n,
-			finisher: s,
-			final: r,
-			guide: a
-		});
-	}
-	registerBoss("陨火领主", "熔星坠落", 0);
-	registerBoss("暗羽猎手", "暗箭穿廊", 1);
-	registerBoss("环海机械蛇", "蛇形绞杀", 2);
-	registerBoss("裂谷装甲列车", "双轨冲撞", 3);
-	registerBoss("双生镜像", "镜像交锋", 4);
-	registerBoss("蜂群母舰", "蜂群俯冲", 5);
-	registerBoss("逐影猎兽", "背袭突进", 6, "T", "追影扑杀", "T", "先引诱，锁定后撤离");
-	registerBoss("极寒哨兵", "霜环封路", 7, "H", "冰心圣域", "H", "进中路，留在绿区蓄盾");
-	registerBoss("天雷巨像", "落雷连锁", 8, "BD", "双极雷跃", "BD", "先左内，再右内");
-	registerBoss("日蚀主脑", "日蚀扫线", 9, "AC", "逐日横扫", "ACE", "从左经中路移到右边");
-	registerBoss("沙漏先知", "流沙回旋", 10, "TB", "逆时沙暴", "TE", "诱导落沙，再撤至右侧");
-	registerBoss("赤潮舰长", "潮汐对撞", 11, "OC", "潮眼逆流", "OHO", "靠外，回中蓄盾，再散开");
-	registerBoss("碎星织女", "星线穿梭", 12, "vD", "星桥裂变", "DvD", "右内起步，到左边接星再撤回右内");
-	registerBoss("磁极卫士", "极性翻转", 13, "EC", "磁场倒置", "EA", "从最右横穿到最左");
-	registerBoss("黑曜主教", "棱镜折射", 14, "IB", "折光迷宫", "IBC", "双缝择一，转左内再回中");
-	registerBoss("熔钟守望者", "钟摆撞击", 15, "CB", "三响摆锤", "CAB", "先中再左，回撤半格");
-	registerBoss("岚翼祭司", "旋风卷袭", 16, "EL", "回旋风墙", "ELD", "从右到左蓄盾，再转右内");
-	registerBoss("白夜幽灵", "残影追猎", 17, "AT", "双重残像", "ATD", "左侧引诱，锁定后转右内");
-	registerBoss("山岳巨匠", "岩柱合围", 18, "CI", "裂谷震波", "CIE", "中间起步，钻缝再靠右");
-	registerBoss("潮音鲸王", "深海回响", 19, "RH", "深渊合鸣", "RHA", "右路蓄盾，回中蓄盾，再靠左");
-	registerBoss("烬羽女皇", "燃羽交织", 20, "BE", "焚空折翼", "BEH", "左内穿到右侧，回中蓄盾");
-	registerBoss("虚空摆渡者", "裂隙换岸", 21, "OA", "渡界折返", "OAE", "先靠边，再左进右出");
-	registerBoss("夜幕司令", "暗幕追星", 22, "DT", "星落无声", "DTL", "右内引诱，锁定后左侧蓄盾");
-	registerBoss("极光仲裁者", "虹桥断层", 23, "LB", "极光折线", "LBED", "左侧蓄盾，向右推进再回撤");
-	registerBoss("终焉指挥官", "断空三奏", 24, "AH", "终焉四重奏", "AHEB", "从左回中蓄盾，右进左退");
 	var Q5 = [
 		"最左",
 		"左内",
@@ -949,23 +731,7 @@
 		0,
 		2.26,
 		4.37
-	], Ol = "ABCDElbhdrvwxyz", e_ = [
-		"陨火",
-		"暗羽",
-		"双轨",
-		"雷鸣",
-		"逐影",
-		"岩壁",
-		"潮音",
-		"极冰",
-		"磁环",
-		"岚翼",
-		"日蚀",
-		"棱光",
-		"赤潮",
-		"星丝",
-		"烬羽"
-	], hp = [
+	], Ol = "ABCDElbhdrvwxyz", hp = [
 		0,
 		1,
 		3,
@@ -992,33 +758,9 @@
 		let e = kf(i);
 		return Q5[f2(i)] + (e < 0 || e >= 5 && e < 10 ? "蓄盾" : e >= 10 ? "接星再撤" : "");
 	}
-	var t_ = new Set([...h2, ...Hl].flatMap((i) => [i.road, i.final]).map((i) => i.replace(/H/g, "h").replace(/L/g, "l").replace(/R/g, "r")));
+	var t_ = new Set([...bossCatalog, ...extraBosses].flatMap((i) => [i.road, i.final]).map((i) => i.replace(/H/g, "h").replace(/L/g, "l").replace(/R/g, "r")));
 	function o2(i) {
 		return t_.has(i) ? i + "T" : i;
-	}
-	function i_(i) {
-		let e = i - 9 - Hl.length, t = 2, n = 36;
-		for (; e >= n;) e -= n, t++, n *= 12;
-		let s = (e * 71 + 17) % (n * 5), r = [s % 15];
-		for (s = Math.floor(s / 15); r.length < t;) {
-			let f = s % 12, u = r[r.length - 1] % 5;
-			r.push(5 * Math.floor(f / 4) + (u + 1 + f % 4) % 5);
-			s = Math.floor(s / 12);
-		}
-		let a = o2(r.map((f) => Ol[f]).join("")), o = o2(r.slice().reverse().map((f) => Ol[(Math.floor(f / 5) + 1) % 3 * 5 + 4 - f % 5]).join("")), c = r.map((f) => e_[f]), l = c[0] + c[1] + (t === 2 ? "使" : t === 3 ? "王" : "主") + "·" + i, h = c.join("·") + (a.endsWith("T") ? "·追影" : "");
-		return {
-			name: l,
-			skill: h,
-			motif: hp[r[0]],
-			road: a,
-			finisher: "逆序·" + c.slice().reverse().join("") + (o.endsWith("T") ? "·追影" : ""),
-			final: o,
-			guide: o.split("").map(u2).join(" → ")
-		};
-	}
-	var l2 = 0, c2;
-	function getBoss(i) {
-		if (!(i < 6)) return i < 9 ? h2[i - 6] : i === l2 ? c2 : (l2 = i, c2 = Hl[i - 9] ?? i_(i));
 	}
 	function bestLaneSpot(i, e, t) {
 		let n = 0, s = 1 / 0, r = i.slice().sort((o, c) => o - c), a = -5.65;
@@ -1115,7 +857,7 @@
 	function Vl(i, e, t, n, s = false) {
 		let r = getBoss(i);
 		if (!r.road) return n_(r.motif, e, t, n);
-		let a = i === 6 ? t >= 0 ? "B" : "D" : i === 7 ? e % 2 ? "O" : "C" : i === 8 ? e % 2 ? "EB" : "AD" : s ? r.final : r.road, o = a.length, c = i < 9 + Hl.length, l = r.road.endsWith("T") ? r.road.slice(0, -1) : r.road, h, f;
+		let a = i === 6 ? t >= 0 ? "B" : "D" : i === 7 ? e % 2 ? "O" : "C" : i === 8 ? e % 2 ? "EB" : "AD" : s ? r.final : r.road, o = a.length, c = i < 9 + extraBosses.length, l = r.road.endsWith("T") ? r.road.slice(0, -1) : r.road, h, f;
 		for (let u = 0; u < o; u++) {
 			let d = a[u], m = c ? r.motif : d === "T" ? 6 : hp[kf(l[s ? l.length - 1 - u : u])], g = cp(d, m, f?.safe ?? t, u === 0, s, n);
 			i < 9 && (g.time += i === 6 ? .42 : .21, g.ttl = g.time);
@@ -1160,11 +902,6 @@
 		}
 	}
 	var roadHalfWidth = 5.65, simStep = 1 / 120;
-	function fp(i, e, t, n) {
-		let s = i.x - e, r = i.v + t * s, a = Math.exp(-t * n);
-		i.x = e + (s + r * n) * a;
-		i.v = (i.v - r * t * n) * a;
-	}
 	var Rf = class {
 		constructor() {
 			this.x = 0;
@@ -1196,7 +933,7 @@
 				this.target = clamp(this.x + this.dir * s * .042, -roadHalfWidth, roadHalfWidth);
 			}
 			let t = this.target - this.x, n = this.x + clamp(t, -1.68, 1.68);
-			fp(this, n, Math.abs(t) > .36 ? 50 : 39, e);
+			moveSquad(this, n, Math.abs(t) > .36 ? 50 : 39, e);
 			Math.abs(this.x) > roadHalfWidth && (this.x = clamp(this.x, -roadHalfWidth, roadHalfWidth), this.v = 0);
 			this.lean = this.bank;
 			this.bank += (clamp(this.v / 27, -1, 1) - this.bank) * (1 - Math.exp(-18 * e));
@@ -3544,124 +3281,6 @@
 		let n = e + t & 7;
 		return n !== 0 && !(i >= 4 && n === 4) && !(i >= 7 && n === 2) ? "rifle" : i === 8 ? n === 0 ? "arc" : n === 4 ? "glacier" : "nova" : i === 7 ? "seeker" : i === 6 ? "glacier" : i === 5 ? "nova" : i === 3 ? "arc" : "rail";
 	}
-	function makeTalent(i, e, t, n, s, r) {
-		return {
-			key: i,
-			path: e,
-			name: t,
-			effect: r[0],
-			icon: n,
-			art: s,
-			tiers: r
-		};
-	}
-	var Q2 = [
-		makeTalent("trident", "gun", "三叉星芒", "prism", 0, [
-			"主武器展开双翼，每 4 轮追加两束贯穿光。",
-			"改为每 3 轮，三束光交叉穿阵。",
-			"每 2 轮展开五束贯穿光，枪口长出晶冠。"
-		]),
-		makeTalent("polarity", "gun", "冰火双相", "glacier", 2, [
-			"每 5 轮交替留下冰场或火池。",
-			"每 4 轮同时落下冰场和火池。",
-			"每 3 轮冰火交叠，追加一道爆裂光柱。"
-		]),
-		makeTalent("skate", "gun", "折返弹道", "rail", 3, [
-			"横移后停步，两翼向落点前方交叉扫射。",
-			"交叉射线冻结目标，再扫一次。",
-			"停步打出三重交叉，追加贯穿中线。"
-		]),
-		makeTalent("oath", "troop", "不灭军团", "veteran", 5, [
-			"受击时士兵损失减半，零头累计。",
-			"士兵损失仅剩四分之一，零头累计。",
-			"本局全军永不减员，惩罚门也不能带走士兵。"
-		]),
-		makeTalent("echoRanks", "troop", "镜像列兵", "gunner", 6, [
-			"每 6 轮，两列士兵的幻影突向前方。",
-			"每 5 轮，增至四列并抛出冰环。",
-			"每 4 轮，全线六列幻影突击，穿过敌阵。"
-		]),
-		makeTalent("standard", "troop", "凯旋战旗", "ranger", 8, [
-			"每次晋阶补 1 层护甲，震开前排。",
-			"晋阶再补 10 生命，震荡扩大。",
-			"晋阶再进入 2 秒超频，追加三列冲击。"
-		]),
-		makeTalent("mirrorplate", "mech", "镜面壁垒", "plate", 13, [
-			"消耗护甲时清空敌弹，向前反射冲击。",
-			"反射两次，并回复 8 生命。",
-			"反射三次，每两次挡伤补 1 层护甲。"
-		]),
-		makeTalent("piston", "mech", "火箭重拳", "titan", 10, [
-			"每次机甲震荡向前打出一记贯穿重拳。",
-			"双拳交替夹击，震裂目标身后。",
-			"双拳击穿战场，落点再引爆三次。"
-		]),
-		makeTalent("well", "mech", "黑洞装甲", "reactor", 12, [
-			"每 6 秒产生一个黑洞，减速并碾压敌群。",
-			"间隔 5 秒，黑洞消失时爆破。",
-			"每 4 秒双黑洞对撞，贯通整条战线。"
-		]),
-		makeTalent("hatch", "pet", "雏龙孵化", "dragon", 15, [
-			"伙伴每 6 次攻击，召来一轮龙焰。",
-			"每 5 次攻击，双龙从两翼吐息。",
-			"每 4 次攻击，三片龙焰持续灼烧。"
-		]),
-		makeTalent("packmark", "pet", "狼群印记", "wolf", 16, [
-			"每逢击破奖励，伙伴召来兽群夹击。",
-			"再出现两头追击兽，冻结前排。",
-			"狼群三连击，额外回复 15 生命。"
-		]),
-		makeTalent("glowwing", "pet", "不死鸟", "warden", 18, [
-			"首次濒死复苏，回复 15% 生命，每个宝箱重置。",
-			"复苏回复 25%，展开火翼清弹。",
-			"复苏回复 40%，并获得 3 层护甲。"
-		]),
-		makeTalent("eclipse", "side", "月刃回旋", "disk", 21, [
-			"副武器每 5 次攻击掷出回旋刃。",
-			"每 4 次攻击，左右双刃追击。",
-			"每 3 次攻击，三刃回旋后横扫敌阵。"
-		]),
-		makeTalent("saturn", "side", "卫星拦截", "orbit", 24, [
-			"每 5 秒拦下 1 枚来弹并反击。",
-			"每 4 秒拦下 2 枚，反射电弧。",
-			"每 3 秒拦下 3 枚，追加一轮电暴。"
-		]),
-		makeTalent("auger", "side", "螺旋双钻", "drill", 23, [
-			"副武器每 6 次攻击打出双轨螺旋。",
-			"每 5 次攻击再穿透中心一列。",
-			"每 4 次攻击，双钻会合并引爆。"
-		]),
-		makeTalent("orbital", "support", "天基光柱", "npc-jet", 28, [
-			"自动空袭落下时追加轨道光柱。",
-			"左右各追加一道光柱。",
-			"三道光柱连成一道灼烧火墙。"
-		]),
-		makeTalent("reserves", "support", "补给降落伞", "medic", 26, [
-			"每次主动支援恢复 12 生命。",
-			"再补 1 层护甲和 20% 能量。",
-			"双倍补给，并立刻触发一次空袭。"
-		]),
-		makeTalent("cyclone", "support", "风暴编队", "chopper", 29, [
-			"每 6 秒两架战机交叉扫射。",
-			"每 5 秒再补一道横扫，冻结前排。",
-			"每 4 秒编队往返突击，清空敌弹。"
-		]),
-		makeTalent("marrow", "life", "生命熔炉", "medic", 33, [
-			"每次击破奖励，生命上限与当前生命 +3。",
-			"每次改为 +4，释放生命震荡。",
-			"每次改为 +5，额外回复 1% 最大生命。"
-		]),
-		makeTalent("ironblood", "life", "逆鳞之心", "core", 32, [
-			"损失生命时按最大生命向两侧反击。",
-			"每次再反击一轮，血量越低威力越强。",
-			"三轮反击，并清除身前的敌弹。"
-		]),
-		makeTalent("reservoir", "life", "溢出护盾", "aegis", 30, [
-			"每累计溢出 36 点治疗，转化为 1 层护甲。",
-			"只需溢出 24 点治疗。",
-			"只需溢出 16 点，转化时再发出脉冲。"
-		])
-	];
 	function makeEvent(i, e, t, n, s) {
 		return {
 			at: i,
@@ -3682,43 +3301,7 @@
 		makeEvent(92, "脉冲城", "三道波纹依次扫过近中远处", "谐振晶炮 震荡前线 共鸣地核 堵路巨犀 脉冲双环 破云音爆 动脉波动", "脉冲机发射两轮点射"),
 		makeEvent(104, "镜像界", "两翼射线反射成菱形包围圈", "万象镜面 镜中铁骑 反物质盾 双生灵兽 四极影刃 极光投影 镜湖重生", "幻影蝶交错换位"),
 		makeEvent(116, "终星核", "中心光柱引爆两翼，再落下星雨", "超新星核 破晓军魂 创世巨神 星界凤凰 终焉之轮 黎明天网 世界之心", "星核巨像带队突围")
-	], F_ = {
-		gun: "追加贯穿光",
-		troop: "召来两翼突击",
-		mech: "近处再震荡",
-		pet: "附带冰域",
-		side: "双刃追击",
-		support: "补充支援能量",
-		life: "回复生命并反震"
-	}, ex = (i) => xa.flatMap((e, t) => i.map((n, s) => ({
-		key: "relic" + t + "_" + s,
-		path: n,
-		name: e.names[s],
-		icon: [
-			"prism",
-			"ranger",
-			"titan",
-			"wolf",
-			"disk",
-			"npc-jet",
-			"medic"
-		][s],
-		art: t === 9 && s === 0 ? 35 : s * 5 + ([
-			2,
-			0,
-			3,
-			1,
-			4,
-			2,
-			1,
-			4,
-			0,
-			3
-		][t] + s) % 5,
-		chapter: t,
-		since: e.at,
-		effect: e.action + "。" + F_[n] + "。"
-	})));
+	];
 	function tx(i) {
 		let e = -1;
 		for (let t = 0; t < xa.length && i > xa[t].at; t++) e = t;
@@ -3855,124 +3438,6 @@
 			icon: s
 		};
 	}
-	var N_ = [
-		{
-			key: "flankLine",
-			path: "troop",
-			name: "雁翼夹击",
-			effect: "横排展开为双翼，向同一目标交叉射击。",
-			icon: "ranger",
-			art: 8,
-			basic: true,
-			since: 5
-		},
-		makePathNode("focus", "gun", "孤胆超载", "队长每发威力额外提升 55%，不需要士兵。", "rail"),
-		makePathNode("burst", "gun", "追光连击", "每三轮再发一组追踪弹。满 4 组后继续提高威力。", "seeker"),
-		makePathNode("pierce", "gun", "贯穿核心", "主弹多穿透 1 个目标，队长对精英与首领额外增伤 35%。", "through"),
-		makePathNode("rally", "troop", "集结号令", "增援 12 名士兵，立即获得 1 次全军晋阶。", "gunner"),
-		makePathNode("banner", "troop", "王牌军团", "士兵威力额外提升 45%，增援 7 人。", "veteran"),
-		makePathNode("rescue", "troop", "补员运输", "增援 5 人。每过两道门补充 2 名士兵。", "medic"),
-		makePathNode("pulse", "mech", "震荡引擎", "机甲冲击波额外增伤 65%，冲击范围扩大。", "reactor"),
-		makePathNode("aegis", "mech", "反应壁垒", "额外获得 2 盾。每个宝箱额外回复 1 盾。", "aegis"),
-		makePathNode("smash", "mech", "裂地重击", "冲击波命中时追加一次区域打击，威力随等级提升。", "titan"),
-		makePathNode("nest", "pet", "编队召唤", "增加 1 架随行僚机。满 4 架后继续提升火力。", "wisp"),
-		makePathNode("bond", "pet", "同调契约", "伙伴攻击额外增伤 65%，出击间隔缩短。", "dragon"),
-		makePathNode("echo", "pet", "共鸣脉冲", "伙伴出手时，在目标处追加一次范围冲击。", "wolf"),
-		makePathNode("twin", "side", "双翼齐射", "每次副武器攻击再追加两束追踪弹，最多四对。", "orbit"),
-		makePathNode("cycle", "side", "高速回路", "副武器攻击频率提升 35%，最高三倍，此后继续增加威力。", "tesla"),
-		makePathNode("heavy", "side", "聚能矩阵", "副武器额外增伤 75%，主武器不受影响。", "plasma"),
-		makePathNode("wing", "support", "密集空袭", "加快自动空袭，最短间隔 3.9 秒。首次空袭提前。", "npc-jet"),
-		makePathNode("boost", "support", "超频续航", "主动支援的超频延长 1 秒，支援充能速度提升。", "core"),
-		makePathNode("resupply", "support", "空投护盾", "主动支援额外补 1 盾，立刻获得 1 盾。", "plate"),
-		makePathNode("pin", "gun", "定星射线", "每 4 轮向目标打出一道长直光痕。", "rail"),
-		makePathNode("scatterfire", "gun", "扇形脉冲", "每 6 轮向前方展开五道扇形弹流。", "scatter"),
-		makePathNode("crossfire", "gun", "交错棱镜", "每 7 轮让两道光线在目标处交叉。", "prism"),
-		makePathNode("brake", "gun", "急停回击", "快速横移后停步，向落点前方释放冰环。", "ice"),
-		makePathNode("ember", "gun", "余火印记", "每 5 轮在命中区域留下持续燃烧的火圈。", "fire"),
-		makePathNode("duelist", "gun", "决斗时刻", "主武器对首领和护盾核心额外增伤 45%。", "nova"),
-		makePathNode("flank", "gun", "侧向追猎", "每 8 轮从道路两侧分别追击敌人。", "seeker"),
-		makePathNode("snare", "gun", "电弧跳弹", "每 9 轮在三个邻近目标间引发连锁放电。", "arc"),
-		makePathNode("tempo", "gun", "疾速节拍", "每 20 次击破进入短暂超频。", "gatling"),
-		makePathNode("wedge", "troop", "楔阵突击", "每 4 秒从两翼向前排中线发起夹击。", "ranger"),
-		makePathNode("reserve", "troop", "后备梯队", "每个宝箱增援 5 名士兵，满编时计入训练。", "gunner"),
-		makePathNode("cadet", "troop", "精准征召", "精准过门额外招募 3 名士兵。", "medic"),
-		makePathNode("volley", "troop", "全线齐射", "每 6 轮由士兵向前方发出三列光矢。", "rifle"),
-		makePathNode("laststand", "troop", "战地重组", "首次损失时补回 4 名，每个宝箱重置。", "plate"),
-		makePathNode("march", "troop", "行军雷鼓", "每次晋阶对前方敌人释放一道横向冲击。", "sapper"),
-		makePathNode("watch", "troop", "斥候标记", "每 5 秒冻结一群敌人，优先选择精英。", "glacier"),
-		makePathNode("battery", "troop", "协同供能", "每次过门，随行人数越多，额外充能越多。", "core"),
-		makePathNode("bastion", "troop", "钢铁队列", "普通碰撞每次少损失 1 名士兵，至少损失 1 名。", "veteran"),
-		makePathNode("impact", "mech", "过载铁拳", "机甲每次震荡对中心目标追加单点打击。", "titan"),
-		makePathNode("riposte", "mech", "碎甲反击", "消耗护甲时前方产生扇形冲击。", "reactor"),
-		makePathNode("forge", "mech", "装甲锻炉", "每精准通过 3 道门回复 1 层护甲。", "plate"),
-		makePathNode("magnet", "mech", "磁力陷阱", "每 4 秒展开一片持续减速的磁场。", "tesla"),
-		makePathNode("ram", "mech", "冲压引擎", "快速横移后停步，向前方冲出一道重锤波。", "dash"),
-		makePathNode("cryo", "mech", "冷却液", "冲击波会冻结附近目标，使其减速并易伤。", "warden"),
-		makePathNode("quench", "mech", "急速散热", "提高机甲震荡频率，最短间隔 0.55 秒。", "aegis"),
-		makePathNode("seismic", "mech", "地震余波", "每 3 次震荡沿战线留下三段裂地冲击。", "nova"),
-		makePathNode("anchor", "mech", "镇场巨像", "首领登场后向核心释放一次大范围重击。", "drill"),
-		makePathNode("hound", "pet", "猎犬突袭", "每 4 秒追加一次沿地面追击的兽影。", "wolf"),
-		makePathNode("brood", "pet", "雏龙吐息", "伙伴每 5 次出击向扇形区域喷射火焰。", "dragon"),
-		makePathNode("tundra", "pet", "霜羽之巢", "伙伴每 4 次出击在目标身边留下冰域。", "warden"),
-		makePathNode("feast", "pet", "生命回响", "每击破 80 个目标，队长回复 8 点生命。", "medic"),
-		makePathNode("clockwork", "pet", "机械蜂巢", "僚机攻击间隔缩短，至少有一架护航。", "wisp"),
-		makePathNode("whistle", "pet", "集结哨", "每次过门，伙伴立即再次出击并对前方放电。", "chopper"),
-		makePathNode("pounce", "pet", "合围捕猎", "每 6 秒两只兽影交叉冲击最近的目标。", "titan"),
-		makePathNode("fang", "pet", "破冰利齿", "所有攻击对冻结目标额外增伤 30%。", "ice"),
-		makePathNode("phoenix", "pet", "涅槃火羽", "每次主动支援后，伙伴召来两处火雨。", "fire"),
-		makePathNode("moon", "side", "回旋月刃", "副武器每 4 次开火生成一圈旋转月刃。", "disk"),
-		makePathNode("prongs", "side", "分叉闪电", "副武器每 5 次开火向两翼释放电弧。", "tesla"),
-		makePathNode("converge", "side", "交叉锁定", "每 3 秒从道路两侧发出交叉追击光束。", "prism"),
-		makePathNode("mine", "side", "灼热信标", "每 4 秒在前排布置持续灼烧的信标。", "plasma"),
-		makePathNode("salvage", "side", "能量回收", "每次副武器开火回复少量支援能量。", "core"),
-		makePathNode("sunder", "side", "螺旋凿击", "副武器每 6 次开火纵向贯穿一列敌人。", "drill"),
-		makePathNode("escort", "side", "护航拦截", "每隔 5 秒拦截一颗来袭能量弹。", "orbit"),
-		makePathNode("mirror", "side", "镜像接力", "每次精准过门，由两翼各发射一道穿透光束。", "through"),
-		makePathNode("arcdisc", "side", "极光飞轮", "每 6 秒放出一对冻结敌人的旋转光轮。", "glacier"),
-		makePathNode("salvo", "support", "同步轰炸", "每次主动支援额外打击三处敌阵。", "npc-jet"),
-		makePathNode("relay", "support", "能量中继", "每次精准过门额外充能 15%。", "core"),
-		makePathNode("medevac", "support", "空中医疗", "首次支援回复 14 点生命，每个宝箱重置。", "medic"),
-		makePathNode("strafe", "support", "巡航扫击", "每 5 秒从左至右扫过敌方前排。", "chopper"),
-		makePathNode("blackout", "support", "脉冲封锁", "自动空袭会冻结轰炸范围内的敌人。", "ice"),
-		{
-			...makePathNode("refuel", "support", "快速返航", "手动支援每级缩短 2 秒冷却，最低 10 秒。", "dash"),
-			since: 2,
-			tiers: [
-				"手动支援冷却缩短至 14 秒。",
-				"手动支援冷却缩短至 12 秒。",
-				"手动支援冷却缩短至 10 秒。"
-			]
-		},
-		makePathNode("flare", "support", "援军信号", "每击破 35 个目标，召来一次定点空袭。", "nova"),
-		makePathNode("thunder", "support", "雷暴云团", "每 6 秒在敌阵上空制造持续放电区。", "arc"),
-		makePathNode("response", "support", "应急调度", "每次护甲或生命受损时充能 24%。", "hive"),
-		makePathNode("heart", "life", "巨人之心", "生命上限再加 45，并回复等量生命。", "medic"),
-		makePathNode("patch", "life", "急救储备", "额外回复 45 点生命，补 1 层护甲。", "aegis"),
-		makePathNode("sap", "life", "生命汲取", "每击破 30 个目标回复 4 点生命。", "wolf"),
-		makePathNode("rind", "life", "钢筋铁骨", "受到的生命伤害减少 10%，可叠至 40%。", "plate"),
-		makePathNode("renew", "life", "细胞再生", "每过两道门恢复 6 点生命。", "medic"),
-		makePathNode("thorn", "life", "荆棘血脉", "生命受损时向前释放反击震荡。", "reactor"),
-		makePathNode("courage", "life", "背水一战", "生命不足一半，主武器威力提高 40%。", "core"),
-		makePathNode("breath", "life", "极限呼吸", "擦身躲避攻击时回复 4 点生命。", "dash"),
-		makePathNode("reflex", "life", "自愈中枢", "首次低于三成血自动回复 24 点，每个宝箱重置。", "hive"),
-		makePathNode("mend", "life", "坚韧意志", "每个宝箱额外回复 18 点生命。", "warden"),
-		makePathNode("stream", "life", "脉动之力", "每 5 轮射出按生命上限增强的光束。", "rail"),
-		makePathNode("rest", "life", "完美修复", "精准过门额外回复 4 点生命。", "medic")
-	];
-	function makeBasicTalent(i, e, t, n, s, r, a, o, c = false) {
-		return {
-			key: i,
-			path: e,
-			name: t,
-			effect: n,
-			icon: s,
-			art: r,
-			basic: true,
-			stat: a,
-			amount: o,
-			entry: c
-		};
-	}
 	function makeKitTalent(i, e, t, n, s) {
 		return {
 			key: "kit_" + i,
@@ -3986,58 +3451,7 @@
 			entry: true
 		};
 	}
-	var z_ = [
-		makeBasicTalent("moreShot", "gun", "子弹 +1", "每次开火多射一发。", "split", 0, "rounds", 1),
-		makeBasicTalent("moreRate", "gun", "射速 +30%", "主枪开火更快。", "gatling", 3, "rate", 30),
-		makeBasicTalent("moreReach", "gun", "射程 +4", "能更早打到远处的敌人。", "rail", 2, "reach", 4),
-		makeBasicTalent("moreForce", "gun", "威力 +45%", "提高每颗主弹的伤害。", "nova", 1, "force", 45),
-		makeBasicTalent("moreTeam", "troop", "增援 8 人", "士兵跟随你自动射击，满编后转为训练。", "gunner", 6, "men", 8, true),
-		makeBasicTalent("moreTeamShot", "troop", "士兵弹量 +1", "每名士兵每轮多射一发。", "ranger", 7, "squadRounds", 1),
-		makeBasicTalent("moreTeamHit", "troop", "士兵威力 +50%", "所有士兵的子弹都更强。", "veteran", 8, "squadPower", 50),
-		makeBasicTalent("moreTeamRank", "troop", "全军升一阶", "提升整队战斗力，补充 2 名士兵。", "veteran", 9, "squadRank", 1),
-		makeKitTalent("wolf", "pet", "召唤战犬", "战犬扑向前排，撞伤附近的敌人。", 16),
-		makeKitTalent("dragon", "pet", "召唤飞龙", "飞龙在身旁自动喷射火球。", 15),
-		makeBasicTalent("morePet", "pet", "伙伴火力 +2", "所有伙伴的火力提高两级。", "chopper", 17, "companion", 2),
-		makeBasicTalent("swiftPet", "pet", "伙伴出击加快", "主要伙伴的攻击频率提高 25%。", "wisp", 19, "companion", 1),
-		makeKitTalent("orbit", "side", "加装双炮", "身旁两门小炮自动追击敌人。", 20),
-		makeKitTalent("plasma", "side", "加装肩炮", "自动发射熔岩球，炸开一片敌人。", 23),
-		makeBasicTalent("moreSide", "side", "副武火力 +2", "所有副武器的火力提高两级。", "drill", 22, "mount", 2),
-		makeBasicTalent("swiftSide", "side", "副武开火加快", "主要副武器的攻击频率提高 25%。", "tesla", 24, "mount", 1),
-		makeKitTalent("plate", "mech", "穿上重甲", "机甲定时砸击敌人，立即获得 2 层护甲。", 10),
-		makeKitTalent("aegis", "mech", "装上再生盾", "获得机甲和 1 层护甲，每过两门再补 1 层。", 13),
-		makeBasicTalent("moreMech", "mech", "机甲威力 +2", "砸击威力提高两级。", "titan", 12, "shell", 2),
-		makeBasicTalent("swiftMech", "mech", "机甲加速", "机甲砸击频率提高 25%。", "reactor", 11, "shell", 1),
-		makeBasicTalent("startAir", "support", "呼叫轰炸机", "轰炸机定时出击，自动轰炸前方。", "npc-jet", 25, "supply", 1, true),
-		makeBasicTalent("moreAir", "support", "空袭威力 +2", "自动轰炸威力提高两级。", "npc-jet", 28, "supply", 2),
-		makeBasicTalent("fastAir", "support", "轰炸机加速", "自动轰炸频率加成 +25%，最短间隔 3.9 秒。", "chopper", 29, "supply", 1),
-		makeBasicTalent("chargeAir", "support", "支援就绪", "手动支援立刻就绪，轰炸机自动出击。", "core", 27, "supply", 1, true),
-		makeBasicTalent("moreLife", "life", "生命上限 +40", "最大生命和当前生命都增加 40。", "medic", 30, "maxHP", 40),
-		makeBasicTalent("healLife", "life", "急救 +70", "立即回复最多 70 点生命。", "medic", 31, "hp", 70),
-		makeBasicTalent("guardLife", "life", "护甲 +3", "获得 3 层护甲，抵挡普通伤害。", "plate", 32, "armor", 3),
-		makeBasicTalent("bulkLife", "life", "补给背包", "生命上限和当前生命 +20，再补 1 层护甲。", "aegis", 34, "maxHP", 20)
-	], sx = buildSlots.flatMap((i, e) => Rp[i].map((t, n) => ({
-		key: "route_" + i + n,
-		path: i,
-		name: t.title,
-		icon: t.icon,
-		effect: t.detail,
-		art: e === 0 ? n === 0 ? 2 : 1 : [
-			2,
-			6,
-			12,
-			15,
-			20,
-			25,
-			30
-		][e] + n,
-		branch: n + 1
-	}))), Lp = [
-		...z_,
-		...N_,
-		...Q2,
-		...sx,
-		...ex(buildSlots)
-	], talentByKey = Object.fromEntries(Lp.map((i) => [i.key, i])), emptyBuildLevels = () => ({
+	var emptyBuildLevels = () => ({
 		gun: 0,
 		troop: 0,
 		mech: 0,
@@ -4053,13 +3467,7 @@
 		suit: "plate",
 		pet: "dragon"
 	});
-	var O_ = () => ({
-		rounds: 0,
-		life: 0,
-		force: 0,
-		armor: 0,
-		charge: 0
-	}), jf = () => ({ base: O_() }), H_ = [
+	var H_ = [
 		1,
 		3,
 		6,
@@ -4140,12 +3548,12 @@
 		let g = (w) => {
 			let A = w.path;
 			return w.branch || s.includes(w.key) || (c[w.key] || 0) >= V_(w) || (w.since || 0) > e ? false : w.key === "flankLine" ? !!l && l.soldiers >= 2 : w.key === "refuel" ? !!l?.casts || t.support > 0 : !u(A) && !w.entry ? false : w.basic ? !(w.stat === "reach" && l && l.engagement >= bossCountCap(l) || w.stat === "rate" && l?.rules === 790 && l.rate > statCapFor(l, "rate") - 5 || w.stat && l && w.stat !== "men" && (w.stat === "hp" ? l.hp >= l.maxHP : l[w.stat] >= statCapFor(l, w.stat)) || w.item && l?.rank(w.item) && e < 3) : e === 1 || e === 2 && (!ix.has(w.key) || !t[A]) || w.key === "fang" && l && !l.rank("ice") && !l.rank("warden") && !l.skill("tundra") && !l.skill("cryo") && l.load.gun !== "glacier" || c.oath >= 3 && ["bastion", "laststand"].includes(w.key) ? false : e > 3 || ix.has(w.key) || !!w.tiers;
-		}, x = Lp.filter(g), p = [], y = new Set(), v = (w) => {
+		}, x = tl.filter(g), p = [], y = new Set(), v = (w) => {
 			p.push(w);
 			w.chapter !== undefined && y.add(w.chapter);
 		}, b = d.find((w) => u(w) && t[w] && x.some((A) => A.path === w)), _ = l && d.find((w) => u(w) && t[w] >= 11 && !l.forms[w] && (w === b || e % 4 === 0 && !r.includes("route_" + w + "0")) && !r.slice(-6).includes("route_" + w + "0"));
-		if (e >= 3 && !n && !f && _) for (let w of sx) w.path === _ && v(w);
-		let S = Lp.filter((w) => w.tiers).filter((w) => c[w.key] > 0 && c[w.key] < 3 && x.includes(w)).sort((w, A) => r.indexOf(w.key) - r.indexOf(A.key)).find((w) => r.length - r.indexOf(w.key) > 4);
+		if (e >= 3 && !n && !f && _) for (let w of Hc) w.path === _ && v(w);
+		let S = tl.filter((w) => w.tiers).filter((w) => c[w.key] > 0 && c[w.key] < 3 && x.includes(w)).sort((w, A) => r.indexOf(w.key) - r.indexOf(A.key)).find((w) => r.length - r.indexOf(w.key) > 4);
 		for (; p.length < 3;) {
 			let w = buildSlots.filter((q) => !p.some((U) => U.path === q) && x.some((U) => U.path === q));
 			if (!w.length) throw Error("No distinct reward left");

@@ -1,168 +1,5 @@
 	/* ===== 模块 main/05-i18n-ui.js：多语言翻译、DOM UI、Canvas绘制 ===== */
-	var xa = "万萬与與专專丝絲两兩个個为為义義乐樂亚亞产產仅僅从從优優会會伞傘传傳伤傷体體侠俠侦偵侧側储儲兑兌关關兽獸内內写寫军軍冲沖决決冻凍净凈准準减減凤鳳凯凱击擊凿鑿则則创創别別务務动動励勵区區医醫协協单單卫衛却卻历歷压壓双雙发發变變叠疊台臺号號听聽启啟员員响響唤喚啸嘯喷噴团團围圍图圖场場坚堅坠墜垒壘墙墻声聲壳殼处處备備复復头頭夹夾夺奪奖獎奥奧宝寶实實宫宮对對寻尋导導将將尽盡层層属屬岚嵐岛島岩巖峡峽巅巔师師带帶帮幫应應开開异異弹彈强強归歸当當录錄态態总總悬懸惩懲戏戲战戰扑撲扩擴扫掃扰擾抛拋护護报報担擔拢攏拦攔择擇挡擋挥揮损損换換掷擲携攜摆擺敌敵数數斩斬断斷无無时時昼晝显顯晋晉晓曉暂暫术術机機杀殺条條来來极極枢樞枪槍标標树樹档檔桥橋横橫残殘毁毀汇匯没沒测測浏瀏涡渦渊淵湾灣溅濺滚滾满滿濒瀕灭滅灵靈炉爐点點炽熾烧燒烬燼热熱牵牽独獨猎獵环環现現电電画畫畅暢疗療盗盜盘盤着著矿礦础礎离離种種积積称稱稳穩窃竊竖豎简簡紧緊红紅约約级級纪紀纵縱纹紋线線练練组組细細织織终終经經结結绕繞给給绞絞统統继繼绩績绪緒续續维維绿綠编編缝縫缩縮网網罗羅罚罰联聯胆膽胜勝脉脈脑腦脚腳舰艦舱艙节節苍蒼苏蘇荆荊荡蕩荣榮药藥获獲蓝藍虚虛虫蟲蚀蝕补補袭襲装裝规規览覽觉覺触觸计計让讓训訓记記设設访訪译譯试試话話该該详詳诱誘说說请請调調谐諧负負败敗账賬货貨质質贯貫费費资資赏賞赐賜跃躍践踐踪蹤车車轨軌转轉轮輪轰轟载載较較辅輔辆輛辉輝输輸边邊达達迁遷过過运運还還这這进進远遠连連适適选選遗遺邻鄰释釋鉴鑒钟鐘钢鋼钳鉗钻鉆铁鐵铳銃银銀铸鑄链鏈锁鎖锋鋒错錯锤錘锻鍛镇鎮镜鏡长長门門闪閃闭閉间間队隊阳陽阴陰阵陣阶階陆陸陨隕随隨隐隱雏雛静靜韧韌页頁顶頂项項预預领領频頻颗顆额額风風飞飛驱驅驳駁骑騎鲸鯨鳐鰩鳞鱗鸟鳥鸣鳴鹰鷹黄黃齐齊齿齒龙龍";
-	var mA = `作者|Author|作者|제작|Autor|Autor|Auteur|Autor|Pembuat
-排行榜维护公告|Ranking maintenance|ランキング整備中|순위 점검|Mantenimiento|Manutenção|Maintenance|Wartung|Perawatan
-请勿清除浏览器数据|Keep browser data|データを消さないでください|데이터 삭제 금지|No borres los datos|Não apague dados|Gardez les données|Daten behalten|Simpan data
-维护期间，成绩暂存在本机。|Scores saved locally.|記録は端末に保存。|기기에 점수 저장.|Datos locales.|Salvo no aparelho.|Scores locaux.|Lokal gesichert.|Skor lokal.
-明早 8 点后|After 08:00 tomorrow (UTC+8)|明朝8時以降 (UTC+8)|내일 08시 이후 (UTC+8)|Mañana 8:00 (UTC+8)|Amanhã 8h (UTC+8)|Demain 8h (UTC+8)|Morgen 8 Uhr (UTC+8)|Besok 08.00 (UTC+8)
-今早 8 点后|After 08:00 today (UTC+8)
-排行榜恢复后|Once rankings return
-用原浏览器重新打开游戏，成绩会自动补传。|Reopen in this browser to sync.|同じブラウザで再度開くと同期。|같은 브라우저에서 다시 열면 동기화.|Abre aquí para sincronizar.|Reabra aqui para sincronizar.|Rouvrez ici pour synchroniser.|Hier erneut öffnen zum Abgleich.|Buka kembali di sini untuk sinkron.
-完整榜单与我的排名|Full board & my rank|全順位と自分の順位|전체 순위와 내 순위|Tabla y mi puesto|Ranking e posição|Classement et mon rang|Rangliste und mein Platz|Peringkat saya
-快照|Saved|記録|기록|Copia|Cópia|Copie|Stand|Salinan
-计分维护中|Sync paused|整備中|점검 중|En pausa|Em pausa|En pause|Pausiert|Jeda
-更新至|As of|更新|기준|Datos|Dados|Au|Stand|Pembaruan
-排行榜快照|Saved rankings
-实时计分维护中 · 可继续游戏|Sync paused. You can still play.
-实时服务暂不可用|Offline
-拖动或点按选门　·　自动射击|Drag or tap · Auto-fire|左右にスワイプ・自動射撃|드래그 또는 탭 · 자동 공격|Toca o arrastra · Auto|Toque ou arraste · Auto|Glisser ou toucher · Auto|Tippen oder ziehen · Auto|Ketuk atau geser · Otomatis
-左右拖动或 A / D 横移　·　自动射击|Drag or A / D · Auto-fire|左右にドラッグ・A / D|좌우 이동 · A / D|Arrastra o A / D|Arraste ou A / D|Glisser ou A / D|Ziehen oder A / D|Geser atau A / D
-取名上榜|Set name
-连接中…|Connecting…
-公开昵称|Public name
-暂存昵称|Save locally
-保存昵称|Save name
-暂不填写|Skip
-取消|Cancel
-加入排行榜|Join ranking
-确认上榜|Confirm
-分享前十|Share top 10
-我的排名|My rank
-访客模式|Guest
-个人最高分|My best
-已核验最高分|Verified best
-正在查询排名…|Checking…
-个人最高分 · 同分并列 · 前 50 名|Personal bests · Ties share a rank · Top 50
-北京时间周一重置 · 只计本周新开对局|Resets Monday (UTC+8) · New runs this week
-1 至 12 个字符，可用中文、字母、数字、空格、点、横线和下划线。|1–12 characters. Letters, numbers, spaces, dots, dashes and underscores.
-联网游玩可先打后取名，取名后公开已核验的最高分。|Set a name after playing to publish your verified best.
-维护期间先暂存操作与昵称，恢复后自动核验。如已关页，请在 30 天内用原浏览器重新打开游戏。|Reopen in this browser within 30 days to sync after maintenance.
-无法核验的成绩不上榜。昵称、最高分、里程、击破首领数和主力组合会公开。玩家身份保存在当前浏览器，改名保留最高分。清除网站数据或更换浏览器会丢失身份。|Verified scores only. Name, best score, distance, bosses and build are public. Identity stays in this browser. Renaming keeps your best. Clearing site data loses access.
-操作暂存本机 · 恢复后分批核验|Saved locally · Verification resumes automatically
-操作已暂存 · 服务恢复后自动核验，关页后请用原浏览器重开|Saved locally · Reopen in this browser to sync
-本局仅保存在本机|Local only
-维护中 · 操作暂存本机|Offline · Saved locally
-仅本机成绩 · 本局不上榜|Local score only
-已暂存 · 待核验|Saved · Pending verification
-正在读取排名…|Loading…
-重新保存|Retry
-保存中…|Saving…
-分享我的排名|Share my rank
-登记|Register
-暂存|Saved
-历史最高分|Best`, vA = `熔核裂变|Core Fission|溶核分裂|핵 분열|Fisión|Fissão|Fission|Kernspaltung|Fisi Inti
-剪翼回旋|Scissor Wings|交差翼|교차 날개|Alas cruzadas|Asas cruzadas|Ailes croisées|Kreuzflügel|Sayap Silang
-双首突咬|Twin Fangs|双頭の牙|쌍두 송곳니|Doble mordida|Presa dupla|Double croc|Doppelbiss|Taring Kembar
-重轨冲锋|Heavy Rail|重装突撃|중장 돌격|Carga férrea|Carga pesada|Charge lourde|Schwerer Zug|Rel Berat
-棱镜换位|Prism Shift|鏡像転移|프리즘 전환|Prisma móvil|Prisma móvel|Prisme mobile|Prismawechsel|Prisma Geser
-蜂群分击|Split Swarm|分散蜂群|분산 벌떼|Enjambre doble|Enxame duplo|Essaim divisé|Schwarmteilung|Kawanan Pecah
-追影跃袭|Pursuit Leap|追影跳躍|추적 도약|Salto de caza|Salto de caça|Bond de chasse|Jagdsprung|Lompatan Buru
-双核冰封|Twin Frost|双核氷結|쌍핵 빙결|Hielo doble|Gelo duplo|Gel double|Doppelfrost|Es Ganda
-折线引雷|Arc Relay|雷撃連鎖|낙뢰 연쇄|Relé de arco|Relé de arco|Relais éclair|Blitzkette|Estafet Petir
-日冕折返|Solar Return|日輪反転|태양 반전|Rayo de vuelta|Raio de volta|Retour solaire|Sonnenkehr|Sinar Balik
-逆转沙漏|Time Reversal|砂時計反転|모래시계 역전|Reloj inverso|Tempo reverso|Sablier inversé|Zeitwende|Waktu Balik
-漂流潮汐|Drifting Tide|漂流波|표류 파도|Marea errante|Maré à deriva|Marée dérivante|Treibflut|Pasang Hanyut
-下招|Next|次|다음|Luego|A seguir|Puis|Danach|Lalu
-轮刃|Disc|円刃|원반|Disco|Disco|Disque|Scheibe|Cakram
-焰弹|Ember|火弾|화염탄|Brasa|Brasa|Braise|Glut|Bara
-蜂机|Drone|蜂機|드론|Dron|Drone|Drone|Drohne|Drone
-冰棱|Shard|氷柱|얼음|Hielo|Gelo|Glace|Eis|Es
-已对准缺口|Gap aligned|隙間を確保|틈 확보|Hueco alineado|Brecha alinhada|Passage aligné|Lücke erreicht|Celah aman
-避开副炮或击碎弹体|Dodge or shoot the side salvo|副砲を撃つか回避|보조탄 회피 또는 격추|Evita o derriba la salva|Desvie ou atire na salva|Évite ou brise la salve|Salve abwehren oder ausweichen|Hindari atau tembak salvo
-光束折返 · 快速穿过|Cross both sweeps|往復光線を通過|왕복 광선 통과|Cruza ambos rayos|Cruze os dois feixes|Traverse les deux rayons|Beide Strahlen queren|Lintasi dua sapuan
-先触碰金钟，再停稳|Touch gold, then stop|金の鐘に触れ停止|금종 터치 후 멈추기|Toca oro y para|Toque o sino e pare|Touche l'or puis stop|Glocke berühren, dann Stopp|Sentuh emas, lalu diam
-依次拾取两枚暖芯|Collect both heat cells|熱源を順に2つ取る|열 코어 두 개 획득|Recoge ambos núcleos|Pegue ambos os núcleos|Prends les deux sources|Beide Wärmezellen holen|Ambil dua inti panas
-打断双首或穿过缺口|Shoot heads or use gap|双頭を撃つか隙間へ|머리 사격 또는 틈 통과|Dispara o busca el hueco|Atire ou use a brecha|Vise les têtes ou passe|Köpfe treffen oder durch|Tembak atau lewati celah
-追上漂流浮标|Catch the drifting buoy|漂う浮き輪を取る|움직이는 부표 획득|Atrapa la boya|Pegue a boia à deriva|Rejoins la bouée|Treibboje holen|Kejar pelampung
-熔核陨石|Molten Meteor|溶岩隕石|용암 운석|Meteoro de lava|Meteoro de lava|Météore ardent|Glutmeteor|Meteor Lava
-暗羽齐射|Razor Feathers|暗羽斉射|깃털 일제사격|Salva de plumas|Rajada de penas|Salve de plumes|Federhagel|Hujan Bulu
-蛇首突咬|Serpent Bite|蛇の突進|뱀의 습격|Mordida|Mordida|Morsure|Schlangenbiss|Gigitan Ular
-列车冲锋|Train Charge|列車突撃|열차 돌진|Carga del tren|Investida do trem|Train lancé|Zugramme|Serbuan Kereta
-真假棱镜|Prism Decoys|幻影プリズム|환영 프리즘|Prisma ilusorio|Prismas falsos|Prismes leurres|Trugprisma|Prisma Semu
-蜂群出舱|Hive Launch|群蜂発進|벌떼 출격|Enjambre|Enxame|Essaim|Schwarmstart|Kawanan Lebah
-猎兽飞扑|Predator Leap|猛獣跳躍|맹수 도약|Salto salvaje|Salto selvagem|Bond féroce|Bestiensprung|Lompatan Buas
-冰封脉冲|Frost Pulse|氷結波|빙결 파동|Pulso de hielo|Pulso de gelo|Onde de gel|Frostpuls|Denyut Es
-雷塔过载|Arc Overload|雷塔過負荷|피뢰탑 과부하|Sobrecarga|Sobrecarga|Surcharge|Überladung|Beban Petir
-日冕射线|Solar Beam|日輪光線|태양 광선|Rayo solar|Raio solar|Rayon solaire|Sonnenstrahl|Sinar Surya
-沙漏时停|Time Stop|時の静止|시간 정지|Tiempo detenido|Tempo parado|Arrêt du temps|Zeitstopp|Waktu Beku
-潮汐巨浪|Tidal Wave|大津波|해일|Maremoto|Maremoto|Raz-de-marée|Flutwelle|Gelombang Pasang
-星丝织网|Star Web|星糸の網|별빛 그물|Red estelar|Teia estelar|Toile astrale|Sternennetz|Jaring Bintang
-磁极牵引|Magnet Pull|磁力牽引|자력 견인|Tracción magnética|Tração magnética|Attraction|Magnetzug|Tarikan Magnet
-折光飞刃|Prism Blades|屈折刃|굴절 칼날|Hojas prisma|Lâminas prisma|Lames prismes|Prismenklingen|Bilah Prisma
-熔钟摆锤|Clock Hammer|振り子槌|진자 망치|Martillo péndulo|Martelo pendular|Marteau pendule|Pendelhammer|Palu Bandul
-双翼龙卷|Twin Cyclones|双翼竜巻|쌍회오리|Ciclones gemelos|Ciclones duplos|Cyclones jumeaux|Doppelwirbel|Topan Kembar
-幽影扑袭|Phantom Leap|幻影跳躍|환영 도약|Salto espectral|Salto fantasma|Bond spectral|Geistersprung|Lompatan Semu
-碎岩崩落|Rockfall|落石|낙석|Derrumbe|Desabamento|Éboulement|Steinschlag|Batu Runtuh
-深海声呐|Deep Sonar|深海ソナー|심해 소나|Sonar abisal|Sonar abissal|Sonar abyssal|Tiefensonar|Sonar Laut
-烬羽回旋|Ember Plumes|残火の羽|잿불 깃털|Plumas de brasa|Penas de brasa|Plumes de braise|Glutfedern|Bulu Bara
-裂隙星环|Rift Rings|裂け目の環|균열 고리|Anillos del portal|Anéis da fenda|Anneaux de faille|Rissringe|Cincin Celah
-夜幕追星|Star Hunter|追星弾|별 추적탄|Cazaestrellas|Caça-estrelas|Chasse astrale|Sternjäger|Pemburu Bintang
-极光共振|Aurora Relay|極光共鳴|오로라 공명|Relevo auroral|Relé aurora|Relais boréal|Polarlicht|Estafet Aurora
-雷霆协奏|Thunder Duet|雷鳴二重奏|천둥 협주|Dúo de truenos|Dueto de trovões|Duo de foudre|Blitzduett|Duet Petir
-残影追弹|Echo Seekers|残影追尾弾|잔상 유도탄|Misiles eco|Mísseis eco|Missiles écho|Echolenker|Peluru Gema
-强袭|Surge|強襲|강습|Asalto|Assalto|Assaut|Sturm|Serbuan
-反制成功|Countered|反撃成功|반격 성공|Contraataque|Contra-ataque|Contré|Gekontert|Ditangkis
-集火碎岩或绕开|Shoot or dodge rocks|岩を撃つか避ける|바위를 쏘거나 피하기|Dispara o esquiva|Atire ou desvie|Tir ou esquive|Fels treffen oder ausweichen|Tembak atau hindari
-穿过飞刃间隙|Slip between blades|刃の隙間へ|칼날 사이로|Pasa entre hojas|Entre as lâminas|Entre les lames|Durch die Lücken|Lewati celah bilah
-打断亮节或躲开蛇首|Hit the gem or dodge|光部を撃つか頭を避ける|보석 사격 또는 회피|Gema o esquiva|Gema ou esquiva|Vise la gemme ou esquive|Juwel treffen oder ausweichen|Tembak kristal atau hindari
-避开车头或打掉车钩|Dodge or shoot hitch|連結器を撃つか回避|연결기 사격 또는 회피|Esquiva o dispara al gancho|Desvie ou acerte o engate|Esquive ou vise le crochet|Ausweichen oder Haken treffen|Hindari atau tembak kait
-打亮镜，忽略残像|Shoot glowing prism|光る鏡を撃つ|빛나는 거울 사격|Dispara al prisma brillante|Atire no prisma aceso|Vise le prisme vif|Leuchtprisma treffen|Tembak prisma terang
-迎击蜂群或侧移|Shoot drones or sidestep|蜂を撃つか横へ|드론 사격 또는 이동|Dispara o apártate|Atire ou desvie|Tire ou décale-toi|Drohnen treffen oder weichen|Tembak drone atau geser
-锁定后躲开飞扑|Dodge after lock|狙いが定まったら回避|조준 후 회피|Esquiva al fijar|Desvie após a mira|Esquive après ciblage|Nach Ortung ausweichen|Hindari usai dikunci
-拾取暖芯抵御冰封|Grab the heat cell|熱源を取る|열 코어 획득|Recoge calor|Pegue o núcleo quente|Prends la source chaude|Wärmezelle holen|Ambil inti panas
-靠近电塔导走雷电|Stay by the rod|避雷針のそばへ|피뢰탑 옆에 대기|Quédate junto al poste|Fique perto da torre|Reste près du mât|Am Mast bleiben|Dekati penangkal
-穿过光束，切勿停留|Cross beam quickly|光線を素早く横切る|광선 빨리 통과|Cruza el rayo rápido|Cruze o raio rápido|Traverse vite le rayon|Strahl schnell queren|Cepat lintasi sinar
-停稳，让沙漏翻转|Stop until it flips|砂時計が返るまで停止|뒤집힐 때까지 정지|Para hasta el giro|Pare até virar|Arrête-toi au sablier|Bis zur Wende anhalten|Diam hingga berbalik
-拾取浮标越过浪头|Grab the buoy|浮き輪を取る|부표 획득|Recoge la boya|Pegue a boia|Prends la bouée|Boje holen|Ambil pelampung
-击碎两端的线轴|Shoot both spools|両端の糸巻きを撃つ|양쪽 실패 사격|Rompe ambos carretes|Quebre os dois carretéis|Vise les deux bobines|Beide Spulen treffen|Tembak kedua gulungan
-反向拉断磁链|Pull the tether apart|離れて鎖を切る|떨어져 사슬 끊기|Tira de la cadena|Estique a corrente|Tends la chaîne|Kette straffen|Tarik putus rantai
-避开摆锤落点|Dodge the hammer|槌の着地点を避ける|망치 피하기|Esquiva el martillo|Desvie do martelo|Évite le marteau|Hammer ausweichen|Hindari palu
-绕开龙卷风|Dodge the cyclones|竜巻を避ける|회오리 피하기|Esquiva ciclones|Desvie dos ciclones|Évite les cyclones|Wirbeln ausweichen|Hindari topan
-声波到来时留在泡内|Stay in the bubble|音波が来たら泡の中へ|거품 안에서 대기|Quédate en la burbuja|Fique na bolha|Reste dans la bulle|In der Blase bleiben|Tetap dalam gelembung
-避开出口的星环|Dodge the rings|出口の環を避ける|고리 피하기|Esquiva los anillos|Desvie dos anéis|Évite les anneaux|Ringen ausweichen|Hindari cincin
-追星锁定后横移|Sidestep after lock|追尾停止後に横移動|조준 후 옆으로|Muévete al fijar|Mova após a mira|Bouge après ciblage|Nach Ortung wechseln|Geser usai dikunci
-依次接取两枚光芯|Grab both cells in order|光核を順に取る|빛 코어 순서대로 획득|Toma ambos núcleos|Pegue ambos os núcleos|Prends les deux cellules|Beide Zellen holen|Ambil kedua inti
-依次接通两座雷塔|Link both rods in order|両方の塔へ順に移動|두 탑 차례로 연결|Conecta ambas torres|Conecte as duas torres|Relie les deux mâts|Beide Masten verbinden|Hubungkan dua tiang
-留在气泡内|Stay in bubble|泡の中で待つ|거품 안에서 대기|Sigue en la burbuja|Fique na bolha|Reste dans la bulle|In der Blase bleiben|Tetap di gelembung
-保持静止|Stay still|そのまま停止|정지 유지|No te muevas|Não se mova|Ne bouge pas|Stillhalten|Tetap diam
-避开兽爪|Dodge claws|爪を避ける|발톱 회피|Esquiva garras|Desvie das garras|Évite les griffes|Klauen ausweichen|Hindari cakar
-第九关起，首领会用机体武器进攻。橙色箭头标出落点，横移对准金色准星可击碎目标。火力支援能中断当前攻击。|From stage 9, bosses attack with their own weapons. Orange tips mark impacts. Line up with gold sights to shoot targets. Support interrupts an attack.|第9ステージから専用武器が登場。橙の矢印が着弾点。金の照準に合わせて撃破。支援で攻撃を阻止。|9단계부터 보스 전용 무기를 사용합니다. 주황 표시를 피하고 금색 조준점에 맞추세요. 지원으로 공격 중단 가능.|Desde la fase 9, esquiva los impactos naranjas, apunta a las miras doradas o usa apoyo para interrumpir al jefe.|Desde a fase 9, evite marcas laranja e alinhe a mira dourada. Apoio interrompe o chefe.|Dès le niveau 9, évite les repères orange et vise les cibles dorées. Le soutien interrompt le boss.|Ab Stufe 9 zeigen orange Pfeile Einschläge. Goldene Ziele anvisieren oder mit Unterstützung unterbrechen.|Mulai tahap 9, hindari tanda jingga dan bidik penanda emas. Bantuan membatalkan serangan.
-追影钉刺|Shadow Dart|追影の針|그림자 가시|Dardo umbrío|Dardo sombrio|Dard traqueur|Schattendorn|Duri Bayang
-蛇潮移隙|Shifting Tide|蛇行の波|이동 파도|Marea móvil|Maré móvel|Vague mobile|Wanderflut|Gelombang Geser
-断轨炮台|Rail Battery|軌道砲台|궤도 포대|Cañón de vía|Canhão de trilho|Batterie rail|Gleiskanone|Meriam Rel
-镜面夹击|Mirror Pincer|鏡の挟撃|거울 협격|Pinza espejo|Pinça espelho|Étau miroir|Spiegelzange|Jepit Cermin
-蜂巢合闸|Hive Shutters|蜂巣封鎖|벌집 봉쇄|Cierre colmena|Trava da colmeia|Écluse ruche|Schwarmtor|Gerbang Sarang
-双极接力|Polar Relay|両極リレー|양극 릴레이|Relevo polar|Relé polar|Relais polaire|Polwechsel|Estafet Kutub
-回溯雷区|Echo Mines|残響地雷|잔상 지뢰|Minas eco|Minas de eco|Mines écho|Echominen|Ranjau Gema
-反扑|Reprisal|追撃|추격|Réplica|Revide|Riposte|Konter|Balasan
-护幕已破 · 集火|Shield down · Fire|防壁解除・集中攻撃|방벽 해제 · 집중 사격|Sin escudo · Fuego|Sem escudo · Fogo|Bouclier brisé · Feu|Schild weg · Feuer|Perisai pecah · Tembak
-护幕|Ward|防壁|방벽|Barrera|Barreira|Barrière|Barriere|Perisai
-跟随缺口|Follow gap|隙間を追う|틈 따라 이동|Sigue el hueco|Siga a abertura|Suivre la brèche|Lücke folgen|Ikuti celah
-对准绿标|Align green|緑に合わせる|초록 표식 조준|Apunta al verde|Mire no verde|Viser le vert|Grün anvisieren|Bidik hijau
-拆炮|Disarm|砲台解除|포대 해제|Desarma|Desarmar|Désarmer|Entschärfen|Lumpuhkan
-破幕|Break ward|防壁破壊|방벽 파괴|Rompe barrera|Romper barreira|Percer|Schildbruch|Hancurkan
-炮台击破|Battery down|砲台撃破|포대 파괴|Cañón destruido|Canhão destruído|Batterie détruite|Kanone zerstört|Meriam hancur
-主枪伤害 +22% · 自动贯穿|Main gun +22% · Auto pierce|主砲 +22% · 自動貫通|주무기 +22% · 자동 관통|Arma +22% · Perforación auto|Arma +22% · Perfuração auto|Arme +22% · Perforation auto|Waffe +22% · Auto-Durchschlag|Senjata +22% · Tembus otomatis
-士兵伤害 +20% · 展翼时 +55% · 减员减半|Troops +20% · Wings +55% · Half losses|兵士 +20% · 展翼時 +55% · 損失半減|병사 +20% · 날개 +55% · 손실 절반|Tropa +20% · Alas +55% · Bajas ÷2|Tropa +20% · Asas +55% · Baixas ÷2|Troupes +20% · Ailes +55% · Pertes ÷2|Truppe +20% · Flügel +55% · Verluste ÷2|Pasukan +20% · Sayap +55% · Korban ÷2
-纯粹主义者已失效|Purist lost|純粋主義が解除|순수주의 해제|Purista anulado|Purista perdido|Puriste perdu|Purist verloren|Puris berakhir
-纯粹主义者|Purist|純粋主義者|순수주의자|Purista|Purista|Puriste|Purist|Puris
-日冕贯星炮|Solar Lance|日輪貫星砲|태양 관통포|Lanza solar|Lança solar|Lance solaire|Sonnenlanze|Tombak Surya
-天翼战阵|Skywing Legion|天翼陣|천익 진형|Legión alada|Legião alada|Légion ailée|Himmelsgarde|Legiun Langit
-放弃纯粹|Lose Purist|純粋解除|순수 포기|Perder Purista|Perder Purista|Perdre Puriste|Purist aufgeben|Lepas Puris
-音乐音量|Music volume|音楽の音量|음악 음량|Volumen de música|Volume da música|Volume musical|Musiklautstärke|Volume musik
-试听配乐|Play music|音楽を試聴|음악 듣기|Oír música|Ouvir música|Écouter|Musik testen|Dengarkan musik
-下一首|Next track|次の曲|다음 곡|Siguiente|Próxima|Suivante|Weiter|Berikutnya
-主枪音量|Weapon volume|武器の音量|무기 음량|Arma|Arma|Arme|Waffenlautstärke|Suara senjata
-命中与击破|Hits & kills|命中と撃破|명중과 처치|Impactos y bajas|Acertos e abates|Impacts et tirs|Treffer & Kills|Benturan
-试听战斗|Preview combat|戦闘音を試す|전투음 듣기|Probar combate|Ouvir combate|Tester les sons|Kampf anhören|Coba suara
-横屏视野|Wide view|横画面の視野|가로 시야|Vista amplia|Visão ampla|Vue large|Weitsicht|Tampilan luas
-确认结束本局？|End this run?|今回のプレイを終了？|전투를 종료할까요?|¿Terminar la partida?|Encerrar partida?|Terminer la partie ?|Runde beenden?|Akhiri permainan?
-本机存档|Local saves|端末のセーブ|기기 저장|Guardado local|Jogos salvos|Sauvegardes locales|Lokale Spielstände|Simpanan lokal
-从暂停处继续|Resume here|中断地点から再開|이어서 하기|Reanudar|Continuar daqui|Reprendre ici|Hier fortsetzen|Lanjutkan
-保存并返回首页|Save & return home|保存してホームへ|저장 후 홈으로|Guardar e ir al inicio|Salvar e voltar|Sauver et quitter|Speichern & zurück|Simpan & kembali
-确认结算|End run|終了する|종료 확정|Terminar|Encerrar|Terminer|Beenden|Akhiri
-结算后，本局存档将移除，无法继续这场战斗。|Ending deletes this run’s save. You cannot resume it.|終了するとセーブが消え、再開できません。|종료하면 저장 기록이 삭제되어 이어서 할 수 없습니다.|Se borrará esta partida. No podrás reanudarla.|Esta partida será apagada e não poderá ser retomada.|La sauvegarde sera supprimée. Impossible de reprendre la partie.|Der Spielstand wird gelöscht. Du kannst die Runde nicht fortsetzen.|Simpanan dihapus dan permainan ini tidak bisa dilanjutkan.
-暂时无法读取，存档已保留。|Cannot load. Save kept.|読込失敗。データは保持されます。|불러오기 실패. 저장 기록은 유지됩니다.|No se pudo cargar. Datos conservados.|Falha ao carregar. Dados mantidos.|Échec du chargement. Sauvegarde conservée.|Laden fehlgeschlagen. Spielstand behalten.|Gagal memuat. Simpanan tetap ada.`, Nf = [
+	var Nf = [
 		"简体中文",
 		"繁體中文",
 		"English",
@@ -212,14 +49,14 @@
 		} catch {}
 		if (yl && (0), s === currentLang || (currentLang = s, translationCache2.clear(), translationCache.clear(), translationCache3.clear(), s === "zh-CN")) return;
 		if (s === "zh-TW") {
-			for (let r = 0; r < xa.length; r += 2) translationCache.set(xa[r], xa[r + 1]);
+			for (let r = 0; r < simplifiedToTraditional.length; r += 2) translationCache.set(simplifiedToTraditional[r], simplifiedToTraditional[r + 1]);
 			return;
 		}
 		let i = supportedLangs.indexOf(s) - 1;
-		for (let r of (Uf + `
-` + mA + `
-` + Hf + `
-` + vA).split(`
+		for (let r of (gameTranslationTable + `
+` + menuTranslationTable + `
+` + upgradeTranslationTable + `
+` + guideTranslationTable).split(`
 `)) {
 			let n = r.split("|"), a = n[0];
 			translationCache.set(a, n[i] || n[1]);
@@ -229,13 +66,15 @@
 		}
 		for (let r of translationCache3.values()) r.sort((n, a) => a.length - n.length);
 	}
-	if (yl) {
+	function loadLanguagePreference() {
+		if (!yl) return;
 		let t = "auto";
 		try {
 			t = __dyStore.getItem(Of) || t;
 		} catch {}
 		Pl(t);
 	}
+	loadLanguagePreference();
 	function ya() {
 		return "<select class=\"languagePick\" aria-label=\"Language\" data-lang><option value=\"auto\">Auto · " + (currentLang === "id" ? "Indonesia" : Nf[supportedLangs.indexOf(currentLang)]) + "</option>" + supportedLangs.map((t, e) => "<option value=\"" + t + "\" " + (Sr === t ? "selected" : "") + ">" + Nf[e] + "</option>").join("") + "</select>";
 	}
@@ -370,10 +209,7 @@
 			return this.stable = d && (!a || this.level > 5) ? this.stable + 1 : 0, this.level && this.stable >= 4 && this.cooldown === 0 ? (this.level--, this.probe = 3.4, this.level === 0 && (this.capped = true), this.restartWindow(), true) : (!this.level && this.capped && this.stable >= 8 && o < 5.6 && !c && (this.capped = false, this.restartWindow()), this.stable > 30 && (this.penalty = 0), false);
 		}
 	};
-	var { cos: qf, sin: Lr, PI: Fr } = Math, smoothstepUi = (t) => {
-		let e = clamp(t, 0, 1);
-		return e * e * (3 - 2 * e);
-	}, Ur = 13.62, Kf = 1.61, Vf = 3.68;
+	var { cos: qf, sin: Lr, PI: Fr } = Math, Ur = 13.62, Kf = 1.61, Vf = 3.68;
 	function Cl(t) {
 		return !t.rail.on || t.round !== 7 ? t.round === 8 ? 1 : 0 : t.rail.boarding ? smoothstepUi((t.rail.boarding + t.t) / 4.4) : t.rail.deck === 1 ? 1 : 0;
 	}
@@ -381,14 +217,11 @@
 		let e = clamp((t - .16) / .84, 0, 1);
 		return e * e;
 	}
-	function Li(t) {
-		return t.rail?.on ? t.round >= 7 ? 1 : t.rail.locks < 6 ? 0 : smoothstepUi((t.t - t.rail.lockAt - .43) / 3.24) : 0;
-	}
 	function Jf(t, e = false) {
 		let s = t.rail, i = t.t;
 		if (!(!s.on || t.round > 8 || t.end)) {
 			if (t.round === 6 || t.round === 7) {
-				let r = Li(t), n = i - s.lockAt, a = n < 1.24 ? Math.sin(Fr * n / 1.24) : 0, l = (e ? 14.6 : 1.54) + .62 * Lr(i * 1.1) + 20 * (1 - smoothstepUi(i / 2.14)) + a * .75;
+				let r = railTransition(t), n = i - s.lockAt, a = n < 1.24 ? Math.sin(Fr * n / 1.24) : 0, l = (e ? 14.6 : 1.54) + .62 * Lr(i * 1.1) + 20 * (1 - smoothstepUi(i / 2.14)) + a * .75;
 				return {
 					x: (e ? 8.24 : 9.36) * (1 - r) + Ur * (r - s.deck),
 					d: l * (1 - r) + 41.52 * r,
@@ -437,132 +270,6 @@
 			lift: d
 		};
 	}
-	var xA = Math.PI, Zf = (t) => t * xA / 180, Fi = class {
-		constructor() {
-			this.vw = 0;
-			this.vh = 0;
-			this.camera = {
-				position: {
-					x: 0,
-					y: 0,
-					z: 10
-				},
-				rotation: {
-					x: 0,
-					y: 0,
-					z: 0
-				},
-				fov: 48,
-				aspect: 1
-			};
-			this.sy = 0;
-			this.cy = 1;
-			this.sx = 0;
-			this.ax = 1;
-			this.sz = 0;
-			this.cz = 1;
-			this.focal = 1;
-			this.cx = {
-				x: 0,
-				v: 0
-			};
-			this.side = 0;
-			this.bank = 0;
-			this.zoom = 0;
-			this.outboard = 0;
-			this.boom = 0;
-			this.boss = 0;
-			this.intro = 1;
-			this.accel = 0;
-			this.jolt = 0;
-			this.pull = 0;
-			this.heading = 0;
-			this.forward = 0;
-			this.offset = 0;
-			this.time = 0;
-		}
-		viewport(e, s) {
-			this.vw = e;
-			this.vh = s;
-		}
-		get width() {
-			return this.vw || innerWidth;
-		}
-		get height() {
-			return this.vh || innerHeight;
-		}
-		project(e, s, i) {
-			let r = this.camera.position, n = e - r.x, a = s - r.y, o = -i - r.z, l = n * this.cy - o * this.sy, h = n * this.sy + o * this.cy, f = a * this.ax + h * this.sx, c = a * this.sx - h * this.ax, u = this.focal / Math.max(.01, c);
-			return {
-				x: this.width * .5 + (this.cz * l + this.sz * f) * u,
-				y: this.height * .5 + (this.sz * l - this.cz * f) * u,
-				visible: c > .19 && c < 315
-			};
-		}
-		screenSpan() {
-			return Math.abs(this.project(5.65, 0, 0).x - this.project(-5.65, 0, 0).x);
-		}
-		tapX(e, s) {
-			let i = this.project(0, 0, s).x, r = this.project(3.15, 0, s).x - i;
-			return clamp((e - i) / Math.max(2, r) * 3.15, -5.65, 5.65);
-		}
-		reset(e = false) {
-			this.cx = {
-				x: 0,
-				v: 0
-			};
-			this.side = 0;
-			this.bank = 0;
-			this.boom = 0;
-			this.boss = 0;
-			this.accel = 0;
-			this.outboard = 0;
-			this.jolt = 0;
-			this.pull = 0;
-			this.zoom = 0;
-			this.intro = e ? 1 : 0;
-			this.offset = 0;
-			this.forward = 0;
-		}
-		kick(e, s = 0) {
-			this.jolt = Math.min(.33, this.jolt + e);
-			this.pull = Math.min(3.1, this.pull + s);
-		}
-		update(e, s, i, r = false) {
-			this.time += i;
-			let n = e.x, a = this.width / this.height, o = clamp((1.04 - a) / .642, 0, 1), l = s.tracking, h = r ? 1 : 0;
-			this.intro = dampLerp(this.intro, h, 7.64, i);
-			let f = this.intro, c = !!e.boss && !e.end;
-			this.boss = dampLerp(this.boss, c ? 1 : 0, 3.35, i);
-			this.boom = dampLerp(this.boom, e.end === "won" ? 1 : 0, 3.7, i);
-			this.accel = dampLerp(this.accel, e.overdrive ? 1 : 0, 5.25, i);
-			this.bank = dampLerp(this.bank, e.steer.bank, 9.1, i);
-			this.zoom = dampLerp(this.zoom, clamp((e.men - 1) / 19, 0, 1), 4.26, i);
-			this.outboard = dampLerp(this.outboard, e.wingLine && e.men >= 20 ? 1 : 0, 4.76, i);
-			this.side = dampLerp(this.side, n, 29, i);
-			moveSquad(this.cx, this.side + e.steer.v * .031, 22.2, i);
-			let u = 1 - f, d = l * u, p = e.boss ? Math.sin(Math.PI * clamp(e.boss.age / 1.46, 0, 1)) ** 2 * d : 0, m = clamp((a - 1.18) / .6, 0, 1), A = this.width >= 960 ? clamp((a - 1.04) / .3, 0, 1) : 0, v = (s.view ?? .75) * A * A * (3 - 2 * A) * u, g = r ? 0 : Li(e), b = e.round === 7 && e.rail?.on ? Math.sin(Math.PI * e.rail.deck) : 0, k = 2.8 * v + 1.1 * b * d + lerp(47.8, 60.2, o) + (e.rail?.on && !r ? 4.2 * o : 0) - p * 1.12 + this.zoom * 3.9 + this.boss * 2.1 + (.71 * this.accel + this.pull * .4) * d - f * 1.72, w = .5 / Math.tan(Zf(k * .5)), B = e.rail?.on && !r, x = B ? g * (1 - e.rail.deck) : 0, D = v * (.075 - .031 * this.zoom) + (B ? .65 + .024 * o - .014 * this.boss : lerp(.666 + .012 * o - .044 * this.zoom - .012 * this.boss + .044 * this.boom + .017 * p, .686 - .124 * this.zoom, f)), E = Zf(v * (B ? 11.5 : 13.8) + (B ? 28.4 + o * 6.9 + e.rail.deck * 1.72 - p * .95 : lerp(30.6 + 13.8 * o - .86 * m + .48 * this.zoom + .51 * this.boss - .93 * p, 28.62 + 15.75 * o - 1.28 * m, f)));
-			this.heading = E - Math.atan((D - .5) / w);
-			let y = lerp(1.057, .874 - .084 * this.zoom, o) + (r ? .042 : 0), Q = lerp(15.68 + this.zoom * 1.68, 10.63, f) + this.boss * 1.14 - this.boom * 1.23, j = v * (B ? 5.7 : 6.95) + (B ? Math.max(17.24 + this.boss, 14.26 * w / (a * .9)) + x * 4.1 : Math.max(Q, 13.27 * w / (a * y))) * (1 + .091 * this.outboard * o * u), T = clamp(1.05 - o * .762, .27, 1), M = .022 * this.jolt * s.fx, S = .27 * p * T + f * 1.15 * Math.sin(this.time * .56) + this.cx.x * (.21 - .095 * v) * d * T, R = Math.cos(E) * j, I = .009 * Math.sin(this.time * 6.07) * d, W = this.camera.position, X = this.camera.rotation, te = B && e.round === 6 ? o * (1 - g) : 0;
-			W.x = -1.45 * te + x * 2.73 + S + Math.sin(this.time * 136) * M;
-			W.y = Math.sin(E) * j + I + Math.cos(this.time * 139) * M;
-			W.z = R + this.pull * .056 * l;
-			X.x = -this.heading + this.jolt * .003 * Math.cos(this.time * 102) * s.fx;
-			X.y = -Math.atan2(2.11 * te, R) + this.cx.x * (.003 - .002 * v) * d * T + p * .012 * T + f * .071 * Math.sin(this.time * .56);
-			X.z = B ? -this.bank * .009 * d * T + this.jolt * .004 * Math.sin(this.time * 89) * s.fx : 0;
-			this.sy = Math.sin(X.y);
-			this.cy = Math.cos(X.y);
-			this.sx = Math.sin(X.x);
-			this.ax = Math.cos(X.x);
-			this.sz = Math.sin(X.z);
-			this.cz = Math.cos(X.z);
-			this.focal = this.height * w;
-			this.camera.aspect = a;
-			this.camera.fov = k;
-			this.jolt *= Math.exp(-16.42 * i);
-			this.pull *= Math.exp(-6.65 * i);
-		}
-	};
 	var Pa = (t) => clamp(t, 0, 1);
 	function Hr(t) {
 		let e = Pa(t);
@@ -872,7 +579,7 @@
 		};
 		if (!i) {
 			let h = (c, u) => s.project(c, .056, u);
-			if (e.round === 6 && Li(e) < .84) for (let c of [-1, 1]) {
+			if (e.round === 6 && railTransition(e) < .84) for (let c of [-1, 1]) {
 				let u = h(8.49 + c * 1.55, 77), d = h(8.49 + c * 1.55, -7);
 				t.strokeStyle = "#ac927a";
 				t.lineWidth = 3;
@@ -881,7 +588,7 @@
 				t.lineTo(d.x, d.y);
 				t.stroke();
 			}
-			if (Li(e) > .84) {
+			if (railTransition(e) > .84) {
 				let c = Ur * (1 - r.deck), u = (d, p, m, A, v) => {
 					let g = h(d, p), b = h(d + m, p), k = h(d + m, p + A), w = h(d, p + A);
 					l([
@@ -1196,7 +903,7 @@
 			this.canvas = window.__erCanvas();
 			window.__ER_LITE_CV = this.canvas;
 			this.settings = s;
-			this.rig = new Fi();
+			this.rig = new CameraRig();
 			this.time = 0;
 			this.travel = 0;
 			this.scale = 1;
@@ -1293,7 +1000,7 @@
 			this.prev = ["", ""];
 		}
 		resize(e = 1, s = this.settings.quality) {
-			let i = wa(this.rig.width, this.rig.height, devicePixelRatio, s, this.mobile, e);
+			let i = renderPixelScale(this.rig.width, this.rig.height, devicePixelRatio, s, this.mobile, e);
 			this.scale = i;
 			let r = Math.round(this.scale * this.rig.width), n = Math.round(this.scale * this.rig.height);
 			this.canvas.width === r && this.canvas.height === n || (this.canvas.width = r, this.canvas.height = n, this.c.setTransform(this.scale, 0, 0, this.scale, 0, 0));
@@ -2078,7 +1785,7 @@
 			this.canvas = e;
 			this.profile = s;
 			this.mobile = zi();
-			this.rig = new Fi();
+			this.rig = new CameraRig();
 			this.raw = byId("world");
 			this.attemptedInline = false;
 			this.gpu = false;
@@ -2604,32 +2311,37 @@
 			window.addEventListener("touchcancel", M, E);
 		}
 		let T = (M) => D && M.pointerType === "touch";
-		/* 抖音容器只有 #world 一块屏幕画布，鼠标事件不落在 #scene 上：
-		   window 冒泡兜底接住 pointerdown 开始横移（UI 命中已在捕获阶段拦截） */
+		// UI 在捕获阶段处理点按。战场画布和抖音宿主画布共用这一个入口。
 		window.addEventListener("pointerdown", (M) => {
-			if (T(M) || !i() || M.button !== 0 || o !== undefined) return;
+			if (T(M) || !i() || M.button !== 0) return;
 			if (M.target && e.contains && e.contains(M.target)) return;
-			w(M.pointerId, M.clientX, M.clientY, false);
-		});
-		return e.onpointerdown = (M) => {
-			!T(M) && M.button === 0 && a();
-		}, e.onclick = (M) => {
-			M.detail || a();
-		}, t.onpointerdown = (M) => {
-			if (!(T(M) || !i() || M.button !== 0)) {
+			let sceneTarget = M.target === t || M.target?.id === "scene";
+			if (!sceneTarget && o !== undefined) return;
+			w(M.pointerId, M.clientX, M.clientY, M.pointerType === "touch");
+			if (sceneTarget) {
 				j(M);
-				w(M.pointerId, M.clientX, M.clientY, M.pointerType === "touch");
 				try {
 					t.setPointerCapture(M.pointerId);
 				} catch {}
 			}
-		}, window.addEventListener("pointermove", (M) => {
+		});
+		e.onpointerdown = (M) => {
+			!T(M) && M.button === 0 && a();
+		};
+		e.onclick = (M) => {
+			M.detail || a();
+		};
+		window.addEventListener("pointermove", (M) => {
 			T(M) || B(M.pointerId, M.clientX);
-		}, true), window.addEventListener("pointerup", (M) => {
+		}, true);
+		window.addEventListener("pointerup", (M) => {
 			T(M) || x(M.pointerId, M.clientX, M.clientY);
-		}, true), window.addEventListener("pointercancel", (M) => {
+		}, true);
+		window.addEventListener("pointercancel", (M) => {
 			!T(M) && o === M.pointerId && b();
-		}, true), t.addEventListener?.("contextmenu", (M) => M.preventDefault()), b;
+		}, true);
+		t.addEventListener?.("contextmenu", (M) => M.preventDefault());
+		return b;
 	}
 	var { abs: qr, max: Hl, min: QA, PI: Oi } = Math;
 	function Kr(t, e, s, i, r, n, a = false, o = false) {

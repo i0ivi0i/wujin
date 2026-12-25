@@ -20,7 +20,9 @@ window.__ER_SCENES = { current: feed.scene, feed, detail: null };
 // Feed 首屏就绪：唯一来源。首屏 Canvas 合成层随 index 同步加载，load 后再报就绪。
 const ready = dy.deferFeedReady();
 window.addEventListener("load", () => {
-  setTimeout(() => { try { ready(); } catch (e) {} }, 900);
+  Promise.resolve(window.__erArchiveReady).then(() => {
+    setTimeout(() => { try { ready(); } catch (e) {} }, 900);
+  });
 }, { once: true });
 
 if (window.dy && typeof dy.onLifecycleChange === "function") {

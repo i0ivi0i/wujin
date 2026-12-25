@@ -1,11 +1,9 @@
 /* 《无尽公路》抖音版 DOM→Canvas UI 合成层
  * 原 DOM 仅作状态存储（容器内无布局/不显示），16 屏全部在此逐屏复刻绘制；
  * 绘制与触摸命中共用同一套布局矩形。玩法/数值/相机/配色不改。
- * 默认决策（可改）：昵称预设名点选、分享海报去掉、公榜玩家名脱敏、滑杆点选档位。
- * 调试：URL 带 ?erui=dom 时停用本层（回原 DOM，仅供像素对比取证）。 */
+ * 默认决策（可改）：昵称预设名点选、分享海报去掉、公榜玩家名脱敏、滑杆点选档位。 */
 (function () {
 "use strict";
-if (/[?&]erui=dom\b/.test(location.search || "")) return;
 var byId = function (id) { return window.__erById ? window.__erById(id) : null; };
 var cv = window.__erCanvas ? window.__erCanvas() : byId("uicv");
 window.__ER_UI_CV = cv;

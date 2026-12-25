@@ -8,12 +8,15 @@
 |---|---|
 | `src/main/` | 游戏数据、战斗、回放、菜单与音频 |
 | `src/gpu/` | 3D 渲染、战斗演示及渲染入口 |
+| `src/shared/` | 界面和渲染共用的视口算法与翻译词表 |
 | `src/ui/` | 自适应画布界面、点按、拖动与屏幕合成 |
 | `src/data/` | 共享素材索引 |
 | `platform/browser.js` | 浏览器本地存档 |
 | `platform/douyin/` | 手机端宿主 SDK、场景入口及两端共用的运行素材 |
 
 ## 构建与打包
+
+游戏版本只在 `VERSION` 修改。网页和抖音构建会读取同一版本；抖音小站的草稿包编号由平台在上传时分配。
 
 - `python build.py web` 生成 `dist/`。用静态服务器打开，同一个地址支持桌面和手机浏览器。
 - `python build.py douyin` 生成 `dist-douyin/`。传给抖音小站CLI 的 `pack` 可生成手机包。

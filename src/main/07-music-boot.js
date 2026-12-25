@@ -1590,11 +1590,19 @@
 		};
 		document.readyState === "loading" ? (document.addEventListener("gf-code", be, { once: true }), document.addEventListener("DOMContentLoaded", be, { once: true })) : be();
 	}
-	try {
-		A1();
-	} catch (t) {
-		console.error(t);
-		var __bootEl = byId("boot"); __bootEl && (__bootEl.innerHTML = "<b>战场加载失败</b><p>请用支持硬件加速的 Chrome 或 Edge 打开。</p>");
+	function startGame() {
+		try {
+			A1();
+		} catch (t) {
+			console.error(t);
+			var __bootEl = byId("boot"); __bootEl && (__bootEl.innerHTML = "<b>战场加载失败</b><p>请用支持硬件加速的 Chrome 或 Edge 打开。</p>");
+		}
 	}
+	if (window.__erArchiveReady) {
+		window.__erArchiveReady.then(() => {
+			loadLanguagePreference();
+			startGame();
+		});
+	} else startGame();
 })();
 

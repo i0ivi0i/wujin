@@ -1,6 +1,7 @@
 /* ===== 《无尽公路》main 模块组：构建时按序拼接（build.py），共享同一IIFE作用域 ===== */
 "use strict";
 (() => {
+	{{SHARED_CODE}}
 	// 基础工具：clamp限幅 / lerp插值 / dampLerp指数阻尼 / seededRng种子随机（确定性回放靠它）
 	var clamp = (t, e, s) => Math.max(e, Math.min(s, t)), lerp = (t, e, s) => t + (e - t) * s, dampLerp = (t, e, s, i) => lerp(t, e, 1 - Math.exp(-s * i)), pickRandom = (t, e) => t[Math.min(t.length - 1, Math.floor(e() * t.length))];
 	function seededRng(t) {

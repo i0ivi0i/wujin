@@ -1188,7 +1188,7 @@
 			return "<section class=\"spec\" style=\"--tint:" + s[1] + "\"><div class=\"specrow\"><span>" + slotNames[e.slot] + " / " + s[0] + "</span><small>" + r + "</small></div><div class=\"showcase\">" + imgTag(e.id) + "<em>↔　拖动旋转</em></div><h2>" + e.name + "</h2><p>" + e.note + "</p>" + (n ? "<div class=\"bars\">" + n.map(([a, o, l]) => "<div><span>" + a + "</span><i><u style=\"width:" + Math.round(o / l * 100) + "%\"></u></i><b>" + Number(o.toFixed(2)) + "</b></div>").join("") + "</div>" : "") + "<p class=\"tagline\">" + (e.tag === "none" ? "稳定连射。主枪每次都升级，同款强化，异款追加攻击。" : s[0] + "联动 · " + s[2]) + "</p></section>";
 		}
 		options() {
-			let e = this.p, s = this.a.raster(), i = !!s, r = s?.quality ?? e.quality, n = s?.automatic ?? false, a = wa(innerWidth, innerHeight, devicePixelRatio, r, i, s?.scale ?? 1), o = i ? [
+			let e = this.p, s = this.a.raster(), i = !!s, r = s?.quality ?? e.quality, n = s?.automatic ?? false, a = renderPixelScale(innerWidth, innerHeight, devicePixelRatio, r, i, s?.scale ?? 1), o = i ? [
 				-1,
 				0,
 				1,
@@ -1489,7 +1489,8 @@
 	}
 	function replayKeys() {
 		try {
-			return Object.keys(__dyStore).filter((t) => t.startsWith(Xa));
+			return Array.from({ length: __dyStore.length }, (_, index) => __dyStore.key(index))
+				.filter((key) => key?.startsWith(Xa));
 		} catch {
 			return [];
 		}

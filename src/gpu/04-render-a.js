@@ -39,7 +39,7 @@
 	], Zf = 4778751, Cr = 16761139, railActive = (i) => i.round >= 6 && i.round <= 8 && i.rail.on, rc = .55, ac = 1.18, sc = 6, zp = 6, fx = 4, q_ = 90, Jf = .44, Do = .77;
 	var Op = .69;
 	function px(i) {
-		railActive(i) && (i.info.zone = 1, i.info.map = vo[1]);
+		railActive(i) && (i.info.zone = 1, i.info.map = sectorThemes[1]);
 	}
 	function mx(i, e, t, n = 1) {
 		if (e < 6 || e > 8) return i;
@@ -622,10 +622,7 @@
 			}
 		}
 	};
-	var { cos: bx, sin: oc, PI: lc } = Math, smoothstepUi = (i) => {
-		let e = clamp(i, 0, 1);
-		return e * e * (3 - 2 * e);
-	}, Lo = 13.62, vx = 1.61, yx = 3.68;
+	var { cos: bx, sin: oc, PI: lc } = Math, Lo = 13.62, vx = 1.61, yx = 3.68;
 	function _x(i) {
 		return !i.rail.on || i.round !== 7 ? i.round === 8 ? 1 : 0 : i.rail.boarding ? smoothstepUi((i.rail.boarding + i.t) / 4.4) : i.rail.deck === 1 ? 1 : 0;
 	}
@@ -633,14 +630,11 @@
 		let e = clamp((i - .16) / .84, 0, 1);
 		return e * e;
 	}
-	function ba(i) {
-		return i.rail?.on ? i.round >= 7 ? 1 : i.rail.locks < 6 ? 0 : smoothstepUi((i.t - i.rail.lockAt - .43) / 3.24) : 0;
-	}
 	function wx(i, e = false) {
 		let t = i.rail, n = i.t;
 		if (!(!t.on || i.round > 8 || i.end)) {
 			if (i.round === 6 || i.round === 7) {
-				let s = ba(i), r = n - t.lockAt, a = r < 1.24 ? Math.sin(lc * r / 1.24) : 0, c = (e ? 14.6 : 1.54) + .62 * oc(n * 1.1) + 20 * (1 - smoothstepUi(n / 2.14)) + a * .75;
+				let s = railTransition(i), r = n - t.lockAt, a = r < 1.24 ? Math.sin(lc * r / 1.24) : 0, c = (e ? 14.6 : 1.54) + .62 * oc(n * 1.1) + 20 * (1 - smoothstepUi(n / 2.14)) + a * .75;
 				return {
 					x: (e ? 8.24 : 9.36) * (1 - s) + Lo * (s - t.deck),
 					d: c * (1 - s) + 41.52 * s,
@@ -2906,7 +2900,7 @@ void main(){
    c=mix(dot(c,vec3(.2126,.7152,.0722))*vec3(1.14,.57,.23),c,.72)*.65;
    gl_FragColor=vec4(c,1.);
    #include <colorspace_fragment>
- }`, Ax = vo.map((i, e) => {
+ }`, Ax = sectorThemes.map((i, e) => {
 		let t = Number([
 			"city",
 			"orbit",
@@ -3003,7 +2997,7 @@ void main(){
 			n && n.zone === e && n.compact === t ? (this.batches = n.b, this.buildings = n.buildings) : (n?.b.dispose(), this.buildings = this.construct(this.batches, e, t));
 		}
 		construct(e, t, n) {
-			let s = vo[t], r = [];
+			let s = sectorThemes[t], r = [];
 			t === 1 && (e.define("track", s6(), 28, true, false, false), e.define("railRoof", e6(), 8, true, false, false), e.define("skyPlate", new Ct(12.84, 13.745).rotateX(-Be), 8, Mf(), false, false), e.define("ramp", n6(), 1, true, false, false), e.define("signal", t6(), 16, true, false, false), e.define("wind", i6(), 10, new zt({
 				vertexColors: true,
 				transparent: true,
@@ -7100,7 +7094,7 @@ void main(){
 		e("jockey", q6(), 12);
 	}
 	function j6(i, e, t, n, s) {
-		let r = i.t, a = i.rail, o = -n, c = r - a.lockAt, l = -r * 13, h = ba(i), f = 1 + 1.13 * h, u = 1.343 - .144 * h, d = .029 * It(r * 19) - 2.11 * h;
+		let r = i.t, a = i.rail, o = -n, c = r - a.lockAt, l = -r * 13, h = railTransition(i), f = 1 + 1.13 * h, u = 1.343 - .144 * h, d = .029 * It(r * 19) - 2.11 * h;
 		if (e.at("express", t, d, o, f, u, 1.31), e.at("skin", t - 2.549 * f, 3.968 * u + d, o - .21, 16.18, 2.688 * u, 1, -halfPI), e.at("light", t - 2.08 * f, 6.67 * u + d, o + 1.86, 2.4, 1.33, 1, 0, 0, 0, 16751383), h > 0) {
 			for (let _ of sidesLR5) {
 				let S = t + _ * 1.942 * f;
@@ -7500,33 +7494,6 @@ void main(){
 			}
 		}
 		return a;
-	}
-	var Y6 = [
-		66e4,
-		21e5,
-		37e5
-	], K6 = [
-		1.35,
-		2.4,
-		3
-	], Z6 = [
-		1,
-		.91,
-		.8,
-		.7
-	];
-	function Zx(i, e, t, n, s, r) {
-		let a = Math.max(1, i * e);
-		if (s) {
-			let l = Math.min(Math.sqrt(Y6[n] / a), K6[n]), h = Math.min(l, Math.max(1, t)), f = Math.min(h, l * Z6[3]);
-			return Math.max(f, h * r);
-		}
-		let o = [
-			92e4,
-			205e4,
-			41e5
-		][n];
-		return Math.min(Math.sqrt(o / a), n === 0 ? 1.15 : n === 1 ? 1.6 : 2.1, Math.max(1, t) * (n === 2 ? 1.16 : 1)) * r;
 	}
 	var { sin: sinFn4, cos: Qp, PI: ru, abs: Jx } = Math, Zp = [-1, 1], Jp = 695984, $p = 9120980, dc = 16730824, pc = 16747046;
 	function $x(i) {
