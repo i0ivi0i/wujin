@@ -41,7 +41,8 @@ function maskName(maskName2) {
 }
 function resize() {
   numericValue = innerWidth || 720; numericValue2 = innerHeight || 1560;
-  numericValue3 = clamp(devicePixelRatio || 1, 1, 1.5); /* 全屏纹理上传限流: 像素-44% */
+  /* 全屏纹理上传是帧稳大头: UI画布总像素封顶1.1MP, 大屏自动降DPR保帧率 */
+  numericValue3 = clamp(Math.min(devicePixelRatio || 1, Math.sqrt(1100000 / Math.max(1, numericValue * numericValue2))), 1, 1.5);
   chosenValue.width = Math.round(numericValue * numericValue3); chosenValue.height = Math.round(numericValue2 * numericValue3);
   numericValue4 = clamp(Math.min(numericValue2 / 100, numericValue * 0.0139), 6, 16);
   dirty = true;
@@ -1581,18 +1582,20 @@ function signature() {
     parts.push("home", helperFunction("callsign"), helperFunction("stars"), helperFunction("startText"), helperFunction("homeLocation"),
       helperFunction("rankStatus"), helperFunction("rankHint"),
       byId("leaders") ? (byId("leaders").textContent || "").length : 0,
-      pressed || "", Math.floor(performance.now() / 200));
+      pressed || "", Math.floor(performance.now() / 500));
   }
   return parts.join("|");
 }
 var lastUiDrawAt = 0;
 function frame() {
   requestAnimationFrame(frame);
-  var signatureResult = signature();
-  if (!dirty && signatureResult === lastSig) return;
-  /* HUD/主页重绘+全屏纹理上传是手机主线程大头: 限 15fps, 按压反馈不延迟 */
+  /* 签名计算含大量DOM读, 与重绘同限10fps; dirty/按压立即响应不延迟 */
   var nowMs = performance.now();
-  if (!pressed && nowMs - lastUiDrawAt < 66) return;
+  if (!dirty && !pressed && nowMs - lastUiDrawAt < 100) return;
+  var signatureResult = signature();
+  if (!dirty && signatureResult === lastSig) { lastUiDrawAt = nowMs; return; }
+  /* HUD/主页重绘+全屏纹理上传是手机主线程大头: 限 10fps, 按压反馈不延迟 */
+  if (!pressed && nowMs - lastUiDrawAt < 100) return;
   lastUiDrawAt = nowMs;
   dirty = false; lastSig = signatureResult;
   getContextResult.setTransform(numericValue3, 0, 0, numericValue3, 0, 0);

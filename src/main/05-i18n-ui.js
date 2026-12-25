@@ -3723,7 +3723,7 @@
 			this.avoid.scan(present);
 			this.inkTime += present2;
 			let negatedFlag = !!(present.warning || present.hazards.length || this.avoid.first || present.rail.on || present.chest || !present.live || this.urgentInk);
-			(!present3 || present.shots.length < 700 || negatedFlag || this.inkTime >= .031) && (this.draw(present, this.inkTime), this.inkTime = 0, this.urgentInk = false);
+			(!present3 || present.shots.length < 700 || negatedFlag || this.inkTime >= .066) && (this.draw(present, this.inkTime), this.inkTime = 0, this.urgentInk = false);
 			this.update(present, true, present3);
 		}
 		update(update, update2 = false, update3 = false) {

@@ -32,7 +32,7 @@
     mesh.frustumCulled = false;
     mesh.renderOrder = order;
     scene.add(mesh);
-    return { material: meshBasicMaterial, width: layer2.width, height: layer2.height };
+    return { material: meshBasicMaterial, mesh: mesh, width: layer2.width, height: layer2.height };
   }
   function updateTexture(slot, canvas, painted) {
     if (!slot || !canvas || !canvas.width || !canvas.height) return;
@@ -60,9 +60,10 @@
     var drawFallbackValue = window.__ER_UI_SEQ || 0;
     updateTexture(uiLayer, uiCv, drawFallbackValue !== lastUiSeq);
     lastUiSeq = drawFallbackValue;
-    /* ink 全屏纹理上传限 15fps, 防手机主线程被 texSubImage 占满 */
+    /* ink 全屏纹理上传限 10fps, 防手机主线程被 texSubImage 占满; 非战斗不画ink层 */
     var timestamp = performance.now();
-    var inkPainted = shown("match") && timestamp - (draw._inkAt || 0) >= 66;
+    if (inkLayer) inkLayer.mesh.visible = shown("match");
+    var inkPainted = shown("match") && timestamp - (draw._inkAt || 0) >= 100;
     updateTexture(inkLayer, window.__ER_INK_CV || inkCv, inkPainted);
     if (inkPainted) draw._inkAt = timestamp;
     var prevAutoClear = renderer.autoClear;
