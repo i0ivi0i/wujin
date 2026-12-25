@@ -538,12 +538,12 @@
 			.16 + .05 * numericValue22
 		], 2.18, 42);
 		return meshBuilder.done();
-	}, handler45 = () => new threeNamespace26({
+	}, handler45 = () => new ShaderMaterial({
 		depthTest: false,
 		depthWrite: false,
 		uniforms: {
 			t: { value: 0 },
-			tint: { value: new threeNamespace20(4443135) },
+			tint: { value: new Color(4443135) },
 			ratio: { value: 2 }
 		},
 		vertexShader: "varying vec2 imageUV;void main(){imageUV=uv;gl_Position=vec4(position.xy,0.,1.);}",
@@ -571,15 +571,15 @@
    gl_FragColor=vec4(col,1.);
    #include <colorspace_fragment>
  }`.replace("smoothstep(.51,.085,abs(p.y))", "(1.-smoothstep(.085,.51,abs(p.y)))")
-	}), GameClass35 = class {
+	}), CrystalScene = class {
 		constructor(entry, timeValue, count) {
 			this.field = entry;
 			this.didDraw = timeValue;
 			this.fail = count;
-			this.scene = new threeNamespace30();
-			this.cam = new threeNamespace46(-2, 2, 1, -1, .05, 55);
-			this.spindle = new threeNamespace28();
-			this.hub = new threeNamespace28();
+			this.scene = new Scene();
+			this.cam = new OrthographicCamera(-2, 2, 1, -1, .05, 55);
+			this.spindle = new Group();
+			this.hub = new Group();
 			this.plate = handler45();
 			this.lit = shaderMaterialHelper2().clone();
 			this.crystals = new Map();
@@ -593,7 +593,7 @@
 			this.prev = 0;
 			this.timer = 0;
 			this.serial = 0;
-			this.size = new threeNamespace13();
+			this.size = new Vector3();
 			this.uid = "";
 			this.draw = () => {
 				if (this.uid) try {
@@ -623,7 +623,7 @@
 				"surge"
 			]) this.lit.uniforms[item].value = 0;
 			this.lit.uniforms.pulse.value.setScalar(0);
-			let mesh = new threeNamespace24(new threeNamespace40(2, 2), this.plate);
+			let mesh = new Mesh(new PlaneGeometry(2, 2), this.plate);
 			mesh.renderOrder = -8;
 			mesh.frustumCulled = false;
 			this.scene.add(mesh, this.spindle);
@@ -634,7 +634,7 @@
 		part(part, part2 = 0, part3 = 0, part4 = 0, part5 = 0, part6 = 0, part7 = 0, part8 = 1) {
 			let partFallbackValue = this.field.batch.bins.get(part)?.mesh.geometry || this.crystals.get(part);
 			if (!partFallbackValue) throw new Error("Unlisted model " + part);
-			let mesh = new threeNamespace24(partFallbackValue, this.lit);
+			let mesh = new Mesh(partFallbackValue, this.lit);
 			return mesh.position.set(part2, part3, part4), mesh.rotation.set(part6, part5, part7, "YXZ"), mesh.scale.setScalar(part8), this.hub.add(mesh), mesh;
 		}
 		populate(populate) {
@@ -675,9 +675,9 @@
 					}
 				}
 			}
-			let setFromObjectResult = new threeNamespace17().setFromObject(this.hub, true);
+			let setFromObjectResult = new Box3().setFromObject(this.hub, true);
 			setFromObjectResult.getSize(this.size);
-			this.hub.position.copy(setFromObjectResult.getCenter(new threeNamespace13())).negate();
+			this.hub.position.copy(setFromObjectResult.getCenter(new Vector3())).negate();
 			this.goal = this.angle = this.pose;
 		}
 		start(start) {
@@ -902,7 +902,7 @@
 		}
 	}
 	var roadHalfWidth = 5.65, simStep = 1 / 120;
-	var GameClass36 = class {
+	var Steering = class {
 		constructor() {
 			this.x = 0;
 			this.v = 0;
@@ -988,7 +988,7 @@
 		index.kick *= numericValue23 === simStep ? computedValue : Math.exp(-18 * numericValue23);
 		index.rise = Math.max(0, index.rise - numericValue23);
 	}
-	var enemyRadius = .412, handler47 = (index) => index.rad * .69, enemyOuterRadius = (enemyOuterRadius2) => handler47(enemyOuterRadius2) + enemyRadius, handler48 = (index) => index.x + index.vx * (index.d / index.spd), GameClass37 = class {
+	var enemyRadius = .412, handler47 = (index) => index.rad * .69, enemyOuterRadius = (enemyOuterRadius2) => handler47(enemyOuterRadius2) + enemyRadius, handler48 = (index) => index.x + index.vx * (index.d / index.spd), DangerZones = class {
 		constructor() {
 			this.zones = [];
 			this.pool = [];
@@ -1298,7 +1298,7 @@
 		entry.y = entry.sy + (.86 - entry.sy) * clampedValue + computedValue * (wing === 1 ? 2.86 : wing === 2 ? .14 : 1.12);
 		entry.d = entry.sd * (1 - clampedValue);
 	}
-	var { abs: absFn6, min: math48, sin: math49, cos: math50, PI: math51 } = Math, items81 = [
+	var { abs: abs, min: min, sin: sin, cos: cos, PI: PI } = Math, items81 = [
 		0,
 		1,
 		2,
@@ -1478,17 +1478,17 @@
 		gatePair.parts.push(gatePairDataObject);
 	}
 	var handler54 = (numericValue22) => numericValue22 < 0 ? -1 : 1;
-	function dataObjectHelper22(index, entry, numericValue22, count = totalHelper11(index)) {
-		let { id: state, body: radius } = dataObjectHelper21(index.round, index.duel.profile.motion, numericValue22, count), chosenValue3 = count ? dataObjectHelper20(radius, count, numericValue22) : undefined, negatedFlag = !!chosenValue3?.main, fallbackValue = index.round >= 15 && (numericValue22 % 3 === 1 || index.half), chosenValue = absFn6(index.x) < .5 ? (numericValue22 + index.round) % 2 ? 1 : -1 : -handler54(index.x), clampedValue = clamp(index.x, -4.66, 4.66), product3 = chosenValue * (3.42 + .22 * (numericValue22 % 3)), chosenValue4 = isBossA(state) ? 1.34 : handler51(state) ? 1.15 : isBossC(state) || handler52(state) || state === 10 ? 1.1 : .91, chosenValue2 = negatedFlag && (state === 7 || state === 8 || state === 10) ? 4.48 : negatedFlag && state === 9 ? 5.04 : (state === 23 || state === 24 ? 4.18 : state === 9 || state === 5 || state === 12 ? 3.65 : state === 10 || state === 13 ? 2.94 : 3.26) + (fallbackValue ? .16 : 0), dataObject27 = {
-			mx: entry.x,
-			my: entry.y,
-			md: entry.d,
-			id: state,
-			body: radius,
+	function dataObjectHelper22(unit, commander, cycle, motionProfile = totalHelper11(unit)) {
+		let { id: bossId, body: bossBody } = dataObjectHelper21(unit.round, unit.duel.profile.motion, cycle, motionProfile), chosenValue3 = motionProfile ? dataObjectHelper20(bossBody, motionProfile, cycle) : undefined, negatedFlag = !!chosenValue3?.main, fallbackValue = unit.round >= 15 && (cycle % 3 === 1 || unit.half), chosenValue = abs(unit.x) < .5 ? (cycle + unit.round) % 2 ? 1 : -1 : -handler54(unit.x), clampedValue = clamp(unit.x, -4.66, 4.66), product3 = chosenValue * (3.42 + .22 * (cycle % 3)), chosenValue4 = isBossA(bossId) ? 1.34 : handler51(bossId) ? 1.15 : isBossC(bossId) || handler52(bossId) || bossId === 10 ? 1.1 : .91, chosenValue2 = negatedFlag && (bossId === 7 || bossId === 8 || bossId === 10) ? 4.48 : negatedFlag && bossId === 9 ? 5.04 : (bossId === 23 || bossId === 24 ? 4.18 : bossId === 9 || bossId === 5 || bossId === 12 ? 3.65 : bossId === 10 || bossId === 13 ? 2.94 : 3.26) + (fallbackValue ? .16 : 0), bossState = {
+			mx: commander.x,
+			my: commander.y,
+			md: commander.d,
+			id: bossId,
+			body: bossBody,
 			up: chosenValue3,
-			name: negatedFlag ? handler49(radius) : items83[state],
-			tint: items84[state],
-			cycle: numericValue22,
+			name: negatedFlag ? handler49(bossBody) : items83[bossId],
+			tint: items84[bossId],
+			cycle: cycle,
 			side: chosenValue,
 			ultimate: fallbackValue,
 			age: 0,
@@ -1505,37 +1505,37 @@
 			phase: 0,
 			parts: []
 		};
-		chosenValue3 && (negatedFlag && ((state === 7 || state === 8 || state === 11) && (dataObject27.to = chosenValue * (2.37 + chosenValue3.mod * .47)), state === 10 && (dataObject27.to = chosenValue * (2.86 + .21 * chosenValue3.mod)), state === 9 && chosenValue3.mod % 2 === 1 && (dataObject27.side *= -1, dataObject27.at = -dataObject27.side * 4.47)), chosenValue3.target = dataObject27.to);
-		let entryDistance = entry.d, entryYCoord = entry.y, entryXCoord = entry.x;
-		if (state === 0 || state === 18) {
-			let chosenValue2 = negatedFlag || state === 18 || fallbackValue ? 3 : 1;
+		chosenValue3 && (negatedFlag && ((bossId === 7 || bossId === 8 || bossId === 11) && (bossState.to = chosenValue * (2.37 + chosenValue3.mod * .47)), bossId === 10 && (bossState.to = chosenValue * (2.86 + .21 * chosenValue3.mod)), bossId === 9 && chosenValue3.mod % 2 === 1 && (bossState.side *= -1, bossState.at = -bossState.side * 4.47)), chosenValue3.target = bossState.to);
+		let entryDistance = commander.d, entryYCoord = commander.y, entryXCoord = commander.x;
+		if (bossId === 0 || bossId === 18) {
+			let chosenValue2 = negatedFlag || bossId === 18 || fallbackValue ? 3 : 1;
 			for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
 				let chosenValue = numericValue22 === 0 ? 0 : numericValue22 === 1 ? -1 : 1;
-				spawnGatePair(dataObject27, entryXCoord + chosenValue * (negatedFlag ? .32 : 2.15), entryYCoord + .3 + absFn6(chosenValue), entryDistance - 1.66, clampedValue + chosenValue * 3.54, chosenValue2 === 1 ? 1.04 : .74, chosenValue4 + numericValue22 * .24, 2);
+				spawnGatePair(bossState, entryXCoord + chosenValue * (negatedFlag ? .32 : 2.15), entryYCoord + .3 + abs(chosenValue), entryDistance - 1.66, clampedValue + chosenValue * 3.54, chosenValue2 === 1 ? 1.04 : .74, chosenValue4 + numericValue22 * .24, 2);
 			}
-		} else if (state === 1 || state === 14 || state === 20 || state === 22) {
-			let chosenValue2 = state === 22 ? 2 : negatedFlag || fallbackValue || state === 20 ? 5 : 3;
+		} else if (bossId === 1 || bossId === 14 || bossId === 20 || bossId === 22) {
+			let chosenValue2 = bossId === 22 ? 2 : negatedFlag || fallbackValue || bossId === 20 ? 5 : 3;
 			for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
-				let product3 = (numericValue22 % 2 ? 1 : -1) * (negatedFlag && chosenValue3.mod % 2 ? -1 : 1), difference = numericValue22 - (chosenValue2 - 1) * .5, chosenValue = state === 22 ? clampedValue : chosenValue3 && chosenValue2 === 5 ? clamp(clampedValue, -.54, .54) + [
+				let product3 = (numericValue22 % 2 ? 1 : -1) * (negatedFlag && chosenValue3.mod % 2 ? -1 : 1), difference = numericValue22 - (chosenValue2 - 1) * .5, chosenValue = bossId === 22 ? clampedValue : chosenValue3 && chosenValue2 === 5 ? clamp(clampedValue, -.54, .54) + [
 					-5.08,
 					-2.81,
 					0,
 					2.81,
 					5.08
 				][numericValue22] : clamp(clampedValue, -1.28, 1.28) + difference * 2.34;
-				spawnGatePair(dataObject27, entryXCoord + (state === 20 ? 1.16 : 2.04) * product3, entryYCoord + .2, entryDistance - 1.54, chosenValue, .36, chosenValue4 + (state === 22 ? .64 * numericValue22 : .13 * numericValue22), 0);
+				spawnGatePair(bossState, entryXCoord + (bossId === 20 ? 1.16 : 2.04) * product3, entryYCoord + .2, entryDistance - 1.54, chosenValue, .36, chosenValue4 + (bossId === 22 ? .64 * numericValue22 : .13 * numericValue22), 0);
 			}
-		} else if (state === 2) spawnGatePair(dataObject27, entryXCoord - (negatedFlag ? chosenValue * 1.04 : 0), entryYCoord - .3, entryDistance - 2.5, clampedValue, 1.07, chosenValue4, 2), negatedFlag && spawnGatePair(dataObject27, entryXCoord + chosenValue * 1.42, entryYCoord + .18, entryDistance - 1.87, clampedValue + chosenValue * 3.87, .91, chosenValue4 + .36, 1);
-		else if (state === 4 || state === 12) {
-			let remainder = (index.seed + numericValue22 + index.round) % 3, chosenValue = state === 4 ? 3 : 2;
+		} else if (bossId === 2) spawnGatePair(bossState, entryXCoord - (negatedFlag ? chosenValue * 1.04 : 0), entryYCoord - .3, entryDistance - 2.5, clampedValue, 1.07, chosenValue4, 2), negatedFlag && spawnGatePair(bossState, entryXCoord + chosenValue * 1.42, entryYCoord + .18, entryDistance - 1.87, clampedValue + chosenValue * 3.87, .91, chosenValue4 + .36, 1);
+		else if (bossId === 4 || bossId === 12) {
+			let remainder = (unit.seed + cycle + unit.round) % 3, chosenValue = bossId === 4 ? 3 : 2;
 			for (let numericValue22 = 0; numericValue22 < chosenValue; numericValue22++) {
-				let chosenValue = state === 4 ? numericValue22 - 1 : numericValue22 ? 1 : -1;
-				spawnGatePair(dataObject27, entryXCoord + chosenValue * 1.96, entryYCoord, entryDistance - 1.6, state === 4 ? clampedValue : chosenValue * 2.62, .7, 1.96 + numericValue22 * .08, 1, state === 4 && numericValue22 !== remainder);
+				let chosenValue = bossId === 4 ? numericValue22 - 1 : numericValue22 ? 1 : -1;
+				spawnGatePair(bossState, entryXCoord + chosenValue * 1.96, entryYCoord, entryDistance - 1.6, bossId === 4 ? clampedValue : chosenValue * 2.62, .7, 1.96 + numericValue22 * .08, 1, bossId === 4 && numericValue22 !== remainder);
 			}
-		} else if (state === 5 || state === 16 || state === 21) {
-			let chosenValue2 = state === 5 ? negatedFlag && chosenValue3.mod % 2 ? 4 : 5 : state === 16 ? 2 : 3;
+		} else if (bossId === 5 || bossId === 16 || bossId === 21) {
+			let chosenValue2 = bossId === 5 ? negatedFlag && chosenValue3.mod % 2 ? 4 : 5 : bossId === 16 ? 2 : 3;
 			for (let numericValue22 = 0; numericValue22 < chosenValue2; numericValue22++) {
-				let difference = numericValue22 - (chosenValue2 - 1) * .5, chosenValue = state === 5 ? clamp(clampedValue, -.58, .58) + (chosenValue2 === 4 ? [
+				let difference = numericValue22 - (chosenValue2 - 1) * .5, chosenValue = bossId === 5 ? clamp(clampedValue, -.58, .58) + (chosenValue2 === 4 ? [
 					-4.89,
 					-1.58,
 					1.58,
@@ -1546,19 +1546,19 @@
 					0,
 					2.96,
 					5.14
-				])[numericValue22] : state === 16 ? clampedValue + difference * 3.63 : clamp(clampedValue, -1.22, 1.22) + difference * 3.23;
-				spawnGatePair(dataObject27, entryXCoord + difference * (state === 5 ? 1.16 : 3.6), entryYCoord, entryDistance - (state === 5 ? 2.38 : 1.04), chosenValue, state === 16 ? .87 : .54, chosenValue4 + numericValue22 * (state === 5 ? .21 : .16), state === 5 ? 1 : 0);
+				])[numericValue22] : bossId === 16 ? clampedValue + difference * 3.63 : clamp(clampedValue, -1.22, 1.22) + difference * 3.23;
+				spawnGatePair(bossState, entryXCoord + difference * (bossId === 5 ? 1.16 : 3.6), entryYCoord, entryDistance - (bossId === 5 ? 2.38 : 1.04), chosenValue, bossId === 16 ? .87 : .54, chosenValue4 + numericValue22 * (bossId === 5 ? .21 : .16), bossId === 5 ? 1 : 0);
 			}
-		} else state === 3 ? spawnGatePair(dataObject27, clampedValue, 1.19, entryDistance - 2.08, clampedValue, .83, .28, 2) : state === 17 || state === 6 && negatedFlag ? spawnGatePair(dataObject27, -clampedValue, 1, entryDistance - 2, -clampedValue, 1.21, chosenValue4, 0, true) : state === 13 ? dataObject27.to = chosenValue * 4.12 : (state === 9 || state === 15) && (dataObject27.at = -chosenValue * 4.47);
-		return chosenValue3 && helperFunction51(dataObject27), {
-			weapon: dataObject27,
+		} else bossId === 3 ? spawnGatePair(bossState, clampedValue, 1.19, entryDistance - 2.08, clampedValue, .83, .28, 2) : bossId === 17 || bossId === 6 && negatedFlag ? spawnGatePair(bossState, -clampedValue, 1, entryDistance - 2, -clampedValue, 1.21, chosenValue4, 0, true) : bossId === 13 ? bossState.to = chosenValue * 4.12 : (bossId === 9 || bossId === 15) && (bossState.at = -chosenValue * 4.47);
+		return chosenValue3 && helperFunction51(bossState), {
+			weapon: bossState,
 			spots: [],
 			time: chosenValue2,
 			ttl: chosenValue2,
 			power: 6,
 			radius: 0,
 			heavy: true,
-			pursuit: dataObject27.name
+			pursuit: bossState.name
 		};
 	}
 	function countHelper(index, entry, timeValue) {
@@ -1580,7 +1580,7 @@
 	function chosenHelper51(index) {
 		if (index.up?.paired) {
 			let difference = index.time - (isBossA(index.id) || index.id === 15 ? .39 : .16);
-			for (let part of index.parts) part.port && !part.gone && (difference = math48(difference, part.delay + part.life));
+			for (let part of index.parts) part.port && !part.gone && (difference = min(difference, part.delay + part.life));
 			return Math.max(0, difference - index.age);
 		}
 		return index.id === 9 ? Math.max(0, (index.fired ? index.time - .39 : index.arm) - index.age) : isBossA(index.id) || !index.parts.length ? Math.max(0, index.time - .39 - index.age) : Math.max(0, index.time - .16 - index.age);
@@ -1596,8 +1596,8 @@
 			entry.md = index.d;
 			return;
 		}
-		let clampedValue = clamp(entry.age / .83, 0, 1), clampedValue2 = clamp((entry.age - entry.arm) / (entry.time - entry.arm - .39), 0, 1), chosenValue = entryIdentifier !== 3 ? math49(math51 * clampedValue2) * 4.35 : 0;
-		if (index.x = lerp(index.x, entry.at, smoothstep(clampedValue)), entryIdentifier === 6 && entry.up?.main && (index.x += entry.side * (1.73 + .34 * entry.up.mod) * math49(clampedValue2 * math51)), index.d = lerp(index.d, entryIdentifier === 3 ? 3 : 2.84, clampedValue2 * clampedValue2), index.y = lerp(index.y, entryIdentifier === 3 ? 1.76 : 1.36, clampedValue) + chosenValue, entryIdentifier === 3) {
+		let clampedValue = clamp(entry.age / .83, 0, 1), clampedValue2 = clamp((entry.age - entry.arm) / (entry.time - entry.arm - .39), 0, 1), chosenValue = entryIdentifier !== 3 ? sin(PI * clampedValue2) * 4.35 : 0;
+		if (index.x = lerp(index.x, entry.at, smoothstep(clampedValue)), entryIdentifier === 6 && entry.up?.main && (index.x += entry.side * (1.73 + .34 * entry.up.mod) * sin(clampedValue2 * PI)), index.d = lerp(index.d, entryIdentifier === 3 ? 3 : 2.84, clampedValue2 * clampedValue2), index.y = lerp(index.y, entryIdentifier === 3 ? 1.76 : 1.36, clampedValue) + chosenValue, entryIdentifier === 3) {
 			let part = entry.parts[0];
 			part.x = index.x + entry.side * 1.48;
 			part.y = 1.25;
@@ -1605,20 +1605,20 @@
 		}
 	}
 	function helperFunction55(index, entry) {
-		let indexIdentifier = index.id, index2 = entry.index, state = index.age, clampedValue = entry.clock = clamp((state - entry.delay) / entry.life, 0, 1), alphaValue = math49(math51 * clampedValue), chosenValue3 = index2 % 2 ? 1 : -1, fallbackValue = indexIdentifier === 4 || indexIdentifier === 12 || indexIdentifier === 21, lengthValue = entry.sx, height = entry.sy, factor = entry.sd;
+		let indexIdentifier = index.id, index2 = entry.index, state = index.age, clampedValue = entry.clock = clamp((state - entry.delay) / entry.life, 0, 1), alphaValue = sin(PI * clampedValue), chosenValue3 = index2 % 2 ? 1 : -1, fallbackValue = indexIdentifier === 4 || indexIdentifier === 12 || indexIdentifier === 21, lengthValue = entry.sx, height = entry.sy, factor = entry.sd;
 		if (fallbackValue) {
-			let smoothstepResult = smoothstep(clamp(state / .62, 0, 1)), chosenValue = indexIdentifier === 4 && index.up?.main ? index.up.port * smoothstep(clamp((state - .5) / .91, 0, 1)) * 2 * math51 / 3 : 0, chosenValue2 = chosenValue ? 3.84 * math49((index2 - 1) * 2 * math51 / 3 + chosenValue) : indexIdentifier === 4 ? (index2 - 1) * 3.52 : indexIdentifier === 12 ? chosenValue3 * 3.62 : (index2 - 1) * 3.14;
-			chosenValue && (height += 1.4 * math50((index2 - 1) * 2 * math51 / 3 + chosenValue));
+			let smoothstepResult = smoothstep(clamp(state / .62, 0, 1)), chosenValue = indexIdentifier === 4 && index.up?.main ? index.up.port * smoothstep(clamp((state - .5) / .91, 0, 1)) * 2 * PI / 3 : 0, chosenValue2 = chosenValue ? 3.84 * sin((index2 - 1) * 2 * PI / 3 + chosenValue) : indexIdentifier === 4 ? (index2 - 1) * 3.52 : indexIdentifier === 12 ? chosenValue3 * 3.62 : (index2 - 1) * 3.14;
+			chosenValue && (height += 1.4 * cos((index2 - 1) * 2 * PI / 3 + chosenValue));
 			lengthValue = lerp(lengthValue, chosenValue2, smoothstepResult);
 			factor = lerp(factor, 8.44, smoothstepResult);
-			height = lerp(height, 1.37 + .28 * math50(state * 4 + index2), smoothstepResult);
+			height = lerp(height, 1.37 + .28 * cos(state * 4 + index2), smoothstepResult);
 		}
 		let numericValue22 = 0, numericValue23 = 0;
 		(indexIdentifier === 0 || indexIdentifier === 18) && (numericValue23 = 4.42 * alphaValue, index.up?.main && (numericValue22 = (entry.sx - entry.tx) * clampedValue * (1 - smoothstep(clamp((clampedValue - .21) / .39, 0, 1)))));
 		(indexIdentifier === 1 || indexIdentifier === 20) && (numericValue22 = chosenValue3 * alphaValue * (indexIdentifier === 20 ? 2.24 : 1.15), numericValue23 = alphaValue * 1.25);
-		indexIdentifier === 1 && index.up?.main && (numericValue22 += chosenValue3 * 2.14 * math49(clampedValue * math51 * 2) * alphaValue);
-		indexIdentifier === 2 && (numericValue22 = 1.86 * math49(state * 4 + index2 * math51 + (index.up?.mod ?? 0) * .83) * alphaValue);
-		indexIdentifier === 5 && (numericValue22 = chosenValue3 * (index.up?.main ? 1.85 : .94) * math49(clampedValue * math51 * 2) * alphaValue, numericValue23 = (index.up?.main && index2 % 2 ? 2.9 : 1.04) * alphaValue);
+		indexIdentifier === 1 && index.up?.main && (numericValue22 += chosenValue3 * 2.14 * sin(clampedValue * PI * 2) * alphaValue);
+		indexIdentifier === 2 && (numericValue22 = 1.86 * sin(state * 4 + index2 * PI + (index.up?.mod ?? 0) * .83) * alphaValue);
+		indexIdentifier === 5 && (numericValue22 = chosenValue3 * (index.up?.main ? 1.85 : .94) * sin(clampedValue * PI * 2) * alphaValue, numericValue23 = (index.up?.main && index2 % 2 ? 2.9 : 1.04) * alphaValue);
 		indexIdentifier === 14 && (numericValue22 = chosenValue3 * 2.18 * alphaValue);
 		indexIdentifier === 16 && (numericValue22 = chosenValue3 * 1.44 * alphaValue);
 		indexIdentifier === 21 && (numericValue22 = chosenValue3 * 1.83 * alphaValue);
@@ -1629,29 +1629,29 @@
 		entry.d = factor * (1 - clampedValue);
 	}
 	function fallbackHelper8(numericValue22, numericValue23, numericValue24, count) {
-		return absFn6(numericValue22 - numericValue24) < count && absFn6(numericValue23 - numericValue24) < count;
+		return abs(numericValue22 - numericValue24) < count && abs(numericValue23 - numericValue24) < count;
 	}
-	function helperFunction56(index, entry) {
-		let entryIdentifier = entry.id;
-		if (entryIdentifier === 11 && entry.up?.main) {
-			let smoothstepResult = smoothstep(clamp(entry.age / 1.55, 0, 1));
-			entry.to = entry.up.target + (.5 - smoothstepResult) * 2.37 * entry.side * entry.up.port;
+	function helperFunction56(unit, boss) {
+		let entryIdentifier = boss.id;
+		if (entryIdentifier === 11 && boss.up?.main) {
+			let smoothstepResult = smoothstep(clamp(boss.age / 1.55, 0, 1));
+			boss.to = boss.up.target + (.5 - smoothstepResult) * 2.37 * boss.side * boss.up.port;
 		}
-		let conditionFlag2 = absFn6(index.x - entry.to) < (entryIdentifier === 19 ? 1.57 : 1.23);
+		let conditionFlag2 = abs(unit.x - boss.to) < (entryIdentifier === 19 ? 1.57 : 1.23);
 		if (entryIdentifier === 19) {
-			entry.charge = conditionFlag2 ? 1 : 0;
+			boss.charge = conditionFlag2 ? 1 : 0;
 			return;
 		}
 		if (entryIdentifier === 10) {
-			if (entry.up?.main && !entry.phase) {
-				conditionFlag2 && (entry.phase = 1, index.fx("loot", entry.to, 1, .74, 1, 16763991));
+			if (boss.up?.main && !boss.phase) {
+				conditionFlag2 && (boss.phase = 1, unit.fx("loot", boss.to, 1, .74, 1, 16763991));
 				return;
 			}
-			entry.charge = absFn6(index.steer.v) < .65 ? math48(1, entry.charge + simStep / .46) : 0;
+			boss.charge = abs(unit.steer.v) < .65 ? min(1, boss.charge + simStep / .46) : 0;
 			return;
 		}
-		entryIdentifier === 13 ? entry.charge = clamp((index.x - entry.from) / (entry.to - entry.from - entry.side * .82), 0, 1) : isBossC(entryIdentifier) ? entry.charge = conditionFlag2 ? math48(1, entry.charge + simStep / .29) : 0 : entry.charge = conditionFlag2 ? 1 : 0;
-		!(entry.charge < 1) && (index.fx("shock", entry.to, 1.3, .63, 1.26, 9043950, "", "intercept"), handler53(entry) && !entry.phase ? (entry.phase++, entry.to = entry.up?.main && entryIdentifier === 8 ? -entry.side * (2.17 + .43 * entry.up.mod) : -entry.to, entry.charge = 0) : entry.success = true);
+		entryIdentifier === 13 ? boss.charge = clamp((unit.x - boss.from) / (boss.to - boss.from - boss.side * .82), 0, 1) : isBossC(entryIdentifier) ? boss.charge = conditionFlag2 ? min(1, boss.charge + simStep / .29) : 0 : boss.charge = conditionFlag2 ? 1 : 0;
+		!(boss.charge < 1) && (unit.fx("shock", boss.to, 1.3, .63, 1.26, 9043950, "", "intercept"), handler53(boss) && !boss.phase ? (boss.phase++, boss.to = boss.up?.main && entryIdentifier === 8 ? -boss.side * (2.17 + .43 * boss.up.mod) : -boss.to, boss.charge = 0) : boss.success = true);
 	}
 	function helperFunction57(index, entry, timeValue) {
 		let weapon = entry.weapon, weaponIdentifier = weapon.id;
@@ -1665,10 +1665,10 @@
 		}
 		if (isBossA(weaponIdentifier)) return weaponIdentifier === 3 && weapon.parts[0].gone ? "break" : weapon.age < difference ? undefined : fallbackHelper8(timeValue, index.x, weapon.at, weaponIdentifier === 3 ? 1.94 : 1.31) ? "hit" : "evade";
 		if (isBossC(weaponIdentifier) || handler52(weaponIdentifier) || weaponIdentifier === 10) return helperFunction56(index, weapon), weapon.success ? "break" : weapon.age < difference ? undefined : weapon.charge >= 1 ? "break" : "hit";
-		if (weaponIdentifier === 15) return weapon.at = lerp(weapon.from, weapon.side * 4.73, math49((1 - clampedValue) * math51 * .77)), weapon.age < difference ? undefined : fallbackHelper8(timeValue, index.x, weapon.from, 1.21) ? "hit" : "evade";
+		if (weaponIdentifier === 15) return weapon.at = lerp(weapon.from, weapon.side * 4.73, sin((1 - clampedValue) * PI * .77)), weapon.age < difference ? undefined : fallbackHelper8(timeValue, index.x, weapon.from, 1.21) ? "hit" : "evade";
 		if (weaponIdentifier === 9) {
-			weapon.at = weapon.side * lerp(-4.47, 4.47, smoothstep(weapon.up?.main ? 1 - absFn6(2 * clampedValue - 1) : clampedValue));
-			let fallbackValue = weapon.fired && clampedValue < 1 && absFn6(index.x - weapon.at) < .67;
+			weapon.at = weapon.side * lerp(-4.47, 4.47, smoothstep(weapon.up?.main ? 1 - abs(2 * clampedValue - 1) : clampedValue));
+			let fallbackValue = weapon.fired && clampedValue < 1 && abs(index.x - weapon.at) < .67;
 			return weapon.charge = clamp(weapon.charge + (fallbackValue ? simStep / .36 : -simStep / .19), 0, 1), weapon.charge >= 1 ? "hit" : weapon.age >= difference ? "evade" : undefined;
 		}
 		let constantValue17 = 0;
@@ -1694,13 +1694,13 @@
 	function timeValueHelper3(index, numericValue22) {
 		if (index.age < (index.id === 4 || index.id === 12 ? .73 : .46)) return;
 		let timeValue;
-		for (let part of index.parts) part.gone || part.decoy || part.hp <= 0 || part.d < 1 || absFn6(part.x - numericValue22) > 1.35 || (!timeValue || part.d < timeValue.d) && (timeValue = part);
+		for (let part of index.parts) part.gone || part.decoy || part.hp <= 0 || part.d < 1 || abs(part.x - numericValue22) > 1.35 || (!timeValue || part.d < timeValue.d) && (timeValue = part);
 		return timeValue;
 	}
 	function chosenHelper52(index, entry, timeValue, count, state) {
-		return timeValue.gone || timeValue.hp <= 0 || timeValue.d + count.r + timeValue.r < state || timeValue.d - timeValue.r - count.r > count.d || absFn6(timeValue.x - count.x) > timeValue.r + count.r || absFn6(timeValue.y - count.y) > timeValue.r + count.r ? false : (entry.age - timeValue.last < .115 || (timeValue.last = entry.age, --timeValue.hp === 0 ? (timeValue.gone = true, timeValue.hp = -1, index.fx("shock", timeValue.x, timeValue.d, timeValue.y, 1.37, 6679551, "", "intercept")) : index.fx("hit", timeValue.x, timeValue.d, timeValue.y, .78, 16769710)), true);
+		return timeValue.gone || timeValue.hp <= 0 || timeValue.d + count.r + timeValue.r < state || timeValue.d - timeValue.r - count.r > count.d || abs(timeValue.x - count.x) > timeValue.r + count.r || abs(timeValue.y - count.y) > timeValue.r + count.r ? false : (entry.age - timeValue.last < .115 || (timeValue.last = entry.age, --timeValue.hp === 0 ? (timeValue.gone = true, timeValue.hp = -1, index.fx("shock", timeValue.x, timeValue.d, timeValue.y, 1.37, 6679551, "", "intercept")) : index.fx("hit", timeValue.x, timeValue.d, timeValue.y, .78, 16769710)), true);
 	}
-	var { abs: absFn3, max: math52, sin: math53, PI: math54 } = Math, handler55 = (index) => clamp(index, 0, 1), handler56 = (index) => {
+	var { abs: abs, max: max, sin: sin, PI: PI } = Math, handler55 = (index) => clamp(index, 0, 1), handler56 = (index) => {
 		let entry = handler55(index);
 		return entry * entry * (3 - 2 * entry);
 	};
@@ -1708,7 +1708,7 @@
 		let conditionFlag2 = entry.kind === "boss", conditionFlag3 = entry.kind === "drone";
 		index.x = entry.x;
 		index.y = conditionFlag2 ? entry.y + .1 : conditionFlag3 ? entry.y : entry.kind === "skitter" ? .65 : entry.y + .18;
-		index.d = math52(.18, entry.d - (conditionFlag2 ? 2.22 : conditionFlag3 ? .64 : entry.elite ? 1.12 : .76));
+		index.d = max(.18, entry.d - (conditionFlag2 ? 2.22 : conditionFlag3 ? .64 : entry.elite ? 1.12 : .76));
 	}
 	function dataObject27Helper(index, entry, timeValue) {
 		let dataObject27 = {
@@ -1735,7 +1735,7 @@
 		chosenValue && chosenValue.hp > 0 && chosenValue.d > .6 ? helperFunction58(origin, chosenValue) : origin.id = 0;
 	}
 	function dataObjectHelper23(index) {
-		let origin = index.origin, timeValue = handler48(index), total2 = index.d / index.spd + math52(0, index.wait);
+		let origin = index.origin, timeValue = handler48(index), total2 = index.d / index.spd + max(0, index.wait);
 		if (!origin) return {
 			x: index.x,
 			y: .818,
@@ -1746,7 +1746,7 @@
 			vy: 0,
 			release: 1
 		};
-		let state = handler55(1 - index.wait / .34), radius = handler55(1 - index.d / (index.spd * origin.duration)), total3 = .123 * state * state + .877 * radius, options = handler55(total3 / .69), difference = 1 - (1 - options) ** 3, difference2 = timeValue - origin.spread, total4 = lerp(origin.x, difference2, total3) + origin.spread * difference, ratio = (difference2 - origin.x + origin.spread * 3 * (1 - options) ** 2 / .69) / math52(.45, origin.d);
+		let state = handler55(1 - index.wait / .34), radius = handler55(1 - index.d / (index.spd * origin.duration)), total3 = .123 * state * state + .877 * radius, options = handler55(total3 / .69), difference = 1 - (1 - options) ** 3, difference2 = timeValue - origin.spread, total4 = lerp(origin.x, difference2, total3) + origin.spread * difference, ratio = (difference2 - origin.x + origin.spread * 3 * (1 - options) ** 2 / .69) / max(.45, origin.d);
 		return {
 			x: total4,
 			y: lerp(origin.y, .74, total3),
@@ -1754,7 +1754,7 @@
 			tx: timeValue,
 			eta: total2,
 			vx: ratio,
-			vy: (.74 - origin.y) / math52(.45, origin.d),
+			vy: (.74 - origin.y) / max(.45, origin.d),
 			release: state
 		};
 	}
@@ -1765,7 +1765,7 @@
 			let product3 = (index2 % 2 ? 1 : -1) * (index.up?.main && index.up.mod % 2 ? -1 : 1), chosenValue = index.up?.main || index.ultimate || indexIdentifier === 20 ? 2 : 1, difference = index2 - chosenValue;
 			return {
 				x: entry.sx - product3 * (indexIdentifier === 20 ? 1.16 : 2.04) + difference * (chosenValue === 2 ? 1.81 : 3.58),
-				y: entry.sy + (difference ? 2.06 + .17 * absFn3(difference) : .55),
+				y: entry.sy + (difference ? 2.06 + .17 * abs(difference) : .55),
 				d: entry.sd - (difference ? .55 : 2.34)
 			};
 		}
@@ -1786,44 +1786,44 @@
 	function dataObjectHelper25(index, entry) {
 		let indexIdentifier = index.id, clock = entry.clock;
 		if (isEliteB(indexIdentifier) && !entry.port) {
-			let state = dataObjectHelper24(index, entry), radius = handler56(clock / .69), lerpResult = lerp(state.x, entry.tx, radius), total2 = lerp(state.y, .82, clock) + .32 * math53(math54 * clock), colorValue = handler55(clock / .69), ratio = (entry.tx - state.x) * 6 * colorValue * (1 - colorValue) / (.69 * state.d);
+			let state = dataObjectHelper24(index, entry), radius = handler56(clock / .69), lerpResult = lerp(state.x, entry.tx, radius), total2 = lerp(state.y, .82, clock) + .32 * sin(PI * clock), colorValue = handler55(clock / .69), ratio = (entry.tx - state.x) * 6 * colorValue * (1 - colorValue) / (.69 * state.d);
 			return {
 				x: lerpResult,
 				y: total2,
 				d: state.d * (1 - clock),
 				vx: ratio,
-				vy: (.82 - state.y + .32 * math54 * Math.cos(math54 * clock)) / state.d
+				vy: (.82 - state.y + .32 * PI * Math.cos(PI * clock)) / state.d
 			};
 		}
 		if (isEliteA(indexIdentifier) && !entry.port) {
-			let state = dataObjectHelper24(index, entry), difference = 1 - handler56(clock / .23), total2 = entry.x + (state.x - entry.sx) * difference, options = math52(.91 * entry.r, entry.y + (state.y - entry.sy) * difference);
+			let state = dataObjectHelper24(index, entry), difference = 1 - handler56(clock / .23), total2 = entry.x + (state.x - entry.sx) * difference, options = max(.91 * entry.r, entry.y + (state.y - entry.sy) * difference);
 			return {
 				x: total2,
 				y: options,
 				d: entry.d + (state.d - entry.sd) * difference,
 				vx: (entry.tx - entry.sx) / entry.sd,
-				vy: (.94 - entry.sy + 4.42 * math54 * Math.cos(math54 * clock)) / entry.sd
+				vy: (.94 - entry.sy + 4.42 * PI * Math.cos(PI * clock)) / entry.sd
 			};
 		}
 		return {
 			x: entry.x,
 			y: entry.y,
 			d: entry.d,
-			vx: (entry.tx - entry.sx) / math52(1, entry.sd),
-			vy: (.94 - entry.sy) / math52(1, entry.sd)
+			vx: (entry.tx - entry.sx) / max(1, entry.sd),
+			vy: (.94 - entry.sy) / max(1, entry.sd)
 		};
 	}
 	function totalHelper12(numericValue22, numericValue23, numericValue24, numericValue25) {
 		let total2 = 1.08 + numericValue25 * .57;
-		return numericValue22 + math52(0, 2 * total2 - numericValue22) ** 2 / (4 * total2) * handler56((numericValue25 + .48 - absFn3(numericValue23 - numericValue24)) / .48);
+		return numericValue22 + max(0, 2 * total2 - numericValue22) ** 2 / (4 * total2) * handler56((numericValue25 + .48 - abs(numericValue23 - numericValue24)) / .48);
 	}
 	function flagHelper4(index) {
 		let entry = index.warning?.weapon;
 		if (entry) {
-			if (isBossA(entry.id) && absFn3(entry.at - index.x) < handler58(entry.id) || handler51(entry.id) && absFn3((entry.id === 15 ? entry.from : entry.at) - index.x) < (entry.id === 15 ? 1.21 : .67)) return true;
-			for (let part of entry.parts) if (!part.gone && !part.decoy && (!isBossA(entry.id) || part.port) && handler59(entry, part) && absFn3(part.tx - index.x) < handler57(part)) return true;
+			if (isBossA(entry.id) && abs(entry.at - index.x) < handler58(entry.id) || handler51(entry.id) && abs((entry.id === 15 ? entry.from : entry.at) - index.x) < (entry.id === 15 ? 1.21 : .67)) return true;
+			for (let part of entry.parts) if (!part.gone && !part.decoy && (!isBossA(entry.id) || part.port) && handler59(entry, part) && abs(part.tx - index.x) < handler57(part)) return true;
 		}
-		for (let hazard of index.hazards) if (hazard.spd > 0 && absFn3(handler48(hazard) - index.x) < enemyOuterRadius(hazard)) return true;
+		for (let hazard of index.hazards) if (hazard.spd > 0 && abs(handler48(hazard) - index.x) < enemyOuterRadius(hazard)) return true;
 		return false;
 	}
 	var handler60 = (index) => clamp(index, 0, 1);
@@ -1834,7 +1834,7 @@
 	function fallbackHelper9(index) {
 		return !index.weapon && !index.flank && index.spots.length > 0 && (index.weather === 2 || index.weather === 6 || index.weather === undefined);
 	}
-	var GameClass38 = class {
+	var RaidTracker = class {
 		constructor() {
 			this.old = 1 / 0;
 			this.x = 0;
@@ -1924,7 +1924,7 @@
 		ember: 16748582,
 		metal: 16762448,
 		wing: 8765151
-	}, GameClass39 = class {
+	}, Sampler = class {
 		constructor() {
 			this.seen = new Uint16Array(60);
 			this.tailX = new Float32Array(60);
@@ -1991,7 +1991,7 @@
 			}
 			sample.src === 0 && (this.tailX[sampleRemainderValue] = sampleFlagValue && this.joined ? this.ex : sample2, this.seen[sampleRemainderValue] = sampleFlagValue ? seen + 1 : 1, this.x[sampleRemainderValue] = sample2, this.y[sampleRemainderValue] = sample3, this.d[sampleRemainderValue] = sample4, this.types[sampleRemainderValue] = sample.style, this.slope[sampleRemainderValue] = sampleRatio2);
 		}
-	}, GameClass40 = class {
+	}, ShotFilter = class {
 		constructor() {
 			this.left = new Int32Array(5);
 			this.count = new Int32Array(5);
@@ -2063,7 +2063,7 @@
 		let clampedValue = clamp((numericValue22 - 1.24) / Math.max(1, numericValue23 - 1.24), 0, 1);
 		return 4 * clampedValue * (1 - clampedValue) * Math.min(1.82, numericValue23 * .135);
 	}
-	var { min: minFn3, max: maxFn6, sin: sinFn13, cos: math55, abs: math56, PI: math57 } = Math, vector37 = new threeNamespace13(0, 1, 0), vector38 = new threeNamespace13(), quaternion2 = new threeNamespace12(), quaternion3 = new threeNamespace12(), matrix43 = new threeNamespace18(), vector39 = new threeNamespace13(), vector310 = new threeNamespace13(), handler61 = (index) => clamp(index, 0, 1), handler62 = (index) => 1 - (1 - handler61(index)) ** 3, constantValue39 = 16755750, constantValue40 = 16775110, constantValue41 = 10287871, handler63 = (textValue13) => textValue13 === "nova" || textValue13 === "plasma", hash01 = (hash012) => (Math.imul(hash012 + 736, 2654435761) >>> 0) / 4294967296;
+	var { min: min, max: max, sin: sin, cos: cos, abs: abs, PI: PI } = Math, vector37 = new Vector3(0, 1, 0), vector38 = new Vector3(), quaternion2 = new Quaternion(), quaternion3 = new Quaternion(), matrix43 = new Matrix4(), vector39 = new Vector3(), vector310 = new Vector3(), handler61 = (index) => clamp(index, 0, 1), handler62 = (index) => 1 - (1 - handler61(index)) ** 3, constantValue39 = 16755750, constantValue40 = 16775110, constantValue41 = 10287871, handler63 = (textValue13) => textValue13 === "nova" || textValue13 === "plasma", hash01 = (hash012) => (Math.imul(hash012 + 736, 2654435761) >>> 0) / 4294967296;
 	function pushInstance(pushInstance2, pushInstance3, pushInstance4, pushInstance5, pushInstance6, pushInstance7, pushInstance8, pushInstance9, pushInstance10, pushInstance11, pushInstance12 = 0, pushInstance13) {
 		quaternion2.setFromUnitVectors(vector37, vector38.set(pushInstance7, pushInstance8, -pushInstance9).normalize());
 		pushInstance12 && quaternion2.multiply(quaternion3.setFromAxisAngle(vector37, pushInstance12));
@@ -2074,7 +2074,7 @@
 		pushInstance(index, "fx-plume", numericValue22 - numericValue25 * ratio * numericValue28 * .52, numericValue23 - numericValue26 * ratio * numericValue28 * .52, numericValue24 - numericValue27 * ratio * numericValue28 * .52, numericValue25, numericValue26, numericValue27, numericValue28 * .27, numericValue28 * 1.31, 0, colorValue);
 		index.at("light", numericValue22, numericValue23, -numericValue24, numericValue28 * .93, numericValue28 * .93, 1, 0, -.57, 0, colorValue);
 	}
-	var GameClass41 = class {
+	var FxRenderer = class {
 		constructor(entry) {
 			this.b = entry;
 			this.strikes = [];
@@ -2095,13 +2095,13 @@
 			this.limit = 0;
 			this.gaps = 0;
 			this.pulse = 0;
-			this.wake = new GameClass39();
+			this.wake = new Sampler();
 			this.glints = 0;
 			this.arcs = 0;
 			this.wisps = 0;
 			this.warnings = false;
 			this.distance = 0;
-			this.raid = new GameClass38();
+			this.raid = new RaidTracker();
 		}
 		band(band, band2, band3) {
 			if (!(band3 < 2.48 || band3 > this.limit || !this.gaps)) if (this.pairD < 0 || Math.abs(band3 - this.pairD) > .24) {
@@ -2116,7 +2116,7 @@
 			if (this.pairD < 0 || bridgeDifference < .29 || bridgeDifference > 3.78 || bridge2 <= .08 || !this.gaps) return;
 			let bridgeProduct2 = (this.hi + this.lo) * .5, bridgeProduct3 = (this.hiY + this.loY) * .5, pairD = this.pairD, bridgeComputedValue = Math.min(1, bridgeDifference * .86 + .16), bridgeProduct4 = (this.warnings ? .57 : .94) * Math.min(1, bridge2), bridgeConditionFlag = (this.main & fourConst) !== 0, bridgeChosenValue3 = bridgeConditionFlag ? 3783935 : 7008511, bridgeComputedValue2 = Math.floor(bridge3 * 11);
 			for (let bridgeItem of [-1, 1]) {
-				let bridgeChosenValue = bridgeItem < 0 ? this.lo : this.hi, bridgeChosenValue2 = bridgeItem < 0 ? this.loY : this.hiY, bridgeTotal = .52 + .21 * sinFn13(this.pulse * 6.28), bridgeTotal2 = bridgeChosenValue + bridgeItem * bridgeTotal * bridgeComputedValue;
+				let bridgeChosenValue = bridgeItem < 0 ? this.lo : this.hi, bridgeChosenValue2 = bridgeItem < 0 ? this.loY : this.hiY, bridgeTotal = .52 + .21 * sin(this.pulse * 6.28), bridgeTotal2 = bridgeChosenValue + bridgeItem * bridgeTotal * bridgeComputedValue;
 				if (bridge.push(bridgeChosenValue, bridgeChosenValue2, -pairD, bridgeTotal2, bridgeChosenValue2 + .23 * bridgeComputedValue, -pairD + .66 * bridgeComputedValue, .146 * bridgeComputedValue, bridgeChosenValue3, bridgeProduct4, 7.2, 15794175), bridge.push(bridgeTotal2, bridgeChosenValue2 + .23 * bridgeComputedValue, -pairD + .66 * bridgeComputedValue, bridgeChosenValue + bridgeItem * .2 * bridgeComputedValue, bridgeChosenValue2 + .1, -pairD + 1.37 * bridgeComputedValue, .168 * bridgeComputedValue, bridgeChosenValue3, bridgeProduct4, 0, 15532031), this.main & twoConst && pushInstance(this.b, "prong", bridgeTotal2, bridgeChosenValue2 + .21, -.68 * bridgeComputedValue + pairD, -bridgeItem * .29, -.06, 1, .35 * bridgeComputedValue, .45 * bridgeComputedValue, bridge3 * 4), bridgeConditionFlag) {
 					let bridgeProduct = (hash01(bridgeComputedValue2 + 3 * bridgeItem) - .45) * .34, bridgeTotal = bridgeChosenValue + (bridgeProduct2 - bridgeChosenValue) * .42, bridgeTotal2 = bridgeChosenValue2 + (bridgeProduct3 - bridgeChosenValue2) * .6 + .13 + bridgeProduct;
 					bridge.push(bridgeChosenValue, bridgeChosenValue2, -pairD, bridgeTotal, bridgeTotal2, -pairD + .15, .089, 6868223, bridgeProduct4, 7.2, 16121855);
@@ -2157,14 +2157,14 @@
 				return;
 			}
 			if (effect.k !== "frag" && effect.k !== "hit" || effect.d < 1 || effect.d > 40 || effect.k === "hit" && effect.owner !== 0 && effect.owner !== 4) return;
-			let text = effect.text, effectFallbackValue = effect.owner === 0 || effect.owner === 4, effectChosenValue = effect.k !== "hit" || !effectFallbackValue ? -1 : text === "arc" ? 3 : text === "nova" || text === "plasma" ? 1 : text === "glacier" ? 2 : text === "seeker" || text === "prism" || text === "disk" ? 4 : text === "rail" ? 5 : this.payload, effectChosenValue2 = effectChosenValue >= 0 ? chosenHelper56(this.kit, chosenHelper55(text)) : 0, effectConditionFlag = effectChosenValue === 1, effectChosenValue3 = effectChosenValue === 2 || effectChosenValue !== 3 && effect.surface === "glass" && !effectConditionFlag ? "ice" : effectConditionFlag ? "fire" : effect.k === "frag" ? "dust" : "break", effectChosenValue4 = effectChosenValue >= 0 ? maxFn6(.8, effect.d - minFn3(1.22, effect.n * .81)) : effect.d, effectChosenValue5 = effectConditionFlag ? .79 : effect.k === "frag" ? Math.min(.76, .42 + effect.n * .14) : .39;
+			let text = effect.text, effectFallbackValue = effect.owner === 0 || effect.owner === 4, effectChosenValue = effect.k !== "hit" || !effectFallbackValue ? -1 : text === "arc" ? 3 : text === "nova" || text === "plasma" ? 1 : text === "glacier" ? 2 : text === "seeker" || text === "prism" || text === "disk" ? 4 : text === "rail" ? 5 : this.payload, effectChosenValue2 = effectChosenValue >= 0 ? chosenHelper56(this.kit, chosenHelper55(text)) : 0, effectConditionFlag = effectChosenValue === 1, effectChosenValue3 = effectChosenValue === 2 || effectChosenValue !== 3 && effect.surface === "glass" && !effectConditionFlag ? "ice" : effectConditionFlag ? "fire" : effect.k === "frag" ? "dust" : "break", effectChosenValue4 = effectChosenValue >= 0 ? max(.8, effect.d - min(1.22, effect.n * .81)) : effect.d, effectChosenValue5 = effectConditionFlag ? .79 : effect.k === "frag" ? Math.min(.76, .42 + effect.n * .14) : .39;
 			for (let effectDifference = this.strikes.length - 1; effectDifference >= 0; effectDifference--) {
 				let strike = this.strikes[effectDifference];
 				if (strike.age > .085) break;
 				if (Math.abs(strike.x - effect.x) < 1.15 && Math.abs(strike.d - effectChosenValue4) < 1.3) {
 					effectChosenValue >= 0 && (strike.stamp = effectChosenValue, strike.d = effectChosenValue4, strike.recipe = effectChosenValue2, strike.critical ||= !!effect.critical);
 					(effectConditionFlag || strike.kind === "break" || strike.kind === "dust" && effectChosenValue3 === "ice") && (strike.kind = effectChosenValue3);
-					strike.size = maxFn6(strike.size, effectChosenValue5);
+					strike.size = max(strike.size, effectChosenValue5);
 					return;
 				}
 			}
@@ -2178,7 +2178,7 @@
 			this.hi = this.lo = 0;
 			this.pulse = start.elapsed * 2.35 % 1;
 			this.gaps = this.main & fourConst || this.main & twoConst && this.main & eightConst ? 1 : 0;
-			this.limit = minFn3(4.3 + this.pulse * 9.65, start.gate ? start.gate.d - .85 : 18, start.boss ? start.boss.d - 1.55 : 18);
+			this.limit = min(4.3 + this.pulse * 9.65, start.gate ? start.gate.d - .85 : 18, start.boss ? start.boss.d - 1.55 : 18);
 			this.slots = start.firedSlots || 1;
 			this.cages = start2 > 110 ? start3 ? 4 : 6 : start3 ? 9 : 14;
 			this.payload = start.kit.fire && start.kit.ice ? 0 : start.kit.spark ? 3 : start.kit.ice ? 2 : start.kit.fire ? 1 : start.kit.split ? 4 : start.kit.through ? 5 : 0;
@@ -2190,71 +2190,71 @@
 			this.wisps = start3 ? 8 : 15;
 			this.rich = start2 > 100 ? start3 ? 2 : 4 : start3 ? 6 : 10;
 			this.distance = start.engagement;
-			start.boss && (this.distance = minFn3(this.distance, start.boss.d));
-			for (let enemy of start.enemies) enemy.d > 3 && enemy.hp > 0 && math56(enemy.x - start.x) < 2.8 && (this.distance = minFn3(this.distance, enemy.d));
+			start.boss && (this.distance = min(this.distance, start.boss.d));
+			for (let enemy of start.enemies) enemy.d > 3 && enemy.hp > 0 && abs(enemy.x - start.x) < 2.8 && (this.distance = min(this.distance, enemy.d));
 		}
-		fly(entry, timeValue, numericValue23, numericValue24, numericValue25, numericValue22, numericValue26, colorValue, lengthValue) {
-			let blueChannel = this.b, factor = chosenHelper57(entry, timeValue), fallbackValue = timeValue.seq || 0, conditionFlag2 = this.amount > 95, fallbackValue2 = factor !== "slug" && factor !== "leadPin" && factor !== "triBlade" && this.rich > 0 && numericValue25 < 20 && (!conditionFlag2 || fallbackValue % 4 === 0), xCoord = productHelper6(factor, this.amount, this.warnings), fallbackValue3 = factor === "bomb" || factor === "breachShell", chosenValue = fallbackValue2 ? factor : fallbackValue3 ? "shellLite" : factor === "lance" ? "icicle" : factor === "cluster" ? "triBlade" : factor, chosenValue2 = fallbackValue2 ? xCoord * (factor === "lance" ? 1.12 : 1) : fallbackValue3 ? xCoord * 1.37 : factor === "lance" ? xCoord * 1.45 : factor === "cluster" ? xCoord * 1.36 : xCoord, blueChannel2 = timeValue.vx, localValue15 = timeValue.vd, localValue16 = timeValue.vy;
+		fly(entry, timeValue, numericValue23, numericValue24, distance, numericValue22, numericValue26, colorValue, lengthValue) {
+			let blueChannel = this.b, factor = chosenHelper57(entry, timeValue), fallbackValue = timeValue.seq || 0, conditionFlag2 = this.amount > 95, fallbackValue2 = factor !== "slug" && factor !== "leadPin" && factor !== "triBlade" && this.rich > 0 && distance < 20 && (!conditionFlag2 || fallbackValue % 4 === 0), xCoord = productHelper6(factor, this.amount, this.warnings), fallbackValue3 = factor === "bomb" || factor === "breachShell", chosenValue = fallbackValue2 ? factor : fallbackValue3 ? "shellLite" : factor === "lance" ? "icicle" : factor === "cluster" ? "triBlade" : factor, chosenValue2 = fallbackValue2 ? xCoord * (factor === "lance" ? 1.12 : 1) : fallbackValue3 ? xCoord * 1.37 : factor === "lance" ? xCoord * 1.45 : factor === "cluster" ? xCoord * 1.36 : xCoord, blueChannel2 = timeValue.vx, shotVd = timeValue.vd, shotVy = timeValue.vy;
 			if (fallbackValue3) {
-				let chosenValue = handler63(timeValue.gun) || this.amount < 82 ? 1 : .17, product3 = chosenValue * productHelper7(numericValue25, this.distance);
-				localValue16 += localValue15 * (chosenValue * productHelper7(numericValue25 + .18, this.distance) - product3) / .18;
+				let chosenValue = handler63(timeValue.gun) || this.amount < 82 ? 1 : .17, product3 = chosenValue * productHelper7(distance, this.distance);
+				shotVy += shotVd * (chosenValue * productHelper7(distance + .18, this.distance) - product3) / .18;
 				numericValue24 += product3;
 			}
 			let wake = this.wake, conditionFlag3 = timeValue.src === 0;
-			wake.sample(timeValue, numericValue23, numericValue24, numericValue25, localValue16);
-			let localValue17 = chosenHelper53(entry, timeValue), localValue18 = chosenHelper54(entry, timeValue), chosenValue5 = localValue17 < 0 ? dataObject38[localValue18] : items85[localValue17], front = wake.front, fallbackValue4 = localValue17 === 3 || !!(conditionFlag3 && entry.kit.spark && front && fallbackValue % 3 === 0), chosenValue7 = conditionFlag3 ? (.258 - .064 * this.fullness) * (localValue17 === 1 ? 1.23 : localValue17 === 3 ? 1.28 : localValue17 === 2 ? 1.14 : 1) : timeValue.src === 3 ? .068 : .104, product5 = (conditionFlag3 ? 1 - .165 * this.fullness : timeValue.src === 3 ? .34 : .58) * (1 - .28 * handler61((numericValue25 - 21) * .14)), fallbackValue5 = conditionFlag3 && wake.joined && !front, chosenValue6 = localValue17 < 0 ? 15859711 : items86[localValue17], chosenValue8 = numericValue26 > .08 ? computedHelper7(this.kit, this.main, timeValue) : 0;
-			conditionFlag3 && chosenValue8 && this.gaps && this.band(numericValue23, numericValue24, numericValue25);
+			wake.sample(timeValue, numericValue23, numericValue24, distance, shotVy);
+			let coatIndex = chosenHelper53(entry, timeValue), localValue18 = chosenHelper54(entry, timeValue), chosenValue5 = coatIndex < 0 ? dataObject38[localValue18] : items85[coatIndex], front = wake.front, fallbackValue4 = coatIndex === 3 || !!(conditionFlag3 && entry.kit.spark && front && fallbackValue % 3 === 0), chosenValue7 = conditionFlag3 ? (.258 - .064 * this.fullness) * (coatIndex === 1 ? 1.23 : coatIndex === 3 ? 1.28 : coatIndex === 2 ? 1.14 : 1) : timeValue.src === 3 ? .068 : .104, product5 = (conditionFlag3 ? 1 - .165 * this.fullness : timeValue.src === 3 ? .34 : .58) * (1 - .28 * handler61((distance - 21) * .14)), fallbackValue5 = conditionFlag3 && wake.joined && !front, chosenValue6 = coatIndex < 0 ? 15859711 : items86[coatIndex], chosenValue8 = numericValue26 > .08 ? computedHelper7(this.kit, this.main, timeValue) : 0;
+			conditionFlag3 && chosenValue8 && this.gaps && this.band(numericValue23, numericValue24, distance);
 			let fallbackValue6 = timeValue.coat || 0, conditionFlag4 = fallbackValue6 >> 1 === 0, fallbackValue7 = chosenValue8 !== 0 && (!conditionFlag3 || this.slots < 5 || conditionFlag4);
 			if (wake.sd - wake.ed > .04 && (conditionFlag3 || timeValue.src === 4 || !conditionFlag2)) if (fallbackValue7) {
 				let chosenValue = fallbackValue5 ? 1 : 0, innerIndex = chosenValue8, chosenValue2 = chosenValue8 & constantValue38 ? conditionFlag2 ? .64 : .92 : 1, chosenValue3 = fallbackValue5 ? 1.86 : 1.12, total2 = 8 + innerIndex * 2 + chosenValue + (numericValue22 * chosenValue3 + (wake.lane >> 1) * .159) % 1, product3 = (conditionFlag3 ? chosenValue7 : .239) * (conditionFlag2 ? 1.75 : 1.47) * chosenValue2, chosenValue4 = conditionFlag3 ? product5 * .99 : conditionFlag2 ? .72 : .97, chosenValue5 = chosenValue8 & oneConst ? 16745489 : chosenValue8 & twoConst ? 2137828 : chosenValue8 & fourConst ? 5399292 : chosenValue8 & eightConst ? 48060 : 16759602, chosenValue6 = chosenValue8 & twoConst && chosenValue8 & fourConst && !(chosenValue8 & oneConst) ? 8484351 : chosenValue8 & twoConst ? 6810623 : chosenValue8 & fourConst ? 6669311 : chosenValue8 & eightConst ? 11730935 : chosenValue8 & constantValue38 ? 9562879 : 16772501;
 				if (fallbackValue5) lengthValue.stroke(wake.lane, wake.sx, wake.sy, wake.sd, wake.ex, wake.ey, wake.ed, product3, chosenValue5, chosenValue4, total2, chosenValue6);
 				else {
-					let minFn3Result = minFn3(numericValue25 - .94, maxFn6(wake.sd - wake.ed, timeValue.src === 4 ? conditionFlag2 ? 1.7 : 2.92 : minFn3(3.82, localValue15 * (entry.firedGap || entry.reload) * .49)));
+					let minFn3Result = min(distance - .94, max(wake.sd - wake.ed, timeValue.src === 4 ? conditionFlag2 ? 1.7 : 2.92 : min(3.82, shotVd * (entry.firedGap || entry.reload) * .49)));
 					if (minFn3Result > .04) {
-						let chosenValue = fallbackValue3 ? numericValue24 - timeValue.vy / localValue15 * minFn3Result + (handler63(timeValue.gun) || !conditionFlag2 ? 1 : .17) * (productHelper7(numericValue25 - minFn3Result, this.distance) - productHelper7(numericValue25, this.distance)) : numericValue24 - localValue16 / localValue15 * minFn3Result;
-						lengthValue.push(numericValue23, numericValue24, -numericValue25, numericValue23 - minFn3Result * blueChannel2 / localValue15, chosenValue, -numericValue25 + minFn3Result, product3, chosenValue5, chosenValue4, total2, chosenValue6);
+						let chosenValue = fallbackValue3 ? numericValue24 - timeValue.vy / shotVd * minFn3Result + (handler63(timeValue.gun) || !conditionFlag2 ? 1 : .17) * (productHelper7(distance - minFn3Result, this.distance) - productHelper7(distance, this.distance)) : numericValue24 - shotVy / shotVd * minFn3Result;
+						lengthValue.push(numericValue23, numericValue24, -distance, numericValue23 - minFn3Result * blueChannel2 / shotVd, chosenValue, -distance + minFn3Result, product3, chosenValue5, chosenValue4, total2, chosenValue6);
 					}
 				}
 			} else {
-				let fallbackValue = chosenValue8 !== 0 && conditionFlag3, chosenValue = fallbackValue ? chosenValue7 * .91 : chosenValue7, chosenValue2 = fallbackValue ? product5 * .94 : product5, chosenValue3 = numericValue26 > .06 ? (numericValue22 * (localValue17 === 3 ? 1.1 : fallbackValue5 ? 4.35 : 2.67) + (localValue17 === 3 ? (timeValue.coat || 0) * .217 : (wake.lane >> 1) * .061)) % 1 : .35, chosenValue4 = conditionFlag3 && numericValue26 > .08 ? 8 + localValue17 * 2 + Number(fallbackValue5) + chosenValue3 : 6 + Number(fallbackValue5) + chosenValue3;
+				let fallbackValue = chosenValue8 !== 0 && conditionFlag3, chosenValue = fallbackValue ? chosenValue7 * .91 : chosenValue7, chosenValue2 = fallbackValue ? product5 * .94 : product5, chosenValue3 = numericValue26 > .06 ? (numericValue22 * (coatIndex === 3 ? 1.1 : fallbackValue5 ? 4.35 : 2.67) + (coatIndex === 3 ? (timeValue.coat || 0) * .217 : (wake.lane >> 1) * .061)) % 1 : .35, chosenValue4 = conditionFlag3 && numericValue26 > .08 ? 8 + coatIndex * 2 + Number(fallbackValue5) + chosenValue3 : 6 + Number(fallbackValue5) + chosenValue3;
 				fallbackValue5 && numericValue26 > .08 ? colorValue.stroke(wake.lane, wake.sx, wake.sy, wake.sd, wake.ex, wake.ey, wake.ed, chosenValue, chosenValue5, chosenValue2, chosenValue4, chosenValue6) : colorValue.push(wake.sx, wake.sy, -wake.sd, wake.ex, wake.ey, -wake.ed, chosenValue, chosenValue5, chosenValue2 * (numericValue26 > .08 ? 1 : .48), chosenValue4, chosenValue6);
 			}
-			if (numericValue26 > .08 && numericValue25 < 31 && (front || conditionFlag3 && fallbackValue % 7 === 0 || !conditionFlag2 && timeValue.src === 4)) {
+			if (numericValue26 > .08 && distance < 31 && (front || conditionFlag3 && fallbackValue % 7 === 0 || !conditionFlag2 && timeValue.src === 4)) {
 				if (this.glints > 0) {
 					this.glints--;
 					let product3 = (front ? 1.62 : .92) * (1 - .28 * this.fullness);
-					blueChannel.at("light", numericValue23, numericValue24, -numericValue25, product3, product3, 1, 0, -.59, 0, chosenValue5);
+					blueChannel.at("light", numericValue23, numericValue24, -distance, product3, product3, 1, 0, -.59, 0, chosenValue5);
 				}
-				fallbackValue4 && this.arcs > 0 ? (this.arcs--, this.ion(colorValue, numericValue23, numericValue24, numericValue25, blueChannel2 / localValue15, localValue16 / localValue15, fallbackValue, numericValue22, front)) : localValue17 > 0 && localValue17 !== 3 && this.wisps > 0 && (this.wisps--, this.wisp(localValue17 === 1 ? "ember" : localValue17 === 2 ? "frost" : localValue17 === 4 ? "wing" : "metal", numericValue23, numericValue24, numericValue25, blueChannel2 / localValue15, localValue16 / localValue15, numericValue22, fallbackValue));
+				fallbackValue4 && this.arcs > 0 ? (this.arcs--, this.ion(colorValue, numericValue23, numericValue24, distance, blueChannel2 / shotVd, shotVy / shotVd, fallbackValue, numericValue22, front)) : coatIndex > 0 && coatIndex !== 3 && this.wisps > 0 && (this.wisps--, this.wisp(coatIndex === 1 ? "ember" : coatIndex === 2 ? "frost" : coatIndex === 4 ? "wing" : "metal", numericValue23, numericValue24, distance, blueChannel2 / shotVd, shotVy / shotVd, numericValue22, fallbackValue));
 			}
 			if (!wake.body) return;
-			if (fallbackValue7 && this.cages && numericValue25 > 1.85 && numericValue25 < 24 && (!conditionFlag2 || front || timeValue.src === 4)) {
+			if (fallbackValue7 && this.cages && distance > 1.85 && distance < 24 && (!conditionFlag2 || front || timeValue.src === 4)) {
 				this.cages--;
-				let total2 = numericValue22 * 6.2 + numericValue25 * .58 + fallbackValue6 * 2.4, product3 = (conditionFlag2 ? .328 : .452) * (chosenValue8 & constantValue38 ? 1.04 : 1), chosenValue = chosenValue8 & oneConst ? "meltCage" : chosenValue8 & eightConst ? "forkCage" : "ionCage";
+				let total2 = numericValue22 * 6.2 + distance * .58 + fallbackValue6 * 2.4, product3 = (conditionFlag2 ? .328 : .452) * (chosenValue8 & constantValue38 ? 1.04 : 1), chosenValue = chosenValue8 & oneConst ? "meltCage" : chosenValue8 & eightConst ? "forkCage" : "ionCage";
 				if (factor === "slug" || factor === "leadPin" || factor === "triBlade" || factor === "lance" && !fallbackValue2) {
-					pushInstance(blueChannel, chosenValue, numericValue23, numericValue24, numericValue25, blueChannel2, localValue16, localValue15, product3, product3 * 1.28, total2);
+					pushInstance(blueChannel, chosenValue, numericValue23, numericValue24, distance, blueChannel2, shotVy, shotVd, product3, product3 * 1.28, total2);
 					return;
 				}
 				let product5 = product3 * .74;
-				pushInstance(blueChannel, chosenValue, numericValue23 - blueChannel2 / localValue15 * product5, numericValue24 - localValue16 / localValue15 * product5, numericValue25 - product5, blueChannel2, localValue16, localValue15, product3 * 1.09, product3 * .71, total2);
+				pushInstance(blueChannel, chosenValue, numericValue23 - blueChannel2 / shotVd * product5, numericValue24 - shotVy / shotVd * product5, distance - product5, blueChannel2, shotVy, shotVd, product3 * 1.09, product3 * .71, total2);
 			}
-			if (conditionFlag3 && numericValue26 > .08 && numericValue25 < 31 && (!conditionFlag2 || front && fallbackValue % 3 === 0) && numericValue25 > (localValue17 === 5 ? 3.1 : 1.7)) {
-				let product5 = (1 - .21 * this.fullness) * (this.warnings ? .86 : 1), product6 = (localValue17 === 2 ? 1.67 : localValue17 === 5 ? 2.42 : localValue17 === 1 ? .94 : .83) * product5, chosenValue = fallbackValue3 ? .32 : .13, difference = numericValue23 - blueChannel2 / localValue15 * chosenValue, difference2 = numericValue24 - localValue16 / localValue15 * chosenValue, difference3 = numericValue25 - chosenValue, difference4 = difference - blueChannel2 / localValue15 * product6, difference5 = difference2 - localValue16 / localValue15 * product6;
-				if (localValue17 === 4 || localValue17 === 2 || localValue17 === 5) {
-					let product3 = (localValue17 === 5 ? .19 : localValue17 === 4 ? .195 : .345) * product5;
+			if (conditionFlag3 && numericValue26 > .08 && distance < 31 && (!conditionFlag2 || front && fallbackValue % 3 === 0) && distance > (coatIndex === 5 ? 3.1 : 1.7)) {
+				let product5 = (1 - .21 * this.fullness) * (this.warnings ? .86 : 1), product6 = (coatIndex === 2 ? 1.67 : coatIndex === 5 ? 2.42 : coatIndex === 1 ? .94 : .83) * product5, chosenValue = fallbackValue3 ? .32 : .13, difference = numericValue23 - blueChannel2 / shotVd * chosenValue, difference2 = numericValue24 - shotVy / shotVd * chosenValue, difference3 = distance - chosenValue, difference4 = difference - blueChannel2 / shotVd * product6, difference5 = difference2 - shotVy / shotVd * product6;
+				if (coatIndex === 4 || coatIndex === 2 || coatIndex === 5) {
+					let product3 = (coatIndex === 5 ? .19 : coatIndex === 4 ? .195 : .345) * product5;
 					for (let computedValue = -1; computedValue <= 1; computedValue += 2) {
-						let chosenValue = localValue17 === 5 || localValue17 === 4 ? .19 * product5 : 0;
+						let chosenValue = coatIndex === 5 || coatIndex === 4 ? .19 * product5 : 0;
 						colorValue.push(difference + computedValue * chosenValue, difference2, -difference3, difference4 + computedValue * product3, difference5 + .013, -difference3 + product6, .093 * product5, chosenValue5, .96, 0, chosenValue6);
 					}
-				} else localValue17 === 1 ? colorValue.push(difference, difference2, -difference3, difference4, difference5, -difference3 + product6 * 1.32, .241 * product5, 16742922, .97, 0, 16774036) : localValue17 === 0 && colorValue.push(difference, difference2, -difference3, difference4, difference5, -difference3 + product6, .155 * product5, chosenValue5, .97, 0, chosenValue6);
+				} else coatIndex === 1 ? colorValue.push(difference, difference2, -difference3, difference4, difference5, -difference3 + product6 * 1.32, .241 * product5, 16742922, .97, 0, 16774036) : coatIndex === 0 && colorValue.push(difference, difference2, -difference3, difference4, difference5, -difference3 + product6, .155 * product5, chosenValue5, .97, 0, chosenValue6);
 			}
 			fallbackValue2 && this.rich--;
-			let chosenValue3 = factor === "triBlade" || factor === "cluster" ? numericValue22 * 9 + fallbackValue : factor === "lance" ? .63 : fallbackValue3 ? numericValue25 * .42 + fallbackValue : 0;
-			if (pushInstance(blueChannel, chosenValue, numericValue23, numericValue24, numericValue25, blueChannel2, localValue16, localValue15, chosenValue2, chosenValue2 * (factor === "slug" && conditionFlag2 ? 1.24 : 1), chosenValue3), factor === "slug" && front && numericValue25 < 24 && numericValue26 > .06 && pushInstance(blueChannel, "spark", numericValue23 - blueChannel2 * .009, numericValue24 - localValue16 * .009, numericValue25 - localValue15 * .009, blueChannel2, localValue16, localValue15, .081, .51, 0, constantValue40), !fallbackValue2 || numericValue26 < .08) return;
-			let ratio = chosenValue2 * 1.15 / Math.max(1, Math.hypot(blueChannel2, localValue16, localValue15)), chosenValue4 = fallbackValue3 ? constantValue39 : constantValue41;
-			if (helperFunction60(blueChannel, numericValue23 - blueChannel2 * ratio, numericValue24 - localValue16 * ratio, numericValue25 - localValue15 * ratio, blueChannel2, localValue16, localValue15, xCoord * .83, chosenValue4), !this.warnings && (blueChannel.at("shadow", numericValue23, .043, -numericValue25, xCoord * 1.44, 1, xCoord * 1.91), fallbackValue3)) for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
-				let total2 = .94 + .33 * numericValue22, product3 = productHelper8(numericValue22, numericValue25) * xCoord;
-				blueChannel.at("fx-mist", numericValue23 - blueChannel2 * ratio * total2, numericValue24 - localValue16 * ratio * total2, -numericValue25 + localValue15 * ratio * total2, product3, product3, product3, 0, 0, numericValue25);
+			let chosenValue3 = factor === "triBlade" || factor === "cluster" ? numericValue22 * 9 + fallbackValue : factor === "lance" ? .63 : fallbackValue3 ? distance * .42 + fallbackValue : 0;
+			if (pushInstance(blueChannel, chosenValue, numericValue23, numericValue24, distance, blueChannel2, shotVy, shotVd, chosenValue2, chosenValue2 * (factor === "slug" && conditionFlag2 ? 1.24 : 1), chosenValue3), factor === "slug" && front && distance < 24 && numericValue26 > .06 && pushInstance(blueChannel, "spark", numericValue23 - blueChannel2 * .009, numericValue24 - shotVy * .009, distance - shotVd * .009, blueChannel2, shotVy, shotVd, .081, .51, 0, constantValue40), !fallbackValue2 || numericValue26 < .08) return;
+			let ratio = chosenValue2 * 1.15 / Math.max(1, Math.hypot(blueChannel2, shotVy, shotVd)), chosenValue4 = fallbackValue3 ? constantValue39 : constantValue41;
+			if (helperFunction60(blueChannel, numericValue23 - blueChannel2 * ratio, numericValue24 - shotVy * ratio, distance - shotVd * ratio, blueChannel2, shotVy, shotVd, xCoord * .83, chosenValue4), !this.warnings && (blueChannel.at("shadow", numericValue23, .043, -distance, xCoord * 1.44, 1, xCoord * 1.91), fallbackValue3)) for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
+				let total2 = .94 + .33 * numericValue22, product3 = productHelper8(numericValue22, distance) * xCoord;
+				blueChannel.at("fx-mist", numericValue23 - blueChannel2 * ratio * total2, numericValue24 - shotVy * ratio * total2, -distance + shotVd * ratio * total2, product3, product3, product3, 0, 0, distance);
 			}
 		}
 		ion(entry, numericValue23, numericValue24, numericValue25, numericValue26, numericValue27, numericValue22, numericValue28, lengthValue) {
@@ -2276,7 +2276,7 @@
 		wisp(wisp, wisp2, wisp3, wisp4, wisp5, wisp6, wisp7, wisp8) {
 			let blueChannel = this.b, wispNumericValue2 = 1;
 			for (let wispNumericValue = 0; wispNumericValue < 2; wispNumericValue++) {
-				let wispTotal = wisp8 * 1.37 + wispNumericValue * math57 + wisp7 * 6, wispTotal2 = .3 + (wisp7 * 3 + wisp8 * .32 + wispNumericValue * .5) % 1 * .83, wispTotal3 = wisp2 - wisp5 * wispTotal2 + math55(wispTotal) * wispTotal2 * .27 * wispNumericValue2, wispTotal4 = wisp3 - wisp6 * wispTotal2 + sinFn13(wispTotal) * wispTotal2 * .23 * wispNumericValue2;
+				let wispTotal = wisp8 * 1.37 + wispNumericValue * PI + wisp7 * 6, wispTotal2 = .3 + (wisp7 * 3 + wisp8 * .32 + wispNumericValue * .5) % 1 * .83, wispTotal3 = wisp2 - wisp5 * wispTotal2 + cos(wispTotal) * wispTotal2 * .27 * wispNumericValue2, wispTotal4 = wisp3 - wisp6 * wispTotal2 + sin(wispTotal) * wispTotal2 * .23 * wispNumericValue2;
 				wisp === "ember" ? blueChannel.at("fx-hot", wispTotal3, wispTotal4, -wisp4 + wispTotal2, .065 * wispNumericValue2, .058 * wispNumericValue2, .121 * wispNumericValue2, wispTotal, 0, wisp7, wispNumericValue ? constantValue39 : constantValue40) : wisp === "frost" ? pushInstance(blueChannel, "prong", wispTotal3, wispTotal4, wisp4 - wispTotal2, wisp5, wisp6, 1, .169 * wispNumericValue2, .156 * wispNumericValue2, wispTotal) : blueChannel.at("spark", wispTotal3, wispTotal4, -wisp4 + wispTotal2, .043 * wispNumericValue2, .056 * wispNumericValue2, .143 * wispNumericValue2, wispTotal, 0, wisp7, constantValue41);
 			}
 		}
@@ -2308,31 +2308,31 @@
 			}
 		}
 		burst(burst, burst2, burst3, burst4) {
-			let { x: burstValue2, y: burstValue3, d: burstValue4, age: burstValue5, kind: burstValue } = burst, blueChannel = this.b, warnings = this.warnings, burstProduct3 = burst.size * minFn3(1, burst2) * (warnings ? .53 : 1), recipe = burst.recipe, burstChosenValue = recipe & oneConst ? 1 : recipe & twoConst ? 2 : recipe & fourConst ? 3 : recipe & eightConst ? 4 : recipe & constantValue35 ? 5 : burst.stamp;
-			if (burstChosenValue >= 0 && burstValue5 < .171) {
-				let burstRatio = burstValue5 / .171, burstDifference2 = 1 - burstRatio, burstProduct = (.74 + burstProduct3 * 1.64) * (.88 + .32 * handler62(burstRatio * 1.93)) * (warnings ? .73 : 1);
-				if (burst4.push(burstValue2, burstValue3, -burstValue4 + .12, burstValue2, burstValue3, -burstValue4 + .12, burstProduct, items85[burstChosenValue], (warnings ? .62 : .98) * Math.min(1, burst2), 24 + burstChosenValue + burstRatio, items86[burstChosenValue]), recipe && burstValue5 < .145) {
-					let burstProduct3 = (recipe & constantValue36 && burst.critical ? 1.6 : 1) * burstProduct * (warnings ? .45 : .78), burstTotal2 = burstValue2 + burstRatio * 1.75, burstChosenValue = warnings ? 2 : recipe & eightConst ? 5 : 3;
+			let { x: burstX, y: burstY, d: burstD, age: burstAge, kind: burstValue } = burst, blueChannel = this.b, warnings = this.warnings, burstProduct3 = burst.size * min(1, burst2) * (warnings ? .53 : 1), recipe = burst.recipe, burstChosenValue = recipe & oneConst ? 1 : recipe & twoConst ? 2 : recipe & fourConst ? 3 : recipe & eightConst ? 4 : recipe & constantValue35 ? 5 : burst.stamp;
+			if (burstChosenValue >= 0 && burstAge < .171) {
+				let burstRatio = burstAge / .171, burstDifference2 = 1 - burstRatio, burstProduct = (.74 + burstProduct3 * 1.64) * (.88 + .32 * handler62(burstRatio * 1.93)) * (warnings ? .73 : 1);
+				if (burst4.push(burstX, burstY, -burstD + .12, burstX, burstY, -burstD + .12, burstProduct, items85[burstChosenValue], (warnings ? .62 : .98) * Math.min(1, burst2), 24 + burstChosenValue + burstRatio, items86[burstChosenValue]), recipe && burstAge < .145) {
+					let burstProduct3 = (recipe & constantValue36 && burst.critical ? 1.6 : 1) * burstProduct * (warnings ? .45 : .78), burstTotal2 = burstX + burstRatio * 1.75, burstChosenValue = warnings ? 2 : recipe & eightConst ? 5 : 3;
 					for (let burstNumericValue = 0; burstNumericValue < burstChosenValue; burstNumericValue++) {
-						let burstTotal = burstTotal2 + 2 * math57 * burstNumericValue / burstChosenValue, burstValue = math55(burstTotal), sinFn13Result = sinFn13(burstTotal), burstDifference = burstValue4 - .22 - burstNumericValue * .027, burstProduct = (.35 + burstRatio * .83) * burstProduct3, burstProduct2 = (.09 + .21 * burstRatio) * burstProduct3;
-						recipe & twoConst ? pushInstance(blueChannel, "prong", burstValue2 + burstValue * burstProduct, burstValue3 + sinFn13Result * burstProduct * .75, burstDifference, burstValue, sinFn13Result, .14, .35 * burstProduct3 * burstDifference2, .39 * burstProduct3 * burstDifference2, burstTotal) : burst4.push(burstValue2 + burstValue * burstProduct, burstValue3 + sinFn13Result * burstProduct * .73, -burstDifference, burstValue2 + burstValue * burstProduct2, burstValue3 + sinFn13Result * burstProduct2 * .73, -burstDifference, .114 * burstProduct3 * burstDifference2, recipe & eightConst ? 3473368 : 16768352, burstDifference2, 0, 16776170);
+						let burstTotal = burstTotal2 + 2 * PI * burstNumericValue / burstChosenValue, burstValue = cos(burstTotal), sinFn13Result = sin(burstTotal), burstDifference = burstD - .22 - burstNumericValue * .027, burstProduct = (.35 + burstRatio * .83) * burstProduct3, burstProduct2 = (.09 + .21 * burstRatio) * burstProduct3;
+						recipe & twoConst ? pushInstance(blueChannel, "prong", burstX + burstValue * burstProduct, burstY + sinFn13Result * burstProduct * .75, burstDifference, burstValue, sinFn13Result, .14, .35 * burstProduct3 * burstDifference2, .39 * burstProduct3 * burstDifference2, burstTotal) : burst4.push(burstX + burstValue * burstProduct, burstY + sinFn13Result * burstProduct * .73, -burstDifference, burstX + burstValue * burstProduct2, burstY + sinFn13Result * burstProduct2 * .73, -burstDifference, .114 * burstProduct3 * burstDifference2, recipe & eightConst ? 3473368 : 16768352, burstDifference2, 0, 16776170);
 					}
 				}
-				if ((burstChosenValue === 3 || recipe & fourConst) && burstValue5 < .114 && !warnings) {
+				if ((burstChosenValue === 3 || recipe & fourConst) && burstAge < .114 && !warnings) {
 					let burstTotal3 = .83 + burstProduct3 * .86;
 					for (let burstNumericValue = 0; burstNumericValue < 3; burstNumericValue++) {
-						let burstTotal = burstNumericValue * 2.094 + burstValue2 * .6, burstValue = math55(burstTotal), sinFn13Result = sinFn13(burstTotal), burstDifference = burstValue2 + burstValue * burstTotal3 * .59 - sinFn13Result * .14, burstTotal2 = burstValue3 + sinFn13Result * burstTotal3 * .51 + burstValue * .14;
-						burst4.push(burstValue2, burstValue3, -burstValue4 + .13, burstDifference, burstTotal2, -burstValue4 + .14, .098, items85[3], burstDifference2, 7.1, items86[3]);
-						burst4.push(burstDifference, burstTotal2, -burstValue4 + .14, burstValue2 + burstValue * burstTotal3, burstValue3 + sinFn13Result * burstTotal3, -burstValue4 + .2, .077, items85[3], burstDifference2, 7.1, items86[3]);
+						let burstTotal = burstNumericValue * 2.094 + burstX * .6, burstValue = cos(burstTotal), sinFn13Result = sin(burstTotal), burstDifference = burstX + burstValue * burstTotal3 * .59 - sinFn13Result * .14, burstTotal2 = burstY + sinFn13Result * burstTotal3 * .51 + burstValue * .14;
+						burst4.push(burstX, burstY, -burstD + .13, burstDifference, burstTotal2, -burstD + .14, .098, items85[3], burstDifference2, 7.1, items86[3]);
+						burst4.push(burstDifference, burstTotal2, -burstD + .14, burstX + burstValue * burstTotal3, burstY + sinFn13Result * burstTotal3, -burstD + .2, .077, items85[3], burstDifference2, 7.1, items86[3]);
 					}
 				}
 			}
-			let burstConditionFlag = burstValue === "smash", burstFallbackValue = burstValue === "ice" || burstConditionFlag || !!(recipe & twoConst), burstChosenValue2 = burstConditionFlag ? .127 : 0, burstDifference = burstValue5 - burstChosenValue2;
-			if (burstFallbackValue && burstValue5 < .48) {
-				let burstProduct2 = handler62(burstValue5 / .09) * (1 - handler61((burstValue5 - (burstConditionFlag ? .134 : .245)) / .21)) * burstProduct3;
+			let burstConditionFlag = burstValue === "smash", burstFallbackValue = burstValue === "ice" || burstConditionFlag || !!(recipe & twoConst), burstChosenValue2 = burstConditionFlag ? .127 : 0, burstDifference = burstAge - burstChosenValue2;
+			if (burstFallbackValue && burstAge < .48) {
+				let burstProduct2 = handler62(burstAge / .09) * (1 - handler61((burstAge - (burstConditionFlag ? .134 : .245)) / .21)) * burstProduct3;
 				for (let burstNumericValue = 0; burstNumericValue < (warnings ? 3 : burst3 ? 6 : 9); burstNumericValue++) {
 					let burstProduct = burstNumericValue * 2.4, burstTotal = .77 + .52 * hash01(burstNumericValue);
-					pushInstance(blueChannel, "prong", burstValue2 + math55(burstProduct) * burstProduct2, .086, -sinFn13(burstProduct) * burstProduct2 + burstValue4, math55(burstProduct) * .55, .86, sinFn13(burstProduct) * .52, burstProduct2 * .87, burstProduct2 * burstTotal, burstProduct);
+					pushInstance(blueChannel, "prong", burstX + cos(burstProduct) * burstProduct2, .086, -sin(burstProduct) * burstProduct2 + burstD, cos(burstProduct) * .55, .86, sin(burstProduct) * .52, burstProduct2 * .87, burstProduct2 * burstTotal, burstProduct);
 				}
 			}
 			if (burstDifference < 0) return;
@@ -2340,28 +2340,28 @@
 			if (burstFallbackValue2 && burstDifference2 > 0) {
 				let burstChosenValue = warnings ? 3 : burst3 ? 4 : 7;
 				for (let burstNumericValue = 0; burstNumericValue < burstChosenValue; burstNumericValue++) {
-					let burstTotal = burstNumericValue * 2.4 + burstValue2, hash01Flag = hash01(burstNumericValue + 57), burstProduct = burstProduct2 * (.79 + hash01Flag * .42), burstTotal2 = burstValue2 + math55(burstTotal) * burstProduct3 * (.39 + 2 * burstDifference), burstTotal3 = -burstValue4 + sinFn13(burstTotal) * burstProduct3 * (.61 + burstDifference), burstTotal4 = burstValue3 * .57 + burstProduct3 * (.24 + hash01Flag * .97 + burstDifference * 1.9);
+					let burstTotal = burstNumericValue * 2.4 + burstX, hash01Flag = hash01(burstNumericValue + 57), burstProduct = burstProduct2 * (.79 + hash01Flag * .42), burstTotal2 = burstX + cos(burstTotal) * burstProduct3 * (.39 + 2 * burstDifference), burstTotal3 = -burstD + sin(burstTotal) * burstProduct3 * (.61 + burstDifference), burstTotal4 = burstY * .57 + burstProduct3 * (.24 + hash01Flag * .97 + burstDifference * 1.9);
 					blueChannel.at(burstDifference < .204 ? "fx-cloud" : "fx-smoke", burstTotal2, burstTotal4, burstTotal3, burstProduct, burstProduct * .93, burstProduct, burstTotal, burstDifference, burstTotal);
 					burstDifference < .211 && blueChannel.at("fx-flame", burstTotal2 - .09, burstTotal4 - .11, burstTotal3 + .15, burstProduct * .91, burstProduct * .83, burstProduct * .93, burstTotal, burstTotal, 0);
 				}
 				if (!warnings) {
 					let burstProduct = burstProduct3 * (.36 + 2.9 * handler62(burstDifference / .44));
-					for (let burstNumericValue = 0; burstNumericValue < 5; burstNumericValue++) blueChannel.at("fx-arc", burstValue2, .12, -burstValue4, burstProduct * burstDifference2 + .57 * burstProduct, burstProduct * burstDifference2, burstProduct * burstDifference2 + .57 * burstProduct, burstNumericValue * 1.257 + burstDifference, 0, 0, 16766856);
+					for (let burstNumericValue = 0; burstNumericValue < 5; burstNumericValue++) blueChannel.at("fx-arc", burstX, .12, -burstD, burstProduct * burstDifference2 + .57 * burstProduct, burstProduct * burstDifference2, burstProduct * burstDifference2 + .57 * burstProduct, burstNumericValue * 1.257 + burstDifference, 0, 0, 16766856);
 				}
 			}
-			if (burstValue5 < .29) {
-				let burstProduct = burstProduct3 * 3.38 * (1 - burstValue5 / .29);
-				blueChannel.at("light", burstValue2, burstValue3, -burstValue4 + .26, burstProduct, burstProduct, 1, 0, -.59, 0, burstFallbackValue2 ? constantValue39 : constantValue41);
+			if (burstAge < .29) {
+				let burstProduct = burstProduct3 * 3.38 * (1 - burstAge / .29);
+				blueChannel.at("light", burstX, burstY, -burstD + .26, burstProduct, burstProduct, 1, 0, -.59, 0, burstFallbackValue2 ? constantValue39 : constantValue41);
 			}
 			if (burstDifference < .411) for (let burstNumericValue = 0; burstNumericValue < (warnings ? 4 : burst3 ? 7 : 13); burstNumericValue++) {
-				let burstTotal = burstNumericValue * 2.4 + burstValue2, hash01Flag = hash01(burstNumericValue + 61), burstProduct = (.4 + burstDifference * (3 + 5 * hash01Flag)) * burstProduct3, burstValue = math55(burstTotal), sinFn13Result = sinFn13(burstTotal), burstTotal2 = burstValue3 + (burstDifference * (3.54 + 6.2 * hash01Flag) - burstDifference * burstDifference * 16) * burstProduct3;
+				let burstTotal = burstNumericValue * 2.4 + burstX, hash01Flag = hash01(burstNumericValue + 61), burstProduct = (.4 + burstDifference * (3 + 5 * hash01Flag)) * burstProduct3, burstValue = cos(burstTotal), sinFn13Result = sin(burstTotal), burstTotal2 = burstY + (burstDifference * (3.54 + 6.2 * hash01Flag) - burstDifference * burstDifference * 16) * burstProduct3;
 				if (burstTotal2 < .06) continue;
 				let burstProduct2 = burstProduct3 * (1 - burstDifference / .42);
-				burstNumericValue % 4 === 0 ? pushInstance(blueChannel, burstFallbackValue ? "prong" : "shellFlake", burstValue2 + burstValue * burstProduct, burstTotal2, burstValue4 + sinFn13Result * burstProduct, burstValue, sinFn13(burstValue5 * 27), sinFn13Result, .39 * burstProduct2, .26 * burstProduct2, burstTotal + burstValue5 * 7, burstFallbackValue ? 15073279 : 7355189) : pushInstance(blueChannel, "spark", burstValue2 + burstValue * burstProduct, burstTotal2, burstValue4 + sinFn13Result * burstProduct, burstValue, .6 - burstValue5 * 2, sinFn13Result, .081 * burstProduct2, .56 * burstProduct2, 0, burstFallbackValue ? constantValue41 : burstNumericValue % 2 ? constantValue40 : constantValue39);
+				burstNumericValue % 4 === 0 ? pushInstance(blueChannel, burstFallbackValue ? "prong" : "shellFlake", burstX + burstValue * burstProduct, burstTotal2, burstD + sinFn13Result * burstProduct, burstValue, sin(burstAge * 27), sinFn13Result, .39 * burstProduct2, .26 * burstProduct2, burstTotal + burstAge * 7, burstFallbackValue ? 15073279 : 7355189) : pushInstance(blueChannel, "spark", burstX + burstValue * burstProduct, burstTotal2, burstD + sinFn13Result * burstProduct, burstValue, .6 - burstAge * 2, sinFn13Result, .081 * burstProduct2, .56 * burstProduct2, 0, burstFallbackValue ? constantValue41 : burstNumericValue % 2 ? constantValue40 : constantValue39);
 			}
 		}
 		floor(floor, floor2, floor3, floor4) {
-			let blueChannel = this.b, clampedValue2 = clamp(floor2, .29, 5.7), maxFn6Result = maxFn6(.6, floor3);
+			let blueChannel = this.b, clampedValue2 = clamp(floor2, .29, 5.7), maxFn6Result = max(.6, floor3);
 			blueChannel.at("threatPath", floor, .066, -maxFn6Result * .5, clampedValue2 * 2, 1, maxFn6Result);
 			let floorComputedValue = Math.min(4, 1 + Math.floor(maxFn6Result / 2.85));
 			for (let floorItem of [-1, 1]) for (let floorNumericValue = 0; floorNumericValue < floorComputedValue; floorNumericValue++) {
@@ -2394,32 +2394,32 @@
 				for (let attackPassItem of [-1, 1]) {
 					let attackPassTotal = raid.x0 + attackPassItem * 1.82;
 					blueChannel.at("flareHot", attackPassTotal, raid.y0, -raid.d0 - .76, 1.08, 1.24, 1, 0, -.55, 0, 16733227);
-					blueChannel.at("fx-plume", attackPassTotal, raid.y0, -raid.d0 - 1.52, .29, 1.77, .29, 0, math57 * .5, 0, 16749862);
+					blueChannel.at("fx-plume", attackPassTotal, raid.y0, -raid.d0 - 1.52, .29, 1.77, .29, 0, PI * .5, 0, 16749862);
 				}
 			}
 			for (let attackPassConstantValue = 0; attackPassConstantValue < attackPass2.spots.length; attackPassConstantValue++) {
-				let shotResult = raid.shot(attackPass, attackPass2, attackPassConstantValue), { x: shotResultValue, y: shotResultValue2, d: shotResultValue3, x0: shotResultValue4, y0: shotResultValue5, d0: shotResultValue6, vx: shotResultValue7, vy: shotResultValue8, u: shotResultValue9 } = shotResult, attackPassProduct3 = clamp(attackPass2.radius * .45, .51, .87) * (.24 + .76 * handler61(raid.u / .24));
+				let shotResult = raid.shot(attackPass, attackPass2, attackPassConstantValue), { x: shotResultValue, y: shotResultY, d: shotResultD, x0: shotResultX0, y0: shotResultY0, d0: shotResultD0, vx: shotResultVx, vy: shotResultVy, u: shotResultU } = shotResult, attackPassProduct3 = clamp(attackPass2.radius * .45, .51, .87) * (.24 + .76 * handler61(raid.u / .24));
 				if (raid.u < .46) {
 					let attackPassProduct = raid.power * (shotResult.meteor ? 2.64 : 1.92);
 					blueChannel.at("flareHot", raid.x0 + shotResult.dx, raid.y0, -raid.d0 + 1.24, attackPassProduct, attackPassProduct, 1, 0, -.52, 0, 16764002);
 				}
 				if (shotResult.beam) {
-					let attackPassProduct = -shotResultValue6 * (1 - shotResultValue9);
-					blueChannel.segment("tracer", shotResultValue4, shotResultValue5, -shotResultValue6, shotResultValue, shotResultValue2, attackPassProduct, shotResultValue9 > 0 ? .17 : .04, 16738863);
-					shotResultValue9 > 0 && blueChannel.segment("tracer", shotResultValue4, shotResultValue5 + .09, -shotResultValue6, shotResultValue, shotResultValue2 + .09, attackPassProduct, .066, 16771492);
-					blueChannel.at("flareHot", shotResultValue, shotResultValue2, attackPassProduct, 1.34, 1.34, 1, 0, -.6, 0, 16759623);
+					let attackPassProduct = -shotResultD0 * (1 - shotResultU);
+					blueChannel.segment("tracer", shotResultX0, shotResultY0, -shotResultD0, shotResultValue, shotResultY, attackPassProduct, shotResultU > 0 ? .17 : .04, 16738863);
+					shotResultU > 0 && blueChannel.segment("tracer", shotResultX0, shotResultY0 + .09, -shotResultD0, shotResultValue, shotResultY + .09, attackPassProduct, .066, 16771492);
+					blueChannel.at("flareHot", shotResultValue, shotResultY, attackPassProduct, 1.34, 1.34, 1, 0, -.6, 0, 16759623);
 				} else if (shotResult.meteor) {
-					if (blueChannel.at("cinder", shotResultValue, shotResultValue2, -shotResultValue3, attackPassProduct3, attackPassProduct3, attackPassProduct3, attackPass3 * 2.7, attackPass3 * 3.6, 0), blueChannel.at("flareHot", shotResultValue, shotResultValue2, -shotResultValue3, attackPassProduct3 * 3.5, attackPassProduct3 * 3.5, 1, 0, -.6, 0, 16749112), shotResultValue9 > 0) for (let attackPassNumericValue = 1; attackPassNumericValue <= 5; attackPassNumericValue++) {
+					if (blueChannel.at("cinder", shotResultValue, shotResultY, -shotResultD, attackPassProduct3, attackPassProduct3, attackPassProduct3, attackPass3 * 2.7, attackPass3 * 3.6, 0), blueChannel.at("flareHot", shotResultValue, shotResultY, -shotResultD, attackPassProduct3 * 3.5, attackPassProduct3 * 3.5, 1, 0, -.6, 0, 16749112), shotResultU > 0) for (let attackPassNumericValue = 1; attackPassNumericValue <= 5; attackPassNumericValue++) {
 						let attackPassProduct = attackPassNumericValue * .39, attackPassProduct2 = (.57 - attackPassNumericValue * .064) * attackPassProduct3;
-						blueChannel.at(attackPassNumericValue < 3 ? "fx-flame" : "fx-smoke", shotResultValue - attackPassProduct * shotResultValue7 + .11 * sinFn13(attackPass3 * 12 + attackPassNumericValue), maxFn6(shotResultValue2 - attackPassProduct * shotResultValue8, attackPassProduct2 + .08), -shotResultValue3 - attackPassProduct, attackPassProduct2, attackPassProduct2, attackPassProduct2 * 1.38, attackPass3, attackPassNumericValue, attackPass3);
+						blueChannel.at(attackPassNumericValue < 3 ? "fx-flame" : "fx-smoke", shotResultValue - attackPassProduct * shotResultVx + .11 * sin(attackPass3 * 12 + attackPassNumericValue), max(shotResultY - attackPassProduct * shotResultVy, attackPassProduct2 + .08), -shotResultD - attackPassProduct, attackPassProduct2, attackPassProduct2, attackPassProduct2 * 1.38, attackPass3, attackPassNumericValue, attackPass3);
 					}
-				} else if (pushInstance(blueChannel, attackPass2.heavy ? "hunter" : "dive", shotResultValue, shotResultValue2, shotResultValue3, shotResultValue7, shotResultValue8, -1, attackPassProduct3 * 1.16, attackPassProduct3 * 1.24, attackPass3 * 4), shotResultValue9 > 0) {
-					let attackPassRatio = attackPassProduct3 * 1.48 / Math.hypot(1, shotResultValue7, shotResultValue8);
-					pushInstance(blueChannel, "fx-plume", shotResultValue - attackPassRatio * shotResultValue7, shotResultValue2 - attackPassRatio * shotResultValue8, shotResultValue3 + attackPassRatio, shotResultValue7, shotResultValue8, -1, attackPassProduct3 * .33, attackPassProduct3 * 1.86, 0, 16740387);
-					pushInstance(blueChannel, "fx-flame", shotResultValue - shotResultValue7 * attackPassRatio * .86, shotResultValue2 - shotResultValue8 * attackPassRatio * .86, shotResultValue3 + attackPassRatio * .86, shotResultValue7, shotResultValue8, -1, attackPassProduct3 * .24, attackPassProduct3 * .67);
-					blueChannel.at("flareHot", shotResultValue, shotResultValue2, -shotResultValue3 - attackPassRatio, attackPassProduct3 * 2.12, attackPassProduct3 * 2.12, 1, 0, -.62, 0, 16752213);
+				} else if (pushInstance(blueChannel, attackPass2.heavy ? "hunter" : "dive", shotResultValue, shotResultY, shotResultD, shotResultVx, shotResultVy, -1, attackPassProduct3 * 1.16, attackPassProduct3 * 1.24, attackPass3 * 4), shotResultU > 0) {
+					let attackPassRatio = attackPassProduct3 * 1.48 / Math.hypot(1, shotResultVx, shotResultVy);
+					pushInstance(blueChannel, "fx-plume", shotResultValue - attackPassRatio * shotResultVx, shotResultY - attackPassRatio * shotResultVy, shotResultD + attackPassRatio, shotResultVx, shotResultVy, -1, attackPassProduct3 * .33, attackPassProduct3 * 1.86, 0, 16740387);
+					pushInstance(blueChannel, "fx-flame", shotResultValue - shotResultVx * attackPassRatio * .86, shotResultY - shotResultVy * attackPassRatio * .86, shotResultD + attackPassRatio * .86, shotResultVx, shotResultVy, -1, attackPassProduct3 * .24, attackPassProduct3 * .67);
+					blueChannel.at("flareHot", shotResultValue, shotResultY, -shotResultD - attackPassRatio, attackPassProduct3 * 2.12, attackPassProduct3 * 2.12, 1, 0, -.62, 0, 16752213);
 				}
-				shotResultValue9 > 0 && this.shade(shotResultValue, shotResultValue2, shotResultValue3, attackPassProduct3, shotResult.meteor);
+				shotResultU > 0 && this.shade(shotResultValue, shotResultY, shotResultD, attackPassProduct3, shotResult.meteor);
 				this.contactLight(shotResult.goal, attackPass2.radius, attackPass2.ttl, shotResult.meteor);
 			}
 		}
@@ -2427,23 +2427,23 @@
 			let blueChannel = this.b;
 			for (let hazard of inbound.hazards) {
 				if (hazard.spd <= 0 || hazard.d < 0) continue;
-				let colorValue = handler47(hazard), lengthValue = dataObjectHelper23(hazard), height = lengthValue.vx, factor = lengthValue.vy, { x: lengthValueValue, y: lengthValueValue2, release: lengthValueValue3 } = lengthValue, greenChannel = totalHelper12(lengthValue.d, lengthValueValue, inbound.x, enemyOuterRadius(hazard)), origin = hazard.origin;
+				let colorValue = handler47(hazard), lengthValue = dataObjectHelper23(hazard), height = lengthValue.vx, factor = lengthValue.vy, { x: lengthValueValue, y: lengthValueY, release: lengthValueRelease } = lengthValue, greenChannel = totalHelper12(lengthValue.d, lengthValueValue, inbound.x, enemyOuterRadius(hazard)), origin = hazard.origin;
 				lengthValue.eta <= 1.38 && this.contactLight(lengthValue.tx, enemyOuterRadius(hazard), lengthValue.eta);
-				this.shade(lengthValueValue, lengthValueValue2, lengthValue.d, colorValue, false);
-				let inboundProduct = maxFn6(.78, colorValue * 1.93) * (.14 + .86 * lengthValueValue3);
-				lengthValueValue3 > .27 && pushInstance(blueChannel, hazard.rad > .58 ? "hunter" : "dive", lengthValueValue, lengthValueValue2, greenChannel, height, factor, -1, inboundProduct, inboundProduct, inbound2 * 4);
+				this.shade(lengthValueValue, lengthValueY, lengthValue.d, colorValue, false);
+				let inboundProduct = max(.78, colorValue * 1.93) * (.14 + .86 * lengthValueRelease);
+				lengthValueRelease > .27 && pushInstance(blueChannel, hazard.rad > .58 ? "hunter" : "dive", lengthValueValue, lengthValueY, greenChannel, height, factor, -1, inboundProduct, inboundProduct, inbound2 * 4);
 				let inboundRatio = .81 * inboundProduct / Math.hypot(1, height, factor);
-				if (origin && lengthValueValue3 < 1 && origin.id) {
-					let inboundTotal = .46 + .81 * lengthValueValue3, inboundChosenValue = origin.boss ? 1.44 : 1;
+				if (origin && lengthValueRelease < 1 && origin.id) {
+					let inboundTotal = .46 + .81 * lengthValueRelease, inboundChosenValue = origin.boss ? 1.44 : 1;
 					blueChannel.at("flareHot", origin.x, origin.y, -origin.d + .08, 2 * inboundChosenValue * inboundTotal, 2 * inboundChosenValue * inboundTotal, 1, 0, -.52, 0, 16757609);
-					blueChannel.at("ring", origin.x, origin.y, -origin.d + .06, inboundChosenValue * (.53 - .19 * lengthValueValue3), 1, inboundChosenValue * (.53 - .19 * lengthValueValue3), 0, 1.57, inbound2, 16758335);
-					blueChannel.segment("tracer", origin.x, origin.y, -origin.d, lengthValueValue, lengthValueValue2, -greenChannel, .064, 16764027);
+					blueChannel.at("ring", origin.x, origin.y, -origin.d + .06, inboundChosenValue * (.53 - .19 * lengthValueRelease), 1, inboundChosenValue * (.53 - .19 * lengthValueRelease), 0, 1.57, inbound2, 16758335);
+					blueChannel.segment("tracer", origin.x, origin.y, -origin.d, lengthValueValue, lengthValueY, -greenChannel, .064, 16764027);
 				}
-				if (lengthValueValue3 > .24) {
+				if (lengthValueRelease > .24) {
 					let inboundProduct = inboundRatio * 1.89;
-					pushInstance(blueChannel, "fx-plume", lengthValueValue - height * inboundProduct, lengthValueValue2 - factor * inboundProduct, greenChannel + inboundProduct, height, factor, -1, .22 * lengthValueValue3, 1.12 * lengthValueValue3, inbound2, 16741422);
-					pushInstance(blueChannel, "fx-flame", lengthValueValue - height * inboundProduct, lengthValueValue2 - factor * inboundProduct, greenChannel + inboundProduct, height, factor, -1, .14 * lengthValueValue3, .54 * lengthValueValue3);
-					blueChannel.at("flareHot", lengthValueValue - height * inboundRatio, lengthValueValue2 - factor * inboundRatio, -greenChannel - inboundRatio, 1.18, 1.18, 1, 0, -.54, 0, 16752707);
+					pushInstance(blueChannel, "fx-plume", lengthValueValue - height * inboundProduct, lengthValueY - factor * inboundProduct, greenChannel + inboundProduct, height, factor, -1, .22 * lengthValueRelease, 1.12 * lengthValueRelease, inbound2, 16741422);
+					pushInstance(blueChannel, "fx-flame", lengthValueValue - height * inboundProduct, lengthValueY - factor * inboundProduct, greenChannel + inboundProduct, height, factor, -1, .14 * lengthValueRelease, .54 * lengthValueRelease);
+					blueChannel.at("flareHot", lengthValueValue - height * inboundRatio, lengthValueY - factor * inboundRatio, -greenChannel - inboundRatio, 1.18, 1.18, 1, 0, -.54, 0, 16752707);
 				}
 			}
 			let warning = inbound.warning;
@@ -2462,30 +2462,30 @@
 			weapon.id === 15 && this.floor(weapon.from, 1.21, 4.6, 1 - chosenHelper51(weapon) / weapon.time);
 			weapon.id === 9 && this.floor(weapon.at, .67, 4.6, weapon.charge);
 			let inboundFallbackValue = isBossC(weapon.id) || handler52(weapon.id) || weapon.id === 10;
-			for (let part2 of weapon.parts) {
-				if (part2.gone || part2.decoy || !part2.port && inboundFallbackValue) continue;
-				if (part2.port || !isBossA(weapon.id)) {
-					let lengthValue = dataObjectHelper25(weapon, part2), inboundFallbackValue = isEliteA(weapon.id) && !part2.port;
-					!(weapon.id === 22 && weapon.parts.some((part) => part.index < part2.index && !part.gone && math56(part.tx - part2.tx) < .2)) && handler59(weapon, part2) && this.contactLight(part2.tx, handler57(part2), part2.delay + part2.life - weapon.age, inboundFallbackValue);
-					part2.clock > 0 && this.shade(lengthValue.x, lengthValue.y, lengthValue.d, part2.r, inboundFallbackValue);
+			for (let bossPart of weapon.parts) {
+				if (bossPart.gone || bossPart.decoy || !bossPart.port && inboundFallbackValue) continue;
+				if (bossPart.port || !isBossA(weapon.id)) {
+					let lengthValue = dataObjectHelper25(weapon, bossPart), inboundFallbackValue = isEliteA(weapon.id) && !bossPart.port;
+					!(weapon.id === 22 && weapon.parts.some((part) => part.index < bossPart.index && !part.gone && abs(part.tx - bossPart.tx) < .2)) && handler59(weapon, bossPart) && this.contactLight(bossPart.tx, handler57(bossPart), bossPart.delay + bossPart.life - weapon.age, inboundFallbackValue);
+					bossPart.clock > 0 && this.shade(lengthValue.x, lengthValue.y, lengthValue.d, bossPart.r, inboundFallbackValue);
 				}
-				if (!part2.port && (isEliteA(weapon.id) || isEliteB(weapon.id) || weapon.id === 22 || weapon.id === 2 || weapon.id === 5)) continue;
-				let clock = part2.clock;
+				if (!bossPart.port && (isEliteA(weapon.id) || isEliteB(weapon.id) || weapon.id === 22 || weapon.id === 2 || weapon.id === 5)) continue;
+				let clock = bossPart.clock;
 				if (clock === 0) {
-					let clampedValue = clamp((weapon.age - part2.delay + .65) * 2.12, .21, 1.35);
-					blueChannel.at("light", part2.x, part2.y, -part2.d + .16, clampedValue * 2.36, clampedValue * 2.36, 1, 0, -.3, 0, 16736539);
+					let clampedValue = clamp((weapon.age - bossPart.delay + .65) * 2.12, .21, 1.35);
+					blueChannel.at("light", bossPart.x, bossPart.y, -bossPart.d + .16, clampedValue * 2.36, clampedValue * 2.36, 1, 0, -.3, 0, 16736539);
 					for (let inboundNumericValue = 0; inboundNumericValue < 4; inboundNumericValue++) {
-						let inboundTotal = inbound2 * 5 + inboundNumericValue * math57 * .5, inboundProduct = part2.r * (1.95 - clampedValue * .66);
-						blueChannel.at("spark", part2.x + inboundProduct * math55(inboundTotal), part2.y + inboundProduct * sinFn13(inboundTotal), -part2.d + .26, .064, .16, .083, 0, 0, inboundTotal, 16770212);
+						let inboundTotal = inbound2 * 5 + inboundNumericValue * PI * .5, inboundProduct = bossPart.r * (1.95 - clampedValue * .66);
+						blueChannel.at("spark", bossPart.x + inboundProduct * cos(inboundTotal), bossPart.y + inboundProduct * sin(inboundTotal), -bossPart.d + .26, .064, .16, .083, 0, 0, inboundTotal, 16770212);
 					}
 				}
-				if (clock > 0 && part2.d > 0) {
+				if (clock > 0 && bossPart.d > 0) {
 					let inboundDifference = 1 - clock;
-					if (blueChannel.at("light", part2.x, part2.y, -part2.d + .12, part2.r * 3.3, part2.r * 3.3, 1, 0, -.52, 0, 16732693), part2.d > 1.4 && inboundDifference > .025) {
-						let inboundRatio = (part2.sx - part2.x) / Math.max(.7, part2.sd - part2.d);
+					if (blueChannel.at("light", bossPart.x, bossPart.y, -bossPart.d + .12, bossPart.r * 3.3, bossPart.r * 3.3, 1, 0, -.52, 0, 16732693), bossPart.d > 1.4 && inboundDifference > .025) {
+						let inboundRatio = (bossPart.sx - bossPart.x) / Math.max(.7, bossPart.sd - bossPart.d);
 						for (let inboundNumericValue = 1; inboundNumericValue <= 3; inboundNumericValue++) {
-							let inboundProduct = inboundNumericValue * .39, inboundProduct2 = (1 - inboundNumericValue * .19) * part2.r;
-							blueChannel.at(inboundNumericValue === 1 ? "fx-flame" : "fx-smoke", part2.x + inboundRatio * inboundProduct, part2.y + .045 * inboundNumericValue, -part2.d - inboundProduct, inboundProduct2, inboundProduct2, inboundProduct2 * 1.4, inbound2, inboundNumericValue, inbound2);
+							let inboundProduct = inboundNumericValue * .39, inboundProduct2 = (1 - inboundNumericValue * .19) * bossPart.r;
+							blueChannel.at(inboundNumericValue === 1 ? "fx-flame" : "fx-smoke", bossPart.x + inboundRatio * inboundProduct, bossPart.y + .045 * inboundNumericValue, -bossPart.d - inboundProduct, inboundProduct2, inboundProduct2, inboundProduct2 * 1.4, inbound2, inboundNumericValue, inbound2);
 						}
 					}
 				}
@@ -2495,7 +2495,7 @@
 	function productHelper8(numericValue22, numericValue23) {
 		return (.19 - .032 * numericValue22) * (.9 + .12 * Math.sin(numericValue23 * 3 + numericValue22));
 	}
-	var { PI: math58, cos: cosFn, sin: sinFn12, abs: math59 } = Math, product6 = 2 * math58, sidesLR7 = [-1, 1], upAxis3 = [
+	var { PI: PI, cos: cos, sin: sin, abs: abs } = Math, product6 = 2 * PI, sideSigns = [-1, 1], upAxis3 = [
 		ratio2,
 		0,
 		0
@@ -2504,8 +2504,8 @@
 		0,
 		0
 	], colorF = 6881267, colorBright = 16762946, constantValue42 = 16738095;
-	function helperFunction61(index) {
-		let handler37 = (distance, measure, greenChannel = 8) => index.define(distance, measure.done(), greenChannel, true, false, false), meshBuilder = new MeshBuilder(true);
+	function helperFunction61(instancePool) {
+		let handler37 = (distance, measure, greenChannel = 8) => instancePool.define(distance, measure.done(), greenChannel, true, false, false), meshBuilder = new MeshBuilder(true);
 		meshBuilder.fin([
 			[
 				0,
@@ -2532,19 +2532,19 @@
 			.16,
 			0
 		]);
-		for (let sidesLR72 of sidesLR7) meshBuilder.fin([
+		for (let sideSign of sideSigns) meshBuilder.fin([
 			[
 				0,
 				.16,
 				1.72
 			],
 			[
-				sidesLR72 * .58,
+				sideSign * .58,
 				.16,
 				-.28
 			],
 			[
-				sidesLR72 * .19,
+				sideSign * .19,
 				.16,
 				-.68
 			]
@@ -2554,17 +2554,17 @@
 			0
 		], 2.2), meshBuilder.fin([
 			[
-				sidesLR72 * .1,
+				sideSign * .1,
 				.03,
 				.2
 			],
 			[
-				sidesLR72 * 1.04,
+				sideSign * 1.04,
 				.07,
 				-1.02
 			],
 			[
-				sidesLR72 * .13,
+				sideSign * .13,
 				.05,
 				-.7
 			]
@@ -2594,11 +2594,11 @@
 			.88
 		], 16740893, zeroVec, 2, 7);
 		for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
-			let ratio = numericValue22 * math58 / 4;
+			let ratio = numericValue22 * PI / 4;
 			meshBuilder2.box([
-				.6 * sinFn12(ratio),
-				.6 * cosFn(ratio),
-				.25 * sinFn12(4.3 * ratio)
+				.6 * sin(ratio),
+				.6 * cos(ratio),
+				.25 * sin(4.3 * ratio)
 			], [
 				.59,
 				.53,
@@ -2633,20 +2633,20 @@
 			.26,
 			.25
 		], constantValue21, zeroVec, 2.4);
-		for (let sidesLR72 of sidesLR7) meshBuilder3.bar([
-			sidesLR72 * .32,
+		for (let sideSign of sideSigns) meshBuilder3.bar([
+			sideSign * .32,
 			.16,
 			.22
 		], [
-			sidesLR72 * 1.24,
+			sideSign * 1.24,
 			.09,
 			-.15
 		], .21, constantValue27, .16), meshBuilder3.hoop([
-			sidesLR72 * 1.11,
+			sideSign * 1.11,
 			.21,
 			-.13
 		], .61, .134, constantValue27, upAxis3), meshBuilder3.box([
-			sidesLR72 * .4,
+			sideSign * .4,
 			-.23,
 			.64
 		], [
@@ -2656,21 +2656,21 @@
 		], constantValue20, .1);
 		handler37("hiveDrone", meshBuilder3);
 		let meshBuilder4 = new MeshBuilder(true);
-		for (let sidesLR72 of sidesLR7) meshBuilder4.tube([
+		for (let sideSign of sideSigns) meshBuilder4.tube([
 			0,
-			sidesLR72 * .71,
+			sideSign * .71,
 			0
-		], .86, 1.44, constantValue21, sidesLR72 === 1 ? zeroVec : [
+		], .86, 1.44, constantValue21, sideSign === 1 ? zeroVec : [
 			0,
 			0,
-			math58
+			PI
 		], .055, 5, 1.53), meshBuilder4.bar([
 			-.65,
 			0,
 			.46
 		], [
 			0,
-			sidesLR72 * 1.44,
+			sideSign * 1.44,
 			0
 		], .068, constantValue21, .045, 6, 2.9);
 		meshBuilder4.hoop([
@@ -2698,8 +2698,8 @@
 			.31,
 			1.53
 		], constantValue18, .18);
-		for (let sidesLR72 of sidesLR7) meshBuilder5.box([
-			sidesLR72 * .48,
+		for (let sideSign of sideSigns) meshBuilder5.box([
+			sideSign * .48,
 			.33,
 			.88
 		], [
@@ -2709,21 +2709,21 @@
 		], 11206623, .1, [
 			0,
 			0,
-			sidesLR72 * .28
+			sideSign * .28
 		], 3.5), meshBuilder5.bar([
-			sidesLR72 * .61,
+			sideSign * .61,
 			.02,
 			.86
 		], [
-			sidesLR72 * .5,
+			sideSign * .5,
 			-.75,
 			1.37
 		], .175, constantValue21, .025), meshBuilder5.bar([
-			sidesLR72 * .59,
+			sideSign * .59,
 			.55,
 			-.14
 		], [
-			sidesLR72 * 1.05,
+			sideSign * 1.05,
 			1.14,
 			-.72
 		], .22, 4718537, .029, 6, 1.5);
@@ -2795,9 +2795,9 @@
 		for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
 			let product3 = numericValue22 * ratio2;
 			meshBuilder8.box([
-				.62 * sinFn12(product3),
+				.62 * sin(product3),
 				.33,
-				.62 * cosFn(product3)
+				.62 * cos(product3)
 			], [
 				.33,
 				.43,
@@ -2829,10 +2829,10 @@
 			.64
 		], .42, .26, 16751159, upAxis3, .34, 8, 2.34);
 		for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
-			let ratio = numericValue22 * math58 / 4;
+			let ratio = numericValue22 * PI / 4;
 			meshBuilder9.box([
-				.95 * sinFn12(ratio),
-				.95 * cosFn(ratio),
+				.95 * sin(ratio),
+				.95 * cos(ratio),
 				0
 			], [
 				.24,
@@ -2866,8 +2866,8 @@
 		for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
 			let ratio = numericValue22 * product6 / 3;
 			meshBuilder10.box([
-				.74 * sinFn12(ratio),
-				.74 * cosFn(ratio),
+				.74 * sin(ratio),
+				.74 * cos(ratio),
 				0
 			], [
 				.42,
@@ -2878,8 +2878,8 @@
 				0,
 				-ratio
 			]).box([
-				.74 * sinFn12(ratio),
-				.74 * cosFn(ratio),
+				.74 * sin(ratio),
+				.74 * cos(ratio),
 				.83
 			], [
 				.27,
@@ -2904,14 +2904,14 @@
 			0
 		], .45, .22, constantValue17, upAxis3, .32, 8);
 		for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
-			let ratio = numericValue22 * math58 / 4;
+			let ratio = numericValue22 * PI / 4;
 			meshBuilder11.bar([
-				.27 * sinFn12(ratio),
-				.27 * cosFn(ratio),
+				.27 * sin(ratio),
+				.27 * cos(ratio),
 				0
 			], [
-				1.12 * sinFn12(ratio + .42),
-				1.12 * cosFn(ratio + .42),
+				1.12 * sin(ratio + .42),
+				1.12 * cos(ratio + .42),
 				0
 			], .19, constantValue21, .01, 4, 1.84);
 		}
@@ -2920,7 +2920,7 @@
 	function helperFunction62(index, entry, timeValue, count, state, radius, alphaValue, options, numericValue23) {
 		let entryValue = entry, timeValueValue = timeValue, countValue = count;
 		for (let numericValue22 = 1; numericValue22 <= 11; numericValue22++) {
-			let ratio = numericValue22 / 11, sinFn12Result = sinFn12(ratio * math58), total2 = lerp(entry, state, ratio) + sinFn12Result * .34 * sinFn12(numericValue22 * 5.42 + numericValue23 * 26), total3 = lerp(timeValue, radius, ratio) + sinFn12Result * .31 * cosFn(numericValue22 * 3.5 + numericValue23 * 33), lerpResult = lerp(count, alphaValue, ratio);
+			let ratio = numericValue22 / 11, sinFn12Result = sin(ratio * PI), total2 = lerp(entry, state, ratio) + sinFn12Result * .34 * sin(numericValue22 * 5.42 + numericValue23 * 26), total3 = lerp(timeValue, radius, ratio) + sinFn12Result * .31 * cos(numericValue22 * 3.5 + numericValue23 * 33), lerpResult = lerp(count, alphaValue, ratio);
 			index.segment("tracer", entryValue, timeValueValue, -countValue, total2, total3, -lerpResult, .113, options);
 			index.segment("tracer", entryValue, timeValueValue + .041, -countValue, total2, total3 + .041, -lerpResult, .047, 16776148);
 			entryValue = total2;
@@ -2928,114 +2928,114 @@
 			countValue = lerpResult;
 		}
 	}
-	function helperFunction63(index, entry, timeValue, count) {
-		let entryIdentifier = entry.id, radius = entry.age, tint = entry.tint, options = entry.to, clampedValue = clamp(radius / entry.arm, 0, 1);
+	function drawBossTelegraph(instancePool, boss, bossPos, time) {
+		let entryIdentifier = boss.id, radius = boss.age, tint = boss.tint, options = boss.to, clampedValue = clamp(radius / boss.arm, 0, 1);
 		if (isBossC(entryIdentifier)) {
 			let chosenValue = entryIdentifier === 13 ? 16742120 : colorF;
-			for (let sidesLR72 of sidesLR7) {
-				let total2 = timeValue.x + sidesLR72 * 2.1, total3 = timeValue.y + 2.39;
-				index.at("light", total2, total3, -timeValue.d, .76 + clampedValue, .76 + clampedValue, .8, 0, 0, 0, tint);
-				helperFunction62(index, total2, total3, timeValue.d, timeValue.x, timeValue.y + .14, timeValue.d - 2.16, tint, radius + sidesLR72);
+			for (let sideSign of sideSigns) {
+				let total2 = bossPos.x + sideSign * 2.1, total3 = bossPos.y + 2.39;
+				instancePool.at("light", total2, total3, -bossPos.d, .76 + clampedValue, .76 + clampedValue, .8, 0, 0, 0, tint);
+				helperFunction62(instancePool, total2, total3, bossPos.d, bossPos.x, bossPos.y + .14, bossPos.d - 2.16, tint, radius + sideSign);
 			}
-			index.at("conductor", options, .03, -1.98);
-			for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) index.at("fx-arc", options, .126, -1.98, 1.6, 1.2, 1.6, numericValue22 * ratio2 + radius * 1.7, 0, 0, colorF);
-			if (index.at("ring", options, .08, -1.98, 1.24, 1, 1.24, 0, 0, 0, colorF), index.at("ring", options, .13, -1.98, 1.25 - entry.charge * .8, 1, 1.25 - entry.charge * .8, 0, 0, 0, constantValue21), entryIdentifier === 13) {
-				let difference = 1 - entry.charge;
-				index.segment("tracer", timeValue.x, timeValue.y, -timeValue.d, count, 1, -.3, .128, chosenValue);
+			instancePool.at("conductor", options, .03, -1.98);
+			for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) instancePool.at("fx-arc", options, .126, -1.98, 1.6, 1.2, 1.6, numericValue22 * ratio2 + radius * 1.7, 0, 0, colorF);
+			if (instancePool.at("ring", options, .08, -1.98, 1.24, 1, 1.24, 0, 0, 0, colorF), instancePool.at("ring", options, .13, -1.98, 1.25 - boss.charge * .8, 1, 1.25 - boss.charge * .8, 0, 0, 0, constantValue21), entryIdentifier === 13) {
+				let difference = 1 - boss.charge;
+				instancePool.segment("tracer", bossPos.x, bossPos.y, -bossPos.d, time, 1, -.3, .128, chosenValue);
 				for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
-					let ratio = numericValue22 / 8, lerpResult = lerp(count, timeValue.x, ratio);
-					index.at("hammerOrb", lerpResult, 1 + ratio * (timeValue.y - 1), -lerp(.4, timeValue.d, ratio), .18 + .16 * difference, .21 + .11 * difference, .21, 0, 0, radius * 3, chosenValue);
+					let ratio = numericValue22 / 8, lerpResult = lerp(time, bossPos.x, ratio);
+					instancePool.at("hammerOrb", lerpResult, 1 + ratio * (bossPos.y - 1), -lerp(.4, bossPos.d, ratio), .18 + .16 * difference, .21 + .11 * difference, .21, 0, 0, radius * 3, chosenValue);
 				}
-			} else if (entry.fired) {
-				let lerpResult = lerp(count, timeValue.x, entry.front / 15);
-				helperFunction62(index, timeValue.x, timeValue.y + .14, timeValue.d - 2.16, lerpResult, 1.18, entry.front, tint, radius);
-				index.at("light", lerpResult, 1.18, -entry.front, 2.31, 2.31, 1, 0, 0, 0, tint);
-				index.at("spark", lerpResult, 1.18, -entry.front, .51, .94, .6, radius * 7, 0, radius * 12, constantValue21);
-				index.at("ring", lerpResult, 1.18, -entry.front, .74, 1, .74, 0, ratio2, radius, tint);
+			} else if (boss.fired) {
+				let lerpResult = lerp(time, bossPos.x, boss.front / 15);
+				helperFunction62(instancePool, bossPos.x, bossPos.y + .14, bossPos.d - 2.16, lerpResult, 1.18, boss.front, tint, radius);
+				instancePool.at("light", lerpResult, 1.18, -boss.front, 2.31, 2.31, 1, 0, 0, 0, tint);
+				instancePool.at("spark", lerpResult, 1.18, -boss.front, .51, .94, .6, radius * 7, 0, radius * 12, constantValue21);
+				instancePool.at("ring", lerpResult, 1.18, -boss.front, .74, 1, .74, 0, ratio2, radius, tint);
 			}
-			entry.charge > 0 && helperFunction62(index, timeValue.x, timeValue.y, timeValue.d, options, 2.04, 1.98, colorF, -radius);
+			boss.charge > 0 && helperFunction62(instancePool, bossPos.x, bossPos.y, bossPos.d, options, 2.04, 1.98, colorF, -radius);
 		} else if (handler52(entryIdentifier)) {
-			entryIdentifier === 19 ? index.at("shell", options, 1.02, -.04, 1.61, 2.05, 1.61) : entryIdentifier === 11 ? index.at("lifebuoy", options, .38 + .16 * sinFn12(radius * 6), -2.3, .94, .94, .94, 0, 0, .22 * sinFn12(radius * 6)) : index.at("facet", options, 1.12 + .12 * sinFn12(radius * 5), -2.4, .63, .71, .63, radius * 3, 0, 0, entryIdentifier === 7 ? colorBright : colorF);
-			index.at("ring", options, .12, entryIdentifier === 19 ? 0 : -2.4, entryIdentifier === 19 ? 1.57 : 1.23, 1, entryIdentifier === 19 ? 1.57 : 1.23, 0, 0, 0, entryIdentifier === 7 ? colorBright : colorF);
-			for (let sidesLR72 of sidesLR7) index.at("ring", timeValue.x, timeValue.y, -timeValue.d + 2.16, 1 + clampedValue, 1, 1 + clampedValue, radius * sidesLR72, ratio2, radius, tint);
-			if (!entry.fired) return;
+			entryIdentifier === 19 ? instancePool.at("shell", options, 1.02, -.04, 1.61, 2.05, 1.61) : entryIdentifier === 11 ? instancePool.at("lifebuoy", options, .38 + .16 * sin(radius * 6), -2.3, .94, .94, .94, 0, 0, .22 * sin(radius * 6)) : instancePool.at("facet", options, 1.12 + .12 * sin(radius * 5), -2.4, .63, .71, .63, radius * 3, 0, 0, entryIdentifier === 7 ? colorBright : colorF);
+			instancePool.at("ring", options, .12, entryIdentifier === 19 ? 0 : -2.4, entryIdentifier === 19 ? 1.57 : 1.23, 1, entryIdentifier === 19 ? 1.57 : 1.23, 0, 0, 0, entryIdentifier === 7 ? colorBright : colorF);
+			for (let sideSign of sideSigns) instancePool.at("ring", bossPos.x, bossPos.y, -bossPos.d + 2.16, 1 + clampedValue, 1, 1 + clampedValue, radius * sideSign, ratio2, radius, tint);
+			if (!boss.fired) return;
 			if (entryIdentifier === 19) for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
-				let difference = 15 - entry.front - numericValue22 * .82;
-				difference > .04 && index.at("ring", timeValue.x * (1 - difference / 15), .14, -15, difference, 1, difference, 0, 0, 0, numericValue22 === 0 ? constantValue21 : tint);
+				let difference = 15 - boss.front - numericValue22 * .82;
+				difference > .04 && instancePool.at("ring", bossPos.x * (1 - difference / 15), .14, -15, difference, 1, difference, 0, 0, 0, numericValue22 === 0 ? constantValue21 : tint);
 			}
 			else for (let computedValue = -8; computedValue <= 8; computedValue++) {
-				let product3 = .74 * computedValue, sinFn12Result = sinFn12(radius * 8 + computedValue * .61);
-				entryIdentifier === 11 ? (index.at("ring", product3, .62, -entry.front - .39 * sinFn12Result, .68, 1, .83, .13, ratio2, radius, tint), index.at("tracer", product3, .44, -entry.front - .39 * sinFn12Result, .78, .59 + .2 * sinFn12Result, .29, .11, .09, .09, 1415903), index.at("light", product3, .69, -entry.front - .39 * sinFn12Result, 1.55, 1.82, 1, 0, 0, 0, tint), index.at("spark", product3, 1 + .19 * sinFn12Result, -entry.front, .22, .23, .35, 0, radius, 0, constantValue21)) : index.at("facet", product3, .41 + .17 * sinFn12Result, -entry.front - .19 * sinFn12Result, .33, .72 + .21 * sinFn12Result, .34, radius, .14, .18 * sinFn12(computedValue), computedValue % 2 ? tint : constantValue21);
+				let product3 = .74 * computedValue, sinFn12Result = sin(radius * 8 + computedValue * .61);
+				entryIdentifier === 11 ? (instancePool.at("ring", product3, .62, -boss.front - .39 * sinFn12Result, .68, 1, .83, .13, ratio2, radius, tint), instancePool.at("tracer", product3, .44, -boss.front - .39 * sinFn12Result, .78, .59 + .2 * sinFn12Result, .29, .11, .09, .09, 1415903), instancePool.at("light", product3, .69, -boss.front - .39 * sinFn12Result, 1.55, 1.82, 1, 0, 0, 0, tint), instancePool.at("spark", product3, 1 + .19 * sinFn12Result, -boss.front, .22, .23, .35, 0, radius, 0, constantValue21)) : instancePool.at("facet", product3, .41 + .17 * sinFn12Result, -boss.front - .19 * sinFn12Result, .33, .72 + .21 * sinFn12Result, .34, radius, .14, .18 * sin(computedValue), computedValue % 2 ? tint : constantValue21);
 			}
 		} else {
-			index.at("ring", timeValue.x, timeValue.y, -timeValue.d + 1.75, 2.06, 1, 2.06, 0, ratio2, 0, tint);
+			instancePool.at("ring", bossPos.x, bossPos.y, -bossPos.d + 1.75, 2.06, 1, 2.06, 0, ratio2, 0, tint);
 			for (let numericValue23 = 0; numericValue23 < 12; numericValue23++) {
-				let ratio = numericValue23 * math58 / 6, numericValue22 = 1.85;
-				index.at("tracer", timeValue.x + numericValue22 * sinFn12(ratio), timeValue.y + numericValue22 * cosFn(ratio), -timeValue.d + 1.79, .12, .38, .11, 0, 0, -ratio, tint);
+				let ratio = numericValue23 * PI / 6, numericValue22 = 1.85;
+				instancePool.at("tracer", bossPos.x + numericValue22 * sin(ratio), bossPos.y + numericValue22 * cos(ratio), -bossPos.d + 1.79, .12, .38, .11, 0, 0, -ratio, tint);
 				let remainder = (numericValue23 / 12 + radius * .83) % 1;
-				index.at("spark", timeValue.x + .75 * cosFn(ratio) * (math59(remainder - .5) + .1), timeValue.y + 3 * (.5 - remainder), -timeValue.d + 1.35, .13, .17, .13, radius, 0, 0, colorBright);
+				instancePool.at("spark", bossPos.x + .75 * cos(ratio) * (abs(remainder - .5) + .1), bossPos.y + 3 * (.5 - remainder), -bossPos.d + 1.35, .13, .17, .13, radius, 0, 0, colorBright);
 			}
-			let ratio = product6 * radius / (entry.time - .39);
-			index.segment("tracer", timeValue.x, timeValue.y, -timeValue.d + 1.94, timeValue.x + 1.63 * sinFn12(ratio), timeValue.y + 1.63 * cosFn(ratio), -timeValue.d + 1.94, .143, constantValue21);
-			entry.fired && index.at("ring", 0, .12, -entry.front, 6.35, 1, .48, 0, 0, 0, colorBright);
+			let ratio = product6 * radius / (boss.time - .39);
+			instancePool.segment("tracer", bossPos.x, bossPos.y, -bossPos.d + 1.94, bossPos.x + 1.63 * sin(ratio), bossPos.y + 1.63 * cos(ratio), -bossPos.d + 1.94, .143, constantValue21);
+			boss.fired && instancePool.at("ring", 0, .12, -boss.front, 6.35, 1, .48, 0, 0, 0, colorBright);
 		}
 	}
 	function helperFunction64(index, entry, timeValue) {
 		let entryIdentifier = entry.id, state = entry.age, tint = entry.tint, alphaValue = entry.at;
 		if (entryIdentifier === 3) {
-			for (let sidesLR72 of sidesLR7) {
-				let total2 = alphaValue + sidesLR72 * 1.61;
+			for (let sideSign of sideSigns) {
+				let total2 = alphaValue + sideSign * 1.61;
 				index.segment("tracer", total2, .07, 1, total2, .07, -19, .108, 13807221);
 				for (let numericValue22 = 0; numericValue22 < 9; numericValue22++) index.at("tracer", total2, .1, -2 * numericValue22, .48, .081, .12, 0, 0, 0, colorBright);
-				for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) index.at("spark", timeValue.x + sidesLR72 * (1.84 + numericValue22 * .11), .33 + .35 * math59(sinFn12(numericValue22 + state * 7)), -timeValue.d + 2.1 - numericValue22 * .56, .146, .18, .63, 0, 0, 0, colorBright);
+				for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) index.at("spark", timeValue.x + sideSign * (1.84 + numericValue22 * .11), .33 + .35 * abs(sin(numericValue22 + state * 7)), -timeValue.d + 2.1 - numericValue22 * .56, .146, .18, .63, 0, 0, 0, colorBright);
 			}
 			let part = entry.parts[0];
 			if (!part.gone) {
 				index.at("hammerOrb", part.x, part.y, -part.d, .695, .695, .695, 0, 0, state * 3, colorBright);
-				for (let sidesLR72 of sidesLR7) {
-					index.at("claw", part.x + sidesLR72 * .57, part.y, -part.d + .05, .32, .32, .42, 0, 0, sidesLR72 * .4);
+				for (let sideSign of sideSigns) {
+					index.at("claw", part.x + sideSign * .57, part.y, -part.d + .05, .32, .32, .42, 0, 0, sideSign * .4);
 					for (let numericValue22 = 0; numericValue22 < 7; numericValue22++) {
 						let ratio = numericValue22 / 7;
-						index.at("shellFlake", lerp(timeValue.x, part.x, ratio) + sidesLR72 * .11, lerp(timeValue.y, part.y, ratio), -lerp(timeValue.d, part.d, ratio), .27, .25, .81, numericValue22 * .4, .1, state + numericValue22, 16761702);
+						index.at("shellFlake", lerp(timeValue.x, part.x, ratio) + sideSign * .11, lerp(timeValue.y, part.y, ratio), -lerp(timeValue.d, part.d, ratio), .27, .25, .81, numericValue22 * .4, .1, state + numericValue22, 16761702);
 					}
 				}
 			}
 		} else {
 			let total3 = -timeValue.d + 1.67;
-			for (let sidesLR72 of sidesLR7) {
+			for (let sideSign of sideSigns) {
 				for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
 					let remainder = (state * 1.42 + .25 * numericValue22) % 1;
-					index.at("fx-arc", alphaValue, .08, -1.2 - 6 * remainder, .91 + remainder, .44, .62, math58 * .5 + remainder, .1, sidesLR72 * 1.3, constantValue42);
+					index.at("fx-arc", alphaValue, .08, -1.2 - 6 * remainder, .91 + remainder, .44, .62, PI * .5 + remainder, .1, sideSign * 1.3, constantValue42);
 				}
 				for (let computedValue = -1; computedValue <= 1; computedValue++) {
-					let total2 = timeValue.x + sidesLR72 * (1.08 + computedValue * .33);
-					index.segment("tracer", total2, timeValue.y - .14, total3, total2 + sidesLR72 * .24, timeValue.y - .98, total3 + 1.29, .115, tint);
+					let total2 = timeValue.x + sideSign * (1.08 + computedValue * .33);
+					index.segment("tracer", total2, timeValue.y - .14, total3, total2 + sideSign * .24, timeValue.y - .98, total3 + 1.29, .115, tint);
 				}
 				index.at("ring", alphaValue, .08, -.13, 1.34, 1, 1.34, 0, 0, 0, state < 1.22 ? colorBright : tint);
-				(entryIdentifier === 17 || entry.up?.main && entryIdentifier === 6) && index.at("crestBlade", -alphaValue + sidesLR72 * .88, 1.12, total3, .77, 1.19, .7, 0, 0, -sidesLR72 * .95, 6912946);
+				(entryIdentifier === 17 || entry.up?.main && entryIdentifier === 6) && index.at("crestBlade", -alphaValue + sideSign * .88, 1.12, total3, .77, 1.19, .7, 0, 0, -sideSign * .95, 6912946);
 			}
 		}
 	}
 	function helperFunction65(index, entry, timeValue) {
 		let count = timeValue.up, item = items80[count.wing], radius = timeValue.age, computedValue = Math.min(1, Math.max(0, (entry.d - 4) * .24));
-		for (let sidesLR72 of sidesLR7) {
-			let total2 = entry.x + sidesLR72 * 2.85, total3 = entry.y + 1.4, total4 = -entry.d + .62, foundItem = timeValue.parts.find((part) => part.port === sidesLR72), fallbackValue = foundItem && !foundItem.gone && foundItem.clock === 0, product5 = computedValue * (fallbackValue ? .87 : .61);
+		for (let innerSideSign of sideSigns) {
+			let total2 = entry.x + innerSideSign * 2.85, total3 = entry.y + 1.4, total4 = -entry.d + .62, foundItem = timeValue.parts.find((part) => part.port === innerSideSign), fallbackValue = foundItem && !foundItem.gone && foundItem.clock === 0, product5 = computedValue * (fallbackValue ? .87 : .61);
 			if (product5 > .03) {
-				index.segment("tracer", entry.x + sidesLR72 * 1.14, entry.y + .43, total4 - .64, total2, total3, total4, .116, item);
-				index.at("hardpoint", total2, total3, total4, product5, product5, product5, 0, 0, sidesLR72 * (radius * 1.92 + .68), item);
+				index.segment("tracer", entry.x + innerSideSign * 1.14, entry.y + .43, total4 - .64, total2, total3, total4, .116, item);
+				index.at("hardpoint", total2, total3, total4, product5, product5, product5, 0, 0, innerSideSign * (radius * 1.92 + .68), item);
 				index.at("light", total2, total3, total4 + product5 * .52, product5 * (fallbackValue ? 2.9 : 1.17), product5 * (fallbackValue ? 2.9 : 1.17), 1, 0, 0, 0, item);
 				for (let numericValue22 = 0; numericValue22 < Math.min(3, count.rank); numericValue22++) {
-					let product3 = sidesLR72 * (radius * 1.9 + numericValue22 * product6 / 3);
-					index.at("spark", total2 + sinFn12(product3) * product5 * 1.23, total3 + cosFn(product3) * product5 * 1.23, total4 + .13, .112, .25, .12, 0, 0, -product3, item);
+					let product3 = innerSideSign * (radius * 1.9 + numericValue22 * product6 / 3);
+					index.at("spark", total2 + sin(product3) * product5 * 1.23, total3 + cos(product3) * product5 * 1.23, total4 + .13, .112, .25, .12, 0, 0, -product3, item);
 				}
 			}
 			if (!foundItem || foundItem.gone || foundItem.clock === 0) continue;
-			let foundItemValue = foundItem, foundItemValueRadius = foundItemValue.r, product3 = sidesLR72 * radius * 13;
-			if (count.wing === 0) index.at("rimShot", foundItemValue.x, foundItemValue.y, -foundItemValue.d, foundItemValueRadius, foundItemValueRadius, foundItemValueRadius, .24 * sidesLR72, .18, product3, item);
+			let foundItemValue = foundItem, foundItemValueRadius = foundItemValue.r, product3 = innerSideSign * radius * 13;
+			if (count.wing === 0) index.at("rimShot", foundItemValue.x, foundItemValue.y, -foundItemValue.d, foundItemValueRadius, foundItemValueRadius, foundItemValueRadius, .24 * innerSideSign, .18, product3, item);
 			else if (count.wing === 1) pushInstance(index, "hunter", foundItemValue.x, foundItemValue.y, foundItemValue.d, foundItemValue.tx - foundItemValue.sx, -.28, -foundItemValue.sd, foundItemValueRadius * 1.3, foundItemValueRadius * 1.34, radius * 4), helperFunction60(index, foundItemValue.x, foundItemValue.y, foundItemValue.d + foundItemValueRadius, foundItemValue.tx - foundItemValue.sx, -.28, -foundItemValue.sd, foundItemValueRadius * 1.86, constantValue42);
 			else if (count.wing === 2) {
-				index.at("hiveDrone", foundItemValue.x, foundItemValue.y, -foundItemValue.d, .46, .46, .46, .19 * cosFn(radius * 6), .1, .33 * sinFn12(radius * 6), item);
-				for (let sidesLR72 of sidesLR7) index.at("tracer", foundItemValue.x + sidesLR72 * .46, foundItemValue.y + .14, -foundItemValue.d, .72, .04, .07, radius * 33, 0, 0, constantValue21);
+				index.at("hiveDrone", foundItemValue.x, foundItemValue.y, -foundItemValue.d, .46, .46, .46, .19 * cos(radius * 6), .1, .33 * sin(radius * 6), item);
+				for (let sideSign of sideSigns) index.at("tracer", foundItemValue.x + sideSign * .46, foundItemValue.y + .14, -foundItemValue.d, .72, .04, .07, radius * 33, 0, 0, constantValue21);
 			} else index.at("facet", foundItemValue.x, foundItemValue.y, -foundItemValue.d, foundItemValueRadius, foundItemValueRadius * 1.6, foundItemValueRadius, radius * 5, 1.17, product3, item);
 			index.at("light", foundItemValue.x, foundItemValue.y, -foundItemValue.d + .13, foundItemValueRadius * 2.6, foundItemValueRadius * 2.6, 1, 0, 0, 0, item);
 			for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
@@ -3063,107 +3063,107 @@
 			if (index.at("flareHot", alphaValueXCoord, alphaValueYCoord, -alphaValueDistance + .72, chosenValue2 * (1.8 + 1.68 * chosenValue), chosenValue2 * (1.8 + 1.68 * chosenValue), 1, 0, -.54, 0, 16756339), !conditionFlag2) index.at("ring", alphaValueXCoord, alphaValueYCoord, -alphaValueDistance + .38, chosenValue2 * (1.68 - clampedValue), 1, chosenValue2 * (1.68 - clampedValue), 0, ratio2, 0, 16764519), index.at("spark", alphaValueXCoord, alphaValueYCoord, -alphaValueDistance + .34, chosenValue2 * clampedValue * .64, chosenValue2 * clampedValue * .63, chosenValue2 * clampedValue * 1.52, 0, 0, state, constantValue21);
 			else for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
 				let total2 = state * 4 + numericValue22 * ratio2, product3 = chosenValue2 * (1.47 - chosenValue * .56);
-				index.at("spark", alphaValueXCoord + cosFn(total2) * product3, alphaValueYCoord + sinFn12(total2) * product3, -alphaValueDistance + .49, .066, .19, .12, 0, 0, total2, 16770464);
+				index.at("spark", alphaValueXCoord + cos(total2) * product3, alphaValueYCoord + sin(total2) * product3, -alphaValueDistance + .49, .066, .19, .12, 0, 0, total2, 16770464);
 			}
 		}
 	}
-	function helperFunction67(index2, entry, timeValue, count) {
-		let countIdentifier = count.id, radius2 = count.age, tint = count.tint;
-		if (count.up && (helperFunction65(index2, timeValue, count), count.up.main && countIdentifier === 10 && !count.phase && (index2.at("ring", count.to, .088, -1.82, 1.22, 1, 1.22, 0, 0, 0, colorBright), index2.at("hammerOrb", count.to, 1.05, -1.82, .57, .57, .57, 0, 0, radius2 * 3), index2.at("light", count.to, 1.05, -1.52, 1.78, 1.78, 1, 0, 0, 0, colorBright))), helperFunction66(index2, count, timeValue), isBossA(countIdentifier)) {
-			helperFunction64(index2, count, timeValue);
+	function helperFunction67(instancePool, unit, timeValue, boss) {
+		let countIdentifier = boss.id, bossAge = boss.age, tint = boss.tint;
+		if (boss.up && (helperFunction65(instancePool, timeValue, boss), boss.up.main && countIdentifier === 10 && !boss.phase && (instancePool.at("ring", boss.to, .088, -1.82, 1.22, 1, 1.22, 0, 0, 0, colorBright), instancePool.at("hammerOrb", boss.to, 1.05, -1.82, .57, .57, .57, 0, 0, bossAge * 3), instancePool.at("light", boss.to, 1.05, -1.52, 1.78, 1.78, 1, 0, 0, 0, colorBright))), helperFunction66(instancePool, boss, timeValue), isBossA(countIdentifier)) {
+			helperFunction64(instancePool, boss, timeValue);
 			return;
 		}
 		if (handler52(countIdentifier) || isBossC(countIdentifier) || countIdentifier === 10) {
-			helperFunction63(index2, count, timeValue, entry.x);
+			drawBossTelegraph(instancePool, boss, timeValue, unit.x);
 			return;
 		}
 		if (handler51(countIdentifier)) {
 			let chosenValue = countIdentifier === 15 ? 1.06 : .96, total3 = -timeValue.d + (countIdentifier === 15 ? 1 : 2.32);
-			if (index2.at("ring", timeValue.x, timeValue.y, total3, 1 + .5 * sinFn12(radius2 * 4), 1, 1 + .5 * sinFn12(radius2 * 4), 0, ratio2, radius2, tint), countIdentifier === 9) {
-				if (count.fired) for (let numericValue22 = 0; numericValue22 < 7; numericValue22++) {
-					let ratio = (numericValue22 + radius2 * 6) % 7 / 7;
-					index2.at("fx-arc", lerp(timeValue.x, count.at, ratio), lerp(timeValue.y, chosenValue, ratio), lerp(total3, .05, ratio), .53, .46, .53, radius2 * 4 + ratio, ratio2, 0, colorBright);
+			if (instancePool.at("ring", timeValue.x, timeValue.y, total3, 1 + .5 * sin(bossAge * 4), 1, 1 + .5 * sin(bossAge * 4), 0, ratio2, bossAge, tint), countIdentifier === 9) {
+				if (boss.fired) for (let numericValue22 = 0; numericValue22 < 7; numericValue22++) {
+					let ratio = (numericValue22 + bossAge * 6) % 7 / 7;
+					instancePool.at("fx-arc", lerp(timeValue.x, boss.at, ratio), lerp(timeValue.y, chosenValue, ratio), lerp(total3, .05, ratio), .53, .46, .53, bossAge * 4 + ratio, ratio2, 0, colorBright);
 				}
-				if (index2.segment("tracer", timeValue.x, timeValue.y, total3, count.at, chosenValue, .05, count.fired ? .36 : .048, constantValue42), index2.segment("tracer", timeValue.x, timeValue.y + .19, total3, count.at, chosenValue + .19, .05, count.fired ? .126 : .03, constantValue21), count.fired) for (let numericValue22 = 0; numericValue22 < 12; numericValue22++) {
-					let remainder = (numericValue22 / 12 + radius2 * 1.62) % 1, lerpResult = lerp(timeValue.x, count.at, remainder), lerpResult2 = lerp(timeValue.y, chosenValue, remainder), lerpResult3 = lerp(total3, .05, remainder);
-					index2.at("light", lerpResult, lerpResult2, lerpResult3, .94, 1.27, 1, 0, 0, 0, 16744742);
-					numericValue22 % 4 === 0 && index2.at("ring", lerpResult, lerpResult2, lerpResult3, .38, 1, .38, 0, ratio2, 0, tint);
+				if (instancePool.segment("tracer", timeValue.x, timeValue.y, total3, boss.at, chosenValue, .05, boss.fired ? .36 : .048, constantValue42), instancePool.segment("tracer", timeValue.x, timeValue.y + .19, total3, boss.at, chosenValue + .19, .05, boss.fired ? .126 : .03, constantValue21), boss.fired) for (let numericValue22 = 0; numericValue22 < 12; numericValue22++) {
+					let remainder = (numericValue22 / 12 + bossAge * 1.62) % 1, lerpResult = lerp(timeValue.x, boss.at, remainder), lerpResult2 = lerp(timeValue.y, chosenValue, remainder), lerpResult3 = lerp(total3, .05, remainder);
+					instancePool.at("light", lerpResult, lerpResult2, lerpResult3, .94, 1.27, 1, 0, 0, 0, 16744742);
+					numericValue22 % 4 === 0 && instancePool.at("ring", lerpResult, lerpResult2, lerpResult3, .38, 1, .38, 0, ratio2, 0, tint);
 				}
-				for (let numericValue22 = 0; numericValue22 < 5; numericValue22++) index2.at("spark", count.at + .34 * sinFn12(radius2 * 11 + numericValue22 * 3), chosenValue + .32 * cosFn(numericValue22 + radius2 * 7), .07, .14, .35, .18, radius2, 0, 0, tint);
+				for (let numericValue22 = 0; numericValue22 < 5; numericValue22++) instancePool.at("spark", boss.at + .34 * sin(bossAge * 11 + numericValue22 * 3), chosenValue + .32 * cos(numericValue22 + bossAge * 7), .07, .14, .35, .18, bossAge, 0, 0, tint);
 			} else {
-				let total2 = chosenValue + Math.min(2.4, count.front * .34), product3 = -count.front * .68;
-				index2.segment("tracer", timeValue.x, timeValue.y, total3, count.at, total2, product3, .122, constantValue27);
+				let total2 = chosenValue + Math.min(2.4, boss.front * .34), product3 = -boss.front * .68;
+				instancePool.segment("tracer", timeValue.x, timeValue.y, total3, boss.at, total2, product3, .122, constantValue27);
 				for (let numericValue22 = 0; numericValue22 < 9; numericValue22++) {
 					let ratio = numericValue22 / 9;
-					index2.at("ring", lerp(timeValue.x, count.at, ratio), lerp(timeValue.y, total2, ratio), lerp(total3, product3, ratio), .15, 1, .22, numericValue22 % 2 * ratio2, ratio2, 0, constantValue27);
+					instancePool.at("ring", lerp(timeValue.x, boss.at, ratio), lerp(timeValue.y, total2, ratio), lerp(total3, product3, ratio), .15, 1, .22, numericValue22 % 2 * ratio2, ratio2, 0, constantValue27);
 				}
-				index2.at("hammerOrb", count.at, total2, product3, .96, .96, .96, 0, 0, radius2 * 2);
-				index2.at("ring", count.from, .1, 0, 1.21, 1, 1.21, 0, 0, radius2, colorBright);
+				instancePool.at("hammerOrb", boss.at, total2, product3, .96, .96, .96, 0, 0, bossAge * 2);
+				instancePool.at("ring", boss.from, .1, 0, 1.21, 1, 1.21, 0, 0, bossAge, colorBright);
 			}
-			countIdentifier === 9 && index2.at("light", count.at, chosenValue, .3, 1.6, 1.6, 1, 0, 0, 0, tint);
+			countIdentifier === 9 && instancePool.at("light", boss.at, chosenValue, .3, 1.6, 1.6, 1, 0, 0, 0, tint);
 			return;
 		}
-		for (let part of count.parts) {
+		for (let part of boss.parts) {
 			if (part.gone || part.port) continue;
-			let colorValue = dataObjectHelper25(count, part), colorValueXCoord = colorValue.x, colorValueYCoord = colorValue.y, radius = part.r, index = part.index, clock = part.clock, measure = totalHelper12(colorValue.d, colorValueXCoord, entry.x, handler57(part)), computedValue = -measure;
+			let colorValue = dataObjectHelper25(boss, part), colorValueXCoord = colorValue.x, colorValueYCoord = colorValue.y, radius = part.r, index = part.index, clock = part.clock, measure = totalHelper12(colorValue.d, colorValueXCoord, unit.x, handler57(part)), computedValue = -measure;
 			if (countIdentifier === 0 || countIdentifier === 18) {
-				let clampedValue = clamp((radius2 - part.delay + .85) / .85, 0, 1), product3 = radius * (clock > 0 ? .91 : .21 + .7 * clampedValue);
-				index2.at("cinder", colorValueXCoord, colorValueYCoord, computedValue + .15 * (1 - clamp(clock * 7, 0, 1)), product3, product3, product3, radius2 * 3, radius2 * 4, 0);
-				index2.at("flareHot", colorValueXCoord, colorValueYCoord, computedValue + .02, product3 * 3.35, product3 * 3.35, 1, 0, -.58, 0, 16750387);
+				let clampedValue = clamp((bossAge - part.delay + .85) / .85, 0, 1), product3 = radius * (clock > 0 ? .91 : .21 + .7 * clampedValue);
+				instancePool.at("cinder", colorValueXCoord, colorValueYCoord, computedValue + .15 * (1 - clamp(clock * 7, 0, 1)), product3, product3, product3, bossAge * 3, bossAge * 4, 0);
+				instancePool.at("flareHot", colorValueXCoord, colorValueYCoord, computedValue + .02, product3 * 3.35, product3 * 3.35, 1, 0, -.58, 0, 16750387);
 				for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) {
-					let total2 = radius2 * 2.8 + numericValue22 * ratio2;
-					index2.at("fx-flame", colorValueXCoord + product3 * .83 * cosFn(total2), colorValueYCoord + product3 * .84 * sinFn12(total2), computedValue + .27 * product3, product3 * .24, product3 * .24, product3 * .21, radius2, numericValue22, total2);
+					let total2 = bossAge * 2.8 + numericValue22 * ratio2;
+					instancePool.at("fx-flame", colorValueXCoord + product3 * .83 * cos(total2), colorValueYCoord + product3 * .84 * sin(total2), computedValue + .27 * product3, product3 * .24, product3 * .24, product3 * .21, bossAge, numericValue22, total2);
 				}
 				if (clock > 0) {
 					let ratio = 1 / Math.hypot(colorValue.vx, colorValue.vy, 1);
 					for (let numericValue22 = 1; numericValue22 <= 6; numericValue22++) {
 						let product3 = .42 * numericValue22 * ratio, product5 = radius * (.69 - numericValue22 * .082);
-						index2.at("spark", colorValueXCoord - colorValue.vx * product3 + .082 * sinFn12(numericValue22 + radius2 * 10), computedHelper8(colorValueYCoord - colorValue.vy * product3, product5), computedValue - product3, product5, product5, product5 * 1.45, 0, 0, radius2, numericValue22 % 2 ? colorBright : constantValue42);
+						instancePool.at("spark", colorValueXCoord - colorValue.vx * product3 + .082 * sin(numericValue22 + bossAge * 10), computedHelper8(colorValueYCoord - colorValue.vy * product3, product5), computedValue - product3, product5, product5, product5 * 1.45, 0, 0, bossAge, numericValue22 % 2 ? colorBright : constantValue42);
 					}
 					for (let numericValue22 = 0; numericValue22 < 3; numericValue22++) {
-						let remainder = (numericValue22 / 3 + radius2 * 2) % 1, product3 = radius * (.24 + remainder * .3), product5 = (.78 + remainder * 1.77) * ratio;
-						index2.at(remainder < .48 ? "fx-flame" : "fx-smoke", colorValueXCoord - colorValue.vx * product5 + .14 * cosFn(numericValue22 * 7 + radius2 * 9), computedHelper8(colorValueYCoord - colorValue.vy * product5, product3), computedValue - product5, product3, product3, product3, radius2, numericValue22, radius2);
+						let remainder = (numericValue22 / 3 + bossAge * 2) % 1, product3 = radius * (.24 + remainder * .3), product5 = (.78 + remainder * 1.77) * ratio;
+						instancePool.at(remainder < .48 ? "fx-flame" : "fx-smoke", colorValueXCoord - colorValue.vx * product5 + .14 * cos(numericValue22 * 7 + bossAge * 9), computedHelper8(colorValueYCoord - colorValue.vy * product5, product3), computedValue - product5, product3, product3, product3, bossAge, numericValue22, bossAge);
 					}
 				}
 			} else if (isEliteB(countIdentifier) || countIdentifier === 22) {
-				let product5 = clamp(radius * 1.51, .61, .94) * (clock > 0 ? 1 : clamp((radius2 - part.delay + .73) / .86, .13, .87)), point = colorValue.vx, yCoord = colorValue.vy;
-				if (countIdentifier === 14 ? index2.at("quill", colorValueXCoord, colorValueYCoord, computedValue, product5, product5, product5, Math.atan2(-point, 1), .12, (index % 2 ? 1 : -1) * .52 * sinFn12(radius2 * 5), tint) : pushInstance(index2, countIdentifier === 22 ? "hunter" : "dive", colorValueXCoord, colorValueYCoord, measure, point, yCoord, -1, product5, product5 * 1.12, radius2 * (countIdentifier === 1 ? 4 : 3)), clock > 0) {
+				let product5 = clamp(radius * 1.51, .61, .94) * (clock > 0 ? 1 : clamp((bossAge - part.delay + .73) / .86, .13, .87)), point = colorValue.vx, yCoord = colorValue.vy;
+				if (countIdentifier === 14 ? instancePool.at("quill", colorValueXCoord, colorValueYCoord, computedValue, product5, product5, product5, Math.atan2(-point, 1), .12, (index % 2 ? 1 : -1) * .52 * sin(bossAge * 5), tint) : pushInstance(instancePool, countIdentifier === 22 ? "hunter" : "dive", colorValueXCoord, colorValueYCoord, measure, point, yCoord, -1, product5, product5 * 1.12, bossAge * (countIdentifier === 1 ? 4 : 3)), clock > 0) {
 					let ratio = .79 * product5 / Math.hypot(point, yCoord, 1), product3 = ratio * 2.98;
-					pushInstance(index2, "fx-plume", colorValueXCoord - product3 * point, colorValueYCoord - product3 * yCoord, measure + product3, point, yCoord, -1, product5 * .31, product5 * 1.96, radius2, 16741926);
-					pushInstance(index2, "fx-flame", colorValueXCoord - ratio * point * 1.63, colorValueYCoord - ratio * yCoord * 1.63, measure + ratio * 1.63, point, yCoord, -1, product5 * .23, product5 * .91);
-					index2.at("flareHot", colorValueXCoord - ratio * point, colorValueYCoord - ratio * yCoord, computedValue - ratio, product5 * 2.3, product5 * 2.3, 1, 0, -.61, 0, 16757094);
+					pushInstance(instancePool, "fx-plume", colorValueXCoord - product3 * point, colorValueYCoord - product3 * yCoord, measure + product3, point, yCoord, -1, product5 * .31, product5 * 1.96, bossAge, 16741926);
+					pushInstance(instancePool, "fx-flame", colorValueXCoord - ratio * point * 1.63, colorValueYCoord - ratio * yCoord * 1.63, measure + ratio * 1.63, point, yCoord, -1, product5 * .23, product5 * .91);
+					instancePool.at("flareHot", colorValueXCoord - ratio * point, colorValueYCoord - ratio * yCoord, computedValue - ratio, product5 * 2.3, product5 * 2.3, 1, 0, -.61, 0, 16757094);
 				}
 			} else if (countIdentifier === 2) {
 				for (let numericValue22 = 0; numericValue22 < 14; numericValue22++) {
-					let ratio = numericValue22 / 14, total2 = lerp(timeValue.x, colorValueXCoord, ratio) + 1.86 * sinFn12(radius2 * 4 + ratio * math58 * 2 + index * math58) * sinFn12(math58 * ratio), total3 = lerp(timeValue.y, colorValueYCoord, ratio) + .54 * sinFn12(math58 * 3 * ratio + radius2 * 4) * sinFn12(ratio * math58);
-					index2.at("vertebra", total2, total3, lerp(-timeValue.d, computedValue, ratio), .61, .61, .49 + math59(timeValue.d - part.d) * .061, .45 * cosFn(ratio * product6 + radius2 * 4));
+					let ratio = numericValue22 / 14, total2 = lerp(timeValue.x, colorValueXCoord, ratio) + 1.86 * sin(bossAge * 4 + ratio * PI * 2 + index * PI) * sin(PI * ratio), total3 = lerp(timeValue.y, colorValueYCoord, ratio) + .54 * sin(PI * 3 * ratio + bossAge * 4) * sin(ratio * PI);
+					instancePool.at("vertebra", total2, total3, lerp(-timeValue.d, computedValue, ratio), .61, .61, .49 + abs(timeValue.d - part.d) * .061, .45 * cos(ratio * product6 + bossAge * 4));
 				}
-				index2.at("viper", colorValueXCoord, colorValueYCoord, computedValue, 1, 1, 1, .27 * sinFn12(radius2 * 4), .16, 0);
-				index2.at("spark", colorValueXCoord, colorValueYCoord + .75, computedValue + .81, .32, .45, .36, radius2, 0, 0, colorBright);
-				index2.at("light", colorValueXCoord, colorValueYCoord + .75, computedValue + .81, 1.54, 1.72, 1, 0, 0, 0, colorBright);
+				instancePool.at("viper", colorValueXCoord, colorValueYCoord, computedValue, 1, 1, 1, .27 * sin(bossAge * 4), .16, 0);
+				instancePool.at("spark", colorValueXCoord, colorValueYCoord + .75, computedValue + .81, .32, .45, .36, bossAge, 0, 0, colorBright);
+				instancePool.at("light", colorValueXCoord, colorValueYCoord + .75, computedValue + .81, 1.54, 1.72, 1, 0, 0, 0, colorBright);
 			} else if (countIdentifier === 4 || countIdentifier === 12) {
 				let negatedFlag = !part.decoy;
-				index2.at("facet", colorValueXCoord, colorValueYCoord, computedValue, .79, .87, .79, radius2 * 2.35, 0, .11 * sinFn12(radius2 * 3), negatedFlag ? 16741071 : 8555183);
-				negatedFlag && clock < .6 && (countIdentifier === 12 ? helperFunction62(index2, timeValue.x, timeValue.y, timeValue.d, colorValueXCoord, colorValueYCoord, part.d, 16750587, radius2 + index) : index2.segment("tracer", timeValue.x, timeValue.y, -timeValue.d + 1.18, colorValueXCoord, colorValueYCoord, computedValue, .096, colorBright), index2.at("ring", colorValueXCoord, colorValueYCoord, computedValue, .99, 1, .99, 0, ratio2, radius2, colorBright));
+				instancePool.at("facet", colorValueXCoord, colorValueYCoord, computedValue, .79, .87, .79, bossAge * 2.35, 0, .11 * sin(bossAge * 3), negatedFlag ? 16741071 : 8555183);
+				negatedFlag && clock < .6 && (countIdentifier === 12 ? helperFunction62(instancePool, timeValue.x, timeValue.y, timeValue.d, colorValueXCoord, colorValueYCoord, part.d, 16750587, bossAge + index) : instancePool.segment("tracer", timeValue.x, timeValue.y, -timeValue.d + 1.18, colorValueXCoord, colorValueYCoord, computedValue, .096, colorBright), instancePool.at("ring", colorValueXCoord, colorValueYCoord, computedValue, .99, 1, .99, 0, ratio2, bossAge, colorBright));
 			} else if (countIdentifier === 5) {
-				index2.at("hiveDrone", colorValueXCoord, colorValueYCoord, computedValue, .58, .58, .58, .17 * cosFn(radius2 * 3), .19, .24 * sinFn12(index + radius2 * 7));
-				for (let sidesLR72 of sidesLR7) index2.at("tracer", colorValueXCoord + sidesLR72 * .65, colorValueYCoord + .15, computedValue, .75, .064, .09, radius2 * 34 * sidesLR72, 0, 0, constantValue21);
+				instancePool.at("hiveDrone", colorValueXCoord, colorValueYCoord, computedValue, .58, .58, .58, .17 * cos(bossAge * 3), .19, .24 * sin(index + bossAge * 7));
+				for (let sideSign of sideSigns) instancePool.at("tracer", colorValueXCoord + sideSign * .65, colorValueYCoord + .15, computedValue, .75, .064, .09, bossAge * 34 * sideSign, 0, 0, constantValue21);
 			} else if (countIdentifier === 16) {
 				for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) {
-					let total2 = radius2 * 7 + numericValue22 * 1.047, total3 = .52 + .073 * numericValue22;
-					index2.at("shellFlake", colorValueXCoord + total3 * sinFn12(total2), .61 + .41 * numericValue22, computedValue + total3 * cosFn(total2), .49, .31, .29, total2, total2, radius2 * 6, 4215404);
+					let total2 = bossAge * 7 + numericValue22 * 1.047, total3 = .52 + .073 * numericValue22;
+					instancePool.at("shellFlake", colorValueXCoord + total3 * sin(total2), .61 + .41 * numericValue22, computedValue + total3 * cos(total2), .49, .31, .29, total2, total2, bossAge * 6, 4215404);
 				}
 				for (let numericValue22 = 0; numericValue22 < 9; numericValue22++) {
-					let ratio = numericValue22 / 9, total2 = colorValueXCoord + .22 * sinFn12(radius2 * 11 - ratio * 5);
-					index2.at("ring", total2, .3 + ratio * 2.82, computedValue, .28 + ratio * .64, 1, .28 + ratio * .68, radius2 + numericValue22, .19, .23, numericValue22 % 3 ? tint : constantValue21);
+					let ratio = numericValue22 / 9, total2 = colorValueXCoord + .22 * sin(bossAge * 11 - ratio * 5);
+					instancePool.at("ring", total2, .3 + ratio * 2.82, computedValue, .28 + ratio * .64, 1, .28 + ratio * .68, bossAge + numericValue22, .19, .23, numericValue22 % 3 ? tint : constantValue21);
 				}
 			} else if (countIdentifier === 21) {
 				let product3 = (index - 1) * 3.14;
-				index2.at("ring", product3, 1.32, -8.42, .94, 1, 1.27, 0, ratio2, radius2, tint);
-				index2.at("hammerOrb", colorValueXCoord, colorValueYCoord, computedValue, .48, .48, .48, 0, radius2, radius2 * 6, tint);
-			} else index2.at("quill", colorValueXCoord, colorValueYCoord, computedValue, .46 * 1.39, .64, .65, Math.atan2(part.tx - part.sx, part.sd), .12, (index % 2 ? 1 : -1) * .65 * sinFn12(radius2 * 5), tint), clock > 0 && (index2.segment("tracer", colorValueXCoord, colorValueYCoord + .12, computedValue, colorValueXCoord + (part.sx - colorValueXCoord) * .15, colorValueYCoord + .22, computedValue - 2.7, .126, tint), index2.at("spark", colorValueXCoord, colorValueYCoord + .16, computedValue + .68, .18, .19, .47, radius2, 0, radius2, tint));
-			clock > 0 && !isEliteA(countIdentifier) && !isEliteB(countIdentifier) && countIdentifier !== 22 && index2.segment("tracer", colorValueXCoord, colorValueYCoord, computedValue, colorValueXCoord + .06 * (part.sx - colorValueXCoord), colorValueYCoord + .08, computedValue - 1.48, .082, tint);
-			index2.at("light", colorValueXCoord, colorValueYCoord, computedValue + .14, radius * 2.61, radius * 2.36, 1, 0, 0, 0, part.decoy ? 6121369 : tint);
+				instancePool.at("ring", product3, 1.32, -8.42, .94, 1, 1.27, 0, ratio2, bossAge, tint);
+				instancePool.at("hammerOrb", colorValueXCoord, colorValueYCoord, computedValue, .48, .48, .48, 0, bossAge, bossAge * 6, tint);
+			} else instancePool.at("quill", colorValueXCoord, colorValueYCoord, computedValue, .46 * 1.39, .64, .65, Math.atan2(part.tx - part.sx, part.sd), .12, (index % 2 ? 1 : -1) * .65 * sin(bossAge * 5), tint), clock > 0 && (instancePool.segment("tracer", colorValueXCoord, colorValueYCoord + .12, computedValue, colorValueXCoord + (part.sx - colorValueXCoord) * .15, colorValueYCoord + .22, computedValue - 2.7, .126, tint), instancePool.at("spark", colorValueXCoord, colorValueYCoord + .16, computedValue + .68, .18, .19, .47, bossAge, 0, bossAge, tint));
+			clock > 0 && !isEliteA(countIdentifier) && !isEliteB(countIdentifier) && countIdentifier !== 22 && instancePool.segment("tracer", colorValueXCoord, colorValueYCoord, computedValue, colorValueXCoord + .06 * (part.sx - colorValueXCoord), colorValueYCoord + .08, computedValue - 1.48, .082, tint);
+			instancePool.at("light", colorValueXCoord, colorValueYCoord, computedValue + .14, radius * 2.61, radius * 2.36, 1, 0, 0, 0, part.decoy ? 6121369 : tint);
 		}
 	}
 	function statCapFor(statCapFor2, statCapFor3) {
@@ -3578,10 +3578,10 @@
 			handler39(chosenValue);
 		}
 		numericValue22 === 5 && !count && lengthValue && lengthValue.soldiers >= 2 && !colorValue.flankLine && !items74.some((item) => item.key === "flankLine") && (items74[2] = talentByKey.flankLine);
-		for (let { key: item } of items74) {
-			let indexOfResult = text.indexOf(item);
+		for (let { key: key } of items74) {
+			let indexOfResult = text.indexOf(key);
 			indexOfResult >= 0 && text.splice(indexOfResult, 1);
-			text.push(item);
+			text.push(key);
 		}
 		return items74.map((item) => item.key);
 	}

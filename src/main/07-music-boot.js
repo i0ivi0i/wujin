@@ -185,7 +185,7 @@
 		for (let item of timeValue.enemies || []) if (item && item.hp > 0 && item.d > 0 && item.d < 22 && (item.elite || ++constantValue >= 6)) return "push";
 		return "road";
 	}
-	var GameClass32 = class {
+	var MusicArranger = class {
 		constructor(entry, state) {
 			this.a = entry;
 			this.kit = new Map();
@@ -544,7 +544,7 @@
 		"warden",
 		"dragon",
 		"wisp"
-	]), GameClass33 = class {
+	]), MusicEngine = class {
 		constructor(entry) {
 			this.settings = entry;
 			this.mobile = false;
@@ -655,7 +655,7 @@
 			this.mobile = fallbackHelper6(window.navigator);
 			let createFallbackValue2 = this.ctx = new createFallbackValue(), createMasterChainResult = AudioLayer.createMasterChain(createFallbackValue2, this.settings, this.mobile);
 			this.mix = createMasterChainResult.mix, this.ambience = createMasterChainResult.ambience, this.shots = createMasterChainResult.shots, this.impacts = createMasterChainResult.impacts, this.launchesBus = createMasterChainResult.launchesBus;
-			this.score = new GameClass32(createFallbackValue2, this.mix);
+			this.score = new MusicArranger(createFallbackValue2, this.mix);
 			AudioLayer.init(createFallbackValue2);
 			this.settings.sfx && this.warm(createFallbackValue2);
 		}
@@ -1217,22 +1217,22 @@
 	};
 	var element = byId("scene");
 	function helperFunction46() {
-		let timeValue = helperFunction21(), gameClass = new GameClass23(element, timeValue), handler = () => {
+		let timeValue = helperFunction21(), gpuRenderer = new GpuRenderer(element, timeValue), handler = () => {
 			flagValue || (setHidden("boot", false), window.__erMark("gfReady"), flagValue = true);
 		};
-		Object.assign(window, { waitForEngine: gameClass.ready });
-		let gameClass2 = new GameClass27(gameClass.rig, timeValue), gameClass3 = new GameClass33(timeValue), textValue = "home", numericValue = 0, timestamp = performance.now(), numericValue2 = 0, flagValue = false, flagValue2 = false, gameClass4 = new GameClass17(helperFunction20, () => textValue === "play" || textValue === "ending", () => gameClass.conserve);
+		Object.assign(window, { waitForEngine: gpuRenderer.ready });
+		let hudRenderer = new HudRenderer(gpuRenderer.rig, timeValue), musicEngine = new MusicEngine(timeValue), screenMode = "home", numericValue = 0, timestamp = performance.now(), numericValue2 = 0, flagValue = false, flagValue2 = false, updateLoop = new UpdateLoop(helperFunction20, () => screenMode === "play" || screenMode === "ending", () => gpuRenderer.conserve);
 		function helperFunction() {
-			gameClass.resumeSampling();
-			gameClass4.start();
+			gpuRenderer.resumeSampling();
+			updateLoop.start();
 		}
-		let NumberResult = Number(new URL(location.href).searchParams.get("route")), handler2 = () => Math.floor(1e4 + Math.random() * 9e4), handler3 = () => new UnitEntity(NumberResult > 0 && NumberResult < 1e9 ? NumberResult : handler2(), timeValue), handler3Result = handler3(), handler4 = () => {}, localValue = new Set(), gameClass5 = new GameClass16(), constantValue = 0, constantValue2 = 0, numericValue3 = 0;
+		let NumberResult = Number(new URL(location.href).searchParams.get("route")), handler2 = () => Math.floor(1e4 + Math.random() * 9e4), handler3 = () => new UnitEntity(NumberResult > 0 && NumberResult < 1e9 ? NumberResult : handler2(), timeValue), unit = handler3(), handler4 = () => {}, localValue = new Set(), frameClock = new FrameClock(), constantValue = 0, constantValue2 = 0, numericValue3 = 0;
 		function helperFunction2() {
 			if (!constantValue && !constantValue2) return;
 			window.clearTimeout(constantValue);
 			window.clearInterval(constantValue2);
 			constantValue = constantValue2 = 0;
-			gameClass3.silence();
+			musicEngine.silence();
 			let __erQueryResult = window.__erQuery("[data-action=listen]");
 			__erQueryResult && (__erQueryResult.textContent = translate("试听配乐"));
 			let __erByIdResult = window.__erById("listening");
@@ -1240,10 +1240,10 @@
 		}
 		function helperFunction3() {
 			if (!timeValue.music || !timeValue.musicGain) return;
-			let chosenValue = constantValue2 ? numericValue3 + 1 : handler3Result.round;
+			let chosenValue = constantValue2 ? numericValue3 + 1 : unit.round;
 			helperFunction2();
 			numericValue3 = chosenValue;
-			gameClass3.wake();
+			musicEngine.wake();
 			let zone = stageInfo(totalHelper3(chosenValue)).zone, timestamp = performance.now(), __erQueryResult = window.__erQuery("[data-action=listen]");
 			__erQueryResult && (__erQueryResult.textContent = translate("下一首"));
 			let element = byId("listening");
@@ -1251,72 +1251,72 @@
 			element.textContent = handler23(chosenValue);
 			let handler = () => {
 				let product = (performance.now() - timestamp) * .001;
-				if (product > 11 || document.hidden || gameClass8.mode !== "settings" || !element.isConnected) {
+				if (product > 11 || document.hidden || menuController.mode !== "settings" || !element.isConnected) {
 					helperFunction2();
 					return;
 				}
-				gameClass3.previewMusic(chosenValue, zone, product);
+				musicEngine.previewMusic(chosenValue, zone, product);
 			};
 			constantValue2 = window.setInterval(handler, 60);
 			handler();
 		}
-		let gameClass6 = new GameClass31(timeValue), gameClass7 = new GameClass14();
+		let rankings = new Rankings(timeValue), runRecorder = new RunRecorder();
 		function helperFunction4(inputValue, inputValue2 = 0) {
-			gameClass7.add(handler3Result, inputValue, inputValue2);
-			gameClass6.run?.input(handler3Result, inputValue, inputValue2);
+			runRecorder.add(unit, inputValue, inputValue2);
+			rankings.run?.input(unit, inputValue, inputValue2);
 		}
-		let flagValue3 = false, flagValue4 = true, flagValue5 = false, gameClass8 = new GameClass28(timeValue, gameClass6, {
+		let flagValue3 = false, flagValue4 = true, flagValue5 = false, menuController = new MenuController(timeValue, rankings, {
 			musicSample: helperFunction3,
 			audition: () => {
 				helperFunction2();
-				gameClass3.audition(handler3Result);
+				musicEngine.audition(unit);
 				window.clearTimeout(constantValue);
 				constantValue = window.setTimeout(() => {
-					textValue !== "play" && textValue !== "ending" && gameClass3.silence();
+					screenMode !== "play" && screenMode !== "ending" && musicEngine.silence();
 					constantValue = 0;
 				}, 2550);
 			},
 			preview: (preview) => {
-				gameClass8.mode !== "settings" && helperFunction2();
-				gameClass.preview(preview);
+				menuController.mode !== "settings" && helperFunction2();
+				gpuRenderer.preview(preview);
 			},
-			raster: () => gameClass.mobile ? gameClass.output : undefined,
+			raster: () => gpuRenderer.mobile ? gpuRenderer.output : undefined,
 			start: () => helperFunction10(),
 			resumeSlot: (resumeSlot) => helperFunction10(resumeSlot),
 			card: (card) => {
-				textValue !== "draft" || !handler3Result.chooseCard(card, 795) || (helperFunction22(timeValue, handler3Result), gameClass6.record(handler3Result, "pick", card), gameClass8.saving = saveProfile(timeValue), gameClass7.start(handler3Result), helperFunction4(4, Number(handler3Result.assist)), flagValue2 ? (textValue = "play", gameClass8.close(), helperFunction6(), gameClass3.wake(), gameClass2.resize(), gameClass2.update(handler3Result), timestamp = performance.now(), numericValue = 0, gameClass5.reset(), helperFunction()) : helperFunction11(), gameClass3.selectCard(handler3Result));
+				screenMode !== "draft" || !unit.chooseCard(card, 795) || (helperFunction22(timeValue, unit), rankings.record(unit, "pick", card), menuController.saving = saveProfile(timeValue), runRecorder.start(unit), helperFunction4(4, Number(unit.assist)), flagValue2 ? (screenMode = "play", menuController.close(), helperFunction6(), musicEngine.wake(), hudRenderer.resize(), hudRenderer.update(unit), timestamp = performance.now(), numericValue = 0, frameClock.reset(), helperFunction()) : helperFunction11(), musicEngine.selectCard(unit));
 			},
 			reroll: () => {
-				textValue !== "draft" || !chosenHelper31(timeValue, handler3Result) || (gameClass3.selectCard(handler3Result, true), gameClass6.record(handler3Result, "refresh"), gameClass8.saving = saveProfile(timeValue), gameClass8.open("draft", handler3Result));
+				screenMode !== "draft" || !chosenHelper31(timeValue, unit) || (musicEngine.selectCard(unit, true), rankings.record(unit, "refresh"), menuController.saving = saveProfile(timeValue), menuController.open("draft", unit));
 			},
 			saveHome: () => {
-				if (textValue !== "pause") return;
-				let homeValue = gameClass6.run;
-				if (gameClass8.saving = gameClass7.save(timeValue, handler3Result, homeValue?.suspend(handler3Result)), !gameClass8.saving) {
-					gameClass8.open("pause", handler3Result);
+				if (screenMode !== "pause") return;
+				let homeValue = rankings.run;
+				if (menuController.saving = runRecorder.save(timeValue, unit, homeValue?.suspend(unit)), !menuController.saving) {
+					menuController.open("pause", unit);
 					return;
 				}
 				homeValue?.transferred();
-				gameClass8.close();
+				menuController.close();
 				helperFunction9();
 			},
 			cash: () => {
-				textValue !== "pause" && textValue !== "draft" || (handler3Result.reason = "主动结算", helperFunction15(), textValue = "report", gameClass8.open("result", handler3Result));
+				screenMode !== "pause" && screenMode !== "draft" || (unit.reason = "主动结算", helperFunction15(), screenMode = "report", menuController.open("result", unit));
 			},
 			home: () => helperFunction9(),
 			resume: () => helperFunction14(),
 			configure: () => helperFunction8(),
-			tap: () => gameClass3.tap()
+			tap: () => musicEngine.tap()
 		});
-		window.__ER_MENU_BUTTON = (action, identifier) => gameClass8.pressButton(action, identifier);
+		window.__ER_MENU_BUTTON = (action, identifier) => menuController.pressButton(action, identifier);
 		function helperFunction5(inputValue) {
-			handler3Result.steer.command(inputValue);
-			helperFunction4(0, handler3Result.steer.target);
+			unit.steer.command(inputValue);
+			helperFunction4(0, unit.steer.target);
 		}
 		function helperFunction6() {
 			localValue.clear();
 			handler4();
-			handler3Result.steer.stop();
+			unit.steer.stop();
 			helperFunction4(2);
 		}
 		function helperFunction7() {
@@ -1324,38 +1324,38 @@
 			byId("soundIcon").setAttribute("href", fallbackValue ? "#i-audio" : "#i-mute");
 			byId("sound").setAttribute("aria-label", fallbackValue ? "关闭声音" : "打开声音");
 			(constantValue && !timeValue.sfx || constantValue2 && (!timeValue.music || !timeValue.musicGain)) && helperFunction2();
-			fallbackValue ? gameClass3.levels() : gameClass3.silence();
+			fallbackValue ? musicEngine.levels() : musicEngine.silence();
 		}
 		function helperFunction8() {
-			handler3Result.assist = timeValue.assist;
-			helperFunction4(4, Number(handler3Result.assist));
+			unit.assist = timeValue.assist;
+			helperFunction4(4, Number(unit.assist));
 			helperFunction7();
-			gameClass.resize();
-			textValue === "home" && gameClass2.home();
-			textValue !== "home" && textValue !== "draft" && (gameClass2.resize(), gameClass.draw(handler3Result, 0, 1, false), gameClass2.draw(handler3Result, 0));
+			gpuRenderer.resize();
+			screenMode === "home" && hudRenderer.home();
+			screenMode !== "home" && screenMode !== "draft" && (hudRenderer.resize(), gpuRenderer.draw(unit, 0, 1, false), hudRenderer.draw(unit, 0));
 		}
 		function helperFunction9() {
-			gameClass6.leave();
-			textValue = "home";
-			gameClass4.stop();
+			rankings.leave();
+			screenMode = "home";
+			updateLoop.stop();
 			helperFunction6();
-			handler3Result = handler3();
-			gameClass.reset();
-			gameClass.rig.reset(true);
-			gameClass.draw(handler3Result, 0, 1, true);
-			gameClass2.home();
-			gameClass6.preview();
-			gameClass3.silence();
+			unit = handler3();
+			gpuRenderer.reset();
+			gpuRenderer.rig.reset(true);
+			gpuRenderer.draw(unit, 0, 1, true);
+			hudRenderer.home();
+			rankings.preview();
+			musicEngine.silence();
 			numericValue = 0;
 			timestamp = performance.now();
 		}
 		async function helperFunction10(inputValue) {
 			if (flagValue3) return;
 			helperFunction6();
-			gameClass8.close();
-			let chosenValue = inputValue === undefined ? undefined : timeValue.saves[inputValue], takeResult = gameClass7.take(chosenValue);
+			menuController.close();
+			let chosenValue = inputValue === undefined ? undefined : timeValue.saves[inputValue], takeResult = runRecorder.take(chosenValue);
 			flagValue3 = true;
-			gameClass3.wake();
+			musicEngine.wake();
 			let element = byId("startText");
 			try {
 				if (chosenValue?.paused && !takeResult) {
@@ -1368,77 +1368,77 @@
 							element.textContent = translateResult + " " + numericValue + "%";
 						});
 					} catch {
-						gameClass3.silence();
-						gameClass8.open("saves");
-						gameClass8.readError();
+						musicEngine.silence();
+						menuController.open("saves");
+						menuController.readError();
 						return;
 					}
 				}
-				await gameClass.ready;
+				await gpuRenderer.ready;
 			} finally {
 				chosenValue?.paused && (byId("entry").inert = false, byId("tools").inert = false);
 				flagValue3 = false;
 				element.textContent = translate("开始游戏");
 			}
-			if (handler3Result = takeResult || (chosenValue ? UnitEntity.restore(chosenValue) : handler3()), gameClass7.start(handler3Result, chosenValue), gameClass6.begin(handler3Result, !!chosenValue), chosenValue && !handler3Result.choosing && handler3Result.mobilize() && helperFunction4(5, 795), handler3Result.assist = timeValue.assist, helperFunction4(4, Number(handler3Result.assist)), handler3Result.choosing) {
+			if (unit = takeResult || (chosenValue ? UnitEntity.restore(chosenValue) : handler3()), runRecorder.start(unit, chosenValue), rankings.begin(unit, !!chosenValue), chosenValue && !unit.choosing && unit.mobilize() && helperFunction4(5, 795), unit.assist = timeValue.assist, helperFunction4(4, Number(unit.assist)), unit.choosing) {
 				flagValue2 = false;
-				textValue = "draft";
-				gameClass8.open("draft", handler3Result);
-				gameClass3.treasure(handler3Result);
+				screenMode = "draft";
+				menuController.open("draft", unit);
+				musicEngine.treasure(unit);
 				return;
 			}
 			helperFunction11();
 		}
 		function helperFunction11() {
-			let conditionFlag = textValue === "home";
-			textValue = "play";
-			gameClass8.close();
+			let conditionFlag = screenMode === "home";
+			screenMode = "play";
+			menuController.close();
 			helperFunction6();
-			gameClass3.begin(handler3Result.events.some((event) => event.k === "growth" && event.peak));
-			gameClass.reset();
-			gameClass5.reset();
-			(!conditionFlag || handler3Result.rail.on || handler3Result.elapsed) && gameClass.rig.reset();
-			gameClass2.match();
-			gameClass2.update(handler3Result);
-			gameClass6.race(handler3Result);
-			gameClass.start(handler3Result);
-			flagValue5 = flagValue4 && conditionFlag && handler3Result.round === 1 && !handler3Result.elapsed;
-			flagValue5 && (gameClass2.motion = .46);
+			musicEngine.begin(unit.events.some((event) => event.k === "growth" && event.peak));
+			gpuRenderer.reset();
+			frameClock.reset();
+			(!conditionFlag || unit.rail.on || unit.elapsed) && gpuRenderer.rig.reset();
+			hudRenderer.match();
+			hudRenderer.update(unit);
+			rankings.race(unit);
+			gpuRenderer.start(unit);
+			flagValue5 = flagValue4 && conditionFlag && unit.round === 1 && !unit.elapsed;
+			flagValue5 && (hudRenderer.motion = .46);
 			flagValue4 = false;
 			numericValue = 0;
 			timestamp = performance.now();
 			helperFunction();
 		}
 		function helperFunction12() {
-			flagValue2 = textValue === "play";
-			textValue = "draft";
+			flagValue2 = screenMode === "play";
+			screenMode = "draft";
 			helperFunction6();
-			gameClass3.treasure(handler3Result);
-			helperFunction22(timeValue, handler3Result);
-			gameClass6.record(handler3Result, "bank");
-			gameClass8.saving = saveProfile(timeValue);
-			gameClass8.open("draft", handler3Result);
+			musicEngine.treasure(unit);
+			helperFunction22(timeValue, unit);
+			rankings.record(unit, "bank");
+			menuController.saving = saveProfile(timeValue);
+			menuController.open("draft", unit);
 		}
 		function helperFunction13() {
-			textValue !== "play" || handler3Result.end || (textValue = "pause", gameClass4.stop(), helperFunction6(), gameClass6.run?.sync(handler3Result), gameClass3.silence(), gameClass8.open("pause", handler3Result));
+			screenMode !== "play" || unit.end || (screenMode = "pause", updateLoop.stop(), helperFunction6(), rankings.run?.sync(unit), musicEngine.silence(), menuController.open("pause", unit));
 		}
 		function helperFunction14() {
-			textValue === "pause" && (gameClass6.run?.reconnect(), textValue = "play", gameClass3.wake(), timestamp = performance.now(), numericValue = 0, gameClass5.reset(), helperFunction());
+			screenMode === "pause" && (rankings.run?.reconnect(), screenMode = "play", musicEngine.wake(), timestamp = performance.now(), numericValue = 0, frameClock.reset(), helperFunction());
 		}
 		function helperFunction15() {
-			textValue = "ending";
+			screenMode = "ending";
 			numericValue2 = .94;
 			helperFunction6();
-			gameClass3.endScore();
-			gameClass8.record = fallbackValueHelper(timeValue, handler3Result);
-			gameClass8.saving = saveProfile(timeValue);
-			gameClass6.record(handler3Result, "end");
+			musicEngine.endScore();
+			menuController.record = fallbackValueHelper(timeValue, unit);
+			menuController.saving = saveProfile(timeValue);
+			rankings.record(unit, "end");
 		}
 		function helperFunction16() {
-			textValue === "home" && gameClass8.mode === "closed" && helperFunction10();
+			screenMode === "home" && menuController.mode === "closed" && helperFunction10();
 		}
 		function helperFunction17() {
-			textValue === "pause" ? (gameClass8.close(), helperFunction14()) : helperFunction13();
+			screenMode === "pause" ? (menuController.close(), helperFunction14()) : helperFunction13();
 		}
 		function helperFunction18() {
 			let element = byId("language");
@@ -1450,50 +1450,50 @@
 		}
 		document.addEventListener("change", (event) => {
 			let __erSafeElResult = window.__erSafeEl(event.target);
-			__erSafeElResult.tagName !== "SELECT" || !__erSafeElResult.hasAttribute("data-lang") || (helperFunction24(__erSafeElResult.value, true), helperFunction18(), helperFunction8(), gameClass8.mode === "settings" && gameClass8.relabel(), textValue === "home" && gameClass6.refreshLabels());
+			__erSafeElResult.tagName !== "SELECT" || !__erSafeElResult.hasAttribute("data-lang") || (helperFunction24(__erSafeElResult.value, true), helperFunction18(), helperFunction8(), menuController.mode === "settings" && menuController.relabel(), screenMode === "home" && rankings.refreshLabels());
 		});
 		helperFunction18();
 		byId("play").onclick = helperFunction16;
-		byId("growth").onclick = () => gameClass8.open("base");
-		byId("map").onclick = () => gameClass8.open("guide");
-		byId("commander").onclick = () => gameClass8.open("alias");
-		byId("leaderboard").onclick = () => gameClass8.open("saves");
-		byId("archives").onclick = () => gameClass8.open("saves");
-		byId("settings").onclick = () => gameClass8.open("settings");
+		byId("growth").onclick = () => menuController.open("base");
+		byId("map").onclick = () => menuController.open("guide");
+		byId("commander").onclick = () => menuController.open("alias");
+		byId("leaderboard").onclick = () => menuController.open("saves");
+		byId("archives").onclick = () => menuController.open("saves");
+		byId("settings").onclick = () => menuController.open("settings");
 		byId("pause").onclick = helperFunction17;
 		byId("sound").onclick = () => {
 			let onclickFallbackValue = timeValue.sfx || timeValue.music;
 			onclickFallbackValue ? (timeValue.unmute = Number(timeValue.sfx) + 2 * Number(timeValue.music), timeValue.music = timeValue.sfx = false) : (timeValue.sfx = !!(timeValue.unmute & 1), timeValue.music = !!(timeValue.unmute & 2));
-			gameClass8.saving = saveProfile(timeValue);
+			menuController.saving = saveProfile(timeValue);
 			helperFunction7();
-			onclickFallbackValue || (gameClass3.wake(), gameClass3.tap(), textValue === "home" && window.setTimeout(() => {
-				textValue === "home" && !constantValue2 && !constantValue && gameClass3.silence();
+			onclickFallbackValue || (musicEngine.wake(), musicEngine.tap(), screenMode === "home" && window.setTimeout(() => {
+				screenMode === "home" && !constantValue2 && !constantValue && musicEngine.silence();
 			}, 600));
 		};
 		let handler5 = () => {
-			textValue === "play" && gameClass8.mode === "closed" && handler3Result.support() && helperFunction4(3);
+			screenMode === "play" && menuController.mode === "closed" && unit.support() && helperFunction4(3);
 		};
-		handler4 = helperFunctionHelper(element, byId("skill"), gameClass.rig, () => textValue === "play" && gameClass8.mode === "closed" ? handler3Result : undefined, () => timeValue.sensitivity, helperFunction5, handler5);
+		handler4 = helperFunctionHelper(element, byId("skill"), gpuRenderer.rig, () => screenMode === "play" && menuController.mode === "closed" ? unit : undefined, () => timeValue.sensitivity, helperFunction5, handler5);
 		let handler6 = () => {
 			let difference = Number(localValue.has("ArrowRight") || localValue.has("KeyD")) - Number(localValue.has("ArrowLeft") || localValue.has("KeyA"));
-			handler3Result.steer.steer(difference);
+			unit.steer.steer(difference);
 			helperFunction4(1, difference);
 		};
 		window.addEventListener("keydown", (event) => {
 			let code = event.code;
-			if (!event.target?.closest?.("#posterDialog") && !(event.altKey || event.ctrlKey || event.metaKey || event.isComposing) && !(((typeof HTMLInputElement !== "undefined" && event.target instanceof HTMLInputElement) || (typeof HTMLSelectElement !== "undefined" && event.target instanceof HTMLSelectElement) || event.target?.tagName === "INPUT" || event.target?.tagName === "SELECT") && event.code !== "Escape") && !(event.target?.tagName === "A" && event.code === "Enter") && !(event.target?.tagName === "BUTTON" && textValue === "home" && ["Enter", "Space"].includes(code))) {
-				if (gameClass8.mode !== "closed") {
-					if (gameClass8.mode === "draft" && !event.repeat && [
+			if (!event.target?.closest?.("#posterDialog") && !(event.altKey || event.ctrlKey || event.metaKey || event.isComposing) && !(((typeof HTMLInputElement !== "undefined" && event.target instanceof HTMLInputElement) || (typeof HTMLSelectElement !== "undefined" && event.target instanceof HTMLSelectElement) || event.target?.tagName === "INPUT" || event.target?.tagName === "SELECT") && event.code !== "Escape") && !(event.target?.tagName === "A" && event.code === "Enter") && !(event.target?.tagName === "BUTTON" && screenMode === "home" && ["Enter", "Space"].includes(code))) {
+				if (menuController.mode !== "closed") {
+					if (menuController.mode === "draft" && !event.repeat && [
 						"Digit1",
 						"Digit2",
 						"Digit3",
 						"KeyR"
 					].includes(code)) {
 						event.preventDefault();
-						gameClass8.key(code);
+						menuController.key(code);
 						return;
 					}
-					code === "Escape" || code === "KeyP" && gameClass8.mode === "pause" ? (event.preventDefault(), event.repeat || gameClass8.back()) : !(event.target?.tagName === "BUTTON" && byId("curtain").contains(event.target)) && (code === "Space" || code === "Enter") && gameClass8.mode === "pause" && (event.preventDefault(), event.repeat || helperFunction17());
+					code === "Escape" || code === "KeyP" && menuController.mode === "pause" ? (event.preventDefault(), event.repeat || menuController.back()) : !(event.target?.tagName === "BUTTON" && byId("curtain").contains(event.target)) && (code === "Space" || code === "Enter") && menuController.mode === "pause" && (event.preventDefault(), event.repeat || helperFunction17());
 					return;
 				}
 				if (code === "Escape" || code === "KeyP") {
@@ -1501,9 +1501,9 @@
 					event.repeat || helperFunction17();
 					return;
 				}
-				if (code === "Space" || code === "Enter" && textValue === "home") {
+				if (code === "Space" || code === "Enter" && screenMode === "home") {
 					if (event.preventDefault(), event.repeat) return;
-					textValue === "home" ? helperFunction16() : handler5();
+					screenMode === "home" ? helperFunction16() : handler5();
 					return;
 				}
 				if ([
@@ -1513,8 +1513,8 @@
 					"ArrowRight"
 				].includes(code)) {
 					if (event.preventDefault(), event.repeat) return;
-					textValue === "home" && helperFunction16();
-					textValue === "play" && (localValue.add(code), handler6());
+					screenMode === "home" && helperFunction16();
+					screenMode === "play" && (localValue.add(code), handler6());
 				}
 			}
 		});
@@ -1522,7 +1522,7 @@
 			localValue.delete(event.code) && handler6();
 		});
 		let handler7 = () => {
-			document.hidden || !(timeValue.sfx || timeValue.music) || (textValue === "play" && !gameClass3.running && gameClass3.wake(), textValue === "draft" && !gameClass3.running && gameClass3.treasure(handler3Result, false));
+			document.hidden || !(timeValue.sfx || timeValue.music) || (screenMode === "play" && !musicEngine.running && musicEngine.wake(), screenMode === "draft" && !musicEngine.running && musicEngine.treasure(unit, false));
 		};
 		window.addEventListener("touchend", handler7, {
 			capture: true,
@@ -1536,55 +1536,55 @@
 		window.addEventListener("pageshow", handler7);
 		let handler8 = () => {
 			helperFunction6();
-			textValue === "play" && helperFunction13();
+			screenMode === "play" && helperFunction13();
 		};
 		window.addEventListener("blur", handler8);
 		window.addEventListener("pagehide", () => {
 			handler8();
-			textValue === "draft" && gameClass3.silence();
+			screenMode === "draft" && musicEngine.silence();
 		});
 		document.addEventListener("visibilitychange", () => {
-			document.hidden ? (helperFunction2(), handler8(), gameClass3.silence(), gameClass4.stop()) : (gameClass6.run?.reconnect(), timestamp = performance.now(), textValue === "ending" && helperFunction(), textValue === "home" && gameClass8.mode === "closed" && gameClass6.preview(), handler7());
+			document.hidden ? (helperFunction2(), handler8(), musicEngine.silence(), updateLoop.stop()) : (rankings.run?.reconnect(), timestamp = performance.now(), screenMode === "ending" && helperFunction(), screenMode === "home" && menuController.mode === "closed" && rankings.preview(), handler7());
 		});
 		let constantValue3 = 0;
 		function helperFunction19() {
-			gameClass.resize();
-			textValue !== "home" && textValue !== "draft" && (gameClass2.resize(), textValue !== "play" && (gameClass.draw(handler3Result, 0, 1, false), gameClass2.draw(handler3Result, 0)));
+			gpuRenderer.resize();
+			screenMode !== "home" && screenMode !== "draft" && (hudRenderer.resize(), screenMode !== "play" && (gpuRenderer.draw(unit, 0, 1, false), hudRenderer.draw(unit, 0)));
 		}
 		window.addEventListener("resize", () => {
 			window.clearTimeout(constantValue3);
-			constantValue3 = window.setTimeout(helperFunction19, gameClass.mobile ? 95 : 40);
+			constantValue3 = window.setTimeout(helperFunction19, gpuRenderer.mobile ? 95 : 40);
 		});
 		function helperFunction20(inputValue) {
-			let computedValue = Math.max(timestamp, gameClass4.frameTime), advanceResult = gameClass5.advance((computedValue - timestamp) * .001);
-			if (timestamp = computedValue, textValue === "play") {
+			let computedValue = Math.max(timestamp, updateLoop.frameTime), advanceResult = frameClock.advance((computedValue - timestamp) * .001);
+			if (timestamp = computedValue, screenMode === "play") {
 				if (flagValue5) {
-					gameClass.draw(handler3Result, Math.min(.04, advanceResult), 1, false, gameClass4.usingTimer);
-					gameClass2.draw(handler3Result, Math.min(.04, advanceResult));
-					flagValue5 = gameClass.rig.intro > .164;
-					flagValue5 || (gameClass5.reset(), gameClass.resumeSampling());
+					gpuRenderer.draw(unit, Math.min(.04, advanceResult), 1, false, updateLoop.usingTimer);
+					hudRenderer.draw(unit, Math.min(.04, advanceResult));
+					flagValue5 = gpuRenderer.rig.intro > .164;
+					flagValue5 || (frameClock.reset(), gpuRenderer.resumeSampling());
 					return;
 				}
-				for (numericValue += handler3Result.reflexTime > 0 && timeValue.fx > 0 ? advanceResult * .64 : advanceResult; numericValue >= simStep && !handler3Result.end && !handler3Result.choosing;) handler3Result.step(), numericValue -= simStep;
-				gameClass6.run?.update(handler3Result);
-				gameClass6.race(handler3Result);
-				gameClass3.mixFrame(handler3Result.events, handler3Result);
-				for (let event of handler3Result.events) event.k === "rail" ? (event.n === 7 || event.n === 5) && gameClass.rig.kick(.09 * timeValue.fx, .42 * timeValue.fx) : (gameClass.effect(event), gameClass2.event(event, handler3Result));
-				handler3Result.events.length = 0;
-				handler3Result.end || gameClass3.tick(handler3Result);
-				gameClass.draw(handler3Result, advanceResult, clamp(numericValue / simStep, 0, 1), false, gameClass4.usingTimer);
-				gameClass2.present(handler3Result, advanceResult, gameClass.underLoad);
-				handler3Result.end ? helperFunction15() : handler3Result.choosing && helperFunction12();
-				handler3Result.choosing && gameClass.prepareNext(handler3Result.round);
-			} else textValue === "ending" && (gameClass.draw(handler3Result, advanceResult, 1, false), gameClass2.draw(handler3Result, advanceResult), numericValue2 -= advanceResult, numericValue2 <= 0 && (textValue = "report", gameClass8.open("result", handler3Result)));
-			textValue === "play" && gameClass.finishFrame(inputValue);
+				for (numericValue += unit.reflexTime > 0 && timeValue.fx > 0 ? advanceResult * .64 : advanceResult; numericValue >= simStep && !unit.end && !unit.choosing;) unit.step(), numericValue -= simStep;
+				rankings.run?.update(unit);
+				rankings.race(unit);
+				musicEngine.mixFrame(unit.events, unit);
+				for (let event of unit.events) event.k === "rail" ? (event.n === 7 || event.n === 5) && gpuRenderer.rig.kick(.09 * timeValue.fx, .42 * timeValue.fx) : (gpuRenderer.effect(event), hudRenderer.event(event, unit));
+				unit.events.length = 0;
+				unit.end || musicEngine.tick(unit);
+				gpuRenderer.draw(unit, advanceResult, clamp(numericValue / simStep, 0, 1), false, updateLoop.usingTimer);
+				hudRenderer.present(unit, advanceResult, gpuRenderer.underLoad);
+				unit.end ? helperFunction15() : unit.choosing && helperFunction12();
+				unit.choosing && gpuRenderer.prepareNext(unit.round);
+			} else screenMode === "ending" && (gpuRenderer.draw(unit, advanceResult, 1, false), hudRenderer.draw(unit, advanceResult), numericValue2 -= advanceResult, numericValue2 <= 0 && (screenMode = "report", menuController.open("result", unit)));
+			screenMode === "play" && gpuRenderer.finishFrame(inputValue);
 		}
 		helperFunction8();
-		gameClass.rig.reset(true);
-		gameClass.draw(handler3Result, 0, 1, true);
+		gpuRenderer.rig.reset(true);
+		gpuRenderer.draw(unit, 0, 1, true);
 		handler();
 		let handler9 = () => {
-			gameClass.init(handler3Result.level);
+			gpuRenderer.init(unit.level);
 			playSfx(timeValue);
 			document.fonts?.load("900 18px BarlowHUD", "0123456789").catch(() => {});
 		};

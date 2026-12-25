@@ -1,18 +1,18 @@
 	/* Three.js r160 符号桥接、场景图集与材质。 */
-const {PCFSoftShadowMap:threeNamespace,BackSide:threeNamespace2,DoubleSide:threeNamespace3,NormalBlending:threeNamespace4,AdditiveBlending:threeNamespace5,RepeatWrapping:threeNamespace6,ClampToEdgeWrapping:threeNamespace7,LinearFilter:threeNamespace8,SRGBColorSpace:threeNamespace9,DynamicDrawUsage:threeNamespace10,Vector2:threeNamespace11,Quaternion:threeNamespace12,Vector3:threeNamespace13,Matrix3:threeNamespace14,Texture:threeNamespace15,Vector4:threeNamespace16,Box3:threeNamespace17,Matrix4:threeNamespace18,Euler:threeNamespace19,Color:threeNamespace20,MeshBasicMaterial:threeNamespace21,Float32BufferAttribute:threeNamespace22,BufferGeometry:threeNamespace23,Mesh:threeNamespace24,BoxGeometry:threeNamespace25,ShaderMaterial:threeNamespace26,PerspectiveCamera:threeNamespace27,Group:threeNamespace28,Fog:threeNamespace29,Scene:threeNamespace30,InterleavedBufferAttribute:threeNamespace31,InstancedBufferAttribute:threeNamespace32,InstancedMesh:threeNamespace33,Frustum:threeNamespace34,CanvasTexture:threeNamespace35,CylinderGeometry:threeNamespace36,ConeGeometry:threeNamespace37,IcosahedronGeometry:threeNamespace38,OctahedronGeometry:threeNamespace39,PlaneGeometry:threeNamespace40,RingGeometry:threeNamespace41,SphereGeometry:threeNamespace42,TorusGeometry:threeNamespace43,MeshStandardMaterial:threeNamespace44,HemisphereLight:threeNamespace45,OrthographicCamera:threeNamespace46,DirectionalLight:threeNamespace47,InstancedBufferGeometry:threeNamespace48,InstancedInterleavedBuffer:threeNamespace49,WebGLRenderer:threeNamespace50}=window.__T160;
-	var dataObject27 = { value: new threeNamespace15() }, dataObject28 = { value: new threeNamespace15() }, dataObject29 = { value: 0 }, dataObject30 = { value: 0 }, dataObject31 = { value: 0 }, items68 = Array.from({ length: 3 }, () => ({
-		map: new threeNamespace15(),
+const {PCFSoftShadowMap,BackSide,DoubleSide,NormalBlending,AdditiveBlending,RepeatWrapping,ClampToEdgeWrapping,LinearFilter,SRGBColorSpace,DynamicDrawUsage,Vector2,Quaternion,Vector3,Matrix3,Texture,Vector4,Box3,Matrix4,Euler,Color,MeshBasicMaterial,Float32BufferAttribute,BufferGeometry,Mesh,BoxGeometry,ShaderMaterial,PerspectiveCamera,Group,Fog,Scene,InterleavedBufferAttribute,InstancedBufferAttribute,InstancedMesh,Frustum,CanvasTexture,CylinderGeometry,ConeGeometry,IcosahedronGeometry,OctahedronGeometry,PlaneGeometry,RingGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,HemisphereLight,OrthographicCamera,DirectionalLight,InstancedBufferGeometry,InstancedInterleavedBuffer,WebGLRenderer}=window.__T160;
+	var dataObject27 = { value: new Texture() }, dataObject28 = { value: new Texture() }, dataObject29 = { value: 0 }, dataObject30 = { value: 0 }, dataObject31 = { value: 0 }, items68 = Array.from({ length: 3 }, () => ({
+		map: new Texture(),
 		ready: false
 	}));
 	async function helperFunction47(index, entry) {
 		let parsedData = JSON.parse(index);
 		async function helperFunction47(text, numericValue22) {
 			let chosenValue = (text.startsWith("/") || text.startsWith("assets/") || text.startsWith("data:") || /\.(?:jpe?g|png)$/i.test(text)) ? text : "data:image/png;base64," + text;
-			let __erLoadImageResult = await window.__erLoadImage(chosenValue), texture = new threeNamespace15(__erLoadImageResult);
-			texture.colorSpace = threeNamespace9;
+			let __erLoadImageResult = await window.__erLoadImage(chosenValue), texture = new Texture(__erLoadImageResult);
+			texture.colorSpace = SRGBColorSpace;
 			texture.flipY = false;
 			texture.anisotropy = numericValue22 === 1 ? Math.min(4, entry.capabilities.getMaxAnisotropy()) : 1;
-			numericValue22 >= 2 && (texture.generateMipmaps = false, texture.minFilter = threeNamespace8);
+			numericValue22 >= 2 && (texture.generateMipmaps = false, texture.minFilter = LinearFilter);
 			texture.needsUpdate = true;
 			entry.initTexture(texture);
 			numericValue22 === 0 ? (dataObject27.value = texture, dataObject29.value = 1) : numericValue22 === 1 ? (dataObject28.value = texture, dataObject30.value = 1) : (items68[numericValue22 - 2].map = texture, items68[numericValue22 - 2].ready = true);
@@ -37,15 +37,15 @@ const {PCFSoftShadowMap:threeNamespace,BackSide:threeNamespace2,DoubleSide:three
 		]);
 	}
 	function meshHelper() {
-		let shaderMaterial = new threeNamespace26({
+		let shaderMaterial = new ShaderMaterial({
 			uniforms: {
 				skyArt: dataObject27,
 				hasSkies: dataObject29,
 				routeLight: dataObject31,
 				land: { value: items68[0].map },
 				lastLand: { value: items68[0].map },
-				tile: { value: new threeNamespace11() },
-				lastTile: { value: new threeNamespace11() },
+				tile: { value: new Vector2() },
+				lastTile: { value: new Vector2() },
 				expanse: { value: 0 },
 				blend: { value: 1 },
 				oldRail: { value: 0 },
@@ -54,7 +54,7 @@ const {PCFSoftShadowMap:threeNamespace,BackSide:threeNamespace2,DoubleSide:three
 				tick: { value: 0 },
 				drift: { value: 0 },
 				roll: { value: 0 },
-				haze: { value: new threeNamespace20() }
+				haze: { value: new Color() }
 			},
 			depthWrite: false,
 			vertexShader: `
@@ -135,11 +135,11 @@ const {PCFSoftShadowMap:threeNamespace,BackSide:threeNamespace2,DoubleSide:three
      gl_FragColor=vec4(c,1.);
      #include <colorspace_fragment>
    }`
-		}), mesh = new threeNamespace24(new threeNamespace40(2, 2), shaderMaterial);
+		}), mesh = new Mesh(new PlaneGeometry(2, 2), shaderMaterial);
 		return mesh.frustumCulled = false, mesh.renderOrder = 10, mesh;
 	}
 	function shaderMaterialHelper(index = false) {
-		return new threeNamespace26({
+		return new ShaderMaterial({
 			uniforms: {
 				steelArt: dataObject28,
 				hasPlates: dataObject30,
@@ -192,26 +192,26 @@ const {PCFSoftShadowMap:threeNamespace,BackSide:threeNamespace2,DoubleSide:three
 		});
 	}
 	var dataObject32 = {
-		sunTint: { value: new threeNamespace20(16771005) },
-		skyTint: { value: new threeNamespace20(7128831) },
-		airTint: { value: new threeNamespace20(11065845) },
-		sunDir: { value: new threeNamespace13(-.67, .74, -.57).normalize() },
+		sunTint: { value: new Color(16771005) },
+		skyTint: { value: new Color(7128831) },
+		airTint: { value: new Color(11065845) },
+		sunDir: { value: new Vector3(-.67, .74, -.57).normalize() },
 		phase: { value: 0 },
 		night: { value: 0 },
 		urban: { value: 1 },
 		upright: { value: 0 },
-		decals: { value: new threeNamespace20(16758568) },
+		decals: { value: new Color(16758568) },
 		metal: { value: 0 },
 		roadZ: { value: 0 },
 		gateZ: { value: 0 },
-		gateA: { value: new threeNamespace20(1560574) },
-		gateB: { value: new threeNamespace20(4718511) },
+		gateA: { value: new Color(1560574) },
+		gateB: { value: new Color(4718511) },
 		gateOn: { value: 0 },
 		heroX: { value: 0 },
 		surge: { value: 0 },
 		jetZ: { value: 0 },
 		bossHeat: { value: 0 },
-		pulse: { value: new threeNamespace13(0, 0, 0) }
+		pulse: { value: new Vector3(0, 0, 0) }
 	}, textValue13 = `
 uniform float upright;
 varying vec3 wpos;
@@ -335,7 +335,7 @@ void main(){
  #include <colorspace_fragment>
 }`.replace("smoothstep(5.5,0.,abs(wpos.x-heroX))", "(1.-smoothstep(0.,5.5,abs(wpos.x-heroX)))");
 	function shaderMaterialHelper2(index = false) {
-		return new threeNamespace26({
+		return new ShaderMaterial({
 			uniforms: dataObject32,
 			vertexShader: textValue13,
 			fragmentShader: replaceResult,
@@ -352,7 +352,7 @@ void main(){
 			mask: { value: null },
 			matrix: { value: entry.shadow.matrix },
 			shade: { value: 0 }
-		}, shaderMaterial = new threeNamespace26({
+		}, shaderMaterial = new ShaderMaterial({
 			uniforms: dataObject27,
 			vertexShader: `
    uniform mat4 matrix;
@@ -460,10 +460,10 @@ void main(){
 			let computedValue = item << numericValue22, computedValue2 = 1 << (numericValue22 + 1) % 3, computedValue3 = 1 << (numericValue22 + 2) % 3;
 			handler38(computedValue * 3 + numericValue22, (computedValue | computedValue2) * 3 + numericValue22, (computedValue | computedValue2 | computedValue3) * 3 + numericValue22, (computedValue | computedValue3) * 3 + numericValue22);
 		}
-		let bufferGeometry = new threeNamespace23();
-		return bufferGeometry.setAttribute("position", new threeNamespace22(items68, 3)), bufferGeometry.setAttribute("normal", new threeNamespace22(items69, 3)), bufferGeometry.setIndex(items70), bufferGeometry;
+		let bufferGeometry = new BufferGeometry();
+		return bufferGeometry.setAttribute("position", new Float32BufferAttribute(items68, 3)), bufferGeometry.setAttribute("normal", new Float32BufferAttribute(items69, 3)), bufferGeometry.setIndex(items70), bufferGeometry;
 	}
-	var vector3 = new threeNamespace13(), vector32 = new threeNamespace13(), euler = new threeNamespace19(), quaternion = new threeNamespace12(), vector33 = new threeNamespace13(), matrix3 = new threeNamespace14(), matrix4 = new threeNamespace18(), matrix42 = new threeNamespace18(), color = new threeNamespace20(), vector34 = new threeNamespace13(0, 1, 0), vector35 = new threeNamespace13(), vector36 = new threeNamespace13(), localValue15 = new Map(), handler37 = (index, callback) => {
+	var vector3 = new Vector3(), vector32 = new Vector3(), euler = new Euler(), quaternion = new Quaternion(), vector33 = new Vector3(), matrix3 = new Matrix3(), matrix4 = new Matrix4(), matrix42 = new Matrix4(), color = new Color(), vector34 = new Vector3(0, 1, 0), vector35 = new Vector3(), vector36 = new Vector3(), localValue15 = new Map(), handler37 = (index, callback) => {
 		let timeValue = localValue15.get(index);
 		return timeValue || (timeValue = callback(), localValue15.set(index, timeValue)), timeValue;
 	}, items69 = [
@@ -499,16 +499,16 @@ void main(){
 		}
 		box(entry, timeValue, count, numericValue22 = 0, radius = items69, alphaValue = 1) {
 			this.crowd && numericValue22 * Math.min(...timeValue) < this.minimumBevel && (numericValue22 = 0);
-			let options = handler37("b" + numericValue22, () => numericValue22 ? bufferGeometryHelper(numericValue22) : new threeNamespace25());
+			let options = handler37("b" + numericValue22, () => numericValue22 ? bufferGeometryHelper(numericValue22) : new BoxGeometry());
 			return this.part(options, entry, timeValue, count, radius, alphaValue);
 		}
 		ball(ball, ball2, ball3, ball4 = items69, ball5 = 1, ball6 = 10) {
-			return this.part(handler37("s" + ball6, () => new threeNamespace42(1, ball6, Math.ceil(ball6 * .68))), ball, ball2, ball3, ball4, ball5);
+			return this.part(handler37("s" + ball6, () => new SphereGeometry(1, ball6, Math.ceil(ball6 * .68))), ball, ball2, ball3, ball4, ball5);
 		}
 		tube(tube, tube2, tube3, tube4, tube5 = items69, tube6 = tube2, tube7 = 10, tube8 = 1) {
 			this.crowd && tube2 < .2 && (tube7 = Math.min(tube7, 7));
 			let tubeRatio = Math.round(tube6 / tube2 * 1e3) / 1e3;
-			return this.part(handler37("c" + tubeRatio + ":" + tube7, () => new threeNamespace36(tubeRatio, 1, 1, tube7, 1, false)), tube, [
+			return this.part(handler37("c" + tubeRatio + ":" + tube7, () => new CylinderGeometry(tubeRatio, 1, 1, tube7, 1, false)), tube, [
 				tube2,
 				tube3,
 				tube2
@@ -522,11 +522,11 @@ void main(){
 			quaternion.setFromUnitVectors(vector34, vector3.normalize());
 			matrix4.compose(vector36.lerp(vector35, .5), quaternion, vector33);
 			let ratio = Math.round(numericValue23 / numericValue22 * 1e3) / 1e3;
-			return this.place(handler37("c" + ratio + ":" + numericValue24, () => new threeNamespace36(ratio, 1, 1, numericValue24)), state, options), this;
+			return this.place(handler37("c" + ratio + ":" + numericValue24, () => new CylinderGeometry(ratio, 1, 1, numericValue24)), state, options), this;
 		}
 		hoop(hoop, hoop2, hoop3, hoop4, hoop5 = items69, hoop6 = 1, hoop7 = 18) {
 			let hoopRatio = Math.round(hoop3 / hoop2 * 1e3) / 1e3;
-			return this.part(handler37("h" + hoopRatio + ":" + hoop7, () => new threeNamespace43(1, hoopRatio, 5, hoop7)), hoop, [
+			return this.part(handler37("h" + hoopRatio + ":" + hoop7, () => new TorusGeometry(1, hoopRatio, 5, hoop7)), hoop, [
 				hoop2,
 				hoop2,
 				hoop2
@@ -567,24 +567,24 @@ void main(){
 			return this;
 		}
 		done() {
-			let bufferGeometry = new threeNamespace23();
+			let bufferGeometry = new BufferGeometry();
 			for (let [doneItem, doneItem2] of [
 				["position", this.vertices],
 				["normal", this.normals],
 				["color", this.rgb]
-			]) bufferGeometry.setAttribute(doneItem, new threeNamespace22(doneItem2, 3));
+			]) bufferGeometry.setAttribute(doneItem, new Float32BufferAttribute(doneItem2, 3));
 			return bufferGeometry.setIndex(this.indices), bufferGeometry.computeBoundingSphere(), bufferGeometry;
 		}
-	}, handler38 = (index, numericValue22 = 1, timeValue = false) => new threeNamespace21({
+	}, handler38 = (index, numericValue22 = 1, timeValue = false) => new MeshBasicMaterial({
 		color: index,
 		transparent: numericValue22 < 1 || timeValue,
 		opacity: numericValue22,
-		blending: timeValue ? threeNamespace5 : threeNamespace4,
+		blending: timeValue ? AdditiveBlending : NormalBlending,
 		depthWrite: numericValue22 === 1 && !timeValue,
 		toneMapped: false
-	}), shaderMaterialHelper2Result = shaderMaterialHelper2(), shaderMaterialHelper2Result2 = shaderMaterialHelper2(true), meshBasicMaterial = new threeNamespace21({ vertexColors: true });
+	}), shaderMaterialHelper2Result = shaderMaterialHelper2(), shaderMaterialHelper2Result2 = shaderMaterialHelper2(true), meshBasicMaterial = new MeshBasicMaterial({ vertexColors: true });
 	function flagHelper3(index, entry, timeValue) {
-		let elements = entry.elements, { h: timeValueValue, c: timeValueValue2 } = timeValue, total4 = elements[12] + timeValueValue2.x * elements[0] + timeValueValue2.y * elements[4] + timeValueValue2.z * elements[8], total5 = elements[13] + timeValueValue2.x * elements[1] + timeValueValue2.y * elements[5] + timeValueValue2.z * elements[9], total6 = elements[14] + timeValueValue2.x * elements[2] + timeValueValue2.y * elements[6] + timeValueValue2.z * elements[10];
+		let elements = entry.elements, { h: timeValueValue, c: timeValueC } = timeValue, total4 = elements[12] + timeValueC.x * elements[0] + timeValueC.y * elements[4] + timeValueC.z * elements[8], total5 = elements[13] + timeValueC.x * elements[1] + timeValueC.y * elements[5] + timeValueC.z * elements[9], total6 = elements[14] + timeValueC.x * elements[2] + timeValueC.y * elements[6] + timeValueC.z * elements[10];
 		for (let numericValue22 = 0; numericValue22 < 6; numericValue22++) {
 			let plane = index.planes[numericValue22], normal = plane.normal, total2 = normal.x * total4 + normal.y * total5 + normal.z * total6 + plane.constant;
 			if (total2 >= 0) continue;
@@ -598,10 +598,10 @@ void main(){
 		let entry = localValue16.get(index);
 		if (entry) return entry;
 		if (localValue16.size >= 256) return color.setHex(index);
-		let setHexResult = new threeNamespace20().setHex(index);
+		let setHexResult = new Color().setHex(index);
 		return localValue16.set(index, setHexResult), setHexResult;
 	}
-	var GameClass34 = class {
+	var InstancePool = class {
 		constructor(entry, timeValue = false) {
 			this.root = entry;
 			this.background = timeValue;
@@ -609,21 +609,21 @@ void main(){
 			this.active = [];
 		}
 		define(define, define2, define3 = 16, define4 = true, define5 = true, define6 = true, define7 = false) {
-			let instancedMesh = new threeNamespace33(define2, typeof define4 == "boolean" ? define4 ? this.background ? shaderMaterialHelper2Result2 : shaderMaterialHelper2Result : meshBasicMaterial : define4, define3);
+			let instancedMesh = new InstancedMesh(define2, typeof define4 == "boolean" ? define4 ? this.background ? shaderMaterialHelper2Result2 : shaderMaterialHelper2Result : meshBasicMaterial : define4, define3);
 			instancedMesh.count = 0;
 			instancedMesh.visible = false;
 			instancedMesh.castShadow = define5;
 			instancedMesh.receiveShadow = define6;
 			instancedMesh.name = define;
 			instancedMesh.frustumCulled = false;
-			define7 || instancedMesh.instanceMatrix.setUsage(threeNamespace10);
+			define7 || instancedMesh.instanceMatrix.setUsage(DynamicDrawUsage);
 			let lengthValue;
 			if (this.background && !define5 && !define7) {
 				define2.boundingBox || define2.computeBoundingBox();
 				let boundingBox = define2.boundingBox;
 				lengthValue = {
-					c: boundingBox.getCenter(new threeNamespace13()),
-					h: boundingBox.getSize(new threeNamespace13()).multiplyScalar(.5)
+					c: boundingBox.getCenter(new Vector3()),
+					h: boundingBox.getSize(new Vector3()).multiplyScalar(.5)
 				};
 			}
 			return this.root.add(instancedMesh), this.bins.set(define, {
@@ -688,17 +688,17 @@ void main(){
 		}
 		end() {
 			for (let active of this.active) {
-				let { mesh: timeValue, used: count } = active;
-				timeValue.visible = count > 0;
-				timeValue.count = count;
-				count && (!active.static || !timeValue.instanceMatrix.version) && (timeValue.instanceMatrix.clearUpdateRanges(), timeValue.instanceMatrix.addUpdateRange(0, count * 16), timeValue.instanceMatrix.needsUpdate = true, active.changed && timeValue.instanceColor && (timeValue.instanceColor.clearUpdateRanges(), timeValue.instanceColor.addUpdateRange(0, count * 3), timeValue.instanceColor.needsUpdate = true, active.changed = false));
+				let { mesh: timeValue, used: activeUsed } = active;
+				timeValue.visible = activeUsed > 0;
+				timeValue.count = activeUsed;
+				activeUsed && (!active.static || !timeValue.instanceMatrix.version) && (timeValue.instanceMatrix.clearUpdateRanges(), timeValue.instanceMatrix.addUpdateRange(0, activeUsed * 16), timeValue.instanceMatrix.needsUpdate = true, active.changed && timeValue.instanceColor && (timeValue.instanceColor.clearUpdateRanges(), timeValue.instanceColor.addUpdateRange(0, activeUsed * 3), timeValue.instanceColor.needsUpdate = true, active.changed = false));
 			}
 		}
 		dispose() {
 			this.bins.forEach((localValue15) => {
 				if (this.root.remove(localValue15.mesh), localValue15.mesh.geometry.dispose(), localValue15.mesh.dispose(), localValue15.mesh.material !== shaderMaterialHelper2Result && localValue15.mesh.material !== meshBasicMaterial && localValue15.mesh.material !== shaderMaterialHelper2Result2) {
 					let material = localValue15.mesh.material;
-					Array.isArray(material) || (material instanceof threeNamespace21 && material.map?.dispose(), material.dispose());
+					Array.isArray(material) || (material instanceof MeshBasicMaterial && material.map?.dispose(), material.dispose());
 				}
 			});
 			this.bins.clear();

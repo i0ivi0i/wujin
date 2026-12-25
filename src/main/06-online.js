@@ -843,7 +843,7 @@
 		"流畅",
 		"标准",
 		"精细"
-	], goButton = (goButton2, goButton3) => "<button class=\"go\" data-action=\"" + goButton2 + "\">" + goButton3 + glyphIcon("angle") + "</button>", secondButton = (secondButton2, secondButton3) => "<button class=\"second\" data-action=\"" + secondButton2 + "\">" + secondButton3 + "</button>", formatDuration = (duration) => Math.floor(duration / 60) + " 分 " + pad2(Math.floor(duration % 60)) + " 秒", handler32 = (timeValue) => "<span class=\"coin\">" + glyphIcon("star") + formatNumber(timeValue) + " 积分</span>", GameClass28 = class {
+	], goButton = (goButton2, goButton3) => "<button class=\"go\" data-action=\"" + goButton2 + "\">" + goButton3 + glyphIcon("angle") + "</button>", secondButton = (secondButton2, secondButton3) => "<button class=\"second\" data-action=\"" + secondButton2 + "\">" + secondButton3 + "</button>", formatDuration = (duration) => Math.floor(duration / 60) + " 分 " + pad2(Math.floor(duration % 60)) + " 秒", handler32 = (timeValue) => "<span class=\"coin\">" + glyphIcon("star") + formatNumber(timeValue) + " 积分</span>", MenuController = class {
 		constructor(entry, state, index) {
 			this.p = entry;
 			this.rankings = state;
@@ -1120,12 +1120,12 @@
 		}
 		draft() {
 			let activeGame = this.activeGame, draftState = chosenHelper15(activeGame.rerolls, activeGame.coreCount), point = this.p, radius = constantValueHelper(activeGame.score), count = itemsHelper4(activeGame), draftChosenValue = radius ? radius === items24.length ? "天顶共鸣 · 芯片连携追加横扫" : items24[radius] / 1e4 + " 万解锁 · " + items25[radius] : chosenHelper20(activeGame), joinedText = activeGame.cards.map((card, draftIndex) => {
-				let draftItem = count[draftIndex], draftChosenValue = draftItem === undefined ? "" : totalHelper9(draftItem, 1 + activeGame.late.levels[draftItem]), talentByKey2 = talentByKey[card], path = talentByKey2.path, buildSlotInfo2 = buildSlotInfo[path], predictLevelResult = activeGame.predictLevel(path, 4), level = activeGame.levels[path], draftChosenValue2 = talentByKey2.branch ? dataObject6[path][talentByKey2.branch - 1] : handler9(activeGame.forms, path), draftItems = chosenHelper10(activeGame.levels, path).filter(() => predictLevelResult >= 2), draftChosenValue3 = talentByKey2.basic || talentByKey2.branch ? "" : draftItems.length ? "连携 · " + draftItems[0].name + (draftItems.length > 1 ? " 等 " + draftItems.length + " 项" : "") : level < 8 && predictLevelResult >= 8 && draftChosenValue2 ? "终阶 · " + draftChosenValue2.final : level < 3 && predictLevelResult >= 3 ? "进化 · " + dataObject7[path] : "", draftTotal = activeGame.skill(card) + 1, draftConditionFlag = talentByKey2.chapter !== undefined, draftChosenValue4 = card === "flankLine" ? "阵形战技" : talentByKey2.branch ? "进化路线 " + (talentByKey2.branch === 1 ? "A" : "B") : talentByKey2.basic ? talentByKey2.entry && !activeGame.marks[path] ? "新装备" : "基础强化" : draftConditionFlag ? items8[talentByKey2.chapter].name : talentByKey2.tiers ? "专属技" : "战技", draftValue = dataObjectHelper5(activeGame, talentByKey2), draftFallbackValue = talentByKey2.tiers?.[draftTotal - 1] || talentByKey2.effect, draftChosenValue5 = draftValue.haste ? translate(draftFallbackValue).replace("25%", draftValue.haste + "%") : talentByKey2.stat && talentByKey2.amount !== draftValue.amount ? translate(draftFallbackValue).replace(String(talentByKey2.amount), String(draftValue.amount)) : draftFallbackValue, draftChosenValue6 = draftConditionFlag ? draftTotal === 2 ? "追加横向电弧" : draftTotal === 3 ? "追加余震" : draftTotal >= 4 ? "本技基础威力 +18%" : "" : "", draftChosenValue7 = talentByKey2.tiers ? "<span class=\"grades\">" + [
+				let draftItem = count[draftIndex], draftChosenValue = draftItem === undefined ? "" : totalHelper9(draftItem, 1 + activeGame.late.levels[draftItem]), talent = talentByKey[card], path = talent.path, buildSlotInfo2 = buildSlotInfo[path], predictLevelResult = activeGame.predictLevel(path, 4), level = activeGame.levels[path], draftChosenValue2 = talent.branch ? dataObject6[path][talent.branch - 1] : handler9(activeGame.forms, path), draftItems = chosenHelper10(activeGame.levels, path).filter(() => predictLevelResult >= 2), draftChosenValue3 = talent.basic || talent.branch ? "" : draftItems.length ? "连携 · " + draftItems[0].name + (draftItems.length > 1 ? " 等 " + draftItems.length + " 项" : "") : level < 8 && predictLevelResult >= 8 && draftChosenValue2 ? "终阶 · " + draftChosenValue2.final : level < 3 && predictLevelResult >= 3 ? "进化 · " + dataObject7[path] : "", draftTotal = activeGame.skill(card) + 1, draftConditionFlag = talent.chapter !== undefined, draftChosenValue4 = card === "flankLine" ? "阵形战技" : talent.branch ? "进化路线 " + (talent.branch === 1 ? "A" : "B") : talent.basic ? talent.entry && !activeGame.marks[path] ? "新装备" : "基础强化" : draftConditionFlag ? items8[talent.chapter].name : talent.tiers ? "专属技" : "战技", draftValue = dataObjectHelper5(activeGame, talent), draftFallbackValue = talent.tiers?.[draftTotal - 1] || talent.effect, draftChosenValue5 = draftValue.haste ? translate(draftFallbackValue).replace("25%", draftValue.haste + "%") : talent.stat && talent.amount !== draftValue.amount ? translate(draftFallbackValue).replace(String(talent.amount), String(draftValue.amount)) : draftFallbackValue, draftChosenValue6 = draftConditionFlag ? draftTotal === 2 ? "追加横向电弧" : draftTotal === 3 ? "追加余震" : draftTotal >= 4 ? "本技基础威力 +18%" : "" : "", draftChosenValue7 = talent.tiers ? "<span class=\"grades\">" + [
 					1,
 					2,
 					3
-				].map((draftItem) => "<i class=\"" + (draftItem <= draftTotal ? "active" : "") + "\"></i>").join("") + "</span>" : "", draftValue2 = chosenHelper9(talentByKey2), draftChosenValue8 = card === "rally" ? "招募 12 人，全军立即晋阶。" : card === "refuel" ? "更早再次呼叫手动支援，清除红区和来弹。" : draftChosenValue5, draftItem2 = {
-					gun: talentByKey2.tiers ? "" : "威力 +" + chosenHelper23(activeGame) + "%",
+				].map((draftItem) => "<i class=\"" + (draftItem <= draftTotal ? "active" : "") + "\"></i>").join("") + "</span>" : "", draftValue2 = chosenHelper9(talent), draftChosenValue8 = card === "rally" ? "招募 12 人，全军立即晋阶。" : card === "refuel" ? "更早再次呼叫手动支援，清除红区和来弹。" : draftChosenValue5, draftItem2 = {
+					gun: talent.tiers ? "" : "威力 +" + chosenHelper23(activeGame) + "%",
 					troop: card === "rally" || card === "banner" || card === "rescue" ? "" : activeGame.soldiers >= 24 ? "训练 +5" : "增援 5 人",
 					mech: "机甲 +1 · 护甲 +1",
 					pet: "召唤 +1",
@@ -1135,14 +1135,14 @@
 				}[path], draftTotal2 = (draftItem2 ? draftItem2 + "　" : "") + (level !== predictLevelResult ? buildSlotInfo2.title + " " + predictLevelResult + "级" : "成长 +4");
 				card === "flankLine" && (draftTotal2 = "横排 → 双翼　士兵伤害 +22%");
 				card === "refuel" && (draftTotal2 = "手动冷却　" + activeGame.supportCooldown + " 秒 → " + handler10(draftTotal) + " 秒");
-				let draftChosenValue9 = talentByKey2.stat && talentByKey2.amount !== draftValue.amount ? translate(talentByKey2.name).replace(/\d+/, String(draftValue.amount)) : talentByKey2.name;
-				if (talentByKey2.branch && draftChosenValue2 && (draftTotal2 = predictLevelResult >= 8 ? "终阶 · " + draftChosenValue2.final : "进化 " + predictLevelResult + " 级　·　8 级解锁" + draftChosenValue2.final), talentByKey2.item) {
-					let moduleById2 = moduleById[talentByKey2.item];
-					draftTotal2 = activeGame.rank(talentByKey2.item) ? "已有装备升至 Lv." + (activeGame.rank(talentByKey2.item) + 1) : activeGame.load[moduleById2.slot] ? "保留原有装备，叠加新效果" : moduleById2.name + " · 立即加入";
-					activeGame.rank(talentByKey2.item) && (draftChosenValue9 = "强化" + moduleById2.name);
+				let draftChosenValue9 = talent.stat && talent.amount !== draftValue.amount ? translate(talent.name).replace(/\d+/, String(draftValue.amount)) : talent.name;
+				if (talent.branch && draftChosenValue2 && (draftTotal2 = predictLevelResult >= 8 ? "终阶 · " + draftChosenValue2.final : "进化 " + predictLevelResult + " 级　·　8 级解锁" + draftChosenValue2.final), talent.item) {
+					let moduleById2 = moduleById[talent.item];
+					draftTotal2 = activeGame.rank(talent.item) ? "已有装备升至 Lv." + (activeGame.rank(talent.item) + 1) : activeGame.load[moduleById2.slot] ? "保留原有装备，叠加新效果" : moduleById2.name + " · 立即加入";
+					activeGame.rank(talent.item) && (draftChosenValue9 = "强化" + moduleById2.name);
 				}
-				if (talentByKey2.stat) {
-					let stat = talentByKey2.stat, draftChosenValue = stat === "men" ? activeGame.soldiers : stat === "reach" ? activeGame.engagement : activeGame[stat], draftChosenValue2 = stat === "reach" ? Math.min(handler7(activeGame), draftChosenValue + Math.min(draftValue.amount, statCapFor(activeGame, "reach") - activeGame.reach)) : Math.min(stat === "hp" ? activeGame.maxHP : statCapFor(activeGame, stat), draftChosenValue + draftValue.amount), draftChosenValue3 = [
+				if (talent.stat) {
+					let stat = talent.stat, draftChosenValue = stat === "men" ? activeGame.soldiers : stat === "reach" ? activeGame.engagement : activeGame[stat], draftChosenValue2 = stat === "reach" ? Math.min(handler7(activeGame), draftChosenValue + Math.min(draftValue.amount, statCapFor(activeGame, "reach") - activeGame.reach)) : Math.min(stat === "hp" ? activeGame.maxHP : statCapFor(activeGame, stat), draftChosenValue + draftValue.amount), draftChosenValue3 = [
 						"force",
 						"rate",
 						"squadPower"
@@ -1154,8 +1154,8 @@
 					stat === "hp" && draftChosenValue2 - draftChosenValue < draftValue.amount && (draftChosenValue9 = "急救 +" + (draftChosenValue2 - draftChosenValue));
 					draftChosenValue2 - draftChosenValue < draftValue.amount && stat !== "men" && stat !== "hp" && (draftChosenValue9 = fieldNames[stat] + " +" + (draftChosenValue2 - draftChosenValue) + draftChosenValue3);
 				}
-				let draftChosenValue10 = talentByKey2.tiers && card !== "refuel" && draftTotal < 3 && activeGame.round > 2 ? card === "oath" ? "满级 · 士兵永不减员" : "下一级 · " + talentByKey2.tiers[draftTotal] : "", perkResult = activeGame.rail.perk(path, 2), draftFallbackValue2 = activeGame.rail.mode < 0 && perkResult.startsWith("觉醒"), forecastResult = activeGame.mastery.forecast(activeGame.marks, path, 4), draftChosenValue11 = forecastResult.bonus[path] - activeGame.mastery.bonus[path] > 0 && activeGame.round >= 3 ? "<em class=\"pathBonus\" style=\"color:" + buildSlotInfo2.color + "\"><svg class=\"glyph\"><use href=\"#em-" + path + "\"/></svg> " + activeGame.mastery.bonus[path] + "% → " + forecastResult.bonus[path] + "%</em>" : "", draftFallbackValue3 = activeGame.purist.active && activeGame.purist.active !== path, draftChosenValue12 = talentByKey2.branch ? "进化" : talentByKey2.basic ? "选择" : talentByKey2.tiers && draftTotal === 3 ? "满级" : draftTotal > 1 ? "升级" : draftConditionFlag ? "觉醒" : "获得", draftChosenValue13 = talentByKey2.branch && draftChosenValue2 ? draftChosenValue2.color : buildSlotInfo2.color;
-				return "<button class=\"choice skillCard " + (draftConditionFlag ? "relicCard" : talentByKey2.tiers ? "signature" : "") + "\" data-action=\"pick/" + card + "\" style=\"--shade:" + draftChosenValue13 + "\"><header><span>" + buildSlotInfo2.title + "</span>" + draftChosenValue11 + (draftFallbackValue3 ? "<small style=\"color:#ffbc86\">放弃纯粹</small>" : "<small>" + draftChosenValue4 + "</small>") + "</header><div class=\"painting\">" + (card === "flankLine" ? "<i class=\"wingEmblem\"></i>" : "<canvas width=\"206\" height=\"206\" data-tile=\"" + draftValue2 + "\" data-icon=\"" + talentByKey2.icon + "\"></canvas>") + draftChosenValue7 + "</div><div class=\"perkText\"><b>" + draftChosenValue9 + (talentByKey2.basic || talentByKey2.branch ? "" : " <em>" + draftTotal + (talentByKey2.tiers ? " / 3" : " 级") + "</em>") + "</b><p>" + draftChosenValue8 + "</p><div>" + draftTotal2 + "</div>" + (activeGame.rules === 770 && activeGame.rail.on ? "<small class=\"evolve " + (draftFallbackValue2 ? "award" : "") + "\">" + perkResult + (draftFallbackValue2 ? " · 本局唯一" : "") + "</small>" : draftChosenValue) + ((!activeGame.rail.on || activeGame.rules === 790) && (draftChosenValue3 || draftChosenValue6 || draftChosenValue10) ? "<small class=\"evolve\">" + [
+				let draftChosenValue10 = talent.tiers && card !== "refuel" && draftTotal < 3 && activeGame.round > 2 ? card === "oath" ? "满级 · 士兵永不减员" : "下一级 · " + talent.tiers[draftTotal] : "", perkResult = activeGame.rail.perk(path, 2), draftFallbackValue2 = activeGame.rail.mode < 0 && perkResult.startsWith("觉醒"), forecastResult = activeGame.mastery.forecast(activeGame.marks, path, 4), draftChosenValue11 = forecastResult.bonus[path] - activeGame.mastery.bonus[path] > 0 && activeGame.round >= 3 ? "<em class=\"pathBonus\" style=\"color:" + buildSlotInfo2.color + "\"><svg class=\"glyph\"><use href=\"#em-" + path + "\"/></svg> " + activeGame.mastery.bonus[path] + "% → " + forecastResult.bonus[path] + "%</em>" : "", draftFallbackValue3 = activeGame.purist.active && activeGame.purist.active !== path, draftChosenValue12 = talent.branch ? "进化" : talent.basic ? "选择" : talent.tiers && draftTotal === 3 ? "满级" : draftTotal > 1 ? "升级" : draftConditionFlag ? "觉醒" : "获得", draftChosenValue13 = talent.branch && draftChosenValue2 ? draftChosenValue2.color : buildSlotInfo2.color;
+				return "<button class=\"choice skillCard " + (draftConditionFlag ? "relicCard" : talent.tiers ? "signature" : "") + "\" data-action=\"pick/" + card + "\" style=\"--shade:" + draftChosenValue13 + "\"><header><span>" + buildSlotInfo2.title + "</span>" + draftChosenValue11 + (draftFallbackValue3 ? "<small style=\"color:#ffbc86\">放弃纯粹</small>" : "<small>" + draftChosenValue4 + "</small>") + "</header><div class=\"painting\">" + (card === "flankLine" ? "<i class=\"wingEmblem\"></i>" : "<canvas width=\"206\" height=\"206\" data-tile=\"" + draftValue2 + "\" data-icon=\"" + talent.icon + "\"></canvas>") + draftChosenValue7 + "</div><div class=\"perkText\"><b>" + draftChosenValue9 + (talent.basic || talent.branch ? "" : " <em>" + draftTotal + (talent.tiers ? " / 3" : " 级") + "</em>") + "</b><p>" + draftChosenValue8 + "</p><div>" + draftTotal2 + "</div>" + (activeGame.rules === 770 && activeGame.rail.on ? "<small class=\"evolve " + (draftFallbackValue2 ? "award" : "") + "\">" + perkResult + (draftFallbackValue2 ? " · 本局唯一" : "") + "</small>" : draftChosenValue) + ((!activeGame.rail.on || activeGame.rules === 790) && (draftChosenValue3 || draftChosenValue6 || draftChosenValue10) ? "<small class=\"evolve\">" + [
 					draftChosenValue3,
 					draftChosenValue6,
 					draftChosenValue10
@@ -1521,7 +1521,7 @@
 			if (!(!loadReplayResult.packets.length || loadReplayResult.packets.some((packet) => typeof packet != "string" || !packet.startsWith("[")))) return loadReplayResult;
 		}
 	}
-	var GameClass29 = class {
+	var SaveStore = class {
 		constructor(entry) {
 			this.blocks = [];
 			this.sizes = [];
@@ -1715,7 +1715,7 @@
 			minimum: Math.max(chosenValue, Math.min(entry.best, entry.weekly))
 		};
 	}
-	var GameClass30 = class GameClass {
+	var OnlineAccount = class StrikeSystem {
 		constructor(entry, state, index, radius) {
 			this.token = entry;
 			this.base = state;
@@ -1738,7 +1738,7 @@
 			this.state = "";
 			this.storageKey = "";
 			this.durable = 0;
-			this.journal = new GameClass29();
+			this.journal = new SaveStore();
 			this.continuing = false;
 			this.resuming = false;
 			this.nextBackup = 0;
@@ -2020,7 +2020,7 @@
 		forget() {
 			this.durable = 0;
 			this.storageKey && this.journal.clear(this.storageKey);
-			this.journal = new GameClass29();
+			this.journal = new SaveStore();
 		}
 		managed(managed, managed2) {
 			this.history.forEach((history, managedIndex) => {
@@ -2073,7 +2073,7 @@
 					if (!recoverSlotsFallbackValue.every((recoverSlotsItem) => typeof recoverSlotsItem == "string" && recoverSlotsItem.startsWith("["))) continue;
 					let recoverSlotsTotal = textValue10 + "saved-" + recoverSlotsItem.seed + "-" + Math.round(recoverSlotsItem.elapsed * 120);
 					if (replayPending.has(recoverSlotsTotal) || __dyStore.getItem(recoverSlotsTotal) !== null) continue;
-					new GameClass29().save(recoverSlotsTotal, {
+					new SaveStore().save(recoverSlotsTotal, {
 						proof: recoverSlotsFallbackValue2,
 						seed: recoverSlotsItem.seed,
 						guest: alphaValue?.guest ?? false,
@@ -2091,7 +2091,7 @@
 			let restoreHandler = (restore) => {
 				constantValue15 = window.setTimeout(() => {
 					constantValue15 = 0;
-					GameClass.restore(restore2, restore3, callback, restore4, callback2);
+					StrikeSystem.restore(restore2, restore3, callback, restore4, callback2);
 				}, restore);
 			}, restoreHandler2 = (restore) => !replaySeen.has(restore) && !replayPending.has(restore) && (callback2() || !loadReplay(restore)?.untilNamed), restoreItems = replayKeys().filter(restoreHandler2).map((restoreItem) => {
 				let point = loadReplay(restoreItem)?.packets, restoreConstantValue = 0;
@@ -2141,7 +2141,7 @@
 						replayPending.add(restoreItem);
 						continue;
 					}
-					let restoreInstance = new GameClass(restore2, restore3, () => {});
+					let restoreInstance = new StrikeSystem(restore2, restore3, () => {});
 					restoreInstance.restored = (restored) => callback(restored);
 					restoreInstance.proof = restoreValue.proof;
 					restoreInstance.seed = restoreValue.seed;
@@ -2150,7 +2150,7 @@
 					restoreInstance.storageKey = restoreItem;
 					restoreInstance.history = restoreValue.packets;
 					restoreInstance.durable = restoreValue.packets.length;
-					restoreInstance.journal = new GameClass29(restoreValue);
+					restoreInstance.journal = new SaveStore(restoreValue);
 					replaySeen.add(restoreItem);
 					restoreInstance.restoreSlot = restoreValue.slot;
 					restoreInstance.managed(restoreValue.slot, callback);
@@ -2221,7 +2221,7 @@
 		]
 	], rankingTitle = (rankingTitle2) => rankingTitle2.combo !== undefined ? "本局战绩" : rankingTitle2.week ? "本周排行榜" : "全球排行榜";
 	function __erCanvasResultHelper(timeValue, entry) {
-		let { place: timeValueValue, table: timeValueValue2 } = timeValue, chosenValue2 = !timeValueValue2 && timeValueValue.rank > 0 && timeValueValue.rank <= 3 ? timeValueValue.rank : 0, [item3, item4, item] = items57[chosenValue2], __erCanvasResult = window.__erCanvas(1080, 1440);
+		let { place: timeValueValue, table: timeValueTable } = timeValue, chosenValue2 = !timeValueTable && timeValueValue.rank > 0 && timeValueValue.rank <= 3 ? timeValueValue.rank : 0, [item3, item4, item] = items57[chosenValue2], __erCanvasResult = window.__erCanvas(1080, 1440);
 		__erCanvasResult.width = 1080;
 		__erCanvasResult.height = 1440;
 		let getContextResult = __erCanvasResult.getContext("2d", { alpha: false }), handler = (inputValue, vCoord, greenChannel, blueChannel, keyIndex) => {
@@ -2233,7 +2233,7 @@
 			getContextResult.textBaseline = "middle";
 			getContextResult.textAlign = width;
 			getContextResult.fillStyle = keyIndex;
-			getContextResult.fillText(inputValue === timeValueValue.nickname || timeValueValue2?.some((xCoord) => xCoord.nickname === inputValue) ? inputValue : translate(inputValue), vCoord, greenChannel, inputValue2);
+			getContextResult.fillText(inputValue === timeValueValue.nickname || timeValueTable?.some((xCoord) => xCoord.nickname === inputValue) ? inputValue : translate(inputValue), vCoord, greenChannel, inputValue2);
 		}
 		function helperFunction2(items, vCoord) {
 			getContextResult.beginPath();
@@ -2261,7 +2261,7 @@
 		getContextResult.fillStyle = createLinearGradientResult;
 		getContextResult.fillRect(0, 0, 1080, 826);
 		let createLinearGradientResult2 = getContextResult.createLinearGradient(0, 0, 782, 0);
-		if (createLinearGradientResult2.addColorStop(0, "#06162dee"), createLinearGradientResult2.addColorStop(1, "#0a244500"), getContextResult.fillStyle = createLinearGradientResult2, getContextResult.fillRect(0, 0, 1080, 822), handler(0, 0, 1080, 15, item3), handler(0, 1424, 1080, 16, item4), getContextResult.save(), getContextResult.transform(1, -.04, -.14, 1, 0, 0), currentLang.startsWith("zh") ? (helperFunction("无尽", 88, 115, 78), helperFunction("公路", 248, 115, 78, "#ffd453")) : helperFunction("ENDLESS ROAD", 78, 106, 74), getContextResult.restore(), helperFunction("E N D L E S S R O A D", 74, 181, 28, item3), timeValueValue2) handler(43, 315, 994, 920, "#041630e8"), helperFunction(rankingTitle(timeValue), 80, 388, 62), helperFunction("TOP  10", 990, 388, 50, item3, "right"), timeValueValue2.slice(0, 10).forEach((item, index) => {
+		if (createLinearGradientResult2.addColorStop(0, "#06162dee"), createLinearGradientResult2.addColorStop(1, "#0a244500"), getContextResult.fillStyle = createLinearGradientResult2, getContextResult.fillRect(0, 0, 1080, 822), handler(0, 0, 1080, 15, item3), handler(0, 1424, 1080, 16, item4), getContextResult.save(), getContextResult.transform(1, -.04, -.14, 1, 0, 0), currentLang.startsWith("zh") ? (helperFunction("无尽", 88, 115, 78), helperFunction("公路", 248, 115, 78, "#ffd453")) : helperFunction("ENDLESS ROAD", 78, 106, 74), getContextResult.restore(), helperFunction("E N D L E S S R O A D", 74, 181, 28, item3), timeValueTable) handler(43, 315, 994, 920, "#041630e8"), helperFunction(rankingTitle(timeValue), 80, 388, 62), helperFunction("TOP  10", 990, 388, 50, item3, "right"), timeValueTable.slice(0, 10).forEach((item, index) => {
 			let total = 491 + index * 73, chosenValue = item.rank <= 3 ? items57[item.rank][0] : "#fff";
 			index % 2 === 0 && handler(62, total - 34, 956, 68, "#1b41668a");
 			helperFunction(String(item.rank), 128, total, 43, chosenValue, "center");
@@ -2340,7 +2340,7 @@
 			});
 			timeValue.kills !== undefined && helperFunction("击破 " + formatNumber(timeValue.kills) + "    /    " + (joinedTextHelper(timeValueValue.build) || "单人作战"), 72, 1290, 32, item3);
 		}
-		return handler(0, 1332, 1080, 92, item3), helperFunction(timeValueValue2 ? "挑战前十" : "挑战这项纪录", 70, 1379, 39, "#08192d"), helperFunction("无尽公路", 1012, 1379, 45, "#08192d", "right"), __erCanvasResult;
+		return handler(0, 1332, 1080, 92, item3), helperFunction(timeValueTable ? "挑战前十" : "挑战这项纪录", 70, 1379, 39, "#08192d"), helperFunction("无尽公路", 1012, 1379, 45, "#08192d", "right"), __erCanvasResult;
 	}
 	async function helperFunction43(timeValue) {
 		if (document.getElementById("posterDialog")) return;
@@ -2465,7 +2465,7 @@
 		let __erCreateResult = window.__erCreate(timeValue);
 		return __erCreateResult.textContent = translate(entry), state.append(__erCreateResult), __erCreateResult;
 	}
-	var GameClass31 = class {
+	var Rankings = class {
 		constructor(entry) {
 			this.profile = entry;
 			this.week = false;
@@ -2641,8 +2641,8 @@
 		}
 		restoreSaved() {
 			let profile = this.profile, player = this.player;
-			player?.nickname && !this.run && GameClass30.recoverSlots(profile.saves, player.best);
-			player && GameClass30.restore(player.token, profile.base, (restoreSaved, restoreSaved2, restoreSaved3) => {
+			player?.nickname && !this.run && OnlineAccount.recoverSlots(profile.saves, player.best);
+			player && OnlineAccount.restore(player.token, profile.base, (restoreSaved, restoreSaved2, restoreSaved3) => {
 				let restoreSavedFallbackValue = restoreSaved2 && profile.saves.find((save) => save.saveId === restoreSaved2);
 				if (restoreSavedFallbackValue && !restoreSavedFallbackValue.paused && !restoreSavedFallbackValue.scoreTicket && restoreSaved.ticket && restoreSaved3) {
 					let parsedData = JSON.parse(restoreSaved3);
@@ -2941,7 +2941,7 @@
 			}
 			let identityResult = this.identity(), connectIndex = this.pendingReads.get("pair:" + this.version);
 			!connect && identityResult.nickname && connectIndex && await Promise.race([connectIndex.catch(() => {}), new Promise((resolvePromise) => window.setTimeout(resolvePromise, 750))]);
-			let gameClass = this.run = new GameClass30(identityResult.token, this.profile.base, (connect) => {
+			let gameClass = this.run = new OnlineAccount(identityResult.token, this.profile.base, (connect) => {
 				this.run === gameClass && (this.message = connect ? rankingErrors.invalid : "开局未能联网，本局仅保存在本机。", this.signal());
 			}, (connect) => {
 				this.run === gameClass && (identityResult.best = Math.max(identityResult.best, connect), this.signal());
@@ -3047,7 +3047,7 @@
 						makeEl("b", formatNumber(height.best), makeElResult);
 					}
 					height?.rank && (this.shareRow(height, week, element4, true), week || (this.lastBest = height.best, this.lastRank = height.rank));
-					let queuedResult = GameClass30.queued();
+					let queuedResult = OnlineAccount.queued();
 					!this.name && queuedResult && !eventWindowEnd() && makeEl("p", rankingText(1), element4);
 					let populateFallbackValue = this.nameIssue || this.message || (!this.name && queuedResult ? "" : queuedResult && Date.now() < (Date.now() >= eventStart2 ? eventEnd2 : eventStart) + 604e3 ? "恢复后十分钟内分批补传，请保留本机记录。" : this.run?.waiting ? "正在核验，断线后自动续传。" : queuedResult ? "本机有待核验记录，请保留网站数据。" : "");
 					populateFallbackValue && makeEl("p", populateFallbackValue, element4);

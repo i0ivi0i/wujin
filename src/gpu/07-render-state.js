@@ -25,7 +25,7 @@
 			assist: true
 		};
 	}
-	var gameClass2 = new GameClass40(), items138 = [
+	var gameClass2 = new ShotFilter(), items138 = [
 		"grunt",
 		"tank",
 		"skitter",

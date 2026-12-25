@@ -63,7 +63,7 @@
 		}
 		return count ? count.name + " → " + numericValue22 + " 阶" : undefined;
 	}
-	var GameClass49 = class {
+	var StrikeSystem = class {
 		constructor() {
 			this.active = [];
 			this.index = 0;
@@ -83,25 +83,25 @@
 		}
 		strike(strike4, strike5, strike) {
 			if (!this.active.length || strike4.elapsed < this.ready || !strike4.live) return;
-			let active = this.active[this.index], { recipe: activeValue, tier: activeValue2, rank: activeValue3 } = active;
+			let active = this.active[this.index], { recipe: activeValue, tier: activeTier, rank: activeRank } = active;
 			this.index = (this.index + 1) % this.active.length;
-			this.ready = strike4.elapsed + Math.max(.36, .9 - .068 * (this.active.length - 1) - .055 * (activeValue2 - 1));
-			let { x: strike5Value, y: strike5Value2, d: strike5Value3 } = strike5, strikeItems = [], strikeTotal = 2.65 + .52 * activeValue2;
+			this.ready = strike4.elapsed + Math.max(.36, .9 - .068 * (this.active.length - 1) - .055 * (activeTier - 1));
+			let { x: strike5Value, y: strikeY, d: strikeD } = strike5, strikeItems = [], strikeTotal = 2.65 + .52 * activeTier;
 			this.cast = {
 				at: strike4.elapsed,
 				x: strike5Value,
-				y: strike5Value2,
-				d: strike5Value3,
+				y: strikeY,
+				d: strikeD,
 				r: strikeTotal,
 				combo: active,
 				lines: strikeItems
 			};
-			let strikeProduct = strike.damage * handler94(activeValue3) * (activeValue.bonus === "power" ? 1.8 : 1.18) * Math.sqrt(strike4.rounds), strikeItems2 = [], strikeHandler = (strike, strike2 = 1) => {
+			let strikeProduct = strike.damage * handler94(activeRank) * (activeValue.bonus === "power" ? 1.8 : 1.18) * Math.sqrt(strike4.rounds), strikeItems2 = [], strikeHandler = (strike, strike2 = 1) => {
 				if (!strike4.live || strike.hp <= 0 || strike.kind === "block" || strike.d <= 0 || strikeItems2.includes(strike)) return;
 				strikeItems2.push(strike);
 				let strikeHealth = strike.hp;
 				strike4.hit(strike, strikeProduct * strike2, false);
-				!(strike.hp >= strikeHealth) && (activeValue.bonus === "slow" && (strike.cold = Math.max(strike.cold, 1.9 + activeValue2 * .36)), activeValue.bonus === "burn" && (strike.burn = Math.max(strike.burn, 2.2 + activeValue2 * .55)), activeValue.bonus === "break" && (strike.brittle = strike4.elapsed + 1.2 + .35 * activeValue2));
+				!(strike.hp >= strikeHealth) && (activeValue.bonus === "slow" && (strike.cold = Math.max(strike.cold, 1.9 + activeTier * .36)), activeValue.bonus === "burn" && (strike.burn = Math.max(strike.burn, 2.2 + activeTier * .55)), activeValue.bonus === "break" && (strike.brittle = strike4.elapsed + 1.2 + .35 * activeTier));
 			};
 			strikeHandler(strike5);
 			let strikeTotal3 = strike4.enemies.length + +!!strike4.boss, strikeHandler2 = (strike) => strike4.enemies[strike] || strike4.boss, strikeHandler3 = (strike, strike2, strike3) => {
@@ -123,8 +123,8 @@
 			};
 			if (activeValue.shape === "fork" || activeValue.shape === "relay") {
 				let strikeValue = strike5;
-				for (let strikeNumericValue = 0; strikeNumericValue < activeValue2 + 2; strikeNumericValue++) {
-					let width = strikeHandler3(strikeValue, 5.2 + activeValue2 * .86, 1 - .08 * strikeNumericValue);
+				for (let strikeNumericValue = 0; strikeNumericValue < activeTier + 2; strikeNumericValue++) {
+					let width = strikeHandler3(strikeValue, 5.2 + activeTier * .86, 1 - .08 * strikeNumericValue);
 					if (!width) break;
 					activeValue.shape === "relay" ? strikeValue = width : activeValue.bonus === "arc" && strikeHandler3(width, 3.6, .55);
 				}
@@ -133,34 +133,34 @@
 			if (activeValue.shape === "ring") {
 				for (let strikeConstantValue = 0; strikeConstantValue < strikeTotal3; strikeConstantValue++) {
 					let strikeValue = strikeHandler2(strikeConstantValue);
-					strikeValue && strikeValue !== strike5 && (strikeValue.x - strike5Value) ** 2 + (strikeValue.d - strike5Value3) ** 2 <= (strikeTotal + strikeValue.r) ** 2 && strikeHandler(strikeValue);
+					strikeValue && strikeValue !== strike5 && (strikeValue.x - strike5Value) ** 2 + (strikeValue.d - strikeD) ** 2 <= (strikeTotal + strikeValue.r) ** 2 && strikeHandler(strikeValue);
 				}
 				return;
 			}
 			let strikeHandler4 = (strike, strike2, strike3) => {
-				let strikeComputedValue = Math.sin(strike), strikeComputedValue2 = Math.cos(strike), strikeChosenValue = strikeComputedValue2 < 0 ? Math.min(strike2, Math.max(0, (strike5Value3 - .6) / -strikeComputedValue2)) : Math.min(strike2, (strike4.fireLine + 5 - strike5Value3) / Math.max(.001, strikeComputedValue2));
+				let strikeComputedValue = Math.sin(strike), strikeComputedValue2 = Math.cos(strike), strikeChosenValue = strikeComputedValue2 < 0 ? Math.min(strike2, Math.max(0, (strikeD - .6) / -strikeComputedValue2)) : Math.min(strike2, (strike4.fireLine + 5 - strikeD) / Math.max(.001, strikeComputedValue2));
 				if (strikeChosenValue <= 0) return;
-				let strikeTotal = strike5Value + strikeChosenValue * strikeComputedValue, strikeTotal2 = strike5Value3 + strikeChosenValue * strikeComputedValue2;
+				let strikeTotal = strike5Value + strikeChosenValue * strikeComputedValue, strikeTotal2 = strikeD + strikeChosenValue * strikeComputedValue2;
 				strikeItems.push({
 					x: strike5Value,
-					y: strike5Value2,
-					d: strike5Value3,
+					y: strikeY,
+					d: strikeD,
 					tx: strikeTotal,
-					ty: strike5Value2,
+					ty: strikeY,
 					td: strikeTotal2
 				});
 				let strikeValue = strike5, strikeConstantValue2 = 0;
 				for (let strikeConstantValue = 0; strikeConstantValue < strikeTotal3; strikeConstantValue++) {
 					let strikeValue = strikeHandler2(strikeConstantValue);
 					if (!strikeValue || strikeValue === strike5 || strikeValue.hp <= 0 || strikeValue.kind === "block" || strikeItems2.includes(strikeValue)) continue;
-					let strikeDifference = strikeValue.x - strike5Value, strikeDifference2 = strikeValue.d - strike5Value3, strikeTotal = strikeDifference * strikeComputedValue + strikeDifference2 * strikeComputedValue2;
+					let strikeDifference = strikeValue.x - strike5Value, strikeDifference2 = strikeValue.d - strikeD, strikeTotal = strikeDifference * strikeComputedValue + strikeDifference2 * strikeComputedValue2;
 					strikeTotal < 0 || strikeTotal > strikeChosenValue + strikeValue.r || Math.abs(strikeDifference * strikeComputedValue2 - strikeDifference2 * strikeComputedValue) > strike3 + strikeValue.r || (strikeHandler(strikeValue), strikeTotal > strikeConstantValue2 && (strikeValue = strikeValue, strikeConstantValue2 = strikeTotal));
 				}
 				activeValue.bonus === "arc" && strike4.live && strikeHandler3(strikeValue, 4.6, .64);
 			}, strikeComputedValue = Math.atan2(strike.vx, strike.vd);
-			if (activeValue.shape === "rail" && strikeHandler4(strikeComputedValue, 12 + 4 * activeValue2, .38 + .18 * activeValue2), activeValue.shape === "cross") for (let strikeItem of [-1, 1]) strikeHandler4(strikeComputedValue + strikeItem * .48, 9 + 1.8 * activeValue2, .36);
-			if (activeValue.shape === "star") for (let strikeNumericValue = 0; strikeNumericValue < 4; strikeNumericValue++) strikeHandler4(Math.PI * strikeNumericValue / 2, 4.4 + 1.1 * activeValue2, .42);
-			if (activeValue.shape === "fan") for (let strikeDifference = -activeValue2 - 1; strikeDifference <= activeValue2 + 1; strikeDifference++) strikeHandler4(strikeComputedValue + .78 * strikeDifference / (activeValue2 + 1), 6.4 + activeValue2, .22);
+			if (activeValue.shape === "rail" && strikeHandler4(strikeComputedValue, 12 + 4 * activeTier, .38 + .18 * activeTier), activeValue.shape === "cross") for (let strikeItem of [-1, 1]) strikeHandler4(strikeComputedValue + strikeItem * .48, 9 + 1.8 * activeTier, .36);
+			if (activeValue.shape === "star") for (let strikeNumericValue = 0; strikeNumericValue < 4; strikeNumericValue++) strikeHandler4(Math.PI * strikeNumericValue / 2, 4.4 + 1.1 * activeTier, .42);
+			if (activeValue.shape === "fan") for (let strikeDifference = -activeTier - 1; strikeDifference <= activeTier + 1; strikeDifference++) strikeHandler4(strikeComputedValue + .78 * strikeDifference / (activeTier + 1), 6.4 + activeTier, .22);
 		}
 	};
 	var dataObject45 = {
@@ -184,84 +184,84 @@
 	function slotGroup(slotGroup2) {
 		return "field" in slotGroup2 ? dataObject45[slotGroup2.field] : slotGroup2.slot === "ammo" ? "gun" : slotGroup2.slot === "suit" ? "mech" : slotGroup2.slot;
 	}
-	function pickModule(module2, module, callback) {
+	function pickModule(moduleId, module, callback) {
 		let moduleHandler = (moduleItems) => moduleItems[Math.floor(callback() * moduleItems.length)], moduleHandler2 = (module) => {
-			let load = module2.load[module], moduleChosenValue = module === "gun" ? module2.revision >= 796 ? [load, ...module2.modules.map((module) => module.id)] : [load] : module2.lineup(module), moduleItems = slotCatalog[module].filter((moduleItem) => !moduleChosenValue.includes(moduleItem.id) && (moduleItem.id !== "sapper" || module2.load.side));
+			let load = moduleId.load[module], moduleChosenValue = module === "gun" ? moduleId.revision >= 796 ? [load, ...moduleId.modules.map((module) => module.id)] : [load] : moduleId.lineup(module), moduleItems = slotCatalog[module].filter((moduleItem) => !moduleChosenValue.includes(moduleItem.id) && (moduleItem.id !== "sapper" || moduleId.load.side));
 			return moduleChosenValue.length && (!moduleItems.length || callback() < .36) ? moduleById[moduleHandler(moduleChosenValue)] : moduleHandler(moduleItems);
-		}, moduleHandler3 = (module) => moduleHandler(module.filter((moduleItem) => !("field" in moduleItem) || moduleItem.field === "men" || (moduleItem.field === "reach" ? module2.engagement < bossCountCap(module2) : module2[moduleItem.field] < statCapFor(module2, moduleItem.field))));
-		return module === "troop" ? module2.soldiers ? moduleHandler3([
+		}, moduleHandler3 = (module) => moduleHandler(module.filter((moduleItem) => !("field" in moduleItem) || moduleItem.field === "men" || (moduleItem.field === "reach" ? moduleId.engagement < bossCountCap(moduleId) : moduleId[moduleItem.field] < statCapFor(moduleId, moduleItem.field))));
+		return module === "troop" ? moduleId.soldiers ? moduleHandler3([
 			makeEffect("men", "+", 4),
-			makeEffect("men", module2.soldiers < 14 ? "×" : "+", module2.soldiers < 14 ? 2 : 6),
+			makeEffect("men", moduleId.soldiers < 14 ? "×" : "+", moduleId.soldiers < 14 ? 2 : 6),
 			makeEffect("squadPower", "+", 35),
 			makeEffect("squadRounds", "+", 1),
 			makeEffect("squadRank", "+", 1),
 			moduleHandler2("troop")
-		]) : makeEffect("men", "+", 3 + Math.floor(callback() * 3)) : module === "life" ? module2.hp < module2.maxHP * .8 && callback() < .51 ? makeEffect("hp", "+", Math.min(module2.maxHP - module2.hp, 34)) : makeEffect("maxHP", "+", Math.max(4, Math.round(moduleHandler([
+		]) : makeEffect("men", "+", 3 + Math.floor(callback() * 3)) : module === "life" ? moduleId.hp < moduleId.maxHP * .8 && callback() < .51 ? makeEffect("hp", "+", Math.min(moduleId.maxHP - moduleId.hp, 34)) : makeEffect("maxHP", "+", Math.max(4, Math.round(moduleHandler([
 			18,
 			22,
 			26
-		]) / (1 + Math.max(0, module2.maxHP - 450) / 750)))) : module === "gun" && module2.engagement < bossCountCap(module2) && callback() < .062 ? makeEffect("reach", "+", 3) : module === "gun" ? moduleHandler3([
+		]) / (1 + Math.max(0, moduleId.maxHP - 450) / 750)))) : module === "gun" && moduleId.engagement < bossCountCap(moduleId) && callback() < .062 ? makeEffect("reach", "+", 3) : module === "gun" ? moduleHandler3([
 			makeEffect("rounds", "+", 1),
 			makeEffect("force", "+", 25),
-			...module2.rules === 790 ? [] : [makeEffect("force", "+", 30)],
+			...moduleId.rules === 790 ? [] : [makeEffect("force", "+", 30)],
 			makeEffect("rate", "+", 22),
 			makeEffect("reach", "+", 3),
 			makeEffect("effect", "+", 1),
 			moduleHandler2("gun"),
 			moduleHandler2("ammo")
-		]) : module === "mech" ? module2.load.suit ? moduleHandler3([
+		]) : module === "mech" ? moduleId.load.suit ? moduleHandler3([
 			makeEffect("shell", "+", 1),
 			makeEffect("armor", "+", 2),
 			moduleHandler2("suit")
-		]) : moduleHandler2("suit") : module === "pet" ? module2.load.pet && callback() < .5 ? makeEffect("companion", "+", 1) : moduleHandler2("pet") : module === "side" ? module2.load.side && callback() < .5 ? makeEffect("mount", "+", 1) : moduleHandler2("side") : makeEffect("supply", "+", 1);
+		]) : moduleHandler2("suit") : module === "pet" ? moduleId.load.pet && callback() < .5 ? makeEffect("companion", "+", 1) : moduleHandler2("pet") : module === "side" ? moduleId.load.side && callback() < .5 ? makeEffect("mount", "+", 1) : moduleHandler2("side") : makeEffect("supply", "+", 1);
 	}
-	function chosenHelper72(index) {
-		let passed = index.passed, seededRngResult = seededRng(index.seed ^ Math.imul(index.round, 62071) ^ Math.imul(passed + 1, 37561)), marks = index.marks, trail = index.trail;
-		if (index.round === 1 && passed === 0) return [makeEffect("men", "+", 3), makeEffect("rounds", "+", 1)];
-		if (index.round === 1 && passed === 1) return [makeEffect("rate", "+", 22), index.soldiers ? makeEffect("men", "×", 2) : makeEffect("maxHP", "+", 24)];
-		if (index.round === 1 && passed === 2) return [makeEffect("maxHP", "+", 22), index.soldiers ? makeEffect("squadPower", "+", 40) : makeEffect("force", "+", 30)];
-		if (index.round === 1 && passed === 3) return [slotCatalog.gun[1 + Math.floor(seededRngResult() * 4)], index.soldiers ? makeEffect("squadRounds", "+", 1) : makeEffect("reach", "+", 3)];
-		if (index.round === 1) {
-			let conditionFlag2 = index.soldiers > 0, chosenValue = index.rounds < statCapFor(index, "rounds") ? makeEffect("rounds", "+", 1) : makeEffect("force", "+", 24), chosenValue2 = index.rate < statCapFor(index, "rate") ? makeEffect("rate", "+", 18) : makeEffect("force", "+", 20), chosenValue3 = conditionFlag2 ? makeEffect("squadPower", "+", 30) : makeEffect("men", "+", 4), item2 = [
-				[conditionFlag2 ? makeEffect("men", "÷", 2) : index.rounds === 2 ? makeEffect("rounds", "÷", 2) : makeEffect("force", "−", 24), makeEffect("maxHP", "+", 22)],
+	function chosenHelper72(ctx) {
+		let passed = ctx.passed, seededRngResult = seededRng(ctx.seed ^ Math.imul(ctx.round, 62071) ^ Math.imul(passed + 1, 37561)), marks = ctx.marks, trail = ctx.trail;
+		if (ctx.round === 1 && passed === 0) return [makeEffect("men", "+", 3), makeEffect("rounds", "+", 1)];
+		if (ctx.round === 1 && passed === 1) return [makeEffect("rate", "+", 22), ctx.soldiers ? makeEffect("men", "×", 2) : makeEffect("maxHP", "+", 24)];
+		if (ctx.round === 1 && passed === 2) return [makeEffect("maxHP", "+", 22), ctx.soldiers ? makeEffect("squadPower", "+", 40) : makeEffect("force", "+", 30)];
+		if (ctx.round === 1 && passed === 3) return [slotCatalog.gun[1 + Math.floor(seededRngResult() * 4)], ctx.soldiers ? makeEffect("squadRounds", "+", 1) : makeEffect("reach", "+", 3)];
+		if (ctx.round === 1) {
+			let conditionFlag2 = ctx.soldiers > 0, chosenValue = ctx.rounds < statCapFor(ctx, "rounds") ? makeEffect("rounds", "+", 1) : makeEffect("force", "+", 24), chosenValue2 = ctx.rate < statCapFor(ctx, "rate") ? makeEffect("rate", "+", 18) : makeEffect("force", "+", 20), chosenValue3 = conditionFlag2 ? makeEffect("squadPower", "+", 30) : makeEffect("men", "+", 4), item2 = [
+				[conditionFlag2 ? makeEffect("men", "÷", 2) : ctx.rounds === 2 ? makeEffect("rounds", "÷", 2) : makeEffect("force", "−", 24), makeEffect("maxHP", "+", 22)],
 				[chosenValue3, chosenValue2],
 				[chosenValue, makeEffect("men", "+", 5)],
 				[makeEffect("armor", "+", 1), makeEffect("force", "+", 24)],
-				[conditionFlag2 && index.soldiers < 16 ? makeEffect("men", "×", 2) : chosenValue3, makeEffect("reach", "+", 3)],
+				[conditionFlag2 && ctx.soldiers < 16 ? makeEffect("men", "×", 2) : chosenValue3, makeEffect("reach", "+", 3)],
 				[makeEffect("maxHP", "+", 20), chosenValue2],
 				[makeEffect("force", "−", 28), conditionFlag2 ? makeEffect("squadRank", "+", 1) : makeEffect("armor", "+", 1)],
 				[chosenValue, chosenValue3],
 				[makeEffect("men", "+", 6), makeEffect("force", "+", 26)],
-				[makeEffect("armor", "+", 1), index.hp < index.maxHP ? makeEffect("hp", "+", 32) : makeEffect("maxHP", "+", 20)],
+				[makeEffect("armor", "+", 1), ctx.hp < ctx.maxHP ? makeEffect("hp", "+", 32) : makeEffect("maxHP", "+", 20)],
 				[conditionFlag2 ? makeEffect("squadRounds", "+", 1) : makeEffect("men", "+", 4), chosenValue2],
 				[makeEffect("force", "+", 30), makeEffect("maxHP", "+", 18)]
 			][passed - 4];
 			if (item2) {
 				for (let numericValue22 = 0; numericValue22 < 2; numericValue22++) {
 					let item = item2[numericValue22];
-					"field" in item && item.field === "armor" && index.armor >= statCaps.armor && (item2[numericValue22] = makeEffect("rate", "+", 20));
+					"field" in item && item.field === "armor" && ctx.armor >= statCaps.armor && (item2[numericValue22] = makeEffect("rate", "+", 20));
 				}
 				return seededRngResult() < .5 ? item2 : [item2[1], item2[0]];
 			}
 		}
-		if (index.round === 2 && passed < 3) {
+		if (ctx.round === 2 && passed < 3) {
 			let items68 = [
-				[index.load.pet ? makeEffect("companion", "+", 1) : moduleById.wolf, index.load.side ? makeEffect("mount", "+", 1) : moduleById.orbit],
-				[index.load.suit ? makeEffect("shell", "+", 1) : moduleById.plate, makeEffect("supply", "+", 1)],
+				[ctx.load.pet ? makeEffect("companion", "+", 1) : moduleById.wolf, ctx.load.side ? makeEffect("mount", "+", 1) : moduleById.orbit],
+				[ctx.load.suit ? makeEffect("shell", "+", 1) : moduleById.plate, makeEffect("supply", "+", 1)],
 				[moduleById.fire, moduleById.ice]
 			], distance = chosenHelper64(marks);
-			distance && passed < 2 && !items68[passed].some((item) => slotGroup(item) === distance) && (items68[passed][1] = pickModule(index, distance, seededRngResult));
+			distance && passed < 2 && !items68[passed].some((item) => slotGroup(item) === distance) && (items68[passed][1] = pickModule(ctx, distance, seededRngResult));
 			let [items682, items683] = items68[passed];
 			return seededRngResult() < .5 ? [items682, items683] : [items683, items682];
 		}
-		if (index.round === 5) {
-			let fallbackValue = index.assaultLine || index.lastPick || textValue13Helper(index.marks), items68 = buildSlots.filter((buildSlot) => buildSlot !== fallbackValue), items682 = items68[Math.floor(seededRngResult() * items68.length)], pickModuleResult = pickModule(index, fallbackValue, seededRngResult), pickModuleResult2 = pickModule(index, items682, seededRngResult);
+		if (ctx.round === 5) {
+			let fallbackValue = ctx.assaultLine || ctx.lastPick || textValue13Helper(ctx.marks), items68 = buildSlots.filter((buildSlot) => buildSlot !== fallbackValue), items682 = items68[Math.floor(seededRngResult() * items68.length)], pickModuleResult = pickModule(ctx, fallbackValue, seededRngResult), pickModuleResult2 = pickModule(ctx, items682, seededRngResult);
 			return seededRngResult() < .5 ? [pickModuleResult, pickModuleResult2] : [pickModuleResult2, pickModuleResult];
 		}
-		let mastery = index.mastery, chosenValue = index.round >= 3 && mastery?.rank[mastery.main] && seededRngResult() < .22 ? mastery.main : index.round >= 3 && index.lastPick && seededRngResult() < .23 ? index.lastPick : items68Helper2(seededRngResult, marks, trail, []), pickModuleResult = pickModule(index, chosenValue, seededRngResult), items68 = [chosenValue], chosenValue2 = index.hp < index.maxHP * .38 && chosenValue !== "life" && seededRngResult() < .43 ? "life" : mastery?.sub && chosenValue !== mastery.sub && seededRngResult() < .27 ? mastery.sub : items68Helper2(seededRngResult, marks, trail, items68, seededRngResult() < .47), pickModuleResult2 = pickModule(index, chosenValue2, seededRngResult);
-		passed % 6 === 4 && (pickModuleResult = index.soldiers >= 3 ? makeEffect("men", "÷", 2) : index.rounds > 1 && index.rounds <= 3 ? makeEffect("rounds", "÷", 2) : makeEffect("force", "−", 32), slotGroup(pickModuleResult) === slotGroup(pickModuleResult2) && (pickModuleResult2 = pickModule(index, items68Helper2(seededRngResult, marks, trail, [slotGroup(pickModuleResult)]), seededRngResult)));
+		let mastery = ctx.mastery, chosenValue = ctx.round >= 3 && mastery?.rank[mastery.main] && seededRngResult() < .22 ? mastery.main : ctx.round >= 3 && ctx.lastPick && seededRngResult() < .23 ? ctx.lastPick : items68Helper2(seededRngResult, marks, trail, []), pickModuleResult = pickModule(ctx, chosenValue, seededRngResult), items68 = [chosenValue], chosenValue2 = ctx.hp < ctx.maxHP * .38 && chosenValue !== "life" && seededRngResult() < .43 ? "life" : mastery?.sub && chosenValue !== mastery.sub && seededRngResult() < .27 ? mastery.sub : items68Helper2(seededRngResult, marks, trail, items68, seededRngResult() < .47), pickModuleResult2 = pickModule(ctx, chosenValue2, seededRngResult);
+		passed % 6 === 4 && (pickModuleResult = ctx.soldiers >= 3 ? makeEffect("men", "÷", 2) : ctx.rounds > 1 && ctx.rounds <= 3 ? makeEffect("rounds", "÷", 2) : makeEffect("force", "−", 32), slotGroup(pickModuleResult) === slotGroup(pickModuleResult2) && (pickModuleResult2 = pickModule(ctx, items68Helper2(seededRngResult, marks, trail, [slotGroup(pickModuleResult)]), seededRngResult)));
 		let factor = chosenHelper64(marks);
-		return factor && slotGroup(pickModuleResult) !== factor && slotGroup(pickModuleResult2) !== factor && (pickModuleResult2 = pickModule(index, factor, seededRngResult)), !index.gunChosen && !marks.troop && ("slot" in pickModuleResult && pickModuleResult.slot === "gun" && slotGroup(pickModuleResult2) === "troop" && (pickModuleResult2 = makeEffect("maxHP", "+", 20)), "slot" in pickModuleResult2 && pickModuleResult2.slot === "gun" && slotGroup(pickModuleResult) === "troop" && (pickModuleResult = makeEffect("maxHP", "+", 20))), "field" in pickModuleResult && "field" in pickModuleResult2 && pickModuleResult.field === pickModuleResult2.field && !isPenaltyEffect(pickModuleResult) && (pickModuleResult2 = makeEffect("maxHP", "+", 20)), seededRngResult() < .5 ? [pickModuleResult, pickModuleResult2] : [pickModuleResult2, pickModuleResult];
+		return factor && slotGroup(pickModuleResult) !== factor && slotGroup(pickModuleResult2) !== factor && (pickModuleResult2 = pickModule(ctx, factor, seededRngResult)), !ctx.gunChosen && !marks.troop && ("slot" in pickModuleResult && pickModuleResult.slot === "gun" && slotGroup(pickModuleResult2) === "troop" && (pickModuleResult2 = makeEffect("maxHP", "+", 20)), "slot" in pickModuleResult2 && pickModuleResult2.slot === "gun" && slotGroup(pickModuleResult) === "troop" && (pickModuleResult = makeEffect("maxHP", "+", 20))), "field" in pickModuleResult && "field" in pickModuleResult2 && pickModuleResult.field === pickModuleResult2.field && !isPenaltyEffect(pickModuleResult) && (pickModuleResult2 = makeEffect("maxHP", "+", 20)), seededRngResult() < .5 ? [pickModuleResult, pickModuleResult2] : [pickModuleResult2, pickModuleResult];
 	}
 	function textValue13Helper(index) {
 		let textValue13 = "gun";
@@ -314,62 +314,62 @@
 	function fallbackHelper10(numericValue22, textValue13) {
 		return "field" in textValue13 && textValue13.field === "men" && (textValue13.op === "+" && numericValue22 + textValue13.n > statCaps.men || textValue13.op === "×" && numericValue22 * textValue13.n > statCaps.men);
 	}
-	function helperFunction113(index, textValue13, timeValue, numericValue22, state, radius, alphaValue, options, colorValue, lengthValue = false, numericValue23 = "", numericValue24 = 0, uCoord) {
-		let isPenaltyEffectFlag = isPenaltyEffect(textValue13), conditionFlag2 = "slot" in textValue13, chosenValue3 = isPenaltyEffectFlag ? "#ff3d20" : conditionFlag2 ? handler40(textValue13) : textValue13.field === "hp" || textValue13.field === "maxHP" ? "#8bff86" : timeValue ? "#18fb95" : "#36eaff", chosenValue = isPenaltyEffectFlag ? "#780e17" : conditionFlag2 ? "#091628" : timeValue ? "#06483e" : "#073761", chosenValue2 = isPenaltyEffectFlag ? "#e43922" : conditionFlag2 ? "#203550" : timeValue ? "#068574" : "#1974ac", chosenValue4 = radius && alphaValue ? "#fff394" : chosenValue3;
-		index.save();
-		index.canvas.width !== 768 && index.scale(index.canvas.width / 768, index.canvas.height / 416);
-		index.clearRect(0, 0, 768, 416);
-		index.lineJoin = "round";
-		index.lineCap = "round";
-		let createLinearGradientResult = index.createLinearGradient(0, 22, 0, 415);
+	function helperFunction113(ctx, effect, timeValue, numericValue22, state, radius, alphaValue, options, colorValue, lengthValue = false, numericValue23 = "", numericValue24 = 0, uCoord) {
+		let isPenaltyEffectFlag = isPenaltyEffect(effect), conditionFlag2 = "slot" in effect, chosenValue3 = isPenaltyEffectFlag ? "#ff3d20" : conditionFlag2 ? handler40(effect) : effect.field === "hp" || effect.field === "maxHP" ? "#8bff86" : timeValue ? "#18fb95" : "#36eaff", chosenValue = isPenaltyEffectFlag ? "#780e17" : conditionFlag2 ? "#091628" : timeValue ? "#06483e" : "#073761", chosenValue2 = isPenaltyEffectFlag ? "#e43922" : conditionFlag2 ? "#203550" : timeValue ? "#068574" : "#1974ac", chosenValue4 = radius && alphaValue ? "#fff394" : chosenValue3;
+		ctx.save();
+		ctx.canvas.width !== 768 && ctx.scale(ctx.canvas.width / 768, ctx.canvas.height / 416);
+		ctx.clearRect(0, 0, 768, 416);
+		ctx.lineJoin = "round";
+		ctx.lineCap = "round";
+		let createLinearGradientResult = ctx.createLinearGradient(0, 22, 0, 415);
 		createLinearGradientResult.addColorStop(0, chosenValue2 + "fc");
 		createLinearGradientResult.addColorStop(.62, chosenValue + "fa");
 		createLinearGradientResult.addColorStop(1, chosenValue + "ed");
-		roundRectPath(index, 8, 12, 752, 394, 44);
-		index.fillStyle = createLinearGradientResult;
-		index.fill();
-		index.lineWidth = 16;
-		index.strokeStyle = "#052046cb";
-		index.stroke();
-		index.lineWidth = 9;
-		index.strokeStyle = chosenValue4;
-		index.stroke();
-		index.save();
-		window.__erClip(index);
-		index.fillStyle = "#ffffff18";
-		index.beginPath();
-		index.moveTo(0, 0);
-		index.lineTo(740, 0);
-		index.lineTo(480, 100);
-		index.lineTo(40, 285);
-		index.lineTo(0, 245);
-		index.fill();
-		index.fillStyle = "#ffffff10";
-		for (let numericValue22 = 0; numericValue22 < 416; numericValue22 += 12) index.fillRect(0, numericValue22, 768, 2);
-		let createLinearGradientResult2 = index.createLinearGradient(50, 22, 667, 384);
+		roundRectPath(ctx, 8, 12, 752, 394, 44);
+		ctx.fillStyle = createLinearGradientResult;
+		ctx.fill();
+		ctx.lineWidth = 16;
+		ctx.strokeStyle = "#052046cb";
+		ctx.stroke();
+		ctx.lineWidth = 9;
+		ctx.strokeStyle = chosenValue4;
+		ctx.stroke();
+		ctx.save();
+		window.__erClip(ctx);
+		ctx.fillStyle = "#ffffff18";
+		ctx.beginPath();
+		ctx.moveTo(0, 0);
+		ctx.lineTo(740, 0);
+		ctx.lineTo(480, 100);
+		ctx.lineTo(40, 285);
+		ctx.lineTo(0, 245);
+		ctx.fill();
+		ctx.fillStyle = "#ffffff10";
+		for (let numericValue22 = 0; numericValue22 < 416; numericValue22 += 12) ctx.fillRect(0, numericValue22, 768, 2);
+		let createLinearGradientResult2 = ctx.createLinearGradient(50, 22, 667, 384);
 		createLinearGradientResult2.addColorStop(0, chosenValue4 + "75");
 		createLinearGradientResult2.addColorStop(.205, "#fff1");
 		createLinearGradientResult2.addColorStop(.3, "#fff0");
 		createLinearGradientResult2.addColorStop(1, "#fff0");
-		index.fillStyle = createLinearGradientResult2;
-		index.fillRect(0, 0, 768, 416);
+		ctx.fillStyle = createLinearGradientResult2;
+		ctx.fillRect(0, 0, 768, 416);
 		for (let numericValue22 = 0; numericValue22 < 2; numericValue22++) {
-			index.save();
-			numericValue22 && (index.translate(768, 0), index.scale(-1, 1));
-			index.fillStyle = "#071d38";
-			index.fill(new Path2D("M0 0H303L261 42H66L39 74V286L68 313V416H0Z"));
-			index.fillStyle = chosenValue4;
-			index.fill(new Path2D("M67 26H269L262 36H73L32 74V157L17 173V78Z"));
-			for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) index.fillRect(86 + numericValue22 * 24, 11, 13, 10);
-			conditionFlag2 || (index.fillStyle = "#fff3", index.fill(new Path2D("M92 199L139 232 92 265 92 244 110 232 92 220Z")), index.fillStyle = chosenValue4 + "b5", index.fill(new Path2D("M64 210L94 232 64 254Z")));
-			index.restore();
+			ctx.save();
+			numericValue22 && (ctx.translate(768, 0), ctx.scale(-1, 1));
+			ctx.fillStyle = "#071d38";
+			ctx.fill(new Path2D("M0 0H303L261 42H66L39 74V286L68 313V416H0Z"));
+			ctx.fillStyle = chosenValue4;
+			ctx.fill(new Path2D("M67 26H269L262 36H73L32 74V157L17 173V78Z"));
+			for (let numericValue22 = 0; numericValue22 < 4; numericValue22++) ctx.fillRect(86 + numericValue22 * 24, 11, 13, 10);
+			conditionFlag2 || (ctx.fillStyle = "#fff3", ctx.fill(new Path2D("M92 199L139 232 92 265 92 244 110 232 92 220Z")), ctx.fillStyle = chosenValue4 + "b5", ctx.fill(new Path2D("M64 210L94 232 64 254Z")));
+			ctx.restore();
 		}
-		if (numericValue22 > 0 && !state && (index.fillStyle = "#672021", index.fillRect(64, 354, 640, 29), index.fillStyle = "#fff68b", index.fillRect(65, 354, 637 * numericValue22, 29)), index.restore(), isPenaltyEffectFlag && numericValue22 > .035) {
-			index.save();
-			index.lineWidth = 4;
-			index.strokeStyle = "#fff7d1bb";
-			index.shadowColor = "#ffdf5a";
-			index.shadowBlur = index.canvas.width < 768 ? 0 : 8;
+		if (numericValue22 > 0 && !state && (ctx.fillStyle = "#672021", ctx.fillRect(64, 354, 640, 29), ctx.fillStyle = "#fff68b", ctx.fillRect(65, 354, 637 * numericValue22, 29)), ctx.restore(), isPenaltyEffectFlag && numericValue22 > .035) {
+			ctx.save();
+			ctx.lineWidth = 4;
+			ctx.strokeStyle = "#fff7d1bb";
+			ctx.shadowColor = "#ffdf5a";
+			ctx.shadowBlur = ctx.canvas.width < 768 ? 0 : 8;
 			let items68 = [
 				"M128 252L114 205 145 161 141 105 181 43",
 				"M120 179L81 141 78 78",
@@ -378,72 +378,72 @@
 				"M588 386L620 331 615 268",
 				"M33 270L128 252 198 302"
 			];
-			for (let constantValue17 = 0; constantValue17 < Math.ceil(numericValue22 * 6); constantValue17++) index.stroke(new Path2D(items68[constantValue17]));
-			index.restore();
+			for (let constantValue17 = 0; constantValue17 < Math.ceil(numericValue22 * 6); constantValue17++) ctx.stroke(new Path2D(items68[constantValue17]));
+			ctx.restore();
 		}
-		index.strokeStyle = radius && alphaValue ? "#fff" : "#ffffff91";
-		index.lineWidth = 4;
-		roundRectPath(index, 23, 22, 722, 370, 39);
-		index.stroke();
-		for (let item of [45, 723]) index.fillStyle = "#fff", index.fillRect(item - 9, 64, 16, 45), index.fillRect(item - 9, 318, 16, 34), index.fillStyle = chosenValue4, index.fillRect(item - 5, 144, 10, 147);
+		ctx.strokeStyle = radius && alphaValue ? "#fff" : "#ffffff91";
+		ctx.lineWidth = 4;
+		roundRectPath(ctx, 23, 22, 722, 370, 39);
+		ctx.stroke();
+		for (let item of [45, 723]) ctx.fillStyle = "#fff", ctx.fillRect(item - 9, 64, 16, 45), ctx.fillRect(item - 9, 318, 16, 34), ctx.fillStyle = chosenValue4, ctx.fillRect(item - 5, 144, 10, 147);
 		let chosenValue5 = conditionFlag2 ? 412 : 336;
-		index.fillStyle = "#071832f5";
-		roundRectPath(index, 384 - chosenValue5 * .5, 13, chosenValue5, 83, 17);
-		index.fill();
-		index.strokeStyle = chosenValue4;
-		index.lineWidth = 4;
-		index.stroke();
-		index.textAlign = "center";
-		index.textBaseline = "middle";
+		ctx.fillStyle = "#071832f5";
+		roundRectPath(ctx, 384 - chosenValue5 * .5, 13, chosenValue5, 83, 17);
+		ctx.fill();
+		ctx.strokeStyle = chosenValue4;
+		ctx.lineWidth = 4;
+		ctx.stroke();
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
 		function helperFunction47(inputValue, numericValue22, numericValue23, keyIndex = false, inputValue2 = "#fff", inputValue3 = true) {
 			inputValue = translate(inputValue);
-			index.font = "1000 " + numericValue23 + "px " + (keyIndex ? textValue21 : textValue20);
+			ctx.font = "1000 " + numericValue23 + "px " + (keyIndex ? textValue21 : textValue20);
 			let chosenValue = numericValue22 === 56 ? chosenValue5 - 23 : 622;
-			index.lineWidth = inputValue3 ? 13 : 6;
-			index.strokeStyle = conditionFlag2 ? "#07172c" : "#052444ae";
-			index.strokeText(inputValue, 384, numericValue22 + 4, chosenValue);
-			keyIndex && (index.fillStyle = "#c9e7ff", index.fillText(inputValue, 384, numericValue22 + 4, chosenValue));
-			index.fillStyle = inputValue2;
-			index.fillText(inputValue, 384, numericValue22, chosenValue);
-			keyIndex || (index.lineWidth = inputValue3 ? 4 : 1.6, index.strokeStyle = inputValue2, index.strokeText(inputValue, 384, numericValue22, chosenValue));
+			ctx.lineWidth = inputValue3 ? 13 : 6;
+			ctx.strokeStyle = conditionFlag2 ? "#07172c" : "#052444ae";
+			ctx.strokeText(inputValue, 384, numericValue22 + 4, chosenValue);
+			keyIndex && (ctx.fillStyle = "#c9e7ff", ctx.fillText(inputValue, 384, numericValue22 + 4, chosenValue));
+			ctx.fillStyle = inputValue2;
+			ctx.fillText(inputValue, 384, numericValue22, chosenValue);
+			keyIndex || (ctx.lineWidth = inputValue3 ? 4 : 1.6, ctx.strokeStyle = inputValue2, ctx.strokeText(inputValue, 384, numericValue22, chosenValue));
 		}
-		let chosenValue6 = conditionFlag2 && uCoord ? gearRank(uCoord, textValue13.id) : 0;
-		if (helperFunction47(conditionFlag2 && chosenValue6 ? numericValue23 + " " + chosenValue6 + "→" + (chosenValue6 + 1) : conditionFlag2 ? numericValue23 ? textValue13.slot === "gun" ? numericValue23 + " · 主枪 +1" : dataObject33[textValue13.slot] + " · " + numericValue23 : dataObject33[textValue13.slot] : dataObject35[textValue13.field], 56, !conditionFlag2 && dataObject35[textValue13.field].length > 3 ? 49 : 55, false, colorValue ? "#ffe165" : chosenValue3, false), numericValue24) {
-			index.save();
-			index.translate(55, 27);
-			index.fillStyle = "#071932";
-			roundRectPath(index, -7, -5, 118, 83, 16);
-			index.fill();
-			for (let constantValue17 = 0; constantValue17 < numericValue24; constantValue17++) index.fillStyle = numericValue24 === 2 ? "#ffda52" : "#70eeff", index.fill(new Path2D("M9 8H34L58 36 34 64H9L32 36Z")), index.translate(36, 0);
-			index.restore();
+		let chosenValue6 = conditionFlag2 && uCoord ? gearRank(uCoord, effect.id) : 0;
+		if (helperFunction47(conditionFlag2 && chosenValue6 ? numericValue23 + " " + chosenValue6 + "→" + (chosenValue6 + 1) : conditionFlag2 ? numericValue23 ? effect.slot === "gun" ? numericValue23 + " · 主枪 +1" : dataObject33[effect.slot] + " · " + numericValue23 : dataObject33[effect.slot] : dataObject35[effect.field], 56, !conditionFlag2 && dataObject35[effect.field].length > 3 ? 49 : 55, false, colorValue ? "#ffe165" : chosenValue3, false), numericValue24) {
+			ctx.save();
+			ctx.translate(55, 27);
+			ctx.fillStyle = "#071932";
+			roundRectPath(ctx, -7, -5, 118, 83, 16);
+			ctx.fill();
+			for (let constantValue17 = 0; constantValue17 < numericValue24; constantValue17++) ctx.fillStyle = numericValue24 === 2 ? "#ffda52" : "#70eeff", ctx.fill(new Path2D("M9 8H34L58 36 34 64H9L32 36Z")), ctx.translate(36, 0);
+			ctx.restore();
 		}
 		if (conditionFlag2) {
-			let item = proxy[textValue13.id];
-			item?.width ? (index.save(), index.shadowColor = "#071322c8", index.shadowBlur = index.canvas.width < 768 ? 0 : 10, index.shadowOffsetY = 12, index.fillStyle = chosenValue3 + "26", roundRectPath(index, 62, 101, 222, 186, 29), index.fill(), index.drawImage(item, 45, 94, 245, 188), index.restore(), index.font = "1000 " + (textValue13.name.length > 4 ? 80 : 93) + "px " + textValue20, index.strokeStyle = "#061833", index.lineWidth = 14, index.strokeText(translate(textValue13.name), 503, 197, 406), index.fillStyle = "white", index.fillText(translate(textValue13.name), 503, 193, 406), index.strokeStyle = "#fff", index.lineWidth = 3, index.strokeText(translate(textValue13.name), 503, 193, 406)) : helperFunction47(textValue13.name, 205, 106);
-			index.fillStyle = "#041224ce";
-			roundRectPath(index, 69, 284, 630, 91, 22);
-			index.fill();
-			let chosenValue = numericValue23 === "融合" || numericValue23 === "增幅" ? "追加" + dataObject36[textValue13.id] : textValue13.slot === "gun" && options && numericValue23 !== "定型" ? "同款强化 +1" : numericValue23 === "强化" ? {
+			let item = proxy[effect.id];
+			item?.width ? (ctx.save(), ctx.shadowColor = "#071322c8", ctx.shadowBlur = ctx.canvas.width < 768 ? 0 : 10, ctx.shadowOffsetY = 12, ctx.fillStyle = chosenValue3 + "26", roundRectPath(ctx, 62, 101, 222, 186, 29), ctx.fill(), ctx.drawImage(item, 45, 94, 245, 188), ctx.restore(), ctx.font = "1000 " + (effect.name.length > 4 ? 80 : 93) + "px " + textValue20, ctx.strokeStyle = "#061833", ctx.lineWidth = 14, ctx.strokeText(translate(effect.name), 503, 197, 406), ctx.fillStyle = "white", ctx.fillText(translate(effect.name), 503, 193, 406), ctx.strokeStyle = "#fff", ctx.lineWidth = 3, ctx.strokeText(translate(effect.name), 503, 193, 406)) : helperFunction47(effect.name, 205, 106);
+			ctx.fillStyle = "#041224ce";
+			roundRectPath(ctx, 69, 284, 630, 91, 22);
+			ctx.fill();
+			let chosenValue = numericValue23 === "融合" || numericValue23 === "增幅" ? "追加" + dataObject36[effect.id] : effect.slot === "gun" && options && numericValue23 !== "定型" ? "同款强化 +1" : numericValue23 === "强化" ? {
 				ammo: "弹效升一级",
 				troop: "军团增伤 +5 人",
 				pet: "全部伙伴增伤",
 				suit: "机甲增伤并补盾",
 				side: "副武器全体增伤"
-			}[textValue13.slot] : textValue13.note, chosenValue2 = uCoord && uCoord.revision >= 796 && chosenValue6 ? chosenHelper70Helper(uCoord, textValue13, chosenValue6) : chosenValue, fallbackValue = uCoord && chosenHelper71(uCoord, textValue13) || (chosenValue2.length > 12 ? chosenValue2.split(" · ")[0] : chosenValue2);
+			}[effect.slot] : effect.note, chosenValue2 = uCoord && uCoord.revision >= 796 && chosenValue6 ? chosenHelper70Helper(uCoord, effect, chosenValue6) : chosenValue, fallbackValue = uCoord && chosenHelper71(uCoord, effect) || (chosenValue2.length > 12 ? chosenValue2.split(" · ")[0] : chosenValue2);
 			helperFunction47(fallbackValue, 330, fallbackValue.length > 8 ? 53 : 61, false, chosenValue3, false);
-			index.fillStyle = tagInfo[textValue13.tag][1];
-			index.fillRect(287, 384, 194, 6);
+			ctx.fillStyle = tagInfo[effect.tag][1];
+			ctx.fillRect(287, 384, 194, 6);
 		} else {
-			let localValue15 = handler42(textValue13), chosenValue = isPenaltyEffectFlag ? "对准射击可逆转" : lengthValue ? "满编后继续晋阶" : state ? "逆转成功" : colorValue ? "附加充能 +12" : "";
+			let localValue15 = handler42(effect), chosenValue = isPenaltyEffectFlag ? "对准射击可逆转" : lengthValue ? "满编后继续晋阶" : state ? "逆转成功" : colorValue ? "附加充能 +12" : "";
 			if (helperFunction47(localValue15, chosenValue ? 204 : 229, localValue15.length < 4 ? 196 : 153, true, "#fff"), !chosenValue) {
-				index.fillStyle = "#03172780";
-				roundRectPath(index, 258, 346, 252, 29, 13);
-				index.fill();
-				for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) index.fillStyle = numericValue22 === 3 || numericValue22 === 4 ? "#fff" : chosenValue4 + "df", index.fillRect(277 + 27 * numericValue22, 353, 20, 15);
+				ctx.fillStyle = "#03172780";
+				roundRectPath(ctx, 258, 346, 252, 29, 13);
+				ctx.fill();
+				for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) ctx.fillStyle = numericValue22 === 3 || numericValue22 === 4 ? "#fff" : chosenValue4 + "df", ctx.fillRect(277 + 27 * numericValue22, 353, 20, 15);
 			}
 			chosenValue && helperFunction47(chosenValue, isPenaltyEffectFlag ? 322 : 342, isPenaltyEffectFlag ? 44 : 46, false, "#fff89a", false);
 		}
-		index.restore();
+		ctx.restore();
 	}
 	var handler96 = () => {
 		let meshBuilder = new MeshBuilder();
@@ -496,19 +496,19 @@
 			0,
 			0
 		], 1.8), meshBuilder.done();
-	}, GameClass50 = class {
-		constructor(entry, timeValue = false) {
+	}, GateCards = class {
+		constructor(meshBuilder, timeValue = false) {
 			this.compact = timeValue;
-			this.root = new threeNamespace28();
+			this.root = new Group();
 			this.cards = [];
-			entry.add(this.root);
+			meshBuilder.add(this.root);
 			let count = handler96(), state = shaderMaterialHelper2();
 			for (let item of [
 				-6.23,
 				0,
 				6.23
 			]) {
-				let mesh = new threeNamespace24(count, state);
+				let mesh = new Mesh(count, state);
 				mesh.position.x = item;
 				mesh.castShadow = true;
 				this.root.add(mesh);
@@ -516,13 +516,13 @@
 			for (let numericValue22 = 0; numericValue22 < 2; numericValue22++) {
 				let fallbackValue = timeValue && devicePixelRatio < 1.75, makeCanvasResult = makeCanvas(fallbackValue ? 480 : timeValue ? 672 : 768, fallbackValue ? 260 : timeValue ? 364 : 416, () => {}, true);
 				makeCanvasResult.anisotropy = timeValue ? 1 : 2;
-				timeValue && (makeCanvasResult.generateMipmaps = false, makeCanvasResult.minFilter = threeNamespace8);
-				makeCanvasResult.wrapS = makeCanvasResult.wrapT = threeNamespace7;
-				let mesh = new threeNamespace24(new threeNamespace40(6.07, 3.273), new threeNamespace21({
+				timeValue && (makeCanvasResult.generateMipmaps = false, makeCanvasResult.minFilter = LinearFilter);
+				makeCanvasResult.wrapS = makeCanvasResult.wrapT = ClampToEdgeWrapping;
+				let mesh = new Mesh(new PlaneGeometry(6.07, 3.273), new MeshBasicMaterial({
 					map: makeCanvasResult,
 					transparent: true,
 					depthWrite: false,
-					side: threeNamespace3,
+					side: DoubleSide,
 					toneMapped: false,
 					fog: false
 				}));
@@ -530,16 +530,16 @@
 				helperFunction95(mesh.material);
 				mesh.position.x = numericValue22 ? 3.119 : -3.119;
 				mesh.renderOrder = 400;
-				let mesh2 = new threeNamespace24(new threeNamespace40(6.045, 1.814), new threeNamespace21({
+				let mesh2 = new Mesh(new PlaneGeometry(6.045, 1.814), new MeshBasicMaterial({
 					color: 2140927,
 					transparent: true,
 					opacity: .32,
 					depthWrite: false,
-					blending: threeNamespace5
+					blending: AdditiveBlending
 				}));
 				mesh2.rotation.x = -Math.PI * .5;
 				mesh2.position.set(mesh.position.x, .026, .62);
-				let mesh3 = new threeNamespace24(new threeNamespace25(6.074, .084, .098), new threeNamespace21({
+				let mesh3 = new Mesh(new BoxGeometry(6.074, .084, .098), new MeshBasicMaterial({
 					color: 2285055,
 					toneMapped: false
 				}));
@@ -897,33 +897,33 @@
   alpha=min(1.,alpha)*envelope*(1.-smoothstep(.62,.945,a));
   alpha*=1.-.18*linked*(1.-pulse)*accent;
   gl_FragColor=vec4(c,alpha*tint.a);
- }`, GameClass51 = class {
-		constructor(entry, timeValue = false) {
-			this.data = new threeNamespace49(new Float32Array(800 * 15), 15);
-			this.g = new threeNamespace48();
+ }`, StreakRenderer = class {
+		constructor(meshBuilder, timeValue = false) {
+			this.data = new InstancedInterleavedBuffer(new Float32Array(800 * 15), 15);
+			this.g = new InstancedBufferGeometry();
 			this.count = 0;
 			this.previous = new Int16Array(60);
-			this.data.setUsage(threeNamespace10);
-			let planeGeometry = new threeNamespace40(1, 1);
+			this.data.setUsage(DynamicDrawUsage);
+			let planeGeometry = new PlaneGeometry(1, 1);
 			this.g.setIndex(planeGeometry.getIndex());
 			this.g.setAttribute("position", planeGeometry.getAttribute("position"));
 			for (let [item, item2] of [
 				["head", 0],
 				["tail", 4],
 				["pigment", 8]
-			]) this.g.setAttribute(item, new threeNamespace31(this.data, 4, item2));
-			this.g.setAttribute("pointDye", new threeNamespace31(this.data, 3, 12));
-			let shaderMaterial = new threeNamespace26({
+			]) this.g.setAttribute(item, new InterleavedBufferAttribute(this.data, 4, item2));
+			this.g.setAttribute("pointDye", new InterleavedBufferAttribute(this.data, 3, 12));
+			let shaderMaterial = new ShaderMaterial({
 				vertexShader: timeValue ? textValue24 : textValue22,
 				fragmentShader: timeValue ? textValue25 : textValue23,
-				side: threeNamespace3,
+				side: DoubleSide,
 				depthWrite: false,
 				transparent: true,
 				forceSinglePass: true
-			}), mesh = new threeNamespace24(this.g, indexHelper(shaderMaterial, true));
+			}), mesh = new Mesh(this.g, indexHelper(shaderMaterial, true));
 			mesh.frustumCulled = false;
 			mesh.renderOrder = 2;
-			entry.add(mesh);
+			meshBuilder.add(mesh);
 		}
 		stroke(stroke, stroke2, stroke3, stroke4, stroke5, stroke6, stroke7, stroke8, stroke9, stroke10, stroke11, stroke12) {
 			let previou = this.previous[stroke], array = this.data.array;
@@ -991,13 +991,13 @@ void main(){
  float scan=pow(max(0.,cos(v.y*18.-phase*5.)),22.);
  float vol=(.032+.28*pow(rim,2.)+.19*hex*rim+.13*hex*scan+.07*scan)+.02*surge;
  gl_FragColor=vec4(mix(vec3(.11,.68,1.),vec3(.43,1.,1.),rim),vol);
-}`, handler97 = () => new threeNamespace26({
+}`, handler97 = () => new ShaderMaterial({
 		uniforms: dataObject32,
 		vertexShader: textValue26,
 		fragmentShader: textValue27,
 		depthWrite: false,
 		transparent: true,
-		blending: threeNamespace5
+		blending: AdditiveBlending
 	}), textValue28 = `
 varying vec2 uv0;
 varying float age;
@@ -1028,31 +1028,31 @@ void main(){
  gl_FragColor=vec4(col,gain);
 }`;
 	function shaderMaterialHelper5() {
-		return new threeNamespace26({
+		return new ShaderMaterial({
 			vertexShader: textValue28,
 			fragmentShader: textValue29,
 			transparent: true,
 			depthWrite: false,
-			blending: threeNamespace5
+			blending: AdditiveBlending
 		});
 	}
-	function handlerHelper(index) {
-		let instancedBufferGeometry = new threeNamespace48(), planeGeometry = new threeNamespace40();
+	function handlerHelper(meshBuilder) {
+		let instancedBufferGeometry = new InstancedBufferGeometry(), planeGeometry = new PlaneGeometry();
 		instancedBufferGeometry.index = planeGeometry.index;
 		instancedBufferGeometry.setAttribute("position", planeGeometry.getAttribute("position"));
 		let numericValue22 = 496, float32Array = new Float32Array(numericValue22 * 4);
 		for (let numericValue22 = 0; numericValue22 < float32Array.length; numericValue22++) float32Array[numericValue22] = ((Math.imul(numericValue22 + 223, 1140671485) ^ Math.imul(numericValue22 + 13, 286221557)) >>> 0) / 4294967296;
-		instancedBufferGeometry.setAttribute("seed", new threeNamespace32(float32Array, 4));
+		instancedBufferGeometry.setAttribute("seed", new InstancedBufferAttribute(float32Array, 4));
 		let dataObject27 = {
 			phase: dataObject32.phase,
 			roadZ: dataObject32.roadZ,
 			form: { value: 0 },
 			opacity: { value: 1 }
-		}, shaderMaterial = new threeNamespace26({
+		}, shaderMaterial = new ShaderMaterial({
 			uniforms: dataObject27,
 			depthWrite: false,
 			transparent: true,
-			blending: threeNamespace5,
+			blending: AdditiveBlending,
 			vertexShader: `attribute vec4 seed;
   varying vec2 st;
   varying vec4 tone;
@@ -1079,8 +1079,8 @@ void main(){
 			fragmentShader: `varying vec2 st;
   varying vec4 tone;
   void main(){gl_FragColor=vec4(tone.rgb,tone.a*(1.-smoothstep(.13,1.,length(st))));}`
-		}), mesh = new threeNamespace24(instancedBufferGeometry, shaderMaterial);
-		return mesh.frustumCulled = false, mesh.renderOrder = 1, index.add(mesh), (colorValue, numericValue22, numericValue23) => {
+		}), mesh = new Mesh(instancedBufferGeometry, shaderMaterial);
+		return mesh.frustumCulled = false, mesh.renderOrder = 1, meshBuilder.add(mesh), (colorValue, numericValue22, numericValue23) => {
 			let fallbackValue = [
 				0,
 				4,
@@ -1099,33 +1099,33 @@ void main(){
 			mesh.visible = numericValue22 > .04;
 		};
 	}
-	var makeCanvasResult = makeCanvas(128, 128, (index) => {
-		let createRadialGradientResult = index.createRadialGradient(64, 64, 1, 64, 64, 63);
+	var makeCanvasResult = makeCanvas(128, 128, (ctx) => {
+		let createRadialGradientResult = ctx.createRadialGradient(64, 64, 1, 64, 64, 63);
 		for (let [item, item2] of [
 			[0, "#ffffff"],
 			[.146, "#fff9"],
 			[.4, "#fff4"],
 			[1, "#fff0"]
 		]) createRadialGradientResult.addColorStop(item, item2);
-		index.fillStyle = createRadialGradientResult;
-		index.fillRect(0, 0, 128, 128);
-	}), makeCanvasResult2 = makeCanvas(80, 112, (index) => {
-		index.fillStyle = "#fff";
-		index.beginPath();
-		index.ellipse(40, 77, 24, 23, 0, 0, Math.PI * 2);
-		index.fill();
-		index.fillRect(18, 31, 44, 38);
-		for (let item of [16, 64]) index.beginPath(), index.arc(item, 57, 11, 0, Math.PI * 2), index.fill(), index.fillRect(item - 5, 32, 10, 26);
-		index.fillRect(23, 11, 13, 25);
-		index.fillRect(44, 12, 13, 25);
-	}), makeCanvasResult3 = makeCanvas(128, 128, (index) => {
-		let createRadialGradientResult = index.createRadialGradient(64, 64, 0, 64, 64, 64);
+		ctx.fillStyle = createRadialGradientResult;
+		ctx.fillRect(0, 0, 128, 128);
+	}), makeCanvasResult2 = makeCanvas(80, 112, (ctx) => {
+		ctx.fillStyle = "#fff";
+		ctx.beginPath();
+		ctx.ellipse(40, 77, 24, 23, 0, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.fillRect(18, 31, 44, 38);
+		for (let item of [16, 64]) ctx.beginPath(), ctx.arc(item, 57, 11, 0, Math.PI * 2), ctx.fill(), ctx.fillRect(item - 5, 32, 10, 26);
+		ctx.fillRect(23, 11, 13, 25);
+		ctx.fillRect(44, 12, 13, 25);
+	}), makeCanvasResult3 = makeCanvas(128, 128, (ctx) => {
+		let createRadialGradientResult = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
 		createRadialGradientResult.addColorStop(0, "#ffffffdb");
 		createRadialGradientResult.addColorStop(.44, "#ffffff8f");
 		createRadialGradientResult.addColorStop(.73, "#ffffff45");
 		createRadialGradientResult.addColorStop(.99, "#fff0");
-		index.fillStyle = createRadialGradientResult;
-		index.fillRect(0, 0, 128, 128);
+		ctx.fillStyle = createRadialGradientResult;
+		ctx.fillRect(0, 0, 128, 128);
 	}), randomFn = Math.random, dataObject47 = {
 		crack: .37,
 		pulse: .29,
@@ -1143,25 +1143,25 @@ void main(){
 		pet: .229,
 		boss: 1.12,
 		finish: 1.124
-	}, GameClass52 = class {
+	}, SceneRenderer = class {
 		constructor(entry, timeValue, count = false) {
 			this.canvas = entry;
 			this.settings = timeValue;
 			this.mobile = count;
-			this.scene = new threeNamespace30();
+			this.scene = new Scene();
 			this.rig = new CameraRig();
-			this.camera = new threeNamespace27(48, 1, .19, 315);
+			this.camera = new PerspectiveCamera(48, 1, .19, 315);
 			this.jetSide = 1;
 			this.lastVolley = -1;
 			this.lastReach = 0;
 			this.oldReach = 0;
 			this.rangeAt = -10;
-			this.locator = new GameClass48(this.scene);
-			this.batch = new GameClass34(this.scene);
-			this.salvos = new GameClass41(this.batch);
-			this.arcs = new GameClass51(this.scene);
-			this.alloy = new GameClass51(this.scene, true);
-			this.streaks = new GameClass51(this.scene);
+			this.locator = new MarkerPool(this.scene);
+			this.batch = new InstancePool(this.scene);
+			this.salvos = new FxRenderer(this.batch);
+			this.arcs = new StreakRenderer(this.scene);
+			this.alloy = new StreakRenderer(this.scene, true);
+			this.streaks = new StreakRenderer(this.scene);
 			this.weather = handlerHelper(this.scene);
 			this.compact = false;
 			this.shadowAt = -1;
@@ -1172,9 +1172,9 @@ void main(){
 			this.homeScroll = 0;
 			this.sp = [];
 			this.fx = [];
-			this.zone = new GameClass43(this.scene, count);
-			this.doors = new GameClass50(this.scene, count);
-			this.renderer = new threeNamespace50({
+			this.zone = new SceneBuilder(this.scene, count);
+			this.doors = new GateCards(this.scene, count);
+			this.renderer = new WebGLRenderer({
 				canvas: entry,
 				alpha: false,
 				preserveDrawingBuffer: true, /* douyin: overlay pause redraw */
@@ -1185,46 +1185,46 @@ void main(){
 				let joinedText = [event.getShaderInfoLog(event3), event.getShaderInfoLog(event4)].filter(Boolean).join(" ");
 				throw new Error("Shader: " + joinedText.slice(0, 480));
 			};
-			this.renderer.shadowMap.type = threeNamespace;
-			this.renderer.outputColorSpace = threeNamespace9;
+			this.renderer.shadowMap.type = PCFSoftShadowMap;
+			this.renderer.outputColorSpace = SRGBColorSpace;
 			helperFunction76(this.batch);
 			helperFunction109(this.batch, this.mobile && timeValue.quality <= 1);
 			helperFunction85(this.batch);
 			helperFunction80(this.batch);
 			helperFunction78(this.batch);
 			helperFunction61(this.batch);
-			let planeGeometry = new threeNamespace40();
+			let planeGeometry = new PlaneGeometry();
 			planeGeometry.rotateX(-Math.PI * .5);
-			this.batch.define("shadow", planeGeometry, 320, new threeNamespace21({
+			this.batch.define("shadow", planeGeometry, 320, new MeshBasicMaterial({
 				map: makeCanvasResult3,
 				color: 528417,
 				transparent: true,
 				opacity: .64,
 				depthWrite: false
 			}), false, false);
-			this.batch.define("sundial", planeGeometry, 36, new threeNamespace21({
+			this.batch.define("sundial", planeGeometry, 36, new MeshBasicMaterial({
 				map: makeCanvasResult2,
 				color: 330788,
 				transparent: true,
 				opacity: .55,
 				depthWrite: false
 			}), false, false);
-			this.batch.define("tracer", new threeNamespace25(), 1500, handler38(16777215), false, false);
-			this.batch.define("spark", new threeNamespace39(), 680, handler38(16777215), false, false);
-			this.batch.define("flare", new threeNamespace37(1, 1, 7).rotateX(-Math.PI / 2), 85, handler38(16777154, .843, true), false, false);
-			this.batch.define("debris", new threeNamespace25(), 360, handler38(16777215), true, true);
-			this.batch.define("light", new threeNamespace40(), 800, new threeNamespace21({
+			this.batch.define("tracer", new BoxGeometry(), 1500, handler38(16777215), false, false);
+			this.batch.define("spark", new OctahedronGeometry(), 680, handler38(16777215), false, false);
+			this.batch.define("flare", new ConeGeometry(1, 1, 7).rotateX(-Math.PI / 2), 85, handler38(16777154, .843, true), false, false);
+			this.batch.define("debris", new BoxGeometry(), 360, handler38(16777215), true, true);
+			this.batch.define("light", new PlaneGeometry(), 800, new MeshBasicMaterial({
 				map: makeCanvasResult,
 				color: 16777215,
 				transparent: true,
 				depthWrite: false,
 				opacity: .792,
-				blending: threeNamespace5
+				blending: AdditiveBlending
 			}), false, false);
-			this.batch.define("captainRing", new threeNamespace41(1.02, 1.218, 52).rotateX(-ratio2), 1, handler38(16767014, .98, false), false, false).renderOrder = 4;
-			this.batch.define("ring", new threeNamespace41(.89, 1, 42).rotateX(-Math.PI / 2), 154, handler38(16777215, .86, true), false, false);
-			this.batch.define("shell", new threeNamespace42(1, 24, 15), 4, handler97(), false, false);
-			this.batch.define("burst", new threeNamespace40(), 150, shaderMaterialHelper5(), false, false).renderOrder = 3;
+			this.batch.define("captainRing", new RingGeometry(1.02, 1.218, 52).rotateX(-ratio2), 1, handler38(16767014, .98, false), false, false).renderOrder = 4;
+			this.batch.define("ring", new RingGeometry(.89, 1, 42).rotateX(-Math.PI / 2), 154, handler38(16777215, .86, true), false, false);
+			this.batch.define("shell", new SphereGeometry(1, 24, 15), 4, handler97(), false, false);
+			this.batch.define("burst", new PlaneGeometry(), 150, shaderMaterialHelper5(), false, false).renderOrder = 3;
 			for (let item of [
 				"light",
 				"burst",
@@ -1236,7 +1236,7 @@ void main(){
 				let material = this.batch.bins.get(item).mesh.material;
 				Array.isArray(material) || indexHelper(material);
 			}
-			this.batch.define("meteor", new threeNamespace38(1, 0), 8, new threeNamespace44({
+			this.batch.define("meteor", new IcosahedronGeometry(1, 0), 8, new MeshStandardMaterial({
 				color: 8136729,
 				emissive: 6427909,
 				flatShading: true
@@ -1368,100 +1368,100 @@ void main(){
 			}
 			this.sp.length = specialConstantValue;
 			specialConstantValue = 0;
-			for (let specialItem2 of this.fx) {
-				if (specialItem2.ttl -= special, specialItem2.ttl <= 0) continue;
-				let specialDifference2 = 1 - specialItem2.ttl / specialItem2.life, negatedFlag = !!(special2.warning || special2.hazards.length), specialChosenValue4 = specialItem2.k === "zap" ? 7523071 : specialItem2.k === "beam" ? 11858687 : specialItem2.color || 16777215;
-				if (!(specialItem2.k === "frag" && specialItem2.n < 3 || specialItem2.k === "shock" && specialItem2.n < 2.25 && specialItem2.reaction !== "intercept") && !(negatedFlag && (specialItem2.k === "pet" || specialItem2.k === "support" || specialItem2.k === "pulse" || specialItem2.k === "shock" && specialItem2.d > 4))) {
-					if (specialItem2.k === "crack") {
-						let specialProduct = 1.24 * specialItem2.n * Math.sin(specialDifference2 * 1.57);
-						this.light(specialItem2.x, specialItem2.y, -specialItem2.d + .66, (1 - specialDifference2) * 3.2 * specialItem2.n, specialChosenValue4);
+			for (let fxItem of this.fx) {
+				if (fxItem.ttl -= special, fxItem.ttl <= 0) continue;
+				let fxProgress = 1 - fxItem.ttl / fxItem.life, negatedFlag = !!(special2.warning || special2.hazards.length), fxColor = fxItem.k === "zap" ? 7523071 : fxItem.k === "beam" ? 11858687 : fxItem.color || 16777215;
+				if (!(fxItem.k === "frag" && fxItem.n < 3 || fxItem.k === "shock" && fxItem.n < 2.25 && fxItem.reaction !== "intercept") && !(negatedFlag && (fxItem.k === "pet" || fxItem.k === "support" || fxItem.k === "pulse" || fxItem.k === "shock" && fxItem.d > 4))) {
+					if (fxItem.k === "crack") {
+						let specialProduct = 1.24 * fxItem.n * Math.sin(fxProgress * 1.57);
+						this.light(fxItem.x, fxItem.y, -fxItem.d + .66, (1 - fxProgress) * 3.2 * fxItem.n, fxColor);
 						let specialChosenValue = this.compact ? 6 : 10;
 						for (let specialNumericValue = 0; specialNumericValue < specialChosenValue; specialNumericValue++) {
-							let specialTotal = specialNumericValue * 6.283 / specialChosenValue + specialDifference2 * .37, specialComputedValue = Math.cos(specialTotal), specialComputedValue2 = Math.sin(specialTotal), specialTotal2 = specialItem2.x + specialComputedValue * specialProduct, specialTotal3 = specialItem2.y + specialComputedValue2 * specialProduct, specialTotal4 = -specialItem2.d + 1.28 * specialDifference2;
-							this.streaks.push(specialTotal2, specialTotal3, specialTotal4, specialTotal2 - specialComputedValue * .78 * (1 - specialDifference2), specialTotal3 - specialComputedValue2 * .78 * (1 - specialDifference2), specialTotal4 - .72, .128 * (1 - specialDifference2), specialChosenValue4, 1 - specialDifference2);
-							special2.warning || batch.at("debris", specialTotal2, specialTotal3, specialTotal4, .13 * (1 - specialDifference2), .54 * (1 - specialDifference2), .15, specialDifference2 * 6, specialTotal, specialTotal, specialChosenValue4);
+							let specialTotal = specialNumericValue * 6.283 / specialChosenValue + fxProgress * .37, specialComputedValue = Math.cos(specialTotal), specialComputedValue2 = Math.sin(specialTotal), specialTotal2 = fxItem.x + specialComputedValue * specialProduct, specialTotal3 = fxItem.y + specialComputedValue2 * specialProduct, specialTotal4 = -fxItem.d + 1.28 * fxProgress;
+							this.streaks.push(specialTotal2, specialTotal3, specialTotal4, specialTotal2 - specialComputedValue * .78 * (1 - fxProgress), specialTotal3 - specialComputedValue2 * .78 * (1 - fxProgress), specialTotal4 - .72, .128 * (1 - fxProgress), fxColor, 1 - fxProgress);
+							special2.warning || batch.at("debris", specialTotal2, specialTotal3, specialTotal4, .13 * (1 - fxProgress), .54 * (1 - fxProgress), .15, fxProgress * 6, specialTotal, specialTotal, fxColor);
 						}
-					} else if (specialItem2.k === "pulse") {
-						if (!special2.warning && specialItem2.d > 3) {
-							let specialProduct = specialDifference2 * Math.PI, specialTotal2 = .53 + Math.sin(.57 * specialProduct) * 1.83;
+					} else if (fxItem.k === "pulse") {
+						if (!special2.warning && fxItem.d > 3) {
+							let specialProduct = fxProgress * Math.PI, specialTotal2 = .53 + Math.sin(.57 * specialProduct) * 1.83;
 							for (let specialNumericValue = 0; specialNumericValue < 5; specialNumericValue++) {
 								let specialTotal = 1.257 * specialNumericValue + specialProduct * .47;
-								this.streaks.push(specialItem2.x + specialTotal2 * Math.cos(specialTotal), 1.1 + specialTotal2 * .7 * Math.sin(specialTotal), -specialItem2.d, specialItem2.x + (specialTotal2 + .3) * Math.cos(specialTotal), 1.1 + (specialTotal2 + .3) * .7 * Math.sin(specialTotal), -specialItem2.d - .48, .076, specialChosenValue4, (1 - specialDifference2) * .85);
+								this.streaks.push(fxItem.x + specialTotal2 * Math.cos(specialTotal), 1.1 + specialTotal2 * .7 * Math.sin(specialTotal), -fxItem.d, fxItem.x + (specialTotal2 + .3) * Math.cos(specialTotal), 1.1 + (specialTotal2 + .3) * .7 * Math.sin(specialTotal), -fxItem.d - .48, .076, fxColor, (1 - fxProgress) * .85);
 							}
 						}
-					} else if (specialItem2.k === "zap" || specialItem2.k === "beam") {
-						let xCoord = specialItem2.x, yCoord = specialItem2.y, specialComputedValue = -specialItem2.d, specialChosenValue2 = specialItem2.k === "zap" ? 9 : 1;
+					} else if (fxItem.k === "zap" || fxItem.k === "beam") {
+						let xCoord = fxItem.x, yCoord = fxItem.y, specialComputedValue = -fxItem.d, specialChosenValue2 = fxItem.k === "zap" ? 9 : 1;
 						for (let specialNumericValue = 1; specialNumericValue <= specialChosenValue2; specialNumericValue++) {
-							let specialRatio = specialNumericValue / specialChosenValue2, specialChosenValue = specialNumericValue === specialChosenValue2 ? 0 : .588, specialTotal = lerp(specialItem2.x, specialItem2.tx, specialRatio) + (randomFn() - .5) * specialChosenValue, specialTotal2 = lerp(specialItem2.y, specialItem2.ty, specialRatio) + (randomFn() - .5) * specialChosenValue, specialTotal3 = -lerp(specialItem2.d, specialItem2.td, specialRatio) + (randomFn() - .5) * specialChosenValue;
-							!negatedFlag && !special2.boss && batch.segment("tracer", xCoord, yCoord, specialComputedValue, specialTotal, specialTotal2, specialTotal3, .044 * specialItem2.n * (1 - .79 * specialDifference2), specialChosenValue4);
-							this.streaks.push(xCoord, yCoord, specialComputedValue, specialTotal, specialTotal2, specialTotal3, .097 * specialItem2.n * (1 - .69 * specialDifference2), specialChosenValue4, negatedFlag ? .22 : special2.boss ? .49 : .81);
+							let specialRatio = specialNumericValue / specialChosenValue2, specialChosenValue = specialNumericValue === specialChosenValue2 ? 0 : .588, specialTotal = lerp(fxItem.x, fxItem.tx, specialRatio) + (randomFn() - .5) * specialChosenValue, specialTotal2 = lerp(fxItem.y, fxItem.ty, specialRatio) + (randomFn() - .5) * specialChosenValue, specialTotal3 = -lerp(fxItem.d, fxItem.td, specialRatio) + (randomFn() - .5) * specialChosenValue;
+							!negatedFlag && !special2.boss && batch.segment("tracer", xCoord, yCoord, specialComputedValue, specialTotal, specialTotal2, specialTotal3, .044 * fxItem.n * (1 - .79 * fxProgress), fxColor);
+							this.streaks.push(xCoord, yCoord, specialComputedValue, specialTotal, specialTotal2, specialTotal3, .097 * fxItem.n * (1 - .69 * fxProgress), fxColor, negatedFlag ? .22 : special2.boss ? .49 : .81);
 							xCoord = specialTotal;
 							yCoord = specialTotal2;
 							specialComputedValue = specialTotal3;
 						}
-					} else if (specialItem2.k === "gate" || specialItem2.k === "repair" || specialItem2.k === "rank") {
-						let specialConditionFlag = specialItem2.k === "rank", specialChosenValue = specialConditionFlag ? 2.69 : 1.97, specialChosenValue2 = specialItem2.k === "repair" ? specialItem2.x : special2.x, specialChosenValue3 = specialItem2.k === "repair" ? -specialItem2.d : 0;
-						this.light(specialChosenValue2, .17, specialChosenValue3, (specialConditionFlag ? 4.86 : 3.95) * (1 - specialDifference2), specialChosenValue4);
-						let specialTotal3 = .43 + Math.sin(specialDifference2 * 1.57) * specialChosenValue;
+					} else if (fxItem.k === "gate" || fxItem.k === "repair" || fxItem.k === "rank") {
+						let specialConditionFlag = fxItem.k === "rank", specialChosenValue = specialConditionFlag ? 2.69 : 1.97, specialChosenValue2 = fxItem.k === "repair" ? fxItem.x : special2.x, specialChosenValue3 = fxItem.k === "repair" ? -fxItem.d : 0;
+						this.light(specialChosenValue2, .17, specialChosenValue3, (specialConditionFlag ? 4.86 : 3.95) * (1 - fxProgress), fxColor);
+						let specialTotal3 = .43 + Math.sin(fxProgress * 1.57) * specialChosenValue;
 						for (let specialNumericValue = 0; specialNumericValue < 12; specialNumericValue++) {
-							let specialTotal = 6.283 * specialNumericValue / 12 + specialDifference2 * 1.94, specialProduct = specialTotal3 * (1 - .157 * (specialNumericValue % 2)), specialTotal2 = .068 + (specialConditionFlag ? .48 : .195) * Math.sin(specialDifference2 * 3.14);
-							this.streaks.push(specialChosenValue2 + specialProduct * Math.sin(specialTotal), specialTotal2, specialChosenValue3 + specialProduct * Math.cos(specialTotal), specialChosenValue2 + specialProduct * Math.sin(specialTotal - .34), specialTotal2, specialChosenValue3 + specialProduct * Math.cos(specialTotal - .34), .105, specialChosenValue4, (1 - specialDifference2 * specialDifference2) * .835);
-							specialConditionFlag && specialNumericValue % 2 === 0 && this.streaks.push(specialChosenValue2 + specialProduct * Math.sin(specialTotal), specialTotal2 + specialDifference2 * 3.19, specialChosenValue3 + specialProduct * Math.cos(specialTotal), specialChosenValue2 + specialProduct * Math.sin(specialTotal), specialTotal2 + .86 * specialDifference2, specialChosenValue3 + specialProduct * Math.cos(specialTotal), .064, specialChosenValue4, 1 - specialDifference2);
+							let specialTotal = 6.283 * specialNumericValue / 12 + fxProgress * 1.94, specialProduct = specialTotal3 * (1 - .157 * (specialNumericValue % 2)), specialTotal2 = .068 + (specialConditionFlag ? .48 : .195) * Math.sin(fxProgress * 3.14);
+							this.streaks.push(specialChosenValue2 + specialProduct * Math.sin(specialTotal), specialTotal2, specialChosenValue3 + specialProduct * Math.cos(specialTotal), specialChosenValue2 + specialProduct * Math.sin(specialTotal - .34), specialTotal2, specialChosenValue3 + specialProduct * Math.cos(specialTotal - .34), .105, fxColor, (1 - fxProgress * fxProgress) * .835);
+							specialConditionFlag && specialNumericValue % 2 === 0 && this.streaks.push(specialChosenValue2 + specialProduct * Math.sin(specialTotal), specialTotal2 + fxProgress * 3.19, specialChosenValue3 + specialProduct * Math.cos(specialTotal), specialChosenValue2 + specialProduct * Math.sin(specialTotal), specialTotal2 + .86 * fxProgress, specialChosenValue3 + specialProduct * Math.cos(specialTotal), .064, fxColor, 1 - fxProgress);
 						}
-					} else if (specialItem2.k === "deploy") {
-						let specialDifference = 1 - specialDifference2;
-						this.light(specialItem2.x, .174, -specialItem2.d, 1.38 * specialDifference, specialChosenValue4);
+					} else if (fxItem.k === "deploy") {
+						let specialDifference = 1 - fxProgress;
+						this.light(fxItem.x, .174, -fxItem.d, 1.38 * specialDifference, fxColor);
 						for (let specialNumericValue = 0; specialNumericValue < 2; specialNumericValue++) {
-							let specialTotal = specialNumericValue * 3.14 + specialDifference2 * 4.82 + specialItem2.x, specialProduct = .376 * Math.cos(specialTotal), specialProduct2 = .376 * Math.sin(specialTotal);
-							this.streaks.push(specialItem2.x + specialProduct, .21 + specialDifference2 * 1.89, -specialItem2.d + specialProduct2, specialItem2.x + specialProduct, .08 + specialDifference2 * .89, -specialItem2.d + specialProduct2, .041, specialChosenValue4, specialDifference);
+							let specialTotal = specialNumericValue * 3.14 + fxProgress * 4.82 + fxItem.x, specialProduct = .376 * Math.cos(specialTotal), specialProduct2 = .376 * Math.sin(specialTotal);
+							this.streaks.push(fxItem.x + specialProduct, .21 + fxProgress * 1.89, -fxItem.d + specialProduct2, fxItem.x + specialProduct, .08 + fxProgress * .89, -fxItem.d + specialProduct2, .041, fxColor, specialDifference);
 						}
-					} else if (specialItem2.k === "guard") {
+					} else if (fxItem.k === "guard") {
 						for (let specialNumericValue = 0; specialNumericValue < 4; specialNumericValue++) {
-							let specialTotal = specialDifference2 * 2.7 + specialNumericValue * 1.571;
-							this.streaks.push(specialItem2.x + Math.cos(specialTotal) * 1.29, 1 + specialDifference2, -Math.sin(specialTotal) * 1.29, specialItem2.x + Math.cos(specialTotal - .65) * 1.29, .57 + specialDifference2, -Math.sin(specialTotal - .65) * 1.29, .122, 6485759, 1 - specialDifference2);
+							let specialTotal = fxProgress * 2.7 + specialNumericValue * 1.571;
+							this.streaks.push(fxItem.x + Math.cos(specialTotal) * 1.29, 1 + fxProgress, -Math.sin(specialTotal) * 1.29, fxItem.x + Math.cos(specialTotal - .65) * 1.29, .57 + fxProgress, -Math.sin(specialTotal - .65) * 1.29, .122, 6485759, 1 - fxProgress);
 						}
-						this.light(specialItem2.x, 1, .63, 2.6 - 2 * specialDifference2, specialChosenValue4);
-					} else if (specialItem2.k === "pet") {
-						let text = specialItem2.text, specialFallbackValue = text === "wisp" || text === "chopper" || text === "dragon";
+						this.light(fxItem.x, 1, .63, 2.6 - 2 * fxProgress, fxColor);
+					} else if (fxItem.k === "pet") {
+						let text = fxItem.text, specialFallbackValue = text === "wisp" || text === "chopper" || text === "dragon";
 						if (text === "dragon") {
-							let specialTotal = specialItem2.x + .165 * Math.sin(18 * specialDifference2), specialDifference = -specialItem2.d - 1.22;
+							let specialTotal = fxItem.x + .165 * Math.sin(18 * fxProgress), specialDifference = -fxItem.d - 1.22;
 							for (let specialNumericValue = 0; specialNumericValue < 5; specialNumericValue++) {
-								let specialRemainder = (specialNumericValue * .166 + specialDifference2) % 1;
-								this.burst(specialTotal + Math.sin(7 * specialRemainder) * .218, specialItem2.y - .04 - specialRemainder * .5, specialDifference - specialRemainder * 2.6, .57 + specialRemainder * 1.023, specialNumericValue % 2 ? 3117814 : 10285055, .16 + specialRemainder * .69);
+								let specialRemainder = (specialNumericValue * .166 + fxProgress) % 1;
+								this.burst(specialTotal + Math.sin(7 * specialRemainder) * .218, fxItem.y - .04 - specialRemainder * .5, specialDifference - specialRemainder * 2.6, .57 + specialRemainder * 1.023, specialNumericValue % 2 ? 3117814 : 10285055, .16 + specialRemainder * .69);
 							}
-						} else if (specialFallbackValue) for (let specialItem of [-1, 1]) this.streaks.push(specialItem2.x + specialItem * .67, specialItem2.y, -specialItem2.d + .67, specialItem2.x + specialItem * .67, specialItem2.y - .13, -specialItem2.d + 1.37 + specialDifference2 * 1.05, .081, 3997645, .77 * (1 - specialDifference2));
+						} else if (specialFallbackValue) for (let specialItem of [-1, 1]) this.streaks.push(fxItem.x + specialItem * .67, fxItem.y, -fxItem.d + .67, fxItem.x + specialItem * .67, fxItem.y - .13, -fxItem.d + 1.37 + fxProgress * 1.05, .081, 3997645, .77 * (1 - fxProgress));
 						else {
 							let specialChosenValue = text === "titan" ? 5607423 : 5761791;
-							this.light(specialItem2.x, specialItem2.y + .63, -specialItem2.d - .98, 2.1 * (1 - specialDifference2), specialChosenValue);
+							this.light(fxItem.x, fxItem.y + .63, -fxItem.d - .98, 2.1 * (1 - fxProgress), specialChosenValue);
 						}
-					} else if (specialItem2.k === "boss") {
-						let specialTotal = .36 + 3.71 * Math.sin(specialDifference2 * 1.571);
-						for (let specialItem of [-1, 1]) this.light(specialItem2.x + specialItem * specialTotal, 1.5, -specialItem2.d, 4.4 * (1 - specialDifference2), 16730392), this.streaks.push(specialItem2.x + specialItem * specialTotal, 4.4, -specialItem2.d, specialItem2.x + specialItem * specialTotal, .2, -specialItem2.d, .14, 16732172, 1 - specialDifference2);
-					} else if (specialItem2.k === "finish") {
-						if (specialItem2.n > 0) for (let specialNumericValue = 0; specialNumericValue < 6; specialNumericValue++) {
-							let specialProduct = (specialDifference2 - specialNumericValue * .092) * 2.12;
+					} else if (fxItem.k === "boss") {
+						let specialTotal = .36 + 3.71 * Math.sin(fxProgress * 1.571);
+						for (let specialItem of [-1, 1]) this.light(fxItem.x + specialItem * specialTotal, 1.5, -fxItem.d, 4.4 * (1 - fxProgress), 16730392), this.streaks.push(fxItem.x + specialItem * specialTotal, 4.4, -fxItem.d, fxItem.x + specialItem * specialTotal, .2, -fxItem.d, .14, 16732172, 1 - fxProgress);
+					} else if (fxItem.k === "finish") {
+						if (fxItem.n > 0) for (let specialNumericValue = 0; specialNumericValue < 6; specialNumericValue++) {
+							let specialProduct = (fxProgress - specialNumericValue * .092) * 2.12;
 							if (specialProduct < 0 || specialProduct > 1) continue;
-							let specialTotal = specialItem2.x + Math.cos(specialNumericValue * 2.436) * 2.86;
-							this.burst(specialTotal, 1 + specialNumericValue * .51 + specialProduct, -specialItem2.d - .94 * specialNumericValue, 2.53 + 3.26 * specialProduct, specialNumericValue % 2 ? 16738593 : 16771175, specialProduct);
+							let specialTotal = fxItem.x + Math.cos(specialNumericValue * 2.436) * 2.86;
+							this.burst(specialTotal, 1 + specialNumericValue * .51 + specialProduct, -fxItem.d - .94 * specialNumericValue, 2.53 + 3.26 * specialProduct, specialNumericValue % 2 ? 16738593 : 16771175, specialProduct);
 						}
-					} else if (specialItem2.k === "support") {
-						if (specialItem2.text === "自动空袭" && !special2.boss) {
-							let specialDifference = .92 - specialDifference2 * 43;
-							batch.at("jet", this.jetSide * (4.64 - 6 * specialDifference2), 5.67 + specialDifference2 * specialDifference2 * 6.3, specialDifference, .78, .78, .78, this.jetSide * .136, .22 * specialDifference2, this.jetSide * (.25 - specialDifference2 * .25));
+					} else if (fxItem.k === "support") {
+						if (fxItem.text === "自动空袭" && !special2.boss) {
+							let specialDifference = .92 - fxProgress * 43;
+							batch.at("jet", this.jetSide * (4.64 - 6 * fxProgress), 5.67 + fxProgress * fxProgress * 6.3, specialDifference, .78, .78, .78, this.jetSide * .136, .22 * fxProgress, this.jetSide * (.25 - fxProgress * .25));
 							for (let specialItem of [-.61, .61]) {
-								let specialTotal = this.jetSide * (4.64 - 6 * specialDifference2) + specialItem;
-								this.streaks.push(specialTotal, 5.57 + specialDifference2 * specialDifference2 * 6.3, specialDifference + 1.61, specialTotal + this.jetSide * .83, 5.62 + specialDifference2 * specialDifference2 * 6.3, specialDifference + 7.1, .126, 3267322);
+								let specialTotal = this.jetSide * (4.64 - 6 * fxProgress) + specialItem;
+								this.streaks.push(specialTotal, 5.57 + fxProgress * fxProgress * 6.3, specialDifference + 1.61, specialTotal + this.jetSide * .83, 5.62 + fxProgress * fxProgress * 6.3, specialDifference + 7.1, .126, 3267322);
 							}
 						}
-						let specialProduct = -specialDifference2 * 36;
+						let specialProduct = -fxProgress * 36;
 						batch.at("tracer", 0, .306, specialProduct, 13, .083, .336, 0, 0, 0, 10092543);
 						for (let specialComputedValue = -3; specialComputedValue < 4; specialComputedValue++) this.light(specialComputedValue * 2.02, .45, specialProduct, 4.42, 2807039);
 					} else {
-						let specialFallbackValue = special2.round >= 6 && specialItem2.d > 6 && (special2.enemies.length > 8 || special2.incident || special2.warning || this.fx.length > 14), specialProduct = (specialItem2.k === "frag" ? specialItem2.n * 2.7 : Math.max(.3, specialItem2.n)) * (specialFallbackValue ? specialItem2.k === "shock" ? .31 : .56 : 1), specialProduct2 = specialProduct * (1 - (1 - specialDifference2) ** 2);
-						batch.at("ring", specialItem2.x, .078 + specialItem2.y * .2 + specialDifference2 * .28, -specialItem2.d, specialProduct2, 1, specialProduct2, 0, 0, 0, specialChosenValue4);
-						specialItem2.k === "frag" || specialItem2.k === "shock" || specialItem2.k === "loot" ? this.burst(specialItem2.x, specialItem2.y + specialDifference2 * .67, -specialItem2.d, specialProduct * (1.1 + specialDifference2 * .87), specialChosenValue4, specialDifference2) : this.light(specialItem2.x, specialItem2.y, -specialItem2.d, specialProduct * 2.66 * (1 - specialDifference2) ** 2, specialChosenValue4);
+						let specialFallbackValue = special2.round >= 6 && fxItem.d > 6 && (special2.enemies.length > 8 || special2.incident || special2.warning || this.fx.length > 14), specialProduct = (fxItem.k === "frag" ? fxItem.n * 2.7 : Math.max(.3, fxItem.n)) * (specialFallbackValue ? fxItem.k === "shock" ? .31 : .56 : 1), specialProduct2 = specialProduct * (1 - (1 - fxProgress) ** 2);
+						batch.at("ring", fxItem.x, .078 + fxItem.y * .2 + fxProgress * .28, -fxItem.d, specialProduct2, 1, specialProduct2, 0, 0, 0, fxColor);
+						fxItem.k === "frag" || fxItem.k === "shock" || fxItem.k === "loot" ? this.burst(fxItem.x, fxItem.y + fxProgress * .67, -fxItem.d, specialProduct * (1.1 + fxProgress * .87), fxColor, fxProgress) : this.light(fxItem.x, fxItem.y, -fxItem.d, specialProduct * 2.66 * (1 - fxProgress) ** 2, fxColor);
 					}
-					this.fx[specialConstantValue++] = specialItem2;
+					this.fx[specialConstantValue++] = fxItem;
 				}
 			}
 			this.fx.length = specialConstantValue;
@@ -1539,7 +1539,7 @@ void main(){
 					drawNumericValue <= (this.compact ? 3 : 8) && this.burst(drawTotal, drawTotal2, drawDifference - .27, drawConditionFlag ? .47 + drawChosenValue2 * .87 : .36 + squad.flash * 5, drawChosenValue, .19);
 				}
 			}
-			if (helperFunction111(batch, draw, this.seconds, draw3, drawChosenValue, clampedValue, this.compact), draw.late.pulse > 0 && !draw.warning && !draw4 && this.settings.fx > 0) {
+			if (drawArmy(batch, draw, this.seconds, draw3, drawChosenValue, clampedValue, this.compact), draw.late.pulse > 0 && !draw.warning && !draw4 && this.settings.fx > 0) {
 				let drawDifference = 1 - draw.late.pulse / .66;
 				for (let drawComputedValue = -1; drawComputedValue <= 1; drawComputedValue += 2) {
 					let drawTotal = draw.x + drawComputedValue * (1.45 + .68 * drawDifference);
@@ -1557,7 +1557,7 @@ void main(){
 					draw.boss && !draw.warning && batch.segment("tracer", enemy.x, enemy.y, -enemy.d, draw.boss.x, draw.boss.y, -draw.boss.d, .063, drawChosenValue);
 					continue;
 				}
-				if (enemy.trait === 21 || enemy.trait === 22 ? (batch.at("hookCar", enemy.x, .04, -enemy.d, 1.31, 1.31, 1.31, -enemy.dx * .047, 0, 0, enemy.hit > .052 ? 16771532 : 16777215), enemy.trait === 21 && !draw.warning && batch.segment("tracer", enemy.x + 1, 1.69, -enemy.d, 6.29, 3.54, -4.35 - .62 * Math.sin(draw.t * 1.1) - 8.75 * clamp((draw.rail.nextLock - draw.t) / 2.86, 0, 1), .093, 16733499)) : draw.rail.on && draw.round === 8 && enemy.kind === "node" ? helperFunction84(enemy, batch, this.seconds) : helperFunction112(batch, enemy, this.seconds, draw3, draw.info.boss, this.compact), enemy.officer) {
+				if (enemy.trait === 21 || enemy.trait === 22 ? (batch.at("hookCar", enemy.x, .04, -enemy.d, 1.31, 1.31, 1.31, -enemy.dx * .047, 0, 0, enemy.hit > .052 ? 16771532 : 16777215), enemy.trait === 21 && !draw.warning && batch.segment("tracer", enemy.x + 1, 1.69, -enemy.d, 6.29, 3.54, -4.35 - .62 * Math.sin(draw.t * 1.1) - 8.75 * clamp((draw.rail.nextLock - draw.t) / 2.86, 0, 1), .093, 16733499)) : draw.rail.on && draw.round === 8 && enemy.kind === "node" ? helperFunction84(enemy, batch, this.seconds) : drawEnemy(batch, enemy, this.seconds, draw3, draw.info.boss, this.compact), enemy.officer) {
 					let drawConditionFlag = enemy.mark < gateChance - 1e-5, drawChosenValue = drawConditionFlag ? 16761399 : 7012323;
 					batch.at("ring", enemy.x, .14, -enemy.d, 2.12, 1, 2.12, 0, 0, 0, drawChosenValue);
 					drawConditionFlag && (batch.at("shell", enemy.x, 1.53, -enemy.d, 2.57, 2.42, 2.57), batch.at("powerRing", enemy.x, 1.72, -enemy.d + 1.04, .97, .97, .97, 0, 0, this.seconds * 1.8));
@@ -1621,7 +1621,7 @@ void main(){
 			}
 			if (draw.boss) {
 				let boss = draw.boss;
-				if (batch.at("shadow", boss.x, .02, -boss.d, 10.8, 1, 7.62), draw.rail.on && draw.round === 8 ? helperFunction83(boss, batch, this.seconds) : draw.round >= 9 ? helperFunction77(batch, draw, boss, this.seconds, draw3) : helperFunction112(batch, boss, this.seconds, draw3, draw.info.boss, this.compact), draw.round >= 6) {
+				if (batch.at("shadow", boss.x, .02, -boss.d, 10.8, 1, 7.62), draw.rail.on && draw.round === 8 ? helperFunction83(boss, batch, this.seconds) : draw.round >= 9 ? helperFunction77(batch, draw, boss, this.seconds, draw3) : drawEnemy(batch, boss, this.seconds, draw3, draw.info.boss, this.compact), draw.round >= 6) {
 					if (getBoss(draw.round).motif === 5) for (let drawItem of [-1, 1]) batch.at("jet", boss.x + drawItem * 3.1, boss.y + .46, -boss.d, .78, .78, .78, 0, 0, drawItem * .26);
 					if (draw.warning?.style === 6) {
 						let spot = draw.warning.spots[0], drawDifference = -4.3 - 9 * draw.warning.ttl / draw.warning.time;
@@ -1649,7 +1649,7 @@ void main(){
 					}
 				}
 				(!draw.rail.on || draw.round !== 8) && this.light(boss.x, 2.12, -boss.d + 2, 2.31, 16677171);
-				draw.round >= 9 && helperFunction79(draw, batch, boss, this.seconds);
+				draw.round >= 9 && drawDuelCrest(draw, batch, boss, this.seconds);
 				draw.warning?.weapon && helperFunction67(batch, draw, boss, draw.warning.weapon);
 				(draw.nodes || draw.bossGuard > 0 || draw.warning?.weapon?.ward || draw.warning?.art && !draw.warning.art.open) && !(draw.rail.on && draw.round === 8) && (batch.at("ring", boss.x, .141, -boss.d, 3.462, 1, 3.462, 0, 0, 0, 5893375), batch.at("shell", boss.x, 1.772, -boss.d, 3.56, 3.65, 2.74));
 			}
@@ -1724,7 +1724,7 @@ void main(){
 	var dataObject49 = {
 		gun: 3.8,
 		troop: 5
-	}, constantValue78 = 1.8, GameClass53 = class {
+	}, constantValue78 = 1.8, SynergySystem = class {
 		constructor() {
 			this.path = "open";
 			this.picks = 0;
@@ -1854,16 +1854,16 @@ void main(){
 		["星火共振", "清怪蓄能，停稳释放"],
 		["无人区", "守住两条外侧通道"],
 		["极光追击", "在移动光圈中清怪"]
-	], { min: math85, max: math86, abs: math87, sin: math88, cos: math89, sign: math90, floor: floorFn } = Math, items130 = [
+	], { min: min, max: max, abs: abs, sin: sin, cos: cos, sign: sign, floor: floor } = Math, items130 = [
 		"超频",
 		"回盾",
 		"补给",
 		"削盾",
 		"星核",
 		"引爆"
-	], GameClass54 = class {
+	], RailSystem = class {
 		constructor() {
-			this.fork = new GameClass44();
+			this.fork = new SideTask();
 			this.title = "";
 			this.wins = 0;
 			this.credits = 0;
@@ -1885,23 +1885,23 @@ void main(){
 		}
 		set(entry, timeValue) {
 			if (this.fork.reward = 0, this.title = this.stageName = "", this.wins = 0, this.progress = this.hold = this.count = 0, entry.round < 9) return;
-			let round = entry.round, floorFnResult2 = floorFn((round - 9) / 2), localValue15 = items129.length, alphaValue = math85(localValue15, floorFnResult2 + 1);
-			this.band = math85(8, floorFn(entry.score / 5e6));
+			let round = entry.round, floorFnResult2 = floor((round - 9) / 2), localValue15 = items129.length, alphaValue = min(localValue15, floorFnResult2 + 1);
+			this.band = min(8, floor(entry.score / 5e6));
 			let seededRngResult = seededRng(entry.seed ^ Math.imul(floorFnResult2 + 1, 54301));
-			this.primary = floorFnResult2 < localValue15 ? floorFnResult2 : (floorFnResult2 * 7 + floorFn(floorFnResult2 / localValue15) * 3) % localValue15;
-			this.secondary = (this.primary + 1 + floorFn(seededRngResult() * math86(1, alphaValue - 1))) % alphaValue;
+			this.primary = floorFnResult2 < localValue15 ? floorFnResult2 : (floorFnResult2 * 7 + floor(floorFnResult2 / localValue15) * 3) % localValue15;
+			this.secondary = (this.primary + 1 + floor(seededRngResult() * max(1, alphaValue - 1))) % alphaValue;
 			this.stageName = items129[this.primary][0];
 			let items68 = [];
 			for (let numericValue22 = 1; numericValue22 < timeValue.gates.length - 1; numericValue22++) {
 				let time = timeValue.gates[numericValue22].time;
 				timeValue.gates[numericValue22 + 1].time - time < 10 || timeValue.incidents.some((incident) => incident.time > time - 2 && incident.time < time + 10) || items68.push(time);
 			}
-			let localValue16 = new Set(), height = math85(items68.length, alphaValue, 2 + +(round >= 14) + +(round >= 24) + +(this.band >= 4));
+			let localValue16 = new Set(), height = min(items68.length, alphaValue, 2 + +(round >= 14) + +(round >= 24) + +(this.band >= 4));
 			for (let numericValue24 = 0; numericValue24 < height; numericValue24++) {
-				let floorFnResult = floorFn((numericValue24 + .26 + .39 * seededRngResult()) * items68.length / height), total2 = items68[floorFnResult] + .89, chosenValue2 = numericValue24 === 0 ? this.primary : numericValue24 === 1 ? this.secondary : (this.primary + 3 * numericValue24 + round + floorFn(seededRngResult() * alphaValue)) % alphaValue;
+				let floorFnResult = floor((numericValue24 + .26 + .39 * seededRngResult()) * items68.length / height), total2 = items68[floorFnResult] + .89, chosenValue2 = numericValue24 === 0 ? this.primary : numericValue24 === 1 ? this.secondary : (this.primary + 3 * numericValue24 + round + floor(seededRngResult() * alphaValue)) % alphaValue;
 				for (; localValue16.has(chosenValue2);) chosenValue2 = (chosenValue2 + 1) % alphaValue;
 				localValue16.add(chosenValue2);
-				let product5 = (seededRngResult() < .5 ? 1 : -1) * (round % 2 ? .9 : 1) * (3.6 + .57 * seededRngResult()), remainder = (numericValue24 + this.band + round + floorFn(seededRngResult() * items130.length)) % items130.length;
+				let product5 = (seededRngResult() < .5 ? 1 : -1) * (round % 2 ? .9 : 1) * (3.6 + .57 * seededRngResult()), remainder = (numericValue24 + this.band + round + floor(seededRngResult() * items130.length)) % items130.length;
 				timeValue.incidents.push({
 					kind: 11 + chosenValue2,
 					time: total2,
@@ -1909,14 +1909,14 @@ void main(){
 					x: product5,
 					offer: remainder
 				});
-				let computedValue = Math.ceil((31 + 1.7 * math85(42, round)) * (1 + round * 1.62 + .32 * round * round + .031 * round * round * round) * timeValue.pace.unit);
+				let computedValue = Math.ceil((31 + 1.7 * min(42, round)) * (1 + round * 1.62 + .32 * round * round + .031 * round * round * round) * timeValue.pace.unit);
 				for (let numericValue23 = 0; numericValue23 < 3; numericValue23++) for (let numericValue22 = 0; numericValue22 < 8; numericValue22++) {
-					let product3 = math90(product5) * (numericValue23 % 2 ? -1 : 1), difference = numericValue22 / 7 - .5, chosenValue = chosenValue2 % 3 === 0 ? difference * 10.2 : chosenValue2 % 3 === 1 ? product3 * (1.72 + difference * 6.6) : product3 * (numericValue22 % 2 ? 1 : -1) * (2.83 + difference * 4.7);
+					let product3 = sign(product5) * (numericValue23 % 2 ? -1 : 1), difference = numericValue22 / 7 - .5, chosenValue = chosenValue2 % 3 === 0 ? difference * 10.2 : chosenValue2 % 3 === 1 ? product3 * (1.72 + difference * 6.6) : product3 * (numericValue22 % 2 ? 1 : -1) * (2.83 + difference * 4.7);
 					timeValue.queue.push({
 						kind: numericValue23 === 1 && numericValue22 === 3 ? "tank" : chosenValue2 % 4 === 2 ? "drone" : "grunt",
 						x: chosenValue,
 						t: total2 + .16 + numericValue23 * 1.71 + numericValue22 * .072,
-						d: 19.2 + math87(difference) * 3.52,
+						d: 19.2 + abs(difference) * 3.52,
 						hp: computedValue,
 						speed: 8.75 + seededRngResult() * 1.6,
 						pattern: (floorFnResult2 + numericValue24 + numericValue23) % 4,
@@ -1950,42 +1950,42 @@ void main(){
 			this.reward = start2.offer ?? 0;
 			this.step(start, start2);
 		}
-		step(step5, step) {
+		step(dt, step) {
 			if (step.kind === constantValue66) {
-				this.fork.step(step5, step);
+				this.fork.step(dt, step);
 				this.target = this.fork.target;
-				this.title = step5.incident ? this.fork.title : "";
+				this.title = dt.incident ? this.fork.title : "";
 				this.progress = this.fork.progress;
 				return;
 			}
-			if (step5.t >= step.end) {
-				step5.incident = undefined;
+			if (dt.t >= step.end) {
+				dt.incident = undefined;
 				this.title = "";
 				return;
 			}
-			if (step5.warning) return;
-			let stepDifference = step5.t - step.time, stepState = math90(step.x), stepDifference2 = step.kind - 11, stepChosenValue = step5.round < 41 ? 0 : (floorFn((step5.round - 41) / 2) + stepDifference2) % 4, stepChosenValue2 = stepChosenValue === 1 ? step.x * (.83 + .21 * math89(stepDifference * 2.48)) : stepChosenValue === 2 ? stepState * (2.58 + .98 * math88(stepDifference * 1.63)) : step.x;
+			if (dt.warning) return;
+			let stepDifference = dt.t - step.time, stepState = sign(step.x), stepDifference2 = step.kind - 11, stepChosenValue = dt.round < 41 ? 0 : (floor((dt.round - 41) / 2) + stepDifference2) % 4, stepChosenValue2 = stepChosenValue === 1 ? step.x * (.83 + .21 * cos(stepDifference * 2.48)) : stepChosenValue === 2 ? stepState * (2.58 + .98 * sin(stepDifference * 1.63)) : step.x;
 			this.radius = stepChosenValue === 3 ? 1.03 : 1.26;
-			let colorValue = math86(0, step5.kills - this.startingKills);
-			this.startingKills = step5.kills;
+			let colorValue = max(0, dt.kills - this.startingKills);
+			this.startingKills = dt.kills;
 			this.hot = true;
 			let stepHandler = (step, step2, step3, step4 = .24) => {
 				this.target = step;
 				this.need = step3;
-				math87(step5.x - step) < this.radius ? this.hold += simStep / step2 : this.hold = math86(0, this.hold - simStep * step4);
-				this.hold >= 1 && this.advance(step5);
+				abs(dt.x - step) < this.radius ? this.hold += simStep / step2 : this.hold = max(0, this.hold - simStep * step4);
+				this.hold >= 1 && this.advance(dt);
 			}, stepHandler2 = (step, step2, step3) => {
 				this.target = step;
 				this.need = step3;
-				math87(step5.x - step) < this.radius && (this.hold += colorValue / step2);
-				this.hold >= .9999 && this.advance(step5);
+				abs(dt.x - step) < this.radius && (this.hold += colorValue / step2);
+				this.hold >= .9999 && this.advance(dt);
 			};
 			switch (stepDifference2) {
 				case 0:
 					stepHandler(this.count ? -stepChosenValue2 : stepChosenValue2, .39, 2);
 					break;
 				case 1:
-					stepHandler(stepChosenValue2 * math89(.81 * stepDifference), 2.55, 1, .045);
+					stepHandler(stepChosenValue2 * cos(.81 * stepDifference), 2.55, 1, .045);
 					break;
 				case 2:
 					stepHandler2(stepChosenValue2 * .68, 8, 1);
@@ -1997,7 +1997,7 @@ void main(){
 					stepHandler((1 - this.count) * stepChosenValue2, .38, 3);
 					break;
 				case 5:
-					stepHandler(stepChosenValue2 * math88(stepDifference * .72 + .68 * math88(stepDifference * 1.6)), 2.29, 1, .03);
+					stepHandler(stepChosenValue2 * sin(stepDifference * .72 + .68 * sin(stepDifference * 1.6)), 2.29, 1, .03);
 					break;
 				case 6:
 					stepHandler2(this.count ? -stepChosenValue2 : stepChosenValue2, 4, 2);
@@ -2007,20 +2007,20 @@ void main(){
 					break;
 				case 8:
 					this.hot = stepDifference % 1.32 > .46;
-					this.target = (floorFn(stepDifference / 1.32) % 2 ? 1 : -1) * stepChosenValue2;
+					this.target = (floor(stepDifference / 1.32) % 2 ? 1 : -1) * stepChosenValue2;
 					this.need = 3;
-					this.hot && math87(this.target - step5.x) < 1.3 && step5.t - this.last > .91 && this.advance(step5);
+					this.hot && abs(this.target - dt.x) < 1.3 && dt.t - this.last > .91 && this.advance(dt);
 					break;
 				case 9:
 					stepHandler(this.count ? this.count === 1 ? stepChosenValue2 : -stepChosenValue2 : 0, this.count ? .24 : 1.2, 3);
 					break;
 				case 10:
-					stepHandler((this.count ? -stepState : stepState) * (2.75 + math88(2.4 * stepDifference) * 1.9), .73, 2, .05);
+					stepHandler((this.count ? -stepState : stepState) * (2.75 + sin(2.4 * stepDifference) * 1.9), .73, 2, .05);
 					break;
 				case 11:
-					this.target = step5.x;
+					this.target = dt.x;
 					this.need = 14;
-					colorValue > 0 ? (this.count += colorValue, this.last = step5.t) : step5.t - this.last > 1.7 && (this.count = 0);
+					colorValue > 0 ? (this.count += colorValue, this.last = dt.t) : dt.t - this.last > 1.7 && (this.count = 0);
 					break;
 				case 12:
 					stepHandler(this.count === 1 ? -stepChosenValue2 : stepChosenValue2, .35, 3);
@@ -2032,28 +2032,28 @@ void main(){
 					stepHandler(this.count % 2 ? -4.68 * stepState : 4.68 * stepState, .36, 4);
 					break;
 				case 15:
-					stepHandler2(stepChosenValue2 * math88(stepDifference * .97), 7, 1);
+					stepHandler2(stepChosenValue2 * sin(stepDifference * .97), 7, 1);
 					break;
 			}
-			if (this.progress = math85(1, (this.count + this.hold) / this.need), !(this.count < this.need)) {
-				if (step5.incident = undefined, this.wins++, this.credits++, step5.late.completed++, step5.charge(27), step5.overdrive = math86(step5.overdrive, 3.6), this.reward === 0 && (step5.overdrive = math86(step5.overdrive, 7.5)), this.reward === 1 && step5.addArmor(2), this.reward === 2 && step5.heal(Math.ceil(step5.maxHP * .156)), this.reward === 3 && (step5.late.bonus = true), this.reward === 4 && step5.coreCount++, this.reward === 5 && (step5.surgeCD = 0), step5.late.tier >= 11 && (step5.charge(100), step5.surgeCD = 0), this.credits % 3 === 0 && (step5.charge(100), step5.surgeCD = 0, step5.coreCount++), step5.round >= 41 && step.offer !== undefined && step.end - step5.t > 2.3) {
-					let stepRemainder = (stepDifference2 + 3 + floorFn(step5.round / 2)) % 3, stepItem = [
+			if (this.progress = min(1, (this.count + this.hold) / this.need), !(this.count < this.need)) {
+				if (dt.incident = undefined, this.wins++, this.credits++, dt.late.completed++, dt.charge(27), dt.overdrive = max(dt.overdrive, 3.6), this.reward === 0 && (dt.overdrive = max(dt.overdrive, 7.5)), this.reward === 1 && dt.addArmor(2), this.reward === 2 && dt.heal(Math.ceil(dt.maxHP * .156)), this.reward === 3 && (dt.late.bonus = true), this.reward === 4 && dt.coreCount++, this.reward === 5 && (dt.surgeCD = 0), dt.late.tier >= 11 && (dt.charge(100), dt.surgeCD = 0), this.credits % 3 === 0 && (dt.charge(100), dt.surgeCD = 0, dt.coreCount++), dt.round >= 41 && step.offer !== undefined && step.end - dt.t > 2.3) {
+					let stepRemainder = (stepDifference2 + 3 + floor(dt.round / 2)) % 3, stepItem = [
 						0,
 						2,
 						3
 					][stepRemainder], stepDataObject = {
-						time: step5.t,
+						time: dt.t,
 						end: step.end,
 						kind: 11 + stepItem,
 						x: -stepChosenValue2
 					};
-					step5.incident = stepDataObject;
-					this.start(step5, stepDataObject);
-					this.reward = (step5.round + stepDifference2 + 1) % 6;
-					step5.fx("rank", stepChosenValue2, 4, 1, 1, 6750207, "追加任务 · " + this.title);
+					dt.incident = stepDataObject;
+					this.start(dt, stepDataObject);
+					this.reward = (dt.round + stepDifference2 + 1) % 6;
+					dt.fx("rank", stepChosenValue2, 4, 1, 1, 6750207, "追加任务 · " + this.title);
 					return;
 				}
-				step5.fx("rank", step5.x, 3, 1, 1, 6488014, this.title + " · " + (this.credits % 3 === 0 ? "连胜 · 星核 + 支援" : items130[this.reward]));
+				dt.fx("rank", dt.x, 3, 1, 1, 6488014, this.title + " · " + (this.credits % 3 === 0 ? "连胜 · 星核 + 支援" : items130[this.reward]));
 				this.title = "";
 			}
 		}
@@ -2064,7 +2064,7 @@ void main(){
 			advance.fx("loot", this.target, 3, .52, .83, 5694975);
 		}
 	};
-	var GameClass55 = class {
+	var Contacts = class {
 		constructor() {
 			this.first = new Int32Array(1664);
 			this.links = new Int32Array(4096);
@@ -2136,7 +2136,7 @@ void main(){
 			return seek3 && seek3.d >= seek2 && (!radius || radius.d > seek3.d) && Math.abs(seek - seek3.x) < 10 + seek3.r ? seek3 : radius;
 		}
 	};
-	var numericValue31 = 4.5, numericValue32 = 1, constantValue79 = 3, GameClass56 = class {
+	var numericValue31 = 4.5, numericValue32 = 1, constantValue79 = 3, SideChallenge = class {
 		constructor(entry, timeValue) {
 			this.sign = entry;
 			this.name = timeValue;
@@ -2157,9 +2157,9 @@ void main(){
 			this.flashUntil = reset + 1.35;
 			this.message = reset2;
 		}
-	}, GameClass57 = class {
+	}, RailLeak = class {
 		constructor(numericValue22) {
-			this.sides = [new GameClass56(-1, "左"), new GameClass56(1, "右")];
+			this.sides = [new SideChallenge(-1, "左"), new SideChallenge(1, "右")];
 			this.count = 0;
 			this.rewards = 0;
 			this.boostUntil = 0;
@@ -2442,70 +2442,70 @@ void main(){
 			9
 		]
 	];
-	function dataObjectHelper30(numericValue22, numericValue23, numericValue25) {
-		let remainder = Math.floor(numericValue23 / 6) % 10, seededRngResult = seededRng(numericValue22 ^ Math.imul(numericValue25, 91373)), item2 = items133[remainder], alphaValue = dataObjectHelper29(numericValue25), mode = alphaValue.mode, conditionFlag2 = mode === "opening", conditionFlag3 = mode === "reward", fallbackValue9 = mode === "surge" || mode === "summit", total2 = 7.58 + Math.min(2.85, numericValue25 * .136), chosenValue8 = numericValue25 <= 10 ? item2.length : 20, computedValue = Math.round((chosenValue8 - 1) * clamp((numericValue25 - 2) / 8, 0, 1)), items68 = Array.from({ length: chosenValue8 }, (inputValue, numericValue22) => ({ time: numericValue33 + (numericValue22 + Math.floor(numericValue22 * computedValue / (chosenValue8 - 1))) * 5.91 })), computedValue2 = Math.floor(chosenValue8 / 2), chosenValue = numericValue25 === 1 ? 1 / 0 : numericValue25 === 2 ? items68[computedValue2].time : 0, items69 = [], items70 = [], vCoord = totalHelper14(numericValue25), blueChannel = computedValueHelper3(numericValue25), chosenValue9 = numericValue25 >= 128 ? (Math.floor((numericValue25 - 128) / 2) + numericValue22) % 10 : blueChannel, chosenValue10 = chosenValue9 < 1 ? 0 : (numericValue25 + Math.floor(numericValue22 / 11)) % chosenValue9, chosenValue11 = chosenValue9 >= 0 ? 1 + (numericValue25 + chosenValue9 * 3 + numericValue22) % 7 : 0;
-		for (let numericValue27 = 0; numericValue27 < chosenValue8; numericValue27++) {
-			let handler37 = function(textValue13, numericValue22, numericValue23, numericValue24, numericValue25, inputValue = 0, inputValue2 = false, inputValue3 = 0, numericValue26 = 31.2) {
-				let chosenValue = textValue13 === "block" ? 14 : 12.4, chosenValue2 = fallbackValue8 ? Math.min(1.25, numericValue23 * .3) : Math.min(3.22, numericValue23 * .69), chosenValue3 = fallbackValue2 && numericValue27 === 0 && numericValue23 < .4 ? 0 : time - (numericValue26 - chosenValue) / numericValue24 + chosenValue2;
+	function buildWavePlan(seed, level, round) {
+		let remainder = Math.floor(level / 6) % 10, seededRngResult = seededRng(seed ^ Math.imul(round, 91373)), item2 = items133[remainder], alphaValue = dataObjectHelper29(round), mode = alphaValue.mode, conditionFlag2 = mode === "opening", conditionFlag3 = mode === "reward", fallbackValue9 = mode === "surge" || mode === "summit", total2 = 7.58 + Math.min(2.85, round * .136), waveCount = round <= 10 ? item2.length : 20, computedValue = Math.round((waveCount - 1) * clamp((round - 2) / 8, 0, 1)), items68 = Array.from({ length: waveCount }, (inputValue, numericValue22) => ({ time: numericValue33 + (numericValue22 + Math.floor(numericValue22 * computedValue / (waveCount - 1))) * 5.91 })), computedValue2 = Math.floor(waveCount / 2), chosenValue = round === 1 ? 1 / 0 : round === 2 ? items68[computedValue2].time : 0, items69 = [], items70 = [], vCoord = totalHelper14(round), blueChannel = computedValueHelper3(round), chosenValue9 = round >= 128 ? (Math.floor((round - 128) / 2) + seed) % 10 : blueChannel, chosenValue10 = chosenValue9 < 1 ? 0 : (round + Math.floor(seed / 11)) % chosenValue9, chosenValue11 = chosenValue9 >= 0 ? 1 + (round + chosenValue9 * 3 + seed) % 7 : 0;
+		for (let waveIndex = 0; waveIndex < waveCount; waveIndex++) {
+			let spawnEnemy = function(kind, spawnX, delayRatio, speed, hpScale, pattern = 0, aggressive = false, trait = 0, spawnDistance = 31.2) {
+				let chosenValue = kind === "block" ? 14 : 12.4, chosenValue2 = fallbackValue8 ? Math.min(1.25, delayRatio * .3) : Math.min(3.22, delayRatio * .69), chosenValue3 = fallbackValue2 && waveIndex === 0 && delayRatio < .4 ? 0 : time - (spawnDistance - chosenValue) / speed + chosenValue2;
 				items69.push({
-					kind: textValue13,
+					kind: kind,
 					t: Math.max(chosenValue3, 0),
-					x: clamp(numericValue22 * chosenValue4, -5.72, 5.72),
-					d: numericValue26 + Math.min(0, chosenValue3) * numericValue24,
-					speed: numericValue24,
-					hp: Math.max(1, Math.round(product3 * numericValue25 * (.96 + .08 * seededRngResult()))),
-					pattern: inputValue,
-					aggressive: inputValue2,
+					x: clamp(spawnX * chosenValue4, -5.72, 5.72),
+					d: spawnDistance + Math.min(0, chosenValue3) * speed,
+					speed: speed,
+					hp: Math.max(1, Math.round(product3 * hpScale * (.96 + .08 * seededRngResult()))),
+					pattern: pattern,
+					aggressive: aggressive,
 					phase: seededRngResult() * 6.283,
-					trait: inputValue3
+					trait: trait
 				});
 			};
-			var handler37Value = handler37;
-			let time = items68[numericValue27].time, ratio2 = numericValue27 / (chosenValue8 - 1), fallbackValue = numericValue27 + 1 < chosenValue8 && items68[numericValue27 + 1].time - time > 8, localValue17 = items69.length, fallbackValue2 = numericValue25 === 1 && numericValue27 < 3, chosenValue4 = seededRngResult() > .5 ? 1 : -1, item = item2[(numericValue27 + Math.floor((numericValue25 - 1) / 10) + chosenValue11 * (numericValue27 % 3 + 1)) % item2.length], fallbackValue3 = numericValue25 === 2 && numericValue27 >= computedValue2, fallbackValue4 = numericValue25 > 3 && mode === "build" && numericValue27 >= computedValue2, fallbackValue5 = fallbackValue9 && (numericValue27 >= 4 && numericValue27 <= 6 || numericValue27 >= 10 && numericValue27 <= 12 || numericValue27 >= chosenValue8 - 2), fallbackValue6 = conditionFlag3 && (numericValue27 < 4 || numericValue27 % 5 === 3 || numericValue27 === chosenValue8 - 2), chosenValue2 = fallbackValue6 ? [
+			var handler37Value = spawnEnemy;
+			let time = items68[waveIndex].time, ratio2 = waveIndex / (waveCount - 1), fallbackValue = waveIndex + 1 < waveCount && items68[waveIndex + 1].time - time > 8, localValue17 = items69.length, fallbackValue2 = round === 1 && waveIndex < 3, chosenValue4 = seededRngResult() > .5 ? 1 : -1, item = item2[(waveIndex + Math.floor((round - 1) / 10) + chosenValue11 * (waveIndex % 3 + 1)) % item2.length], fallbackValue3 = round === 2 && waveIndex >= computedValue2, fallbackValue4 = round > 3 && mode === "build" && waveIndex >= computedValue2, fallbackValue5 = fallbackValue9 && (waveIndex >= 4 && waveIndex <= 6 || waveIndex >= 10 && waveIndex <= 12 || waveIndex >= waveCount - 2), fallbackValue6 = conditionFlag3 && (waveIndex < 4 || waveIndex % 5 === 3 || waveIndex === waveCount - 2), formation = fallbackValue6 ? [
 				1,
 				5,
 				7,
 				2
-			][numericValue27 % 4] : fallbackValue9 && (numericValue27 === 7 || numericValue27 === 13) ? 8 : item, product3 = vCoord * alphaValue.unit * (fallbackValue3 ? 1.19 + .26 * (numericValue27 - computedValue2) / (chosenValue8 - computedValue2) : fallbackValue4 ? 1.17 : 1) * ((conditionFlag2 ? 4 : 9) + (conditionFlag2 ? 21 : 15) * ratio2 + 69 * ratio2 ** 2) * (chosenValue2 === 9 ? 1.14 : 1) * (fallbackValue5 ? 1.14 : fallbackValue6 ? .71 : 1), product5 = ((fallbackValue2 ? 7.1 : 8.4) + ratio2 * 1.87 + Math.min(2.7, .15 * (numericValue25 - 1))) * alphaValue.speed * (fallbackValue3 ? 1.046 : 1), fallbackValue7 = numericValue25 === 5 && numericValue27 >= 11, fallbackValue8 = fallbackValue7 && numericValue27 === chosenValue8 - 1, chosenValue = fallbackValue8 ? 3 : fallbackValue7 && chosenValue2 !== 8 ? 5 : fallbackValue2 ? Math.max(4, 3 + numericValue27) : chosenValue2 === 8 ? 2 : 4 + Number(fallbackValue6 || fallbackValue5 && (numericValue27 % 2 === 0 || numericValue25 >= 6)) + +(ratio2 > .17) + +(ratio2 > .65) + Math.min(3, Math.floor((numericValue25 - 1) / 3)), chosenValue3 = fallbackValue8 ? 5 : fallbackValue7 && chosenValue2 !== 8 ? 6 : fallbackValue2 ? 3 + numericValue27 : chosenValue2 === 8 ? 4 : 4 + +(numericValue27 > 3) + +(numericValue27 > 10) + Math.min(3, Math.floor((numericValue25 - 1) / 3));
-			for (let numericValue24 = 0; numericValue24 < chosenValue; numericValue24++) for (let numericValue23 = 0; numericValue23 < chosenValue3; numericValue23++) {
-				let difference = numericValue23 / (chosenValue3 - 1) * 2 - 1, product3 = 4.95 * difference, ratio = numericValue24 * 4.72 / chosenValue, localValue15 = product5, textValue13 = "grunt", constantValue17 = 0, numericValue22 = 0, flagValue3 = false;
-				if (chosenValue2 === 0 && (product3 = difference * 4.55 + Math.sign(difference) * .5, ratio += Math.abs(difference) * .67), chosenValue2 === 1 && (product3 = (numericValue23 % 2 ? 1 : -1) * (.87 + 1.12 * Math.floor(numericValue23 / 2)), ratio += numericValue23 * .126), chosenValue2 === 2 && (product3 = difference * 3.88, constantValue17 = 1, ratio += numericValue23 * .078), chosenValue2 === 3 && (textValue13 = "skitter", localValue15 += 2.81, constantValue17 = 2, ratio += seededRngResult() * .46), chosenValue2 === 4 && numericValue24 % 3 === 0 && numericValue23 % 2 === 0 && (textValue13 = "tank"), chosenValue2 === 5 && (ratio += numericValue23 % 2 * .38, constantValue17 = +!numericValue24), chosenValue2 === 6 && numericValue24 % 2 === 0 && (textValue13 = "drone", constantValue17 = 3, ratio += Math.abs(difference) * .74), chosenValue2 === 7) {
-					if (numericValue24 === 0 && Math.abs(difference) < .36) continue;
-					numericValue24 % 2 && (textValue13 = "skitter");
+			][waveIndex % 4] : fallbackValue9 && (waveIndex === 7 || waveIndex === 13) ? 8 : item, product3 = vCoord * alphaValue.unit * (fallbackValue3 ? 1.19 + .26 * (waveIndex - computedValue2) / (waveCount - computedValue2) : fallbackValue4 ? 1.17 : 1) * ((conditionFlag2 ? 4 : 9) + (conditionFlag2 ? 21 : 15) * ratio2 + 69 * ratio2 ** 2) * (formation === 9 ? 1.14 : 1) * (fallbackValue5 ? 1.14 : fallbackValue6 ? .71 : 1), product5 = ((fallbackValue2 ? 7.1 : 8.4) + ratio2 * 1.87 + Math.min(2.7, .15 * (round - 1))) * alphaValue.speed * (fallbackValue3 ? 1.046 : 1), fallbackValue7 = round === 5 && waveIndex >= 11, fallbackValue8 = fallbackValue7 && waveIndex === waveCount - 1, chosenValue = fallbackValue8 ? 3 : fallbackValue7 && formation !== 8 ? 5 : fallbackValue2 ? Math.max(4, 3 + waveIndex) : formation === 8 ? 2 : 4 + Number(fallbackValue6 || fallbackValue5 && (waveIndex % 2 === 0 || round >= 6)) + +(ratio2 > .17) + +(ratio2 > .65) + Math.min(3, Math.floor((round - 1) / 3)), chosenValue3 = fallbackValue8 ? 5 : fallbackValue7 && formation !== 8 ? 6 : fallbackValue2 ? 3 + waveIndex : formation === 8 ? 4 : 4 + +(waveIndex > 3) + +(waveIndex > 10) + Math.min(3, Math.floor((round - 1) / 3));
+			for (let rowIndex = 0; rowIndex < chosenValue; rowIndex++) for (let colIndex = 0; colIndex < chosenValue3; colIndex++) {
+				let difference = colIndex / (chosenValue3 - 1) * 2 - 1, product3 = 4.95 * difference, ratio = rowIndex * 4.72 / chosenValue, localValue15 = product5, textValue13 = "grunt", constantValue17 = 0, numericValue22 = 0, flagValue3 = false;
+				if (formation === 0 && (product3 = difference * 4.55 + Math.sign(difference) * .5, ratio += Math.abs(difference) * .67), formation === 1 && (product3 = (colIndex % 2 ? 1 : -1) * (.87 + 1.12 * Math.floor(colIndex / 2)), ratio += colIndex * .126), formation === 2 && (product3 = difference * 3.88, constantValue17 = 1, ratio += colIndex * .078), formation === 3 && (textValue13 = "skitter", localValue15 += 2.81, constantValue17 = 2, ratio += seededRngResult() * .46), formation === 4 && rowIndex % 3 === 0 && colIndex % 2 === 0 && (textValue13 = "tank"), formation === 5 && (ratio += colIndex % 2 * .38, constantValue17 = +!rowIndex), formation === 6 && rowIndex % 2 === 0 && (textValue13 = "drone", constantValue17 = 3, ratio += Math.abs(difference) * .74), formation === 7) {
+					if (rowIndex === 0 && Math.abs(difference) < .36) continue;
+					rowIndex % 2 && (textValue13 = "skitter");
 				}
-				if (chosenValue2 === 9 && numericValue24 === 0 && numericValue23 % 2 === 1 && (textValue13 = "tank"), !fallbackValue2 && chosenValue2 !== 8) {
-					let conditionFlag2 = numericValue23 === chosenValue3 >> 1;
-					numericValue25 >= 2 && (chosenValue2 === 4 || chosenValue2 === 1 || chosenValue2 === 9) && numericValue24 === 0 && numericValue23 % 2 === 0 && (textValue13 = "guard", numericValue22 = 1, constantValue17 = 0);
-					numericValue25 >= 3 && numericValue24 === 2 && (chosenValue2 === 6 || remainder === 2) && numericValue23 % 3 === 0 && (textValue13 = "drone", constantValue17 = 3, flagValue3 = true);
-					numericValue25 >= 4 && chosenValue2 === 7 && numericValue24 === 1 && numericValue23 % 2 === 0 && (textValue13 = "tank", numericValue22 = 2, localValue15 *= .83);
-					numericValue25 >= 5 && (numericValue27 % 3 === 1 || remainder === 4 || remainder === 8) && numericValue24 === 1 && conditionFlag2 && (textValue13 = "drone", constantValue17 = 3, numericValue22 = 3, localValue15 *= .78);
-					numericValue25 >= 6 && (chosenValue2 === 9 || chosenValue2 === 6 && remainder === 5) && numericValue24 === 0 && numericValue23 === chosenValue3 - 1 && (textValue13 = "drone", constantValue17 = 3, numericValue22 = 4, localValue15 *= .63, flagValue3 = true);
-					numericValue25 >= 7 && (chosenValue2 === 3 || remainder === 6) && numericValue24 % 2 === 0 && numericValue23 % 3 === 1 && (textValue13 = "skitter", constantValue17 = 2, numericValue22 = 5);
-					numericValue25 >= 8 && chosenValue2 === 2 && numericValue24 === 0 && numericValue23 % 2 === 1 && (textValue13 = "guard", constantValue17 = 5, numericValue22 = 6);
-					numericValue25 >= 10 && numericValue27 % 3 === 0 && numericValue24 === 1 && conditionFlag2 && (textValue13 = "tank", numericValue22 = 7, localValue15 *= .52, constantValue17 = 0);
-					numericValue24 === 0 && numericValue23 === 1 && (numericValue27 % 2 === 0 || numericValue25 > 2 || ratio2 > .49) && (flagValue3 = true);
-					(numericValue25 >= 5 || ratio2 > .52) && numericValue24 === Math.floor(chosenValue / 2) && numericValue23 === chosenValue3 - 2 && (flagValue3 = true);
+				if (formation === 9 && rowIndex === 0 && colIndex % 2 === 1 && (textValue13 = "tank"), !fallbackValue2 && formation !== 8) {
+					let conditionFlag2 = colIndex === chosenValue3 >> 1;
+					round >= 2 && (formation === 4 || formation === 1 || formation === 9) && rowIndex === 0 && colIndex % 2 === 0 && (textValue13 = "guard", numericValue22 = 1, constantValue17 = 0);
+					round >= 3 && rowIndex === 2 && (formation === 6 || remainder === 2) && colIndex % 3 === 0 && (textValue13 = "drone", constantValue17 = 3, flagValue3 = true);
+					round >= 4 && formation === 7 && rowIndex === 1 && colIndex % 2 === 0 && (textValue13 = "tank", numericValue22 = 2, localValue15 *= .83);
+					round >= 5 && (waveIndex % 3 === 1 || remainder === 4 || remainder === 8) && rowIndex === 1 && conditionFlag2 && (textValue13 = "drone", constantValue17 = 3, numericValue22 = 3, localValue15 *= .78);
+					round >= 6 && (formation === 9 || formation === 6 && remainder === 5) && rowIndex === 0 && colIndex === chosenValue3 - 1 && (textValue13 = "drone", constantValue17 = 3, numericValue22 = 4, localValue15 *= .63, flagValue3 = true);
+					round >= 7 && (formation === 3 || remainder === 6) && rowIndex % 2 === 0 && colIndex % 3 === 1 && (textValue13 = "skitter", constantValue17 = 2, numericValue22 = 5);
+					round >= 8 && formation === 2 && rowIndex === 0 && colIndex % 2 === 1 && (textValue13 = "guard", constantValue17 = 5, numericValue22 = 6);
+					round >= 10 && waveIndex % 3 === 0 && rowIndex === 1 && conditionFlag2 && (textValue13 = "tank", numericValue22 = 7, localValue15 *= .52, constantValue17 = 0);
+					rowIndex === 0 && colIndex === 1 && (waveIndex % 2 === 0 || round > 2 || ratio2 > .49) && (flagValue3 = true);
+					(round >= 5 || ratio2 > .52) && rowIndex === Math.floor(chosenValue / 2) && colIndex === chosenValue3 - 2 && (flagValue3 = true);
 				}
-				if (numericValue22 || (textValue13 === "skitter" && numericValue23 % 2 === 0 || textValue13 === "grunt" && numericValue24 % 3 === 1 && numericValue23 % 3 === 0 ? numericValue22 = 8 : textValue13 === "tank" || textValue13 === "grunt" && numericValue24 % 4 === 0 && numericValue23 % 3 === 1 ? numericValue22 = 9 : (textValue13 === "drone" || textValue13 === "grunt" && numericValue24 % 3 === 2 && numericValue23 % 3 === 2) && (numericValue22 = 10)), chosenValue9 >= 0 && chosenValue2 !== 8 && numericValue24 === 1 && numericValue23 === (numericValue27 % 2 ? chosenValue3 - 2 : 1)) {
-					let chosenValue = numericValue27 % 3 === 2 ? chosenValue10 : chosenValue9;
+				if (numericValue22 || (textValue13 === "skitter" && colIndex % 2 === 0 || textValue13 === "grunt" && rowIndex % 3 === 1 && colIndex % 3 === 0 ? numericValue22 = 8 : textValue13 === "tank" || textValue13 === "grunt" && rowIndex % 4 === 0 && colIndex % 3 === 1 ? numericValue22 = 9 : (textValue13 === "drone" || textValue13 === "grunt" && rowIndex % 3 === 2 && colIndex % 3 === 2) && (numericValue22 = 10)), chosenValue9 >= 0 && formation !== 8 && rowIndex === 1 && colIndex === (waveIndex % 2 ? chosenValue3 - 2 : 1)) {
+					let chosenValue = waveIndex % 3 === 2 ? chosenValue10 : chosenValue9;
 					numericValue22 = 11 + chosenValue;
 					textValue13 = chosenValue === 0 || chosenValue === 6 || chosenValue === 7 || chosenValue === 8 ? "drone" : chosenValue === 3 || chosenValue === 4 ? "skitter" : "tank";
 					localValue15 *= chosenValue === 2 || chosenValue === 7 ? .66 : chosenValue === 3 ? .87 : .84;
 					flagValue3 = chosenValue === 2 || chosenValue === 7 || chosenValue === 8;
 					constantValue17 = 0;
 				}
-				fallbackValue2 ? (product3 = difference * (1.22 + numericValue27 * .42), ratio = numericValue24 * (numericValue27 === 0 ? 3.36 : 4.25) / chosenValue + numericValue23 % 2 * .15) : fallbackValue6 ? (product3 *= .76, flagValue3 = false) : conditionFlag2 ? ((numericValue27 === 8 || numericValue27 === 12) && (product3 = (numericValue27 === 8 ? -1 : 1) * (3.14 + difference * 1.86)), flagValue3 = flagValue3 && numericValue27 >= 5 && (numericValue27 % 2 === 0 || numericValue27 >= 11) && numericValue24 === 0) : numericValue25 === 2 ? flagValue3 = fallbackValue3 ? flagValue3 || chosenValue2 !== 8 && numericValue27 % 3 === 2 && numericValue24 === 1 && numericValue23 === chosenValue3 - 1 : flagValue3 && numericValue27 >= 2 && (numericValue24 === 0 || numericValue27 % 2 === 0) : conditionFlag3 ? flagValue3 = flagValue3 && numericValue27 % 2 === 0 : mode === "build" ? flagValue3 = flagValue3 && (numericValue24 === 0 || numericValue27 % 3 === 1 || fallbackValue4) : fallbackValue5 && chosenValue2 !== 8 && numericValue24 === 1 && numericValue23 === chosenValue3 - 1 && (flagValue3 = true);
-				mode === "summit" && chosenValue2 !== 8 && numericValue27 > 1 && numericValue24 === chosenValue - 1 && numericValue23 === 1 && (flagValue3 = true);
-				handler37(textValue13, product3, ratio, localValue15, (textValue13 === "tank" ? 2.37 : textValue13 === "skitter" ? .61 : textValue13 === "drone" ? .89 : textValue13 === "guard" ? 1.49 : 1) * (numericValue22 >= 11 ? 3.6 : numericValue22 === 7 ? 1.8 : fallbackValue2 ? .75 : 1), constantValue17, flagValue3, numericValue22, fallbackValue2 && numericValue27 === 0 ? 14 + numericValue24 * 1.65 : fallbackValue2 && numericValue27 === 1 ? 22 + numericValue24 % 2 * .86 : 30.5 + numericValue24 % 2 * .86);
+				fallbackValue2 ? (product3 = difference * (1.22 + waveIndex * .42), ratio = rowIndex * (waveIndex === 0 ? 3.36 : 4.25) / chosenValue + colIndex % 2 * .15) : fallbackValue6 ? (product3 *= .76, flagValue3 = false) : conditionFlag2 ? ((waveIndex === 8 || waveIndex === 12) && (product3 = (waveIndex === 8 ? -1 : 1) * (3.14 + difference * 1.86)), flagValue3 = flagValue3 && waveIndex >= 5 && (waveIndex % 2 === 0 || waveIndex >= 11) && rowIndex === 0) : round === 2 ? flagValue3 = fallbackValue3 ? flagValue3 || formation !== 8 && waveIndex % 3 === 2 && rowIndex === 1 && colIndex === chosenValue3 - 1 : flagValue3 && waveIndex >= 2 && (rowIndex === 0 || waveIndex % 2 === 0) : conditionFlag3 ? flagValue3 = flagValue3 && waveIndex % 2 === 0 : mode === "build" ? flagValue3 = flagValue3 && (rowIndex === 0 || waveIndex % 3 === 1 || fallbackValue4) : fallbackValue5 && formation !== 8 && rowIndex === 1 && colIndex === chosenValue3 - 1 && (flagValue3 = true);
+				mode === "summit" && formation !== 8 && waveIndex > 1 && rowIndex === chosenValue - 1 && colIndex === 1 && (flagValue3 = true);
+				spawnEnemy(textValue13, product3, ratio, localValue15, (textValue13 === "tank" ? 2.37 : textValue13 === "skitter" ? .61 : textValue13 === "drone" ? .89 : textValue13 === "guard" ? 1.49 : 1) * (numericValue22 >= 11 ? 3.6 : numericValue22 === 7 ? 1.8 : fallbackValue2 ? .75 : 1), constantValue17, flagValue3, numericValue22, fallbackValue2 && waveIndex === 0 ? 14 + rowIndex * 1.65 : fallbackValue2 && waveIndex === 1 ? 22 + rowIndex % 2 * .86 : 30.5 + rowIndex % 2 * .86);
 			}
-			let chosenValue5 = conditionFlag2 ? numericValue27 === 9 || numericValue27 === 14 : conditionFlag3 ? numericValue27 === 6 || numericValue27 === chosenValue8 - 3 || chosenValue2 === 9 && !fallbackValue6 : chosenValue2 === 9 || numericValue27 === chosenValue8 - 2 || numericValue27 === 6 || fallbackValue3 && (numericValue27 === computedValue2 || numericValue27 === computedValue2 + 4) || numericValue25 >= 4 && numericValue27 % 5 === 2 || fallbackValue5 && numericValue27 % 3 === 1;
-			if (!fallbackValue2 && chosenValue5 && chosenValue2 !== 8) {
-				let fallbackValue = chosenValue9 >= 0 && (numericValue27 % 2 === 0 || numericValue27 === chosenValue8 - 2);
-				handler37("elite", 0, .47, product5 * .75, fallbackValue ? 10.55 : 6.41, fallbackValue ? 0 : 4, !conditionFlag2 && !conditionFlag3 || numericValue27 >= chosenValue8 - 3, fallbackValue ? 11 + chosenValue9 : 0);
+			let chosenValue5 = conditionFlag2 ? waveIndex === 9 || waveIndex === 14 : conditionFlag3 ? waveIndex === 6 || waveIndex === waveCount - 3 || formation === 9 && !fallbackValue6 : formation === 9 || waveIndex === waveCount - 2 || waveIndex === 6 || fallbackValue3 && (waveIndex === computedValue2 || waveIndex === computedValue2 + 4) || round >= 4 && waveIndex % 5 === 2 || fallbackValue5 && waveIndex % 3 === 1;
+			if (!fallbackValue2 && chosenValue5 && formation !== 8) {
+				let fallbackValue = chosenValue9 >= 0 && (waveIndex % 2 === 0 || waveIndex === waveCount - 2);
+				spawnEnemy("elite", 0, .47, product5 * .75, fallbackValue ? 10.55 : 6.41, fallbackValue ? 0 : 4, !conditionFlag2 && !conditionFlag3 || waveIndex >= waveCount - 3, fallbackValue ? 11 + chosenValue9 : 0);
 			}
-			(chosenValue2 === 8 || numericValue27 === chosenValue8 - 2 || conditionFlag3 && numericValue27 === 2 || conditionFlag2 && numericValue27 === 3) && handler37("cache", 3, .8, total2, 1.75);
-			let chosenValue6 = conditionFlag2 ? numericValue27 === 7 || numericValue27 === 13 : numericValue25 === 2 ? numericValue27 === 4 || numericValue27 === 10 || numericValue27 === 15 : conditionFlag3 ? !fallbackValue6 && numericValue27 % 5 === 1 : mode === "build" ? numericValue27 % 3 === 1 : numericValue27 % 3 === 1 || numericValue25 > 5 && numericValue27 % 2 === 0;
-			if (!fallbackValue2 && chosenValue2 !== 8 && numericValue27 > 2 && chosenValue6) {
+			(formation === 8 || waveIndex === waveCount - 2 || conditionFlag3 && waveIndex === 2 || conditionFlag2 && waveIndex === 3) && spawnEnemy("cache", 3, .8, total2, 1.75);
+			let chosenValue6 = conditionFlag2 ? waveIndex === 7 || waveIndex === 13 : round === 2 ? waveIndex === 4 || waveIndex === 10 || waveIndex === 15 : conditionFlag3 ? !fallbackValue6 && waveIndex % 5 === 1 : mode === "build" ? waveIndex % 3 === 1 : waveIndex % 3 === 1 || round > 5 && waveIndex % 2 === 0;
+			if (!fallbackValue2 && formation !== 8 && waveIndex > 2 && chosenValue6) {
 				let chosenValue = conditionFlag2 ? 0 : pickRandom([
 					-4.35,
 					-2.7,
@@ -2513,8 +2513,8 @@ void main(){
 					2.7,
 					4.35
 				], seededRngResult);
-				handler37("block", chosenValue, 1.16, total2, 999999);
-				(numericValue25 >= 7 && !conditionFlag3 && mode !== "build" || numericValue25 >= 6 && fallbackValue5) && chosenValue2 !== 3 && handler37("block", chosenValue >= 0 ? -3.42 : 3.42, 2.28, total2, 999999);
+				spawnEnemy("block", chosenValue, 1.16, total2, 999999);
+				(round >= 7 && !conditionFlag3 && mode !== "build" || round >= 6 && fallbackValue5) && formation !== 3 && spawnEnemy("block", chosenValue >= 0 ? -3.42 : 3.42, 2.28, total2, 999999);
 			}
 			if (fallbackValue) {
 				let localValue16 = items69.length;
@@ -2530,26 +2530,26 @@ void main(){
 					});
 				}
 			}
-			let chosenValue7 = conditionFlag2 ? numericValue27 === 6 || numericValue27 === 9 || numericValue27 === 11 || numericValue27 === 14 : numericValue25 === 2 ? fallbackValue3 ? numericValue27 === computedValue2 || numericValue27 % 2 === 0 || numericValue27 === chosenValue8 - 2 : numericValue27 >= 3 && numericValue27 % 3 === 0 : conditionFlag3 ? numericValue27 >= 4 && !fallbackValue6 && numericValue27 % 3 === 2 : mode === "build" ? numericValue27 % 2 === 1 || numericValue25 >= 5 && numericValue27 % 4 === 2 : fallbackValue9 ? numericValue27 >= 2 && (fallbackValue5 || numericValue27 % 2 === 1 || numericValue25 >= 6) : numericValue27 >= 1 && numericValue27 % 3 !== 0;
-			if (!fallbackValue2 && numericValue27 < chosenValue8 - 1 && (chosenValue2 !== 8 || fallbackValue3) && chosenValue7) {
+			let chosenValue7 = conditionFlag2 ? waveIndex === 6 || waveIndex === 9 || waveIndex === 11 || waveIndex === 14 : round === 2 ? fallbackValue3 ? waveIndex === computedValue2 || waveIndex % 2 === 0 || waveIndex === waveCount - 2 : waveIndex >= 3 && waveIndex % 3 === 0 : conditionFlag3 ? waveIndex >= 4 && !fallbackValue6 && waveIndex % 3 === 2 : mode === "build" ? waveIndex % 2 === 1 || round >= 5 && waveIndex % 4 === 2 : fallbackValue9 ? waveIndex >= 2 && (fallbackValue5 || waveIndex % 2 === 1 || round >= 6) : waveIndex >= 1 && waveIndex % 3 !== 0;
+			if (!fallbackValue2 && waveIndex < waveCount - 1 && (formation !== 8 || fallbackValue3) && chosenValue7) {
 				items70.push(time + .73);
-				let chosenValue = numericValue25 === 3 ? numericValue27 === 5 || numericValue27 === 6 || numericValue27 === 9 || numericValue27 === 11 || numericValue27 === 12 || numericValue27 === chosenValue8 - 2 : mode === "summit" ? numericValue27 >= 4 : fallbackValue5 && numericValue27 % 4 !== 0;
-				(fallbackValue9 && chosenValue || fallbackValue3 && numericValue27 === computedValue2 + 4 || fallbackValue4 && (numericValue27 % 4 === 2 || numericValue27 === chosenValue8 - 2 || numericValue27 % 5 === 3) || mode === "approach" && numericValue27 > computedValue2 && numericValue27 % 3 === 1) && items70.push(time + 2.94);
-				fallbackValue && numericValue25 >= 8 && (!conditionFlag3 || numericValue27 % 2 === 0) && items70.push(time + 6.94);
+				let chosenValue = round === 3 ? waveIndex === 5 || waveIndex === 6 || waveIndex === 9 || waveIndex === 11 || waveIndex === 12 || waveIndex === waveCount - 2 : mode === "summit" ? waveIndex >= 4 : fallbackValue5 && waveIndex % 4 !== 0;
+				(fallbackValue9 && chosenValue || fallbackValue3 && waveIndex === computedValue2 + 4 || fallbackValue4 && (waveIndex % 4 === 2 || waveIndex === waveCount - 2 || waveIndex % 5 === 3) || mode === "approach" && waveIndex > computedValue2 && waveIndex % 3 === 1) && items70.push(time + 2.94);
+				fallbackValue && round >= 8 && (!conditionFlag3 || waveIndex % 2 === 0) && items70.push(time + 6.94);
 			}
 		}
-		if (numericValue25 >= 6) for (let numericValue22 = 0; numericValue22 < items69.length; numericValue22++) {
-			let item = items69[numericValue22], total2 = items68[chosenValue8 - 1].time + 2.05;
-			if (item.t > total2 && (item.d += (item.t - total2) * item.speed, item.t = total2), !(item.kind === "cache" || item.kind === "block") && (item.kind === "elite" && (item.hp = Math.ceil(item.hp * (numericValue25 < 10 ? 1.7 : 3.15))), item.kind === "elite" || numericValue22 % 4 < (numericValue25 < 8 ? 2 : 3))) {
-				let difference = items68[chosenValue8 - 1].time + 1.55 - item.t, computedValue = Math.max(0, Math.min(item.d - (20.4 + (.5 + .5 * Math.sin(item.phase)) * 2.95), difference * item.speed));
+		if (round >= 6) for (let numericValue22 = 0; numericValue22 < items69.length; numericValue22++) {
+			let item = items69[numericValue22], total2 = items68[waveCount - 1].time + 2.05;
+			if (item.t > total2 && (item.d += (item.t - total2) * item.speed, item.t = total2), !(item.kind === "cache" || item.kind === "block") && (item.kind === "elite" && (item.hp = Math.ceil(item.hp * (round < 10 ? 1.7 : 3.15))), item.kind === "elite" || numericValue22 % 4 < (round < 8 ? 2 : 3))) {
+				let difference = items68[waveCount - 1].time + 1.55 - item.t, computedValue = Math.max(0, Math.min(item.d - (20.4 + (.5 + .5 * Math.sin(item.phase)) * 2.95), difference * item.speed));
 				item.d -= computedValue;
 				item.t += computedValue / item.speed;
 			}
 		}
-		let localValue15 = items69Helper(numericValue22, numericValue25, vCoord, alphaValue, items68, items69);
-		if (numericValue25 === 5) for (let item of items69) {
+		let localValue15 = items69Helper(seed, round, vCoord, alphaValue, items68, items69);
+		if (round === 5) for (let item of items69) {
 			if (item.kind === "block" || item.kind === "cache") continue;
-			let ratio = item.t / items68[chosenValue8 - 1].time, fallbackValue = item.kind === "tank" || item.kind === "elite" || item.kind === "guard";
+			let ratio = item.t / items68[waveCount - 1].time, fallbackValue = item.kind === "tank" || item.kind === "elite" || item.kind === "guard";
 			item.hp = Math.ceil(item.hp * (fallbackValue ? 1.75 + 12.36 * ratio : 1.01 + 5.35 * ratio) * (1 + 4.48 * clamp((ratio - .58) / .35, 0, 1)));
 		}
 		return {
@@ -2557,7 +2557,7 @@ void main(){
 			pace: alphaValue,
 			gates: items68,
 			queue: items69.sort((leftItem, rightItem) => leftItem.t - rightItem.t),
-			bossAt: items68[chosenValue8 - 1].time + 1.55,
+			bossAt: items68[waveCount - 1].time + 1.55,
 			pressureAt: chosenValue,
 			scroll: total2,
 			raids: items70,
@@ -2629,7 +2629,7 @@ void main(){
 		}).join(""), joinedText2 = Array.from(getBossResult.road, (textValue13) => textValue13 === "T" ? "T" : textValue14[(textValue14.indexOf(textValue13) + 6) % 15]).join("");
 		return makeBeat("星阵 · " + getBossResult.skill, localValue22.has(joinedText2) ? joinedText2 + "O" : joinedText2, joinedText, remainder, items134[getBossResult.motif].trim);
 	}
-	var GameClass58 = class {
+	var DuelFighter = class {
 		constructor() {
 			this.profile = items134[0];
 			this.active = 0;
@@ -2867,7 +2867,7 @@ void main(){
 		}
 		return dataObject28;
 	}
-	var GameClass59 = class {
+	var PetCaster = class {
 		constructor() {
 			this.sequence = "";
 			this.cursor = 0;
@@ -2913,21 +2913,21 @@ void main(){
 			finish.bossWait = this.cursor < this.sequence.length ? .21 : .52;
 		}
 		step(step, step2) {
-			let count = step2.art, stepDifference = step2.time - step2.ttl;
-			if (count.kind === "S" && !count.locked) {
+			let fieldArt = step2.art, stepDifference = step2.time - step2.ttl;
+			if (fieldArt.kind === "S" && !fieldArt.locked) {
 				let clampedValue = clamp((stepDifference - .18) / 1.18, 0, 1);
-				helperFunction114(step2, count.from + (count.to - count.from) * clampedValue * clampedValue * (3 - 2 * clampedValue));
-				count.locked = clampedValue >= 1;
+				helperFunction114(step2, fieldArt.from + (fieldArt.to - fieldArt.from) * clampedValue * clampedValue * (3 - 2 * clampedValue));
+				fieldArt.locked = clampedValue >= 1;
 			}
-			if (count.kind === "F" && !count.locked && (step2.safe = (step.x < 0 ? -1 : 1) * 2.72, stepDifference >= .85 && (count.locked = true, count.to = step2.safe, helperFunction114(step2, count.to))), step2.tracking) {
-				stepDifference > .24 && Math.abs(count.origin - step2.spots[0]) > 2.1 && (step2.spots[1] = count.origin);
+			if (fieldArt.kind === "F" && !fieldArt.locked && (step2.safe = (step.x < 0 ? -1 : 1) * 2.72, stepDifference >= .85 && (fieldArt.locked = true, fieldArt.to = step2.safe, helperFunction114(step2, fieldArt.to))), step2.tracking) {
+				stepDifference > .24 && Math.abs(fieldArt.origin - step2.spots[0]) > 2.1 && (step2.spots[1] = fieldArt.origin);
 				helperFunction115(step2, step.x);
 				return;
 			}
-			if (count.open || !count.locked || step2.star !== undefined && !step2.touched) return;
-			let stepFallbackValue = Math.abs(step.x - step2.safe) < 1.03 && !step2.spots.some((spot) => Math.abs(spot - step.x) < step2.radius), stepChosenValue = count.kind === "C" ? .52 : .32;
-			if (count.progress = stepFallbackValue ? Math.min(1, count.progress + simStep / stepChosenValue) : 0, !(count.progress < 1)) {
-				if (count.open = true, count.kind === "C") {
+			if (fieldArt.open || !fieldArt.locked || step2.star !== undefined && !step2.touched) return;
+			let stepFallbackValue = Math.abs(step.x - step2.safe) < 1.03 && !step2.spots.some((spot) => Math.abs(spot - step.x) < step2.radius), stepChosenValue = fieldArt.kind === "C" ? .52 : .32;
+			if (fieldArt.progress = stepFallbackValue ? Math.min(1, fieldArt.progress + simStep / stepChosenValue) : 0, !(fieldArt.progress < 1)) {
+				if (fieldArt.open = true, fieldArt.kind === "C") {
 					step.fx("crack", step.x, 6, 1, 1.26, 5570508, "炮台击破");
 					step.charge(12);
 					step.overdrive = Math.max(step.overdrive, 1.15);

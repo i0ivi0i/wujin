@@ -159,7 +159,7 @@
 			q: 0,
 			f: .8
 		}
-	], GameClass18 = class {
+	], QualityGovernor = class {
 		constructor(numericValue) {
 			this.seconds = 0;
 			this.frames = 0;
@@ -209,7 +209,7 @@
 			return this.stable = sampleFallbackValue3 && (!sample6 || this.level > 5) ? this.stable + 1 : 0, this.level && this.stable >= 4 && this.cooldown === 0 ? (this.level--, this.probe = 3.4, this.level === 0 && (this.capped = true), this.restartWindow(), true) : (!this.level && this.capped && this.stable >= 8 && sampleRatio < 5.6 && !sampleFallbackValue && (this.capped = false, this.restartWindow()), this.stable > 30 && (this.penalty = 0), false);
 		}
 	};
-	var { cos: math17, sin: math18, PI: math19 } = Math, numericValue19 = 13.62, numericValue20 = 1.61, numericValue21 = 3.68;
+	var { cos: cos, sin: sin, PI: PI } = Math, numericValue19 = 13.62, numericValue20 = 1.61, numericValue21 = 3.68;
 	function chosenHelper34(timeValue) {
 		return !timeValue.rail.on || timeValue.round !== 7 ? timeValue.round === 8 ? 1 : 0 : timeValue.rail.boarding ? smoothstepUi((timeValue.rail.boarding + timeValue.t) / 4.4) : timeValue.rail.deck === 1 ? 1 : 0;
 	}
@@ -221,7 +221,7 @@
 		let rail = timeValue.rail, timeValueTimeValue = timeValue.t;
 		if (!(!rail.on || timeValue.round > 8 || timeValue.end)) {
 			if (timeValue.round === 6 || timeValue.round === 7) {
-				let railTransitionResult = railTransition(timeValue), difference = timeValueTimeValue - rail.lockAt, chosenValue = difference < 1.24 ? Math.sin(math19 * difference / 1.24) : 0, total = (entry ? 14.6 : 1.54) + .62 * math18(timeValueTimeValue * 1.1) + 20 * (1 - smoothstepUi(timeValueTimeValue / 2.14)) + chosenValue * .75;
+				let railTransitionResult = railTransition(timeValue), difference = timeValueTimeValue - rail.lockAt, chosenValue = difference < 1.24 ? Math.sin(PI * difference / 1.24) : 0, total = (entry ? 14.6 : 1.54) + .62 * sin(timeValueTimeValue * 1.1) + 20 * (1 - smoothstepUi(timeValueTimeValue / 2.14)) + chosenValue * .75;
 				return {
 					x: (entry ? 8.24 : 9.36) * (1 - railTransitionResult) + numericValue19 * (railTransitionResult - rail.deck),
 					d: total * (1 - railTransitionResult) + 41.52 * railTransitionResult,
@@ -247,23 +247,23 @@
 		return rail.mode !== 1 || rail.cast <= 0 ? 0 : Math.min(smoothstepUi((1.64 - rail.cast) * 5.8), smoothstepUi(rail.cast * 4.3));
 	}
 	function dataObjectHelper7(timeValue, numericValue) {
-		let rail = timeValue.rail, difference = 1.64 - rail.cast, radius = chosenHelper35(timeValue), chosenValue = rail.cast > 0 ? smoothstepUi((difference - .28) / .62) * (1 - smoothstepUi((difference - 1.12) / .48)) : 0, total = timeValue.x + numericValue * 3.24, total2 = total + (rail.strikeX + numericValue * 1.738 - total) * chosenValue, difference2 = 3.44 + (rail.strikeD - 3.44) * chosenValue - .7 * Math.sin(Math.min(1, difference / .44) * math19) * radius, product = (.74 + .397 * radius) * (timeValue.warning ? .44 : 1);
+		let rail = timeValue.rail, difference = 1.64 - rail.cast, radius = chosenHelper35(timeValue), chosenValue = rail.cast > 0 ? smoothstepUi((difference - .28) / .62) * (1 - smoothstepUi((difference - 1.12) / .48)) : 0, total = timeValue.x + numericValue * 3.24, total2 = total + (rail.strikeX + numericValue * 1.738 - total) * chosenValue, difference2 = 3.44 + (rail.strikeD - 3.44) * chosenValue - .7 * Math.sin(Math.min(1, difference / .44) * PI) * radius, product = (.74 + .397 * radius) * (timeValue.warning ? .44 : 1);
 		return {
 			x: total2,
 			d: difference2,
 			k: chosenValue,
-			y: 1.36 + .23 * math18(timeValue.t * 5.7 + numericValue) + radius * .53,
+			y: 1.36 + .23 * sin(timeValue.t * 5.7 + numericValue) + radius * .53,
 			scale: product
 		};
 	}
 	function dataObjectHelper8(timeValue, numericValue) {
-		let rail = timeValue.rail, difference = 2.48 - rail.cast, total = timeValue.t * 2.2 + numericValue * 2.3, chosenValue = numericValue === 2 ? clamp(-timeValue.x * .71, -3, 3) : (numericValue === 1 ? 1 : -1) * 4.48, chosenValueValue = chosenValue, chosenValue2 = numericValue === 2 ? -2.36 : 3.29 + numericValue * 1.67, chosenValue3 = numericValue === 2 ? 1.03 : 1.83, product = .15 * math18(total), product2 = .17 * math17(total), chosenValue4 = rail.cast > 0 ? clamp((difference - numericValue * .36) / 1.71, 0, 1) : 0, distance = math18(math19 * chosenValue4);
-		chosenValue4 > 0 && chosenValue4 < 1 && (chosenValueValue = chosenValue * (1 - distance) + rail.from * (3.24 - numericValue * 2.86 + 2.08 * math17(math19 * chosenValue4)) * distance, chosenValue2 += distance * (16.7 + numericValue * .43), chosenValue3 += distance * 1.86, product += rail.from * .74 * distance, product2 += rail.from * 2 * math19 * smoothstepUi((chosenValue4 - .37) * 2.43));
+		let rail = timeValue.rail, difference = 2.48 - rail.cast, total = timeValue.t * 2.2 + numericValue * 2.3, chosenValue = numericValue === 2 ? clamp(-timeValue.x * .71, -3, 3) : (numericValue === 1 ? 1 : -1) * 4.48, chosenValueValue = chosenValue, chosenValue2 = numericValue === 2 ? -2.36 : 3.29 + numericValue * 1.67, chosenValue3 = numericValue === 2 ? 1.03 : 1.83, product = .15 * sin(total), product2 = .17 * cos(total), chosenValue4 = rail.cast > 0 ? clamp((difference - numericValue * .36) / 1.71, 0, 1) : 0, distance = sin(PI * chosenValue4);
+		chosenValue4 > 0 && chosenValue4 < 1 && (chosenValueValue = chosenValue * (1 - distance) + rail.from * (3.24 - numericValue * 2.86 + 2.08 * cos(PI * chosenValue4)) * distance, chosenValue2 += distance * (16.7 + numericValue * .43), chosenValue3 += distance * 1.86, product += rail.from * .74 * distance, product2 += rail.from * 2 * PI * smoothstepUi((chosenValue4 - .37) * 2.43));
 		let chosenValue5 = timeValue.warning ? .58 : 1;
 		return {
 			x: chosenValueValue,
 			d: chosenValue2,
-			y: chosenValue3 + .25 * math18(total),
+			y: chosenValue3 + .25 * sin(total),
 			yaw: product2,
 			roll: product,
 			scale: (numericValue === 2 ? .665 : .82) * chosenValue5,
@@ -278,7 +278,7 @@
 	function fallbackHelper4(timeValue) {
 		return !timeValue.weapon && !timeValue.flank && timeValue.spots.length > 0 && (timeValue.weather === 2 || timeValue.weather === 6 || timeValue.weather === undefined);
 	}
-	var GameClass19 = class {
+	var RaidTracker = class {
 		constructor() {
 			this.old = 1 / 0;
 			this.x = 0;
@@ -432,7 +432,7 @@
 		let index = timeValue.kit;
 		return index.fire && index.ice ? timeValue.rounds > 7 ? 0 : (entry.coat || 0) % 5 === 0 ? 1 : 0 : index.spark ? 3 : index.ice ? 2 : index.fire ? 1 : index.split ? 4 : index.through ? 5 : 0;
 	}
-	var GameClass20 = class {
+	var Sampler = class {
 		constructor() {
 			this.seen = new Uint16Array(60);
 			this.tailX = new Float32Array(60);
@@ -499,7 +499,7 @@
 			}
 			sample.src === 0 && (this.tailX[sampleRemainderValue] = sampleFlagValue && this.joined ? this.ex : sample2, this.seen[sampleRemainderValue] = sampleFlagValue ? seen + 1 : 1, this.x[sampleRemainderValue] = sample2, this.y[sampleRemainderValue] = sample3, this.d[sampleRemainderValue] = sample4, this.types[sampleRemainderValue] = sample.style, this.slope[sampleRemainderValue] = sampleRatio2);
 		}
-	}, GameClass21 = class {
+	}, ShotFilter = class {
 		constructor() {
 			this.left = new Int32Array(5);
 			this.count = new Int32Array(5);
@@ -887,7 +887,7 @@
 		}
 		timeValue.restore();
 	}
-	var { min: math20, max: math21, abs: math22, cos: math23 } = Math, localValue5 = new Map(), localValue6 = new Map();
+	var { min: min, max: max, abs: abs, cos: cos } = Math, localValue5 = new Map(), localValue6 = new Map();
 	function shadeColor(shadeColor2) {
 		let shadeColorEntry = localValue6.get(shadeColor2);
 		if (shadeColorEntry) return shadeColorEntry;
@@ -898,7 +898,7 @@
 		let hexColorEntry = localValue5.get(hexColor2);
 		return hexColorEntry || (hexColorEntry = "#" + hexColor2.toString(16).padStart(6, "0"), localValue5.set(hexColor2, hexColorEntry)), hexColorEntry;
 	}
-	var GameClass22 = class {
+	var WorldRenderer2D = class {
 		constructor(entry, state, index, radius = 1, count = state.quality) {
 			this.canvas = window.__erCanvas();
 			window.__ER_LITE_CV = this.canvas;
@@ -919,8 +919,8 @@
 			this.cards = [window.__erCanvas(), window.__erCanvas()];
 			this.prev = ["", ""];
 			this.bits = [];
-			this.trailBudget = new GameClass21();
-			this.wake = new GameClass20();
+			this.trailBudget = new ShotFilter();
+			this.wake = new Sampler();
 			this.formation = [];
 			this.visible = [];
 			index && (this.rig = index);
@@ -947,7 +947,7 @@
 			let imageBank2 = imageBank[composite], imageBank3 = imageBank[composite2];
 			if (!imageBank2?.naturalWidth || !imageBank3?.naturalWidth) return;
 			let __erCanvasResult = window.__erCanvas();
-			__erCanvasResult.width = math20(imageBank2.naturalWidth, this.mobile ? composite.startsWith("unit0-") ? 320 : 160 : 320);
+			__erCanvasResult.width = min(imageBank2.naturalWidth, this.mobile ? composite.startsWith("unit0-") ? 320 : 160 : 320);
 			__erCanvasResult.height = Math.ceil(__erCanvasResult.width * .74);
 			let getContextResult = __erCanvasResult.getContext("2d");
 			if (getContextResult.drawImage(imageBank2, 0, 0, __erCanvasResult.width, __erCanvasResult.height), getContextResult.drawImage(imageBank3, .574 * __erCanvasResult.width, .218 * __erCanvasResult.width, .426 * __erCanvasResult.width, .315 * __erCanvasResult.width), composite3) {
@@ -1054,7 +1054,7 @@
 			let pointResult = this.point(shade, shade2), colorValue = this.c;
 			colorValue.fillStyle = "#0a112a5c";
 			colorValue.beginPath();
-			colorValue.ellipse(pointResult.x, pointResult.y, math21(1, shade3), math21(.4, shade3 * .245), 0, 0, Math.PI * 2);
+			colorValue.ellipse(pointResult.x, pointResult.y, max(1, shade3), max(.4, shade3 * .245), 0, 0, Math.PI * 2);
 			colorValue.fill();
 		}
 		world(world, world2, world3) {
@@ -1092,7 +1092,7 @@
 			}
 			if (worldFallbackValue) {
 				let keyIndex = chosenHelper34(world), worldProduct = height * .522, worldHandler = (world, world2) => {
-					let worldValue = math20(1528, width / height * 680 + (world === 1 ? 421 : 138)), worldChosenValue = world === 2 ? math20(84, (1532 - worldValue) * .5) : 0;
+					let worldValue = min(1528, width / height * 680 + (world === 1 ? 421 : 138)), worldChosenValue = world === 2 ? min(84, (1532 - worldValue) * .5) : 0;
 					colorValue.globalAlpha = world2;
 					colorValue.fillStyle = world === 2 ? "#302452" : world === 1 ? "#9ad8ff" : "#a4592c";
 					colorValue.fillRect(0, worldProduct, width, height - worldProduct);
@@ -1102,7 +1102,7 @@
 				colorValue.globalAlpha = 1;
 			} else world.rail.on && (colorValue.fillStyle = "#ffe0a5", colorValue.beginPath(), colorValue.arc(width * .28, clampedValue * .55, Math.min(width, height) * .064, 0, Math.PI * 2), colorValue.fill());
 			for (let worldItem of [-1, 1]) for (let worldChosenValue = worldFallbackValue || worldFallbackValue2 ? -1 : 11; worldChosenValue >= 0; worldChosenValue--) {
-				let worldDifference = 2 + worldChosenValue * 8 - worldChosenValue3 % 8, worldProduct = worldItem * (16 + 7 * math23(worldChosenValue * .45)), worldTotal = 8 + 4 * Math.sin(worldChosenValue * 1.2 + worldItem), pointResult = this.point(worldProduct, worldDifference, worldTotal), pointResult2 = this.point(worldProduct + 4 * worldItem, worldDifference, -5);
+				let worldDifference = 2 + worldChosenValue * 8 - worldChosenValue3 % 8, worldProduct = worldItem * (16 + 7 * cos(worldChosenValue * .45)), worldTotal = 8 + 4 * Math.sin(worldChosenValue * 1.2 + worldItem), pointResult = this.point(worldProduct, worldDifference, worldTotal), pointResult2 = this.point(worldProduct + 4 * worldItem, worldDifference, -5);
 				if (!(pointResult.x < 0 && pointResult2.x < 0 || pointResult.x > width && pointResult2.x > width)) {
 					if (world.rail.on) {
 						let xCoord = pointResult.x, worldDifference = pointResult2.x - pointResult.x, worldDifference2 = pointResult2.y - pointResult.y;
@@ -1136,7 +1136,7 @@
 			let worldChosenValue2 = world.rail.on && world.round === 7 ? productHelper(chosenHelper34(world)) : 0;
 			if (world.rail.on && world.rail.deck === 1 && (world.round !== 7 || worldChosenValue2 >= .62)) return;
 			let worldChosenValue4 = world.rail.on ? numericValue19 * world.rail.deck + worldChosenValue2 * 125 : 0, worldHandler = (world, world2, world3 = 0) => this.point(world - worldChosenValue4, world2, world3 - 26 * worldChosenValue2);
-			worldChosenValue4 && (colorValue.globalAlpha = math21(0, 1 - worldChosenValue2 / .62));
+			worldChosenValue4 && (colorValue.globalAlpha = max(0, 1 - worldChosenValue2 / .62));
 			let createLinearGradientResult2 = colorValue.createLinearGradient(0, clampedValue, 0, height);
 			if (createLinearGradientResult2.addColorStop(0, worldFallbackValue ? "#e79e6e" : "#68788d"), createLinearGradientResult2.addColorStop(1, worldFallbackValue ? "#372d31" : "#303c50"), this.poly([
 				worldHandler(-6.8, 90),
@@ -1157,11 +1157,11 @@
 				-5.99,
 				5.99,
 				6.15
-			]) this.line(worldHandler(worldItem, 90), worldHandler(worldItem, -9), math21(2, width * .0025), math22(worldItem) > 6 ? "#ffcf4d" : "#e3edf4");
+			]) this.line(worldHandler(worldItem, 90), worldHandler(worldItem, -9), max(2, width * .0025), abs(worldItem) > 6 ? "#ffcf4d" : "#e3edf4");
 			for (let worldNumericValue = 22; worldNumericValue >= -2; worldNumericValue--) {
 				let worldDifference = worldNumericValue * 4 - worldChosenValue3 % 4, unitsResult = this.units(worldDifference);
 				this.line(worldHandler(-6.4, worldDifference), worldHandler(6.4, worldDifference), 1, "#142e5157");
-				worldNumericValue % 2 === 0 && this.line(worldHandler(0, worldDifference + .39), worldHandler(0, worldDifference + 3.46), math21(1, unitsResult * .124), "#fff9d6ee");
+				worldNumericValue % 2 === 0 && this.line(worldHandler(0, worldDifference + .39), worldHandler(0, worldDifference + 3.46), max(1, unitsResult * .124), "#fff9d6ee");
 				for (let worldItem of [-1, 1]) {
 					let worldProduct = 6.55 * worldItem;
 					if (this.poly([
@@ -1169,24 +1169,24 @@
 						worldHandler(worldProduct, worldDifference + 4),
 						worldHandler(worldProduct, worldDifference + 4, .68),
 						worldHandler(worldProduct, worldDifference, .68)
-					], "#0e2546"), this.line(worldHandler(worldProduct, worldDifference, .661), worldHandler(worldProduct, worldDifference + 4, .661), math21(1, unitsResult * .13), shadeColor(radiusValue.accent)), !this.mobile || worldNumericValue < 6) for (let worldNumericValue = 0; worldNumericValue < 4; worldNumericValue++) this.line(worldHandler(worldProduct, worldNumericValue + worldDifference + .14, .146), worldHandler(worldProduct, worldNumericValue + worldDifference + .62, .51), math21(1, unitsResult * .18), worldNumericValue % 2 ? "#ffe753" : "#abc1cd");
+					], "#0e2546"), this.line(worldHandler(worldProduct, worldDifference, .661), worldHandler(worldProduct, worldDifference + 4, .661), max(1, unitsResult * .13), shadeColor(radiusValue.accent)), !this.mobile || worldNumericValue < 6) for (let worldNumericValue = 0; worldNumericValue < 4; worldNumericValue++) this.line(worldHandler(worldProduct, worldNumericValue + worldDifference + .14, .146), worldHandler(worldProduct, worldNumericValue + worldDifference + .62, .51), max(1, unitsResult * .18), worldNumericValue % 2 ? "#ffe753" : "#abc1cd");
 				}
 			}
 			worldChosenValue4 && (colorValue.globalAlpha = 1);
 		}
-		enemy(enemy, enemy2) {
+		enemy(enemy, targetEnemy) {
 			let colorValue = this.c;
-			if (enemy2.d < -.18 || enemy2.hp <= 0 || enemy2.trait >= 23 && enemy2.age < .55) return;
-			let enemyChosenValue = enemy2.officer >= 4 ? "boss" + (enemy.info.boss + enemy2.officer - 3) % 5 : enemy2.kind === "boss" ? "boss" + enemy.info.boss : enemy2.kind === "cache" ? "cache" : "npc-" + enemy2.kind, unitsResult = this.units(enemy2.d), enemyProduct2 = unitsResult * (enemy2.kind === "boss" ? 8.27 : enemy2.officer >= 4 ? 4.61 : enemy2.kind === "elite" ? 3.73 : enemy2.kind === "node" ? 2.762 : enemy2.kind === "grunt" ? 2.096 : enemy2.kind === "tank" ? 2.59 : 2.135), enemyFallbackValue = enemy2.kind === "drone" || enemy2.kind === "node", pointResult = this.point(enemy2.x, enemy2.d, enemy2.trait >= 23 ? enemy2.y - (enemy2.trait === 24 ? 1.36 : .84) : enemyFallbackValue ? enemy2.y : 0);
-			if (this.shade(enemy2.x, enemy2.d, enemyProduct2 * .28), enemy2.trait >= 8 && enemy2.trait <= 20 && enemy2.kind !== "boss" && imageBank["chassis-v6"].naturalWidth) {
-				let enemyDifference = enemy2.trait - 8, enemyChosenValue = [
+			if (targetEnemy.d < -.18 || targetEnemy.hp <= 0 || targetEnemy.trait >= 23 && targetEnemy.age < .55) return;
+			let enemyChosenValue = targetEnemy.officer >= 4 ? "boss" + (enemy.info.boss + targetEnemy.officer - 3) % 5 : targetEnemy.kind === "boss" ? "boss" + enemy.info.boss : targetEnemy.kind === "cache" ? "cache" : "npc-" + targetEnemy.kind, unitsResult = this.units(targetEnemy.d), enemyProduct2 = unitsResult * (targetEnemy.kind === "boss" ? 8.27 : targetEnemy.officer >= 4 ? 4.61 : targetEnemy.kind === "elite" ? 3.73 : targetEnemy.kind === "node" ? 2.762 : targetEnemy.kind === "grunt" ? 2.096 : targetEnemy.kind === "tank" ? 2.59 : 2.135), enemyFallbackValue = targetEnemy.kind === "drone" || targetEnemy.kind === "node", pointResult = this.point(targetEnemy.x, targetEnemy.d, targetEnemy.trait >= 23 ? targetEnemy.y - (targetEnemy.trait === 24 ? 1.36 : .84) : enemyFallbackValue ? targetEnemy.y : 0);
+			if (this.shade(targetEnemy.x, targetEnemy.d, enemyProduct2 * .28), targetEnemy.trait >= 8 && targetEnemy.trait <= 20 && targetEnemy.kind !== "boss" && imageBank["chassis-v6"].naturalWidth) {
+				let enemyDifference = targetEnemy.trait - 8, enemyChosenValue = [
 					8,
 					10,
 					14
-				].includes(enemy2.trait) ? .032 * unitsResult * math23(this.time * 12) : 0, enemyProduct = enemyProduct2 * (enemyDifference < 3 ? .68 : .84), enemyDifference2 = pointResult.y - (enemyFallbackValue ? .52 : .78) * enemyProduct;
+				].includes(targetEnemy.trait) ? .032 * unitsResult * cos(this.time * 12) : 0, enemyProduct = enemyProduct2 * (enemyDifference < 3 ? .68 : .84), enemyDifference2 = pointResult.y - (enemyFallbackValue ? .52 : .78) * enemyProduct;
 				colorValue.drawImage(imageBank["chassis-v6"], enemyDifference % 4 * 256, Math.floor(enemyDifference / 4) * 256, 256, 256, pointResult.x - enemyProduct * .5, enemyDifference2 + enemyChosenValue, enemyProduct, enemyProduct);
 			} else colorValue.drawImage(imageBank[enemyChosenValue], pointResult.x - enemyProduct2 * .5, pointResult.y - (enemyFallbackValue ? .38 : .683) * enemyProduct2, enemyProduct2, enemyProduct2 * .741);
-			enemy2.trait && enemy2.trait < 8 && (colorValue.fillStyle = [
+			targetEnemy.trait && targetEnemy.trait < 8 && (colorValue.fillStyle = [
 				"",
 				"#4edfff",
 				"#e658f4",
@@ -1195,8 +1195,8 @@
 				"#ff9f38",
 				"#ef5bff",
 				"#ffcd54"
-			][enemy2.trait], colorValue.fillRect(pointResult.x - enemyProduct2 * .18, pointResult.y - enemyProduct2 * .53, enemyProduct2 * .36, enemyProduct2 * .1));
-			enemy2.hit > .04 && (colorValue.globalAlpha = .32, colorValue.fillStyle = "#fff7b6", colorValue.beginPath(), colorValue.arc(pointResult.x, pointResult.y - enemyProduct2 * .3, enemyProduct2 * .18, 0, 6.29), colorValue.fill(), colorValue.globalAlpha = 1);
+			][targetEnemy.trait], colorValue.fillRect(pointResult.x - enemyProduct2 * .18, pointResult.y - enemyProduct2 * .53, enemyProduct2 * .36, enemyProduct2 * .1));
+			targetEnemy.hit > .04 && (colorValue.globalAlpha = .32, colorValue.fillStyle = "#fff7b6", colorValue.beginPath(), colorValue.arc(pointResult.x, pointResult.y - enemyProduct2 * .3, enemyProduct2 * .18, 0, 6.29), colorValue.fill(), colorValue.globalAlpha = 1);
 		}
 		draw(draw, draw2, draw3, draw4) {
 			this.time += draw2;
@@ -1212,8 +1212,8 @@
 				let field = draw.powers.fields[drawDifference];
 				if (field.t < 0) continue;
 				drawChosenValue--;
-				let pointResult = this.point(field.x, math21(4, field.d), .1);
-				if (colorValue.globalAlpha = (1 - field.t / field.duration) * (draw.warning ? .18 : .78) * clamp(this.settings.fx, .2, 1), handler20(field.kind)) this.line(pointResult, this.point(field.tx, math21(4, field.td), .21), math21(1, math20(5, field.r * 3)), hexColor(field.color));
+				let pointResult = this.point(field.x, max(4, field.d), .1);
+				if (colorValue.globalAlpha = (1 - field.t / field.duration) * (draw.warning ? .18 : .78) * clamp(this.settings.fx, .2, 1), handler20(field.kind)) this.line(pointResult, this.point(field.tx, max(4, field.td), .21), max(1, min(5, field.r * 3)), hexColor(field.color));
 				else {
 					let drawComputedValue = Math.max(1, this.units(field.d) * field.r);
 					if (colorValue.strokeStyle = hexColor(field.color), colorValue.lineWidth = 2, colorValue.beginPath(), colorValue.ellipse(pointResult.x, pointResult.y, drawComputedValue, drawComputedValue * .56, 0, 0, 6.283), colorValue.stroke(), field.kind === "fall" || field.kind === "storm") this.line(pointResult, {
@@ -1223,7 +1223,7 @@
 					else for (let drawNumericValue = 0; drawNumericValue < 3; drawNumericValue++) {
 						let drawTotal = field.t * 7 + drawNumericValue * 2.094;
 						this.line(pointResult, {
-							x: pointResult.x + drawComputedValue * math23(drawTotal),
+							x: pointResult.x + drawComputedValue * cos(drawTotal),
 							y: pointResult.y + .56 * drawComputedValue * Math.sin(drawTotal)
 						}, 1.6, hexColor(field.color));
 					}
@@ -1232,7 +1232,7 @@
 			colorValue.globalAlpha = 1;
 			let drawHandler = () => {
 				if (gate) {
-					let drawChosenValue4 = draw4 ? 11.04 : gate.d, zCoord = math21(this.units(drawChosenValue4) * 6.12, math20(this.rig.height * .21, this.rig.width * .4)), pointResult = this.point(0, drawChosenValue4);
+					let drawChosenValue4 = draw4 ? 11.04 : gate.d, zCoord = max(this.units(drawChosenValue4) * 6.12, min(this.rig.height * .21, this.rig.width * .4)), pointResult = this.point(0, drawChosenValue4);
 					for (let drawItem of [0, 1]) {
 						let drawChosenValue = drawItem ? gate.right : gate.left, drawChosenValue2 = this.mobile ? 10 : 20, clampedValue = clamp(Math.floor(gate.power[drawItem] * drawChosenValue2), 0, drawChosenValue2), drawFallbackValue = !draw4 && (drawItem === 1 ? draw.x >= 0 : draw.x < 0), drawChosenValue3 = "slot" in drawChosenValue ? draw.action(drawChosenValue) : "", joinedText = [
 							currentLang,
@@ -1327,7 +1327,7 @@
 				this.shade(chest, chest2, 1.52 * unitsResult);
 				colorValue.save();
 				colorValue.strokeStyle = "#ffdf57";
-				colorValue.lineWidth = math21(2, .07 * unitsResult);
+				colorValue.lineWidth = max(2, .07 * unitsResult);
 				colorValue.beginPath();
 				colorValue.ellipse(pointResult2.x, pointResult2.y, unitsResult * 1.65, unitsResult * .74, 0, 0, 6.29);
 				colorValue.stroke();
@@ -1347,7 +1347,7 @@
 				colorValue.fillRect(-.34, -1.25, .68, .64);
 				colorValue.fillStyle = "#ffef7a";
 				colorValue.fillRect(-.16, -1.1, .32, .32);
-				for (let drawNumericValue = 0; drawNumericValue < 9; drawNumericValue++) colorValue.fillRect(math23(drawNumericValue * 3 + chest4) * 1.48, -((chest4 * 2.4 + drawNumericValue * .43) % 2.9), .08, .18);
+				for (let drawNumericValue = 0; drawNumericValue < 9; drawNumericValue++) colorValue.fillRect(cos(drawNumericValue * 3 + chest4) * 1.48, -((chest4 * 2.4 + drawNumericValue * .43) % 2.9), .08, .18);
 				colorValue.restore();
 			}
 			if (!draw4 && !draw.warning && !draw.hazards.length && !draw.boss && draw.reach > 0 && (!gate || gate.d < draw.fireLine - 6)) for (let drawItem of [-1, 1]) {
@@ -1368,17 +1368,17 @@
 			this.trailBudget.start(draw.shots, this.mobile, negatedFlag2 || !!draw.boss, 1, draw);
 			let wake = this.wake;
 			wake.start(draw);
-			let drawChosenValue3 = draw.boss ? math20(draw.engagement, draw.boss.d) : draw.engagement;
-			for (let enemy of draw.enemies) enemy.hp > 0 && enemy.d > 3 && math22(enemy.x - draw.x) < 2.8 && (drawChosenValue3 = math20(drawChosenValue3, enemy.d));
+			let drawChosenValue3 = draw.boss ? min(draw.engagement, draw.boss.d) : draw.engagement;
+			for (let enemy of draw.enemies) enemy.hp > 0 && enemy.d > 3 && abs(enemy.x - draw.x) < 2.8 && (drawChosenValue3 = min(drawChosenValue3, enemy.d));
 			let drawRatio = -1 / 0, drawNumericValue2 = 0, path2D = new Path2D(), path2D2 = new Path2D(), path2D3 = new Path2D(), path2D4 = new Path2D(), path2D5 = new Path2D(), path2D6 = new Path2D(), path2D7 = new Path2D(), path2D8 = new Path2D(), path2D9 = new Path2D(), drawValue2 = computedHelper3(draw), drawValue3 = chosenHelper40(drawValue2, chosenHelper39(draw.load.gun)), path2D10 = new Path2D(), path2D11 = new Path2D(), drawFlagValue = false, drawFlagValue2 = false, drawNumericValue3 = 0, drawConstantValue = 4;
 			for (let shot of draw.shots) {
 				if (!this.trailBudget.keep(shot) || shot.d < .24 || gate && shot.d > gate.d - .18) continue;
 				shot.d !== drawRatio && (drawRatio = shot.d, drawNumericValue2 = this.units(drawRatio));
-				let zCoord = chosenHelper37(draw, shot), weaponIconIndex2 = weaponIconIndex[zCoord], queueItem = productHelper3(zCoord, draw.shots.length, negatedFlag2), drawChosenValue = shot.gun === "nova" || shot.gun === "plasma" || draw.shots.length < 82 ? 1 : .17, drawTotal = shot.y + (zCoord === "bomb" || zCoord === "breachShell" ? drawChosenValue * productHelper4(shot.d, drawChosenValue3) : 0), pointResult3 = this.point(shot.x, shot.d, drawTotal), drawValue = math20(44, math21(weaponIconIndex2 < 2 ? 2.6 : 6, drawNumericValue2 * queueItem * (weaponIconIndex2 < 2 ? 1.14 : 2.66))), drawTotal2 = shot.vy + (weaponIconIndex2 === 2 || weaponIconIndex2 === 5 ? shot.vd * drawChosenValue * (productHelper4(shot.d + .18, drawChosenValue3) - productHelper4(shot.d, drawChosenValue3)) / .18 : 0);
+				let zCoord = chosenHelper37(draw, shot), weaponIconIndex2 = weaponIconIndex[zCoord], queueItem = productHelper3(zCoord, draw.shots.length, negatedFlag2), drawChosenValue = shot.gun === "nova" || shot.gun === "plasma" || draw.shots.length < 82 ? 1 : .17, drawTotal = shot.y + (zCoord === "bomb" || zCoord === "breachShell" ? drawChosenValue * productHelper4(shot.d, drawChosenValue3) : 0), pointResult3 = this.point(shot.x, shot.d, drawTotal), drawValue = min(44, max(weaponIconIndex2 < 2 ? 2.6 : 6, drawNumericValue2 * queueItem * (weaponIconIndex2 < 2 ? 1.14 : 2.66))), drawTotal2 = shot.vy + (weaponIconIndex2 === 2 || weaponIconIndex2 === 5 ? shot.vd * drawChosenValue * (productHelper4(shot.d + .18, drawChosenValue3) - productHelper4(shot.d, drawChosenValue3)) / .18 : 0);
 				if (wake.sample(shot, shot.x, drawTotal, shot.d, drawTotal2), shot.src === 0 || shot.src === 4) {
 					let drawValue = chosenHelper38(draw, shot), drawChosenValue = drawValue === 0 ? path2D4 : drawValue === 1 ? path2D7 : drawValue === 2 ? path2D6 : drawValue === 4 ? path2D8 : drawValue === 5 ? path2D9 : path2D3, pointResult = this.point(wake.sx, wake.sd, wake.sy), pointResult2 = this.point(wake.ex, wake.ed, wake.ey), drawChosenValue5 = this.settings.fx > .08 ? computedHelper4(drawValue2, drawValue3, shot) : 0;
 					if (drawChosenValue5 && (shot.src === 4 || draw.firedSlots < 5 || (shot.coat || 0) < 2) && shot.d > 1.05) {
-						let xCoord = pointResult.x, yCoord = pointResult.y, drawDifference = pointResult2.x - xCoord, drawDifference2 = pointResult2.y - yCoord, drawValue = math21(1, Math.sqrt(drawDifference * drawDifference + drawDifference2 * drawDifference2)), drawProduct = (negatedFlag2 ? .78 : 1) * math20(6.9, math21(2.5, drawNumericValue2 * .21)) * (draw.shots.length > 100 ? .84 : 1), drawProduct2 = drawDifference2 / drawValue * drawProduct, drawProduct3 = -drawDifference / drawValue * drawProduct, negatedFlag = !!(drawChosenValue5 & constantValue6), drawChosenValue = negatedFlag ? path2D7 : drawChosenValue5 & constantValue9 ? path2D8 : path2D3;
+						let xCoord = pointResult.x, yCoord = pointResult.y, drawDifference = pointResult2.x - xCoord, drawDifference2 = pointResult2.y - yCoord, drawValue = max(1, Math.sqrt(drawDifference * drawDifference + drawDifference2 * drawDifference2)), drawProduct = (negatedFlag2 ? .78 : 1) * min(6.9, max(2.5, drawNumericValue2 * .21)) * (draw.shots.length > 100 ? .84 : 1), drawProduct2 = drawDifference2 / drawValue * drawProduct, drawProduct3 = -drawDifference / drawValue * drawProduct, negatedFlag = !!(drawChosenValue5 & constantValue6), drawChosenValue = negatedFlag ? path2D7 : drawChosenValue5 & constantValue9 ? path2D8 : path2D3;
 						drawNumericValue3 |= negatedFlag ? 2 : drawChosenValue5 & constantValue9 ? 16 : 8;
 						drawChosenValue.moveTo(xCoord, yCoord);
 						drawChosenValue.lineTo(pointResult2.x, pointResult2.y);
@@ -1409,7 +1409,7 @@
 							drawChosenValue.lineTo(pointResult2.x - drawTotal, pointResult2.y);
 						} else {
 							if (drawChosenValue.moveTo(pointResult.x, pointResult.y), drawConditionFlag && drawValue === 3 && Math.abs(pointResult.y - pointResult2.y) > 7) {
-								let drawDifference = pointResult2.x - pointResult.x, drawDifference2 = pointResult2.y - pointResult.y, drawProduct = 2.7 * math23(Math.floor(draw.elapsed * 11) + shot.seq);
+								let drawDifference = pointResult2.x - pointResult.x, drawDifference2 = pointResult2.y - pointResult.y, drawProduct = 2.7 * cos(Math.floor(draw.elapsed * 11) + shot.seq);
 								drawChosenValue.lineTo(pointResult.x + .29 * drawDifference + drawProduct, pointResult.y + .29 * drawDifference2);
 								drawChosenValue.lineTo(pointResult.x + .61 * drawDifference - drawProduct, pointResult.y + .61 * drawDifference2);
 							}
@@ -1422,7 +1422,7 @@
 						}
 						if ((drawValue === 3 || draw.kit.spark && shot.src === 0) && drawConstantValue && drawConditionFlag && (wake.front || shot.seq % 9 === 0)) {
 							drawConstantValue--;
-							let drawChosenValue = shot.seq & 1 ? 1 : -1, drawTotal = 2.6 + 1.7 * math23(shot.seq + Math.floor(draw.elapsed * 14));
+							let drawChosenValue = shot.seq & 1 ? 1 : -1, drawTotal = 2.6 + 1.7 * cos(shot.seq + Math.floor(draw.elapsed * 14));
 							path2D5.moveTo(pointResult3.x, pointResult3.y);
 							path2D5.lineTo(pointResult3.x + drawChosenValue * drawTotal, pointResult3.y + 4);
 							path2D5.lineTo(pointResult3.x - drawChosenValue * 2, pointResult3.y + 8);
@@ -1479,7 +1479,7 @@
 					chosenHelper36(colorValue, localValue.k === "frag" ? 11 : 10, pointResult.x, pointResult.y, clamp(this.units(localValue.d) * (1.2 + localValue.power) * Math.sin(Math.PI * drawRatio), 3, 92), localValue.t * .6);
 					colorValue.globalAlpha = 1;
 				} else {
-					let drawValue = math21(1, localValue.t * this.units(localValue.d) * 3 * math22(localValue.power));
+					let drawValue = max(1, localValue.t * this.units(localValue.d) * 3 * abs(localValue.power));
 					colorValue.globalAlpha = clamp(1 - localValue.t / .35, 0, 1) * (negatedFlag2 ? .18 : .72);
 					colorValue.strokeStyle = negatedFlag2 ? "#78c5ff" : localValue.hue;
 					colorValue.lineWidth = negatedFlag2 ? 1.5 : 2.5;
@@ -1491,8 +1491,8 @@
 			}
 			if (this.bits.length = drawConstantValue2, draw.pulseTime > 0 && this.settings.fx > 0 && !draw.warning) {
 				let drawDifference2 = 1 - draw.pulseTime / 1.18, pointResult = this.point(draw.x, 0), drawProduct = this.units(0) * (1.49 + drawDifference2), pulseType = draw.pulseType, unitsResult = this.units(0);
-				if (colorValue.strokeStyle = pulseType === "gun" ? "#6bddff" : "#" + draw.pulseTint.toString(16).padStart(6, "0"), colorValue.globalAlpha = (1 - drawDifference2) * (draw.hazards.length ? .52 : 1) * math20(1, this.settings.fx), colorValue.lineWidth = math21(2, unitsResult * .075), colorValue.beginPath(), colorValue.ellipse(pointResult.x, pointResult.y, drawProduct, drawProduct * .43, 0, 0, Math.PI * 2), pulseType === "life") for (let drawNumericValue = 0; drawNumericValue < 6; drawNumericValue++) {
-					let drawTotal = pointResult.x + .81 * drawProduct * math23(drawNumericValue * 1.05 + drawDifference2), drawDifference = pointResult.y - unitsResult * (drawDifference2 * 2 + .8 + math23(drawNumericValue * 1.05));
+				if (colorValue.strokeStyle = pulseType === "gun" ? "#6bddff" : "#" + draw.pulseTint.toString(16).padStart(6, "0"), colorValue.globalAlpha = (1 - drawDifference2) * (draw.hazards.length ? .52 : 1) * min(1, this.settings.fx), colorValue.lineWidth = max(2, unitsResult * .075), colorValue.beginPath(), colorValue.ellipse(pointResult.x, pointResult.y, drawProduct, drawProduct * .43, 0, 0, Math.PI * 2), pulseType === "life") for (let drawNumericValue = 0; drawNumericValue < 6; drawNumericValue++) {
+					let drawTotal = pointResult.x + .81 * drawProduct * cos(drawNumericValue * 1.05 + drawDifference2), drawDifference = pointResult.y - unitsResult * (drawDifference2 * 2 + .8 + cos(drawNumericValue * 1.05));
 					colorValue.moveTo(drawTotal - .13 * unitsResult, drawDifference);
 					colorValue.lineTo(drawTotal + .13 * unitsResult, drawDifference);
 					colorValue.moveTo(drawTotal, drawDifference - .13 * unitsResult);
@@ -1525,45 +1525,45 @@
 			formation.length = draw.squads.length;
 			formation.sort((leftItem, rightItem) => leftItem.i ? rightItem.i ? draw4 ? rightItem.i - leftItem.i : leftItem.z - rightItem.z : -1 : 1);
 			for (let drawItem of formation) {
-				let drawProduct = drawItem.x * (draw4 ? 1.65 : 1), drawChosenValue = draw4 ? drawItem.z : -drawItem.z, drawIndex = drawItem.i, drawProduct2 = this.units(drawChosenValue) * (drawIndex === 0 ? draw.mech ? 3.96 : 3.18 : draw.soldiers >= 12 ? drawFallbackValue ? 1.41 : 1.62 : 1.89) * (draw4 ? 1.32 : 1), pointResult = this.point(drawProduct, drawChosenValue), drawTotal = "unit" + (drawIndex === 0 ? 0 : draw.teams[(drawIndex - 1) % draw.teams.length] || drawChosenValue2) + "-" + (draw4 ? 2 : Math.floor(this.time * 5 + drawIndex * .26) % 2), compositeResult = this.composite(drawTotal, drawIndex ? "rifle" : draw.load.gun, drawIndex ? drawIndex <= drawValue ? factor + 1 : factor : 0);
-				if (this.shade(drawProduct, drawChosenValue, drawProduct2 * .25), !drawIndex && draw.mech && colorValue.drawImage(imageBank.titan, pointResult.x - drawProduct2 * .55, pointResult.y - drawProduct2 * .73, drawProduct2 * 1.1, drawProduct2 * .79), drawIndex && draw.soldiers >= 12 && (colorValue.globalAlpha = drawFallbackValue ? .73 : .9), colorValue.drawImage(compositeResult || imageBank[drawTotal], pointResult.x - drawProduct2 * .5, pointResult.y - drawProduct2 * .716, drawProduct2, drawProduct2 * .74), colorValue.globalAlpha = 1, !drawIndex && !draw4) for (let drawComputedValue = -1; drawComputedValue <= 1; drawComputedValue += 2) {
+				let drawProduct = drawItem.x * (draw4 ? 1.65 : 1), drawChosenValue = draw4 ? drawItem.z : -drawItem.z, drawIndex = drawItem.i, unitDrawSize = this.units(drawChosenValue) * (drawIndex === 0 ? draw.mech ? 3.96 : 3.18 : draw.soldiers >= 12 ? drawFallbackValue ? 1.41 : 1.62 : 1.89) * (draw4 ? 1.32 : 1), pointResult = this.point(drawProduct, drawChosenValue), drawTotal = "unit" + (drawIndex === 0 ? 0 : draw.teams[(drawIndex - 1) % draw.teams.length] || drawChosenValue2) + "-" + (draw4 ? 2 : Math.floor(this.time * 5 + drawIndex * .26) % 2), compositeResult = this.composite(drawTotal, drawIndex ? "rifle" : draw.load.gun, drawIndex ? drawIndex <= drawValue ? factor + 1 : factor : 0);
+				if (this.shade(drawProduct, drawChosenValue, unitDrawSize * .25), !drawIndex && draw.mech && colorValue.drawImage(imageBank.titan, pointResult.x - unitDrawSize * .55, pointResult.y - unitDrawSize * .73, unitDrawSize * 1.1, unitDrawSize * .79), drawIndex && draw.soldiers >= 12 && (colorValue.globalAlpha = drawFallbackValue ? .73 : .9), colorValue.drawImage(compositeResult || imageBank[drawTotal], pointResult.x - unitDrawSize * .5, pointResult.y - unitDrawSize * .716, unitDrawSize, unitDrawSize * .74), colorValue.globalAlpha = 1, !drawIndex && !draw4) for (let drawComputedValue = -1; drawComputedValue <= 1; drawComputedValue += 2) {
 					if (uCoord) {
-						let drawTotal = pointResult.x + drawComputedValue * drawProduct2 * .315;
+						let drawTotal = pointResult.x + drawComputedValue * unitDrawSize * .315;
 						colorValue.fillStyle = "#112541";
-						colorValue.fillRect(drawTotal - .081 * drawProduct2, pointResult.y - .472 * drawProduct2, .162 * drawProduct2, .229 * drawProduct2);
+						colorValue.fillRect(drawTotal - .081 * unitDrawSize, pointResult.y - .472 * unitDrawSize, .162 * unitDrawSize, .229 * unitDrawSize);
 						colorValue.fillStyle = hexColor(sectorPalette[uCoord]);
-						colorValue.fillRect(drawTotal - .072 * drawProduct2, pointResult.y - .471 * drawProduct2, .144 * drawProduct2, .142 * drawProduct2);
+						colorValue.fillRect(drawTotal - .072 * unitDrawSize, pointResult.y - .471 * unitDrawSize, .144 * unitDrawSize, .142 * unitDrawSize);
 						uCoord >= 3 && this.line({
 							x: drawTotal,
-							y: pointResult.y - drawProduct2 * .421
+							y: pointResult.y - unitDrawSize * .421
 						}, {
-							x: drawTotal + drawComputedValue * .094 * drawProduct2,
-							y: pointResult.y - drawProduct2 * .552
-						}, drawProduct2 * .052, hexColor(sectorPalette[uCoord]));
+							x: drawTotal + drawComputedValue * .094 * unitDrawSize,
+							y: pointResult.y - unitDrawSize * .552
+						}, unitDrawSize * .052, hexColor(sectorPalette[uCoord]));
 					}
 					if (colorValue2 && (drawComputedValue > 0 || colorValue2 > 1)) {
-						let drawTotal = pointResult.x + drawComputedValue * .284 * drawProduct2;
+						let drawTotal = pointResult.x + drawComputedValue * .284 * unitDrawSize;
 						this.line({
 							x: drawTotal,
-							y: pointResult.y - drawProduct2 * .43
+							y: pointResult.y - unitDrawSize * .43
 						}, {
 							x: drawTotal + drawComputedValue * 4,
-							y: pointResult.y - drawProduct2 * (.55 + .026 * colorValue2)
-						}, drawProduct2 * .074, "#14213e");
+							y: pointResult.y - unitDrawSize * (.55 + .026 * colorValue2)
+						}, unitDrawSize * .074, "#14213e");
 						this.line({
 							x: drawTotal,
-							y: pointResult.y - drawProduct2 * .43
+							y: pointResult.y - unitDrawSize * .43
 						}, {
 							x: drawTotal + drawComputedValue * 4,
-							y: pointResult.y - drawProduct2 * (.55 + .026 * colorValue2)
-						}, drawProduct2 * .037, hexColor(draw.gun.tint));
+							y: pointResult.y - unitDrawSize * (.55 + .026 * colorValue2)
+						}, unitDrawSize * .037, hexColor(draw.gun.tint));
 					}
 				}
-				if (drawIndex && draw.skill("oath") >= 3 && (colorValue.strokeStyle = "#ffdc4a", colorValue.lineWidth = math21(1, drawProduct2 * .033), colorValue.beginPath(), colorValue.ellipse(pointResult.x, pointResult.y - drawProduct2 * .693, drawProduct2 * .13, drawProduct2 * .044, 0, 0, 6.29), colorValue.stroke()), !drawIndex && draw.squads[0].flash > 0) {
-					let drawProduct = drawProduct2 * clamp(draw.squads[0].flash * .18 / Math.min(.056, draw.reload * .53), 0, .18);
+				if (drawIndex && draw.skill("oath") >= 3 && (colorValue.strokeStyle = "#ffdc4a", colorValue.lineWidth = max(1, unitDrawSize * .033), colorValue.beginPath(), colorValue.ellipse(pointResult.x, pointResult.y - unitDrawSize * .693, unitDrawSize * .13, unitDrawSize * .044, 0, 0, 6.29), colorValue.stroke()), !drawIndex && draw.squads[0].flash > 0) {
+					let drawProduct = unitDrawSize * clamp(draw.squads[0].flash * .18 / Math.min(.056, draw.reload * .53), 0, .18);
 					colorValue.beginPath();
-					colorValue.moveTo(pointResult.x + drawProduct2 * .17, pointResult.y - drawProduct2 * .62);
-					colorValue.lineTo(pointResult.x + drawProduct2 * .17 + drawProduct * .23, pointResult.y - drawProduct2 * .62 - drawProduct);
+					colorValue.moveTo(pointResult.x + unitDrawSize * .17, pointResult.y - unitDrawSize * .62);
+					colorValue.lineTo(pointResult.x + unitDrawSize * .17 + drawProduct * .23, pointResult.y - unitDrawSize * .62 - drawProduct);
 					colorValue.strokeStyle = "#ffaf22";
 					colorValue.lineWidth = 5;
 					colorValue.stroke();
@@ -1573,13 +1573,13 @@
 				}
 				if (!drawIndex && draw.skill("trident")) {
 					colorValue.strokeStyle = "#ffcf41";
-					colorValue.lineWidth = math21(1, drawProduct2 * .024);
-					for (let drawItem of [-1, 1]) colorValue.beginPath(), colorValue.moveTo(pointResult.x + drawProduct2 * .14, pointResult.y - drawProduct2 * .44), colorValue.lineTo(pointResult.x + drawProduct2 * (.14 + drawItem * .12), pointResult.y - drawProduct2 * .66), colorValue.stroke();
+					colorValue.lineWidth = max(1, unitDrawSize * .024);
+					for (let drawItem of [-1, 1]) colorValue.beginPath(), colorValue.moveTo(pointResult.x + unitDrawSize * .14, pointResult.y - unitDrawSize * .44), colorValue.lineTo(pointResult.x + unitDrawSize * (.14 + drawItem * .12), pointResult.y - unitDrawSize * .66), colorValue.stroke();
 				}
 			}
 		}
 	};
-	var gameClass = new GameClass21(), items51 = [
+	var gameClass = new ShotFilter(), items51 = [
 		"grunt",
 		"tank",
 		"skitter",
@@ -1612,42 +1612,42 @@
 		};
 	}
 	function dataObjectHelper10(timeValue, entry, items, index, radius, count, alphaValue, options, lengthValue = false, height = 1, factor = true) {
-		let numericValue = 0, camera = entry.camera, localValue = timeValue.shots.length;
-		for (let squad of timeValue.squads) items[numericValue++] = squad.px, items[numericValue++] = squad.x, items[numericValue++] = squad.pz, items[numericValue++] = squad.z, items[numericValue++] = squad.seed, items[numericValue++] = squad.yaw, items[numericValue++] = squad.kick, items[numericValue++] = squad.flash, items[numericValue++] = squad.rise;
-		for (let enemy of timeValue.enemies) items[numericValue++] = items51.indexOf(enemy.kind), items[numericValue++] = enemy.px, items[numericValue++] = enemy.x, items[numericValue++] = enemy.pd, items[numericValue++] = enemy.d, items[numericValue++] = enemy.y, items[numericValue++] = enemy.phase, items[numericValue++] = enemy.dx, items[numericValue++] = enemy.hp, items[numericValue++] = enemy.hit, items[numericValue++] = enemy.burn, items[numericValue++] = enemy.cold, items[numericValue++] = enemy.age, items[numericValue++] = enemy.speed, items[numericValue++] = enemy.trait, items[numericValue++] = enemy.drop ? -1 : enemy.officer, items[numericValue++] = enemy.mark, items[numericValue++] = enemy.base;
+		let writeIndex = 0, camera = entry.camera, localValue = timeValue.shots.length;
+		for (let squad of timeValue.squads) items[writeIndex++] = squad.px, items[writeIndex++] = squad.x, items[writeIndex++] = squad.pz, items[writeIndex++] = squad.z, items[writeIndex++] = squad.seed, items[writeIndex++] = squad.yaw, items[writeIndex++] = squad.kick, items[writeIndex++] = squad.flash, items[writeIndex++] = squad.rise;
+		for (let enemy of timeValue.enemies) items[writeIndex++] = items51.indexOf(enemy.kind), items[writeIndex++] = enemy.px, items[writeIndex++] = enemy.x, items[writeIndex++] = enemy.pd, items[writeIndex++] = enemy.d, items[writeIndex++] = enemy.y, items[writeIndex++] = enemy.phase, items[writeIndex++] = enemy.dx, items[writeIndex++] = enemy.hp, items[writeIndex++] = enemy.hit, items[writeIndex++] = enemy.burn, items[writeIndex++] = enemy.cold, items[writeIndex++] = enemy.age, items[writeIndex++] = enemy.speed, items[writeIndex++] = enemy.trait, items[writeIndex++] = enemy.drop ? -1 : enemy.officer, items[writeIndex++] = enemy.mark, items[writeIndex++] = enemy.base;
 		let constantValue2 = 0, fallbackValue = timeValue.warning || timeValue.hazards.length || timeValue.boss;
 		gameClass.start(timeValue.shots, lengthValue, !!fallbackValue, height, timeValue);
 		for (let constantValue = 0; constantValue < localValue; constantValue++) {
 			let shot = timeValue.shots[constantValue];
 			if (gameClass.keep(shot) && !(shot.d < .02 || shot.d > 46)) {
-				if (numericValue + 16 >= items.length) break;
-				items[numericValue++] = shot.x;
-				items[numericValue++] = shot.d;
-				items[numericValue++] = shot.y;
-				items[numericValue++] = shot.py;
-				items[numericValue++] = shot.vx;
-				items[numericValue++] = shot.vy;
-				items[numericValue++] = shot.vd;
-				items[numericValue++] = shot.r;
-				items[numericValue++] = shot.tint;
-				items[numericValue++] = shot.style;
-				items[numericValue++] = shot.src + (shot.special ? 8 : 0) + (shot.strand || 0) * 16 + (shot.coat || 0) * 64 + (shot.seq & 255) * 4096;
+				if (writeIndex + 16 >= items.length) break;
+				items[writeIndex++] = shot.x;
+				items[writeIndex++] = shot.d;
+				items[writeIndex++] = shot.y;
+				items[writeIndex++] = shot.py;
+				items[writeIndex++] = shot.vx;
+				items[writeIndex++] = shot.vy;
+				items[writeIndex++] = shot.vd;
+				items[writeIndex++] = shot.r;
+				items[writeIndex++] = shot.tint;
+				items[writeIndex++] = shot.style;
+				items[writeIndex++] = shot.src + (shot.special ? 8 : 0) + (shot.strand || 0) * 16 + (shot.coat || 0) * 64 + (shot.seq & 255) * 4096;
 				constantValue2++;
 			}
 		}
 		let constantValue = 0;
 		for (let field of timeValue.powers.fields) if (!(field.t < 0 || field.t >= field.duration)) {
-			if (numericValue + 10 > items.length) break;
-			items[numericValue++] = items52.indexOf(field.kind);
-			items[numericValue++] = field.weight;
-			items[numericValue++] = field.color;
-			items[numericValue++] = field.x;
-			items[numericValue++] = field.d;
-			items[numericValue++] = field.tx;
-			items[numericValue++] = field.td;
-			items[numericValue++] = field.r;
-			items[numericValue++] = field.t;
-			items[numericValue++] = field.duration;
+			if (writeIndex + 10 > items.length) break;
+			items[writeIndex++] = items52.indexOf(field.kind);
+			items[writeIndex++] = field.weight;
+			items[writeIndex++] = field.color;
+			items[writeIndex++] = field.x;
+			items[writeIndex++] = field.d;
+			items[writeIndex++] = field.tx;
+			items[writeIndex++] = field.td;
+			items[writeIndex++] = field.r;
+			items[writeIndex++] = field.t;
+			items[writeIndex++] = field.duration;
 			constantValue++;
 		}
 		return {
@@ -1780,7 +1780,7 @@
 			]
 		};
 	}
-	var GameClass23 = class {
+	var GpuRenderer = class {
 		constructor(entry, state) {
 			this.canvas = entry;
 			this.profile = state;
@@ -1809,7 +1809,7 @@
 			this.assetsReady = false;
 			this.holding = false;
 			this.needLite = false;
-			this.pacing = new GameClass15(this.mobile);
+			this.pacing = new FrameSampler(this.mobile);
 			this.mainCost = 0;
 			this.loadTime = 0;
 			this.small = this.mobile && chosenHelper33Helper() === 0;
@@ -1923,7 +1923,7 @@
 			});
 		}
 		initLite() {
-			return this.fast || (this.fast = new GameClass22(this.canvas, this.profile, this.rig, this.scale, this.quality), helperFunction10([
+			return this.fast || (this.fast = new WorldRenderer2D(this.canvas, this.profile, this.rig, this.scale, this.quality), helperFunction10([
 				"ordnance8",
 				"unit0-0",
 				"unit0-1",
@@ -2100,7 +2100,7 @@
 		resize() {
 			this.rig.viewport(innerWidth, innerHeight);
 			let resizeFallbackValue = this.mobile && this.profile.autoQuality;
-			resizeFallbackValue !== !!this.adaptive && (this.adaptive = resizeFallbackValue ? new GameClass18(chosenHelper33Helper()) : undefined);
+			resizeFallbackValue !== !!this.adaptive && (this.adaptive = resizeFallbackValue ? new QualityGovernor(chosenHelper33Helper()) : undefined);
 			let joinedText = [
 				innerWidth,
 				innerHeight,
@@ -2343,19 +2343,19 @@
 		timeValue.addEventListener?.("contextmenu", (event) => event.preventDefault());
 		return helperFunction;
 	}
-	var { abs: math24, max: math25, min: math26, PI: math27 } = Math;
+	var { abs: abs, max: max, min: min, PI: PI } = Math;
 	function helperFunction13(timeValue, entry, state, numericValue, numericValue2, numericValue3, alphaValue = false, options = false) {
-		if (numericValue3 < 0 || numericValue2 <= 0 || math24(numericValue) > 6.48 + numericValue2) return;
+		if (numericValue3 < 0 || numericValue2 <= 0 || abs(numericValue) > 6.48 + numericValue2) return;
 		let projectResult = entry.project(numericValue, .045, 0), projectResult2 = entry.project(numericValue - numericValue2, .045, 0), projectResult3 = entry.project(numericValue + numericValue2, .045, 0);
 		if (!projectResult.visible || projectResult2.x > entry.width || projectResult3.x < 0) return;
-		let product = math24(projectResult3.x - projectResult2.x) * .5;
+		let product = abs(projectResult3.x - projectResult2.x) * .5;
 		if (product < 3) return;
-		let conditionFlag = math24(state.x - numericValue) < numericValue2, difference = 1 - clamp(numericValue3 / (alphaValue ? 2.9 : 1.7), 0, 1), point = math25(3, product * (alphaValue ? .47 : .39)), clampedValue = clamp(product / 21, .74, 1.38), chosenValue = options ? "#f7bb62" : conditionFlag ? "#ff6436" : "#ff8852";
+		let conditionFlag = abs(state.x - numericValue) < numericValue2, difference = 1 - clamp(numericValue3 / (alphaValue ? 2.9 : 1.7), 0, 1), point = max(3, product * (alphaValue ? .47 : .39)), clampedValue = clamp(product / 21, .74, 1.38), chosenValue = options ? "#f7bb62" : conditionFlag ? "#ff6436" : "#ff8852";
 		timeValue.save();
 		timeValue.translate(projectResult.x, projectResult.y);
 		timeValue.globalAlpha = (conditionFlag ? .96 : .71) * (options ? .63 : 1);
 		timeValue.beginPath();
-		timeValue.ellipse(0, 0, product, point, 0, 0, math27 * 2);
+		timeValue.ellipse(0, 0, product, point, 0, 0, PI * 2);
 		timeValue.fillStyle = conditionFlag ? "#ed341444" : "#a8232531";
 		timeValue.fill();
 		timeValue.lineWidth = 3.6 * clampedValue;
@@ -2366,7 +2366,7 @@
 		timeValue.stroke();
 		let difference2 = .94 - .73 * difference;
 		timeValue.beginPath();
-		timeValue.ellipse(0, 0, product * difference2, point * difference2, 0, 0, math27 * 2);
+		timeValue.ellipse(0, 0, product * difference2, point * difference2, 0, 0, PI * 2);
 		timeValue.lineWidth = (.78 + difference) * clampedValue;
 		timeValue.strokeStyle = conditionFlag ? "#fff0ac" : "#ffc173";
 		timeValue.stroke();
@@ -2375,7 +2375,7 @@
 		timeValue.fill();
 		timeValue.globalAlpha = conditionFlag ? 1 : .85;
 		for (let item of [-1, 1]) {
-			let chosenValue = item === 1 ? 0 : math27;
+			let chosenValue = item === 1 ? 0 : PI;
 			timeValue.beginPath();
 			timeValue.ellipse(0, 0, product, point, 0, chosenValue - .51, chosenValue + .51);
 			timeValue.lineWidth = 2.3 * clampedValue;
@@ -2386,20 +2386,20 @@
 	}
 	function helperFunction14(timeValue, entry, numericValue, numericValue2, numericValue3, numericValue4, alphaValue) {
 		if (numericValue2 < .54 || numericValue2 > 13.5) return;
-		let projectResult2 = entry.project(numericValue, .044, numericValue2), projectResult = entry.project(numericValue + numericValue4, .044, numericValue2), height = math25(3, math24(projectResult.x - projectResult2.x) * 1.05);
-		if (timeValue.save(), timeValue.translate(projectResult2.x, projectResult2.y), timeValue.beginPath(), timeValue.ellipse(0, 0, height, height * .42, 0, 0, math27 * 2), timeValue.globalAlpha = .63 * clamp((13.5 - numericValue2) * .32, 0, 1), timeValue.fillStyle = "#250d22", timeValue.fill(), timeValue.strokeStyle = alphaValue, timeValue.lineWidth = 1.4, timeValue.stroke(), numericValue3 > 2) {
-			let projectResult = entry.project(numericValue, numericValue3, numericValue2), colorValue = math26(25, (projectResult2.y - projectResult.y) * .32);
+		let projectResult2 = entry.project(numericValue, .044, numericValue2), projectResult = entry.project(numericValue + numericValue4, .044, numericValue2), height = max(3, abs(projectResult.x - projectResult2.x) * 1.05);
+		if (timeValue.save(), timeValue.translate(projectResult2.x, projectResult2.y), timeValue.beginPath(), timeValue.ellipse(0, 0, height, height * .42, 0, 0, PI * 2), timeValue.globalAlpha = .63 * clamp((13.5 - numericValue2) * .32, 0, 1), timeValue.fillStyle = "#250d22", timeValue.fill(), timeValue.strokeStyle = alphaValue, timeValue.lineWidth = 1.4, timeValue.stroke(), numericValue3 > 2) {
+			let projectResult = entry.project(numericValue, numericValue3, numericValue2), colorValue = min(25, (projectResult2.y - projectResult.y) * .32);
 			timeValue.beginPath();
 			timeValue.moveTo(0, -height * .3);
 			timeValue.lineTo((projectResult.x - projectResult2.x) * .14, -colorValue);
 			timeValue.globalAlpha = .38;
 			timeValue.strokeStyle = "#ffad4d";
-			timeValue.lineWidth = math25(1, height * .16);
+			timeValue.lineWidth = max(1, height * .16);
 			timeValue.stroke();
 		}
 		timeValue.restore();
 	}
-	var GameClass24 = class {
+	var FloatText = class {
 		constructor() {
 			this.notes = [];
 		}
@@ -2423,8 +2423,8 @@
 				if (drawRatio >= 1) continue;
 				this.notes[drawNumericValue++] = note;
 				note.age += draw3;
-				let drawConditionFlag = note.kind === "ash", drawConditionFlag2 = note.kind === "hit", drawConditionFlag3 = note.kind === "break", projectResult = draw2.project(note.x, drawConditionFlag ? .04 : note.y, note.d), uCoord = math24(draw2.project(note.x + 1, drawConditionFlag ? .04 : note.y, note.d).x - projectResult.x), drawProduct3 = (.42 + drawRatio * .8) * uCoord * (drawConditionFlag ? .77 : 1);
-				if (draw.save(), draw.translate(projectResult.x, projectResult.y), draw.globalAlpha = (1 - drawRatio) * (.64 + .36 * draw4), draw.beginPath(), draw.ellipse(0, 0, drawProduct3, drawProduct3 * (drawConditionFlag ? .43 : .84), 0, 0, math27 * 2), draw.lineWidth = drawConditionFlag2 ? 3 : 1.9, draw.strokeStyle = drawConditionFlag2 ? "#ff542d" : drawConditionFlag ? "#ffa351" : "#67eaff", draw.stroke(), draw4 > .05) {
+				let drawConditionFlag = note.kind === "ash", drawConditionFlag2 = note.kind === "hit", drawConditionFlag3 = note.kind === "break", projectResult = draw2.project(note.x, drawConditionFlag ? .04 : note.y, note.d), uCoord = abs(draw2.project(note.x + 1, drawConditionFlag ? .04 : note.y, note.d).x - projectResult.x), drawProduct3 = (.42 + drawRatio * .8) * uCoord * (drawConditionFlag ? .77 : 1);
+				if (draw.save(), draw.translate(projectResult.x, projectResult.y), draw.globalAlpha = (1 - drawRatio) * (.64 + .36 * draw4), draw.beginPath(), draw.ellipse(0, 0, drawProduct3, drawProduct3 * (drawConditionFlag ? .43 : .84), 0, 0, PI * 2), draw.lineWidth = drawConditionFlag2 ? 3 : 1.9, draw.strokeStyle = drawConditionFlag2 ? "#ff542d" : drawConditionFlag ? "#ffa351" : "#67eaff", draw.stroke(), draw4 > .05) {
 					draw.lineWidth = 1.75;
 					draw.strokeStyle = drawConditionFlag2 ? "#fff4b3" : drawConditionFlag ? "#ffd88f" : "#d5ffff";
 					draw.beginPath();
@@ -2483,11 +2483,11 @@
 			timeValue.lineWidth = product * .29;
 			timeValue.strokeStyle = "#ffe176";
 			timeValue.stroke();
-			(shotResult.meteor || !chosenHelper36(timeValue, warning.heavy ? 8 : 9, projectResult.x, projectResult.y, product * 2.72, Math.PI - Math.atan(shotResult.vx))) && (timeValue.beginPath(), timeValue.arc(projectResult.x, projectResult.y, product * .86, 0, math27 * 2), timeValue.fillStyle = "#922a25", timeValue.fill(), timeValue.lineWidth = 2, timeValue.strokeStyle = "#ffb445", timeValue.stroke());
+			(shotResult.meteor || !chosenHelper36(timeValue, warning.heavy ? 8 : 9, projectResult.x, projectResult.y, product * 2.72, Math.PI - Math.atan(shotResult.vx))) && (timeValue.beginPath(), timeValue.arc(projectResult.x, projectResult.y, product * .86, 0, PI * 2), timeValue.fillStyle = "#922a25", timeValue.fill(), timeValue.lineWidth = 2, timeValue.strokeStyle = "#ffb445", timeValue.stroke());
 		}
 		timeValue.restore();
 	}
-	var textValue6 = "gatefront.dodge-lessons.1", GameClass25 = class {
+	var textValue6 = "gatefront.dodge-lessons.1", DodgeLessons = class {
 		constructor() {
 			this.seen = 0;
 			this.family = 0;
@@ -2528,10 +2528,10 @@
 	function flagHelper2(timeValue, entry, state, index, numericValue) {
 		let cast = state.fusion.cast;
 		if (!cast || numericValue <= 0 || state.end) return false;
-		let { combo: castValue, x: castValue2, d: castValue3, y: castValue4, lines: castValue5, r: castValue6 } = cast, ratio = (state.elapsed - cast.at) / .36;
+		let { combo: castValue, x: castX, d: castD, y: castY, lines: castLines, r: castR } = cast, ratio = (state.elapsed - cast.at) / .36;
 		if (ratio < 0 || ratio >= 1) return false;
-		let projectResult = entry.project(castValue2, castValue4, castValue3), shape = castValue.recipe.shape, tier = castValue.tier, fallbackValue = state.warning || state.hazards.length, clampedValue = clamp(index, .72, 1.36), difference = 1 - (1 - ratio) ** 4, clampedValue2 = clamp(Math.abs(entry.project(castValue2 + castValue6, castValue4, castValue3).x - projectResult.x), 16 * clampedValue, 54 * clampedValue);
-		if (fallbackValue && ratio > .36 || castValue3 < 2 || !projectResult.visible) return false;
+		let projectResult = entry.project(castX, castY, castD), shape = castValue.recipe.shape, tier = castValue.tier, fallbackValue = state.warning || state.hazards.length, clampedValue = clamp(index, .72, 1.36), difference = 1 - (1 - ratio) ** 4, clampedValue2 = clamp(Math.abs(entry.project(castX + castR, castY, castD).x - projectResult.x), 16 * clampedValue, 54 * clampedValue);
+		if (fallbackValue && ratio > .36 || castD < 2 || !projectResult.visible) return false;
 		let product = clamp(numericValue, 0, 1) * (1 - ratio * ratio) * (fallbackValue ? .32 : state.boss ? .71 : 1), fallbackValue2 = shape === "fork" || shape === "relay", product2 = (1.24 + .34 * tier) * clampedValue, chosenValue = castValue.recipe.bonus === "power" ? "#fff4c3" : "#d6fcff";
 		timeValue.save();
 		timeValue.globalAlpha = product;
@@ -2557,8 +2557,8 @@
 			timeValue.stroke();
 		};
 		timeValue.beginPath();
-		for (let numericValue = 0; numericValue < castValue5.length; numericValue++) {
-			let item = castValue5[numericValue], projectResult = entry.project(item.x, item.y, item.d), projectResult2 = entry.project(item.tx, item.ty, item.td), chosenValue = shape === "relay" ? clamp(ratio * 6 - numericValue * .51, 0, 1) : difference, product3 = (projectResult2.x - projectResult.x) * chosenValue, product4 = (projectResult2.y - projectResult.y) * chosenValue;
+		for (let numericValue = 0; numericValue < castLines.length; numericValue++) {
+			let item = castLines[numericValue], projectResult = entry.project(item.x, item.y, item.d), projectResult2 = entry.project(item.tx, item.ty, item.td), chosenValue = shape === "relay" ? clamp(ratio * 6 - numericValue * .51, 0, 1) : difference, product3 = (projectResult2.x - projectResult.x) * chosenValue, product4 = (projectResult2.y - projectResult.y) * chosenValue;
 			if (timeValue.moveTo(projectResult.x, projectResult.y), fallbackValue2) {
 				let ratio2 = 1 / Math.max(1, Math.hypot(product3, product4)), product2 = (numericValue % 2 ? -1 : 1) * Math.min(6 * clampedValue, .16 / ratio2);
 				for (let numericValue = 1; numericValue <= 4; numericValue++) {
@@ -2582,7 +2582,7 @@
 				}
 			}
 		}
-		if (castValue5.length && handler(shape === "rail" ? product2 : product2 * .69), timeValue.translate(projectResult.x, projectResult.y), shape === "ring") {
+		if (castLines.length && handler(shape === "rail" ? product2 : product2 * .69), timeValue.translate(projectResult.x, projectResult.y), shape === "ring") {
 			let product = (.15 + .85 * difference) * clampedValue2;
 			if (timeValue.beginPath(), timeValue.ellipse(0, 0, product, product * .65, 0, 0, 6.284), handler(product2 * .76), tier === 3) {
 				timeValue.save();
@@ -2616,23 +2616,23 @@
 		timeValue.lineJoin = "round";
 		for (let hazard2 of state.hazards) {
 			if (hazard2.spd <= 0 || hazard2.d < 0) continue;
-			let reloadWeaponResult = reloadWeapon(hazard2), { x: reloadWeaponResultValue, y: reloadWeaponResultValue2, tx: reloadWeaponResultValue3, eta: reloadWeaponResultValue4, release: reloadWeaponResultValue5 } = reloadWeaponResult, enemyOuterRadiusResult = enemyOuterRadius(hazard2), spawnWaveResult = spawnWave(reloadWeaponResult.d, reloadWeaponResultValue, state.x, enemyOuterRadiusResult), projectResult = entry.project(reloadWeaponResultValue, reloadWeaponResultValue2, spawnWaveResult), projectResult2 = entry.project(reloadWeaponResultValue + enemyHitRadius(hazard2), reloadWeaponResultValue2, spawnWaveResult), computedValue = Math.max(4 * clampedValue, Math.abs(projectResult2.x - projectResult.x)), origin = hazard2.origin;
-			if (radius && reloadWeaponResultValue4 <= 1.38) {
+			let reloadWeaponResult = reloadWeapon(hazard2), { x: reloadWeaponResultValue, y: reloadWeaponResultY, tx: reloadWeaponResultTx, eta: reloadWeaponResultEta, release: reloadWeaponResultRelease } = reloadWeaponResult, enemyOuterRadiusResult = enemyOuterRadius(hazard2), spawnWaveResult = spawnWave(reloadWeaponResult.d, reloadWeaponResultValue, state.x, enemyOuterRadiusResult), projectResult = entry.project(reloadWeaponResultValue, reloadWeaponResultY, spawnWaveResult), projectResult2 = entry.project(reloadWeaponResultValue + enemyHitRadius(hazard2), reloadWeaponResultY, spawnWaveResult), computedValue = Math.max(4 * clampedValue, Math.abs(projectResult2.x - projectResult.x)), origin = hazard2.origin;
+			if (radius && reloadWeaponResultEta <= 1.38) {
 				let flagValue = true;
 				for (let hazard of state.hazards) {
 					if (hazard === hazard2) break;
-					if (hazard.spd > 0 && Math.abs(hazard.x + hazard.vx * hazard.d / hazard.spd - reloadWeaponResultValue3) < .17 && Math.abs(hazard.d / hazard.spd + Math.max(0, hazard.wait) - reloadWeaponResultValue4) < .28) {
+					if (hazard.spd > 0 && Math.abs(hazard.x + hazard.vx * hazard.d / hazard.spd - reloadWeaponResultTx) < .17 && Math.abs(hazard.d / hazard.spd + Math.max(0, hazard.wait) - reloadWeaponResultEta) < .28) {
 						flagValue = false;
 						break;
 					}
 				}
-				flagValue && helperFunction13(timeValue, entry, state, reloadWeaponResultValue3, enemyOuterRadiusResult, reloadWeaponResultValue4);
+				flagValue && helperFunction13(timeValue, entry, state, reloadWeaponResultTx, enemyOuterRadiusResult, reloadWeaponResultEta);
 			}
 			if (projectResult.x < -2 * computedValue || projectResult.x > entry.width + 2 * computedValue || !projectResult.visible) continue;
-			if (radius && origin && reloadWeaponResultValue5 < 1 && origin.id) {
+			if (radius && origin && reloadWeaponResultRelease < 1 && origin.id) {
 				let projectResult = entry.project(origin.x, origin.y, origin.d);
 				timeValue.beginPath();
-				timeValue.arc(projectResult.x, projectResult.y, computedValue * (1.51 - .44 * reloadWeaponResultValue5), 0, Math.PI * 2);
+				timeValue.arc(projectResult.x, projectResult.y, computedValue * (1.51 - .44 * reloadWeaponResultRelease), 0, Math.PI * 2);
 				timeValue.lineWidth = 1.75 * clampedValue;
 				timeValue.strokeStyle = "#ffb139";
 				timeValue.stroke();
@@ -2640,10 +2640,10 @@
 				timeValue.fill();
 			}
 			if (!radius) continue;
-			helperFunction14(timeValue, entry, reloadWeaponResultValue, reloadWeaponResult.d, reloadWeaponResultValue2, enemyHitRadius(hazard2), "#ff7137");
-			let projectResult3 = entry.project(reloadWeaponResultValue - reloadWeaponResult.vx * .82, reloadWeaponResultValue2 - reloadWeaponResult.vy * .82, spawnWaveResult + .82);
+			helperFunction14(timeValue, entry, reloadWeaponResultValue, reloadWeaponResult.d, reloadWeaponResultY, enemyHitRadius(hazard2), "#ff7137");
+			let projectResult3 = entry.project(reloadWeaponResultValue - reloadWeaponResult.vx * .82, reloadWeaponResultY - reloadWeaponResult.vy * .82, spawnWaveResult + .82);
 			if (timeValue.save(), timeValue.translate(projectResult.x, projectResult.y), timeValue.rotate(Math.atan2(projectResult.y - projectResult3.y, projectResult.x - projectResult3.x) - Math.PI / 2), radius) {
-				let product = Math.min(31 * clampedValue, Math.max(13 * clampedValue, computedValue * 3.8)) * reloadWeaponResultValue5;
+				let product = Math.min(31 * clampedValue, Math.max(13 * clampedValue, computedValue * 3.8)) * reloadWeaponResultRelease;
 				timeValue.beginPath();
 				timeValue.moveTo(0, 0);
 				timeValue.lineTo(0, -product);
@@ -2656,9 +2656,9 @@
 				timeValue.strokeStyle = "#ffdf8b";
 				timeValue.lineWidth = computedValue * .32;
 				timeValue.stroke();
-				reloadWeaponResultValue5 > .27 && !chosenHelper36(timeValue, hazard2.rad > .58 ? 8 : 9, 0, 0, Math.max(25 * clampedValue, computedValue * 4.48) * (.14 + .86 * reloadWeaponResultValue5), Math.PI) && (timeValue.fillStyle = "#ed3924", timeValue.fillRect(-computedValue * .72, -computedValue, 1.44 * computedValue, computedValue * 2));
+				reloadWeaponResultRelease > .27 && !chosenHelper36(timeValue, hazard2.rad > .58 ? 8 : 9, 0, 0, Math.max(25 * clampedValue, computedValue * 4.48) * (.14 + .86 * reloadWeaponResultRelease), Math.PI) && (timeValue.fillStyle = "#ed3924", timeValue.fillRect(-computedValue * .72, -computedValue, 1.44 * computedValue, computedValue * 2));
 			}
-			reloadWeaponResultValue5 > .38 && (timeValue.beginPath(), timeValue.arc(0, 0, computedValue * 1.18, .22, Math.PI - .22), timeValue.lineWidth = 3 * clampedValue, timeValue.strokeStyle = "#75162ab8", timeValue.stroke(), timeValue.lineWidth = 1.58 * clampedValue, timeValue.strokeStyle = "#ffb34a", timeValue.stroke());
+			reloadWeaponResultRelease > .38 && (timeValue.beginPath(), timeValue.arc(0, 0, computedValue * 1.18, .22, Math.PI - .22), timeValue.lineWidth = 3 * clampedValue, timeValue.strokeStyle = "#75162ab8", timeValue.stroke(), timeValue.lineWidth = 1.58 * clampedValue, timeValue.strokeStyle = "#ffb34a", timeValue.stroke());
 			timeValue.restore();
 		}
 		timeValue.restore();
@@ -2677,11 +2677,11 @@
 		let chosenValue = timeValue.charge > 0 && timeValue.charge < 1 ? " " + Math.round(timeValue.charge * 100) + "%" : "";
 		return collectLoot(timeValue).toFixed(1) + "s　" + bossRewardResult + chosenValue;
 	}
-	function helperFunction17(timeValue, entry, state, index, radius, count) {
-		let indexIdentifier = index.id, boss = state.boss, clampedValue2 = clamp(radius, .75, 1.42), product = entry.width * .5, total = "#" + index.tint.toString(16).padStart(6, "0"), textValue = "#ffab52", textValue2 = "#70ffe6", handler = (inputValue, inputValue2, inputValue3 = 0) => entry.project(inputValue, inputValue3, inputValue2), handler2 = (inputValue, inputValue2, inputValue3, inputValue4, numericValue = 1, numericValue2 = 2) => {
+	function helperFunction17(timeValue, entry, state, weapon, radius, count) {
+		let indexIdentifier = weapon.id, boss = state.boss, uiScale = clamp(radius, .75, 1.42), product = entry.width * .5, total = "#" + weapon.tint.toString(16).padStart(6, "0"), textValue = "#ffab52", textValue2 = "#70ffe6", handler = (inputValue, inputValue2, inputValue3 = 0) => entry.project(inputValue, inputValue3, inputValue2), handler2 = (inputValue, inputValue2, inputValue3, inputValue4, numericValue = 1, numericValue2 = 2) => {
 			timeValue.beginPath();
 			timeValue.arc(inputValue, inputValue2, inputValue3, -product4 / 4, product4 * (numericValue - .25));
-			timeValue.lineWidth = numericValue2 * clampedValue2;
+			timeValue.lineWidth = numericValue2 * uiScale;
 			timeValue.strokeStyle = inputValue4;
 			timeValue.stroke();
 		}, handler3 = (inputValue, inputValue2, inputValue3, inputValue4, inputValue5, numericValue) => {
@@ -2689,14 +2689,14 @@
 			timeValue.moveTo(inputValue, inputValue2);
 			timeValue.lineTo(inputValue3, inputValue4);
 			timeValue.strokeStyle = inputValue5;
-			timeValue.lineWidth = numericValue * clampedValue2;
+			timeValue.lineWidth = numericValue * uiScale;
 			timeValue.stroke();
 		};
 		timeValue.save();
 		timeValue.textAlign = "center";
 		timeValue.textBaseline = "middle";
 		timeValue.lineCap = "round";
-		let computedValue = Math.min(1.3, Math.max(.8, radius)), product2 = entry.height * (entry.width < entry.height ? .154 : .169), greenChannel = index.up, chosenValue = greenChannel?.paired ? " + " + translate(bossWeaponNames[greenChannel.wing]) : "", chosenValue2 = greenChannel ? translate(index.name) + chosenValue : translate((index.ultimate ? "强袭 · " : "") + index.name);
+		let computedValue = Math.min(1.3, Math.max(.8, radius)), product2 = entry.height * (entry.width < entry.height ? .154 : .169), greenChannel = weapon.up, chosenValue = greenChannel?.paired ? " + " + translate(bossWeaponNames[greenChannel.wing]) : "", chosenValue2 = greenChannel ? translate(weapon.name) + chosenValue : translate((weapon.ultimate ? "强袭 · " : "") + weapon.name);
 		timeValue.font = "900 " + 16 * computedValue + "px " + fontStack;
 		let computedValue2 = Math.min(entry.width * .66, Math.max((greenChannel ? 175 : 94) * computedValue, timeValue.measureText(chosenValue2).width + 31 * computedValue)), product3 = 27 * computedValue, difference = product - computedValue2 * .5 - 7, total2 = product + computedValue2 * .5 + 7, difference2 = product2 - product3 * .5, total3 = product2 + product3 * .5, createLinearGradientResult = timeValue.createLinearGradient(0, difference2, 0, total3);
 		createLinearGradientResult.addColorStop(0, "#2a415c");
@@ -2717,94 +2717,94 @@
 		timeValue.strokeStyle = "#0c1421";
 		timeValue.lineWidth = 3.7 * computedValue;
 		timeValue.stroke();
-		timeValue.strokeStyle = index.fired ? "#ff8253" : "#95b6cc";
+		timeValue.strokeStyle = weapon.fired ? "#ff8253" : "#95b6cc";
 		timeValue.lineWidth = 1.35 * computedValue;
 		timeValue.stroke();
 		for (let item of [difference + 8, total2 - 8]) handler2(item, product2, 1.59 * computedValue, "#93a6bf", 1, 1.53);
-		timeValue.fillStyle = index.ultimate ? "#ffce78" : total;
+		timeValue.fillStyle = weapon.ultimate ? "#ffce78" : total;
 		timeValue.fillText(chosenValue2, product, product2 - 1, computedValue2 - 12);
-		let chosenValue3 = indexIdentifier === 9 && index.fired ? index.charge : 1 - clamp(collectLoot(index) / (indexIdentifier === 9 ? index.arm : index.time - (index.parts.length && !isBossA(indexIdentifier) ? .16 : .39)), 0, 1);
-		if (timeValue.fillStyle = indexIdentifier === 9 && index.fired ? "#ff674f" : total, timeValue.fillRect(product - computedValue2 / 2 + 4, product2 + product3 / 2 - 2, (computedValue2 - 8) * chosenValue3, 2.7), greenChannel && greenChannel.main && indexIdentifier === 10 && !index.phase) {
-			let localValue = handler(index.to, 1.82, 1.05);
-			handler2(localValue.x, localValue.y, 22 * clampedValue2, "#0c273d", 1, 5);
-			handler2(localValue.x, localValue.y, 22 * clampedValue2, "#ffdf79", 1, 2.2);
+		let chosenValue3 = indexIdentifier === 9 && weapon.fired ? weapon.charge : 1 - clamp(collectLoot(weapon) / (indexIdentifier === 9 ? weapon.arm : weapon.time - (weapon.parts.length && !isBossA(indexIdentifier) ? .16 : .39)), 0, 1);
+		if (timeValue.fillStyle = indexIdentifier === 9 && weapon.fired ? "#ff674f" : total, timeValue.fillRect(product - computedValue2 / 2 + 4, product2 + product3 / 2 - 2, (computedValue2 - 8) * chosenValue3, 2.7), greenChannel && greenChannel.main && indexIdentifier === 10 && !weapon.phase) {
+			let localValue = handler(weapon.to, 1.82, 1.05);
+			handler2(localValue.x, localValue.y, 22 * uiScale, "#0c273d", 1, 5);
+			handler2(localValue.x, localValue.y, 22 * uiScale, "#ffdf79", 1, 2.2);
 		}
 		if (isBossC(indexIdentifier) || isBossD(indexIdentifier)) {
-			let localValue = handler(index.to, indexIdentifier === 19 ? 0 : 2.15, indexIdentifier === 19 ? .04 : 1.35);
+			let localValue = handler(weapon.to, indexIdentifier === 19 ? 0 : 2.15, indexIdentifier === 19 ? .04 : 1.35);
 			if (count) {
-				let localValue = handler(index.to, 0, .04), localValue2 = handler(boss.x, boss.d, boss.y);
-				if (handler2(localValue.x, localValue.y - 23 * clampedValue2, 32 * clampedValue2, textValue2, 1, 4), isBossC(indexIdentifier)) handler3(localValue2.x, localValue2.y, localValue.x, localValue.y, total, 2);
+				let localValue = handler(weapon.to, 0, .04), localValue2 = handler(boss.x, boss.d, boss.y);
+				if (handler2(localValue.x, localValue.y - 23 * uiScale, 32 * uiScale, textValue2, 1, 4), isBossC(indexIdentifier)) handler3(localValue2.x, localValue2.y, localValue.x, localValue.y, total, 2);
 				else {
-					let localValue = handler(-6, index.front, .27), localValue2 = handler(6, index.front, .27);
+					let localValue = handler(-6, weapon.front, .27), localValue2 = handler(6, weapon.front, .27);
 					handler3(localValue.x, localValue.y, localValue2.x, localValue2.y, total, 5);
 				}
 			}
-			handler2(localValue.x, localValue.y, 22 * clampedValue2, "#153146", 1, 5);
-			handler2(localValue.x, localValue.y, 22 * clampedValue2, textValue2, .999, 2);
-			index.charge > 0 && handler2(localValue.x, localValue.y, 22 * clampedValue2, "#fff395", index.charge, 4);
-			isFinalBoss(index) && (timeValue.fillStyle = "#0c2542", timeValue.fillRect(localValue.x - 16 * clampedValue2, localValue.y - 42 * clampedValue2, 32 * clampedValue2, 16 * clampedValue2), timeValue.fillStyle = textValue2, timeValue.font = "900 " + 14 * clampedValue2 + "px " + fontStack, timeValue.fillText(index.phase + 1 + "/2", localValue.x, localValue.y - 34 * clampedValue2));
+			handler2(localValue.x, localValue.y, 22 * uiScale, "#153146", 1, 5);
+			handler2(localValue.x, localValue.y, 22 * uiScale, textValue2, .999, 2);
+			weapon.charge > 0 && handler2(localValue.x, localValue.y, 22 * uiScale, "#fff395", weapon.charge, 4);
+			isFinalBoss(weapon) && (timeValue.fillStyle = "#0c2542", timeValue.fillRect(localValue.x - 16 * uiScale, localValue.y - 42 * uiScale, 32 * uiScale, 16 * uiScale), timeValue.fillStyle = textValue2, timeValue.font = "900 " + 14 * uiScale + "px " + fontStack, timeValue.fillText(weapon.phase + 1 + "/2", localValue.x, localValue.y - 34 * uiScale));
 		} else if (isBossB(indexIdentifier) || indexIdentifier === 10) {
 			let localValue = handler(state.x, 0, 2.8);
-			if (index.charge > 0 && (handler2(localValue.x, localValue.y, 17 * clampedValue2, "#102033", 1, 6), handler2(localValue.x, localValue.y, 17 * clampedValue2, indexIdentifier === 10 ? textValue2 : "#ff794a", index.charge, 3.8)), count && indexIdentifier !== 10) {
-				let localValue = handler(boss.x, boss.d, boss.y), localValue2 = handler(index.at, indexIdentifier === 15 ? index.front * .68 : 0, indexIdentifier === 15 ? 1.06 + Math.min(2.4, index.front * .34) : 1);
-				handler3(localValue.x, localValue.y, localValue2.x, localValue2.y, total, index.fired ? 8 : 2);
-				handler2(localValue2.x, localValue2.y, 14 * clampedValue2, total, 1, 4);
+			if (weapon.charge > 0 && (handler2(localValue.x, localValue.y, 17 * uiScale, "#102033", 1, 6), handler2(localValue.x, localValue.y, 17 * uiScale, indexIdentifier === 10 ? textValue2 : "#ff794a", weapon.charge, 3.8)), count && indexIdentifier !== 10) {
+				let localValue = handler(boss.x, boss.d, boss.y), localValue2 = handler(weapon.at, indexIdentifier === 15 ? weapon.front * .68 : 0, indexIdentifier === 15 ? 1.06 + Math.min(2.4, weapon.front * .34) : 1);
+				handler3(localValue.x, localValue.y, localValue2.x, localValue2.y, total, weapon.fired ? 8 : 2);
+				handler2(localValue2.x, localValue2.y, 14 * uiScale, total, 1, 4);
 			}
 			if (indexIdentifier === 15) {
-				let localValue = handler(index.from, .01, .1);
-				handler2(localValue.x, localValue.y, 18 * clampedValue2, textValue, 1, 3);
-				handler3(localValue.x - 9 * clampedValue2, localValue.y, localValue.x + 9 * clampedValue2, localValue.y, textValue, 3);
-				handler3(localValue.x, localValue.y - 9 * clampedValue2, localValue.x, localValue.y + 9 * clampedValue2, textValue, 3);
+				let localValue = handler(weapon.from, .01, .1);
+				handler2(localValue.x, localValue.y, 18 * uiScale, textValue, 1, 3);
+				handler3(localValue.x - 9 * uiScale, localValue.y, localValue.x + 9 * uiScale, localValue.y, textValue, 3);
+				handler3(localValue.x, localValue.y - 9 * uiScale, localValue.x, localValue.y + 9 * uiScale, textValue, 3);
 			}
 			if (indexIdentifier === 10) {
 				let localValue = handler(boss.x, boss.d, boss.y + .38), clampedValue = clamp(Math.abs(handler(boss.x + 2.7, boss.d, boss.y).x - localValue.x), 35, 82);
 				handler2(localValue.x, localValue.y, clampedValue, textValue, 1, 2);
-				handler2(localValue.x, localValue.y, clampedValue + 5 * clampedValue2, "#ffecbb", .999, 1);
+				handler2(localValue.x, localValue.y, clampedValue + 5 * uiScale, "#ffecbb", .999, 1);
 				for (let numericValue = 0; numericValue < 12; numericValue++) {
 					let computedValue = Math.sin(numericValue * product4 / 12), computedValue2 = Math.cos(numericValue * product4 / 12);
-					handler3(localValue.x + clampedValue * computedValue, localValue.y + clampedValue * computedValue2, localValue.x + (clampedValue - 8 * clampedValue2) * computedValue, localValue.y + (clampedValue - 8 * clampedValue2) * computedValue2, "#ffe47e", 3);
+					handler3(localValue.x + clampedValue * computedValue, localValue.y + clampedValue * computedValue2, localValue.x + (clampedValue - 8 * uiScale) * computedValue, localValue.y + (clampedValue - 8 * uiScale) * computedValue2, "#ffe47e", 3);
 				}
-				let ratio = index.age * product4 / (index.time - .39);
+				let ratio = weapon.age * product4 / (weapon.time - .39);
 				handler3(localValue.x, localValue.y, localValue.x + clampedValue * .86 * Math.sin(ratio), localValue.y - clampedValue * .86 * Math.cos(ratio), "#67330f", 6);
 				handler3(localValue.x, localValue.y, localValue.x + clampedValue * .86 * Math.sin(ratio), localValue.y - clampedValue * .86 * Math.cos(ratio), "#fff5d0", 3);
 			}
 		}
 		if (isBossA(indexIdentifier)) {
-			let enemyScaleResult = enemyScale(indexIdentifier), localValue = handler(index.at - enemyScaleResult, .07), localValue2 = handler(index.at + enemyScaleResult, .07);
+			let enemyScaleResult = enemyScale(indexIdentifier), localValue = handler(weapon.at - enemyScaleResult, .07), localValue2 = handler(weapon.at + enemyScaleResult, .07);
 			for (let item of [localValue, localValue2]) {
 				let chosenValue = item === localValue ? 1 : -1;
-				handler3(item.x, item.y - 9 * clampedValue2, item.x, item.y + 7 * clampedValue2, textValue, 3);
-				handler3(item.x, item.y + 7 * clampedValue2, item.x + chosenValue * 12 * clampedValue2, item.y + 7 * clampedValue2, textValue, 3);
+				handler3(item.x, item.y - 9 * uiScale, item.x, item.y + 7 * uiScale, textValue, 3);
+				handler3(item.x, item.y + 7 * uiScale, item.x + chosenValue * 12 * uiScale, item.y + 7 * uiScale, textValue, 3);
 			}
 		}
-		for (let part2 of index.parts) {
-			if (part2.gone) continue;
-			let enemyShootResult = enemyShoot(index, part2), spawnWaveResult = spawnWave(enemyShootResult.d, enemyShootResult.x, state.x, enemyReach(part2)), localValue = handler(enemyShootResult.x, spawnWaveResult, enemyShootResult.y), clampedValue = clamp(Math.abs(handler(enemyShootResult.x + part2.r, spawnWaveResult, enemyShootResult.y).x - localValue.x), 7 * clampedValue2, 37 * clampedValue2);
-			if (count && !part2.decoy && (!isBossA(indexIdentifier) || part2.port)) {
-				let difference = part2.life + part2.delay - index.age;
-				indexIdentifier === 22 && index.parts.some((part) => part.index < part2.index && !part.gone && !part.port && Math.abs(part.tx - part2.tx) < .2) || helperFunction13(timeValue, entry, state, part2.tx, enemyReach(part2), difference, isEliteA(indexIdentifier) && !part2.port, !enemyActive(index, part2));
-				part2.clock > 0 && helperFunction14(timeValue, entry, enemyShootResult.x, enemyShootResult.d, enemyShootResult.y, part2.r, isEliteA(indexIdentifier) ? "#ffb04b" : "#ff5431");
+		for (let bossPart of weapon.parts) {
+			if (bossPart.gone) continue;
+			let enemyShootResult = enemyShoot(weapon, bossPart), spawnWaveResult = spawnWave(enemyShootResult.d, enemyShootResult.x, state.x, enemyReach(bossPart)), localValue = handler(enemyShootResult.x, spawnWaveResult, enemyShootResult.y), clampedValue = clamp(Math.abs(handler(enemyShootResult.x + bossPart.r, spawnWaveResult, enemyShootResult.y).x - localValue.x), 7 * uiScale, 37 * uiScale);
+			if (count && !bossPart.decoy && (!isBossA(indexIdentifier) || bossPart.port)) {
+				let difference = bossPart.life + bossPart.delay - weapon.age;
+				indexIdentifier === 22 && weapon.parts.some((part) => part.index < bossPart.index && !part.gone && !part.port && Math.abs(part.tx - bossPart.tx) < .2) || helperFunction13(timeValue, entry, state, bossPart.tx, enemyReach(bossPart), difference, isEliteA(indexIdentifier) && !bossPart.port, !enemyActive(weapon, bossPart));
+				bossPart.clock > 0 && helperFunction14(timeValue, entry, enemyShootResult.x, enemyShootResult.d, enemyShootResult.y, bossPart.r, isEliteA(indexIdentifier) ? "#ffb04b" : "#ff5431");
 			}
 			if (count) {
-				if (isEliteA(indexIdentifier) && !part2.port) {
+				if (isEliteA(indexIdentifier) && !bossPart.port) {
 					timeValue.beginPath();
 					timeValue.arc(localValue.x, localValue.y, clampedValue * .92, 0, product4);
 					timeValue.fillStyle = "#8e341e";
 					timeValue.fill();
 					timeValue.strokeStyle = "#ff7124";
-					timeValue.lineWidth = 3 * clampedValue2;
+					timeValue.lineWidth = 3 * uiScale;
 					timeValue.stroke();
 					for (let numericValue = 0; numericValue < 3; numericValue++) {
-						let total = numericValue * 2.09 + index.age * 3;
+						let total = numericValue * 2.09 + weapon.age * 3;
 						handler3(localValue.x, localValue.y, localValue.x + clampedValue * .8 * Math.cos(total), localValue.y + clampedValue * .8 * Math.sin(total), "#ffbb4b", 2);
 					}
-				} else (part2.decoy || !chosenHelper36(timeValue, indexIdentifier === 5 || indexIdentifier === 22 ? 8 : 9, localValue.x, localValue.y, clampedValue * 3.15, Math.PI - Math.atan(enemyShootResult.vx))) && (timeValue.fillStyle = part2.decoy ? "#7888aa" : total, timeValue.beginPath(), timeValue.moveTo(localValue.x, localValue.y - clampedValue), timeValue.lineTo(localValue.x + clampedValue, localValue.y), timeValue.lineTo(localValue.x, localValue.y + clampedValue), timeValue.lineTo(localValue.x - clampedValue, localValue.y), timeValue.fill());
-				handler2(localValue.x, localValue.y, clampedValue + 2, part2.decoy ? "#67718e" : "#fff2b1", 1, 2);
+				} else (bossPart.decoy || !chosenHelper36(timeValue, indexIdentifier === 5 || indexIdentifier === 22 ? 8 : 9, localValue.x, localValue.y, clampedValue * 3.15, Math.PI - Math.atan(enemyShootResult.vx))) && (timeValue.fillStyle = bossPart.decoy ? "#7888aa" : total, timeValue.beginPath(), timeValue.moveTo(localValue.x, localValue.y - clampedValue), timeValue.lineTo(localValue.x + clampedValue, localValue.y), timeValue.lineTo(localValue.x, localValue.y + clampedValue), timeValue.lineTo(localValue.x - clampedValue, localValue.y), timeValue.fill());
+				handler2(localValue.x, localValue.y, clampedValue + 2, bossPart.decoy ? "#67718e" : "#fff2b1", 1, 2);
 			}
-			if (!part2.decoy && part2.hp > 0 && part2.d >= 1) {
-				let fallbackValue = Math.abs(state.x - part2.x) <= 1.35 && index.age >= (indexIdentifier === 4 || indexIdentifier === 12 ? .73 : .46), chosenValue = fallbackValue ? textValue2 : "#ffe680", total = clampedValue + 5 * clampedValue2;
-				for (let numericValue = 0; numericValue < 4; numericValue++) timeValue.beginPath(), timeValue.arc(localValue.x, localValue.y, total, numericValue * product4 / 4 + .29, numericValue * product4 / 4 + 1.26), timeValue.lineWidth = 4.2 * clampedValue2, timeValue.strokeStyle = "#122034", timeValue.stroke(), timeValue.lineWidth = 2.2 * clampedValue2, timeValue.strokeStyle = chosenValue, timeValue.stroke();
-				if (part2.hp > 1) for (let item of [-1, 1]) timeValue.fillStyle = chosenValue, timeValue.fillRect(localValue.x + item * 4 * clampedValue2 - 3 * clampedValue2, localValue.y + total, 6 * clampedValue2, 3 * clampedValue2);
+			if (!bossPart.decoy && bossPart.hp > 0 && bossPart.d >= 1) {
+				let fallbackValue = Math.abs(state.x - bossPart.x) <= 1.35 && weapon.age >= (indexIdentifier === 4 || indexIdentifier === 12 ? .73 : .46), chosenValue = fallbackValue ? textValue2 : "#ffe680", total = clampedValue + 5 * uiScale;
+				for (let numericValue = 0; numericValue < 4; numericValue++) timeValue.beginPath(), timeValue.arc(localValue.x, localValue.y, total, numericValue * product4 / 4 + .29, numericValue * product4 / 4 + 1.26), timeValue.lineWidth = 4.2 * uiScale, timeValue.strokeStyle = "#122034", timeValue.stroke(), timeValue.lineWidth = 2.2 * uiScale, timeValue.strokeStyle = chosenValue, timeValue.stroke();
+				if (bossPart.hp > 1) for (let item of [-1, 1]) timeValue.fillStyle = chosenValue, timeValue.fillRect(localValue.x + item * 4 * uiScale - 3 * uiScale, localValue.y + total, 6 * uiScale, 3 * uiScale);
 			}
 		}
 		timeValue.restore();
@@ -2839,9 +2839,9 @@
 		index.kind === "F" && !index.locked && handler(-safe);
 		timeValue.restore();
 	}
-	var product2 = 2 * Math.PI, { cos: math28, sin: math29, min: math30, max: math31 } = Math;
+	var product2 = 2 * Math.PI, { cos: cos, sin: sin, min: min, max: max } = Math;
 	function drawArrow(arrow, arrow2, arrow3, arrow4, arrow5, arrow6, arrow7) {
-		let arrowRatio = arrow6 / math31(.1, Math.hypot(arrow4, arrow5)), arrowProduct = -arrow5 * arrowRatio, arrowProduct2 = arrow4 * arrowRatio;
+		let arrowRatio = arrow6 / max(.1, Math.hypot(arrow4, arrow5)), arrowProduct = -arrow5 * arrowRatio, arrowProduct2 = arrow4 * arrowRatio;
 		arrow.beginPath();
 		arrow.moveTo(arrow2, arrow3);
 		arrow.lineTo(arrow2 + arrow4 * .29 + arrowProduct, arrow3 + arrow5 * .29 + arrowProduct2);
@@ -2859,7 +2859,7 @@
 		timeValue.restore();
 	}
 	function helperFunction20(timeValue, entry, state, numericValue, numericValue2) {
-		let purist = entry.purist, projectResult = state.project(purist.from, 1.67, .85), projectResult2 = state.project(purist.aim, 1.22, purist.depth), projectResult3 = state.project(purist.aim, 1.22, math31(entry.engagement + 1.72, purist.depth)), ratio = numericValue / .61, factor = math30(1, (1 - ratio) * 2.4), product = numericValue2 * (32 + 18 * ratio);
+		let purist = entry.purist, projectResult = state.project(purist.from, 1.67, .85), projectResult2 = state.project(purist.aim, 1.22, purist.depth), projectResult3 = state.project(purist.aim, 1.22, max(entry.engagement + 1.72, purist.depth)), ratio = numericValue / .61, factor = min(1, (1 - ratio) * 2.4), product = numericValue2 * (32 + 18 * ratio);
 		timeValue.globalAlpha = factor;
 		timeValue.lineCap = "round";
 		let createRadialGradientResult = timeValue.createRadialGradient(projectResult.x, projectResult.y, 0, projectResult.x, projectResult.y, 2.6 * product);
@@ -2878,7 +2878,7 @@
 		helperFunction19(timeValue, projectResult2.x, projectResult2.y, numericValue2 * (12 + 21 * ratio), -numericValue);
 		for (let numericValue = 0; numericValue < 18; numericValue++) {
 			let total = numericValue * product2 / 18 + ratio * .34, product = (10 + ratio * (34 + numericValue % 5 * 14)) * numericValue2;
-			drawArrow(timeValue, projectResult2.x + math28(total) * product, projectResult2.y + math29(total) * product, math28(total) * numericValue2 * 14, math29(total) * numericValue2 * 14, 1.7 * numericValue2, numericValue % 2 ? "#ff9b17" : "#fff5af");
+			drawArrow(timeValue, projectResult2.x + cos(total) * product, projectResult2.y + sin(total) * product, cos(total) * numericValue2 * 14, sin(total) * numericValue2 * 14, 1.7 * numericValue2, numericValue % 2 ? "#ff9b17" : "#fff5af");
 		}
 		for (let item of [-1, 1]) {
 			let total = projectResult.x + item * product * 1.55, difference = projectResult.y - product * .84;
@@ -2894,10 +2894,10 @@
 		}
 	}
 	function helperFunction25(timeValue, entry, state, numericValue2, numericValue3) {
-		let ratio = numericValue2 / numericValue4, projectResult = state.project(entry.x, 1.12, .1), options = math30(1, .4 + numericValue2 * 4.2), lengthValue = math30(1, (1 - ratio) * 5), product3 = math30(168 * numericValue3, state.width * .3) * options;
+		let ratio = numericValue2 / numericValue4, projectResult = state.project(entry.x, 1.12, .1), options = min(1, .4 + numericValue2 * 4.2), lengthValue = min(1, (1 - ratio) * 5), product3 = min(168 * numericValue3, state.width * .3) * options;
 		timeValue.globalAlpha = lengthValue * (.8 - .32 * ratio);
 		for (let item of [-1, 1]) for (let numericValue = 0; numericValue < 6; numericValue++) {
-			let total = projectResult.x + item * (12 + 4 * numericValue) * numericValue3, total2 = projectResult.y + numericValue3 * (3 + numericValue * 3), product = item * product3 * (1 - .104 * numericValue), product2 = -product3 * (.68 - numericValue * .102 + .07 * math28(6 * ratio));
+			let total = projectResult.x + item * (12 + 4 * numericValue) * numericValue3, total2 = projectResult.y + numericValue3 * (3 + numericValue * 3), product = item * product3 * (1 - .104 * numericValue), product2 = -product3 * (.68 - numericValue * .102 + .07 * cos(6 * ratio));
 			drawArrow(timeValue, total, total2, product, product2, numericValue3 * 8.5, numericValue % 2 ? "#478fff" : "#00dfec");
 			drawArrow(timeValue, total, total2, product, product2, numericValue3 * 4.9, "#a4ffff");
 			drawArrow(timeValue, total, total2, product, product2, numericValue3 * 1.62, "white");
@@ -2911,7 +2911,7 @@
 			timeValue.ellipse(projectResult.x, projectResult.y, numericValue3 * 12 * options, numericValue3 * 4 * options, 0, 0, product2);
 			timeValue.stroke();
 			let clampedValue = clamp((numericValue2 - .026 * (numericValue % 7)) / .49, 0, 1);
-			clampedValue > 0 && clampedValue < 1 && (timeValue.globalAlpha = math29(clampedValue * Math.PI), drawArrow(timeValue, projectResult2.x, projectResult2.y - clampedValue * 49 * numericValue3, 0, -28 * numericValue3, 2.16 * numericValue3, "#cefaff"));
+			clampedValue > 0 && clampedValue < 1 && (timeValue.globalAlpha = sin(clampedValue * Math.PI), drawArrow(timeValue, projectResult2.x, projectResult2.y - clampedValue * 49 * numericValue3, 0, -28 * numericValue3, 2.16 * numericValue3, "#cefaff"));
 		}
 	}
 	function negatedFlagHelper(timeValue, entry, state, index, radius, count) {
@@ -2920,10 +2920,10 @@
 		let difference = state.elapsed - purist.fired, difference2 = state.elapsed - purist.unlocked, difference3 = state.elapsed - purist.lost, fallbackValue = active && radius && difference >= 0 && difference < (active === "gun" ? .61 : numericValue4), chosenValue7 = active && state.revision >= 791 ? dataObject11[active] : "", chosenValue8 = chosenValue7 ? 2.86 : active ? 1.94 : 1.48, chosenValue = active ? difference2 >= 0 && difference2 < chosenValue8 : difference3 >= 0 && difference3 < chosenValue8;
 		if (!fallbackValue && !chosenValue) return false;
 		if (timeValue.save(), fallbackValue && (active === "gun" ? helperFunction20(timeValue, state, entry, difference, index) : helperFunction25(timeValue, state, entry, difference, index)), chosenValue) {
-			let chosenValue = active ? difference2 : difference3, chosenValue2 = active === "gun" ? "#ffd06c" : active ? "#7cffff" : "#ffc08a", fallbackValue = !!chosenValue7 && entry.width >= entry.height * 1.28, greenChannel = math30(math31(.77, index), entry.width / 369, entry.height / 504, fallbackValue ? entry.width / 918 : 1.32), chosenValue3 = chosenValue7 ? 164 : 145, chosenValue4 = chosenValue7 ? 47 : active ? 32 : 19, chosenValue5 = entry.height < 655 ? 79 : 87, chosenValue6 = fallbackValue ? math31(entry.height * .27, 76 + chosenValue4 * greenChannel) : chosenValue7 ? math31(chosenValue5 + chosenValue4 * greenChannel, entry.height * .166) : entry.height * (entry.width < entry.height ? .254 : .224);
+			let chosenValue = active ? difference2 : difference3, chosenValue2 = active === "gun" ? "#ffd06c" : active ? "#7cffff" : "#ffc08a", fallbackValue = !!chosenValue7 && entry.width >= entry.height * 1.28, greenChannel = min(max(.77, index), entry.width / 369, entry.height / 504, fallbackValue ? entry.width / 918 : 1.32), chosenValue3 = chosenValue7 ? 164 : 145, chosenValue4 = chosenValue7 ? 47 : active ? 32 : 19, chosenValue5 = entry.height < 655 ? 79 : 87, chosenValue6 = fallbackValue ? max(entry.height * .27, 76 + chosenValue4 * greenChannel) : chosenValue7 ? max(chosenValue5 + chosenValue4 * greenChannel, entry.height * .166) : entry.height * (entry.width < entry.height ? .254 : .224);
 			timeValue.translate(entry.width * (fallbackValue ? .217 : .5), chosenValue6);
 			timeValue.scale(greenChannel, greenChannel);
-			timeValue.globalAlpha = radius ? math30(1, .4 + chosenValue * 6, (chosenValue8 - chosenValue) * 5) : 1;
+			timeValue.globalAlpha = radius ? min(1, .4 + chosenValue * 6, (chosenValue8 - chosenValue) * 5) : 1;
 			timeValue.beginPath();
 			timeValue.moveTo(-chosenValue3 - 11, -chosenValue4);
 			timeValue.lineTo(chosenValue3 + 11, -chosenValue4);
@@ -2950,7 +2950,7 @@
 		}
 		return timeValue.restore(), !!chosenValue;
 	}
-	var { sin: math32, cos: math33, PI: math34, min: math35, max: math36, abs: math37 } = Math;
+	var { sin: sin, cos: cos, PI: PI, min: min, max: max, abs: abs } = Math;
 	function helperFunction26(timeValue, entry, numericValue) {
 		timeValue.strokeStyle = "#041932";
 		timeValue.lineWidth = numericValue * 1.9;
@@ -2973,16 +2973,16 @@
 			if (ratio <= 0 || ratio >= 1) continue;
 			let projectResult = entry.project(squad.x, 1.38 + .54 * ratio, -squad.z);
 			if (projectResult.y < total || projectResult.x < 0 || projectResult.x > innerWidth || projectResult.y > innerHeight * .82) continue;
-			let product = math35(10 * numericValue3, innerWidth * .017) * math32(math34 * ratio) ** .52;
+			let product = min(10 * numericValue3, innerWidth * .017) * sin(PI * ratio) ** .52;
 			helperFunction27(timeValue, projectResult.x, projectResult.y, product);
 			conditionFlag && helperFunction27(timeValue, projectResult.x, projectResult.y - product * .84, product);
 		}
-		if (timeValue.globalAlpha = math35(1, alphaValue) * math35(1, numericValue2 * 13, (1 - numericValue2) * 8), helperFunction26(timeValue, chosenValue2, numericValue3 * (conditionFlag ? 3.85 : 3.1)), !conditionFlag || state.soldiers < 4) return;
-		let product = numericValue3 * (conditionFlag2 ? 1.16 : 1) * math35(1, numericValue2 * 6, (1 - numericValue2) * 6), projectResult = entry.project((state.squads[1].x + state.squads[math35(8, state.soldiers)].x) * .5, .18, -3.84), total2 = math37(projectResult.x - entry.project(state.squads[1].x, .18, -3.84).x) + 23 * numericValue3;
+		if (timeValue.globalAlpha = min(1, alphaValue) * min(1, numericValue2 * 13, (1 - numericValue2) * 8), helperFunction26(timeValue, chosenValue2, numericValue3 * (conditionFlag ? 3.85 : 3.1)), !conditionFlag || state.soldiers < 4) return;
+		let product = numericValue3 * (conditionFlag2 ? 1.16 : 1) * min(1, numericValue2 * 6, (1 - numericValue2) * 6), projectResult = entry.project((state.squads[1].x + state.squads[min(8, state.soldiers)].x) * .5, .18, -3.84), total2 = abs(projectResult.x - entry.project(state.squads[1].x, .18, -3.84).x) + 23 * numericValue3;
 		for (let computedValue = -1; computedValue <= 1; computedValue += 2) {
-			let localValue = math36(16 * numericValue3, math35(innerWidth - 16 * numericValue3, projectResult.x + computedValue * total2));
+			let localValue = max(16 * numericValue3, min(innerWidth - 16 * numericValue3, projectResult.x + computedValue * total2));
 			timeValue.save();
-			timeValue.translate(localValue, math36(total + 18 * numericValue3, projectResult.y - 21 * numericValue3 - numericValue2 * 17 * numericValue3));
+			timeValue.translate(localValue, max(total + 18 * numericValue3, projectResult.y - 21 * numericValue3 - numericValue2 * 17 * numericValue3));
 			timeValue.scale(product, product);
 			timeValue.fillStyle = "#ffb222";
 			timeValue.beginPath();
@@ -3004,61 +3004,61 @@
 	}
 	function helperFunction29(timeValue, entry, state, numericValue2, radius, numericValue, alphaValue) {
 		if (numericValue2 < 0 || numericValue2 >= 1) return;
-		let pulseField = state.pulseField, fallbackValue = pulseField === "armor" || state.pulseType === "mech", chosenValue2 = fallbackValue ? "mech" : state.pulseType, conditionFlag = pulseField === "ammo", difference = 1 - (1 - numericValue2) ** 3, product3 = numericValue * (.65 + .35 * math35(1, numericValue2 * 6)), product = math35(1, alphaValue) * math35(1, numericValue2 * 9, (1 - numericValue2) * 3.3), projectResult2 = entry.project(state.x, 0, 0);
+		let pulseField = state.pulseField, fallbackValue = pulseField === "armor" || state.pulseType === "mech", chosenValue2 = fallbackValue ? "mech" : state.pulseType, conditionFlag = pulseField === "ammo", difference = 1 - (1 - numericValue2) ** 3, pulseScale = numericValue * (.65 + .35 * min(1, numericValue2 * 6)), product = min(1, alphaValue) * min(1, numericValue2 * 9, (1 - numericValue2) * 3.3), projectResult2 = entry.project(state.x, 0, 0);
 		if (timeValue.globalAlpha = product, timeValue.beginPath(), chosenValue2 === "gun") {
 			let projectResult = entry.project(state.x + .38, 1.58, 5.95);
-			projectResult.y = math35(projectResult.y, entry.project(state.x, state.mech ? 3.88 : 3.31, 0).y - 42 * numericValue);
+			projectResult.y = min(projectResult.y, entry.project(state.x, state.mech ? 3.88 : 3.31, 0).y - 42 * numericValue);
 			let product = numericValue * (21 + difference * 13);
 			if (conditionFlag) for (let computedValue = -1; computedValue <= 1; computedValue++) {
-				let total = projectResult.x + computedValue * product * .76, total2 = projectResult.y + math37(computedValue) * 8 * product3 + (1 - difference) * 15 * product3;
-				timeValue.moveTo(total - 3 * product3, total2 - 5 * product3);
-				timeValue.lineTo(total, total2 - 13 * product3);
-				timeValue.lineTo(total + 3 * product3, total2 - 5 * product3);
-				timeValue.lineTo(total + 3 * product3, total2 + 6 * product3);
-				timeValue.lineTo(total - 3 * product3, total2 + 6 * product3);
+				let total = projectResult.x + computedValue * product * .76, total2 = projectResult.y + abs(computedValue) * 8 * pulseScale + (1 - difference) * 15 * pulseScale;
+				timeValue.moveTo(total - 3 * pulseScale, total2 - 5 * pulseScale);
+				timeValue.lineTo(total, total2 - 13 * pulseScale);
+				timeValue.lineTo(total + 3 * pulseScale, total2 - 5 * pulseScale);
+				timeValue.lineTo(total + 3 * pulseScale, total2 + 6 * pulseScale);
+				timeValue.lineTo(total - 3 * pulseScale, total2 + 6 * pulseScale);
 				timeValue.closePath();
-				timeValue.moveTo(total, total2 + 12 * product3);
-				timeValue.lineTo(total, total2 + 22 * product3);
+				timeValue.moveTo(total, total2 + 12 * pulseScale);
+				timeValue.lineTo(total, total2 + 22 * pulseScale);
 			}
 			else {
 				for (let numericValue = 0; numericValue < 4; numericValue++) {
-					let total = numericValue * math34 * .5 + difference * 1.64;
-					timeValue.moveTo(projectResult.x + math33(total) * product, projectResult.y + math32(total) * product);
+					let total = numericValue * PI * .5 + difference * 1.64;
+					timeValue.moveTo(projectResult.x + cos(total) * product, projectResult.y + sin(total) * product);
 					timeValue.arc(projectResult.x, projectResult.y, product, total, total + .75);
 				}
-				for (let numericValue = 0; numericValue < 2; numericValue++) helperFunction27(timeValue, projectResult.x, projectResult.y + (numericValue * 12 - 6) * product3, 14 * product3);
+				for (let numericValue = 0; numericValue < 2; numericValue++) helperFunction27(timeValue, projectResult.x, projectResult.y + (numericValue * 12 - 6) * pulseScale, 14 * pulseScale);
 			}
 		} else if (chosenValue2 === "pet") {
 			let petPositionResult = state.petPosition(!!state.pulseItem && state.pulseItem !== state.load.pet, state.pulseItem), projectResult = entry.project(petPositionResult.x, petPositionResult.y + .6, petPositionResult.d), product = (40 + difference * 13) * numericValue;
 			for (let numericValue = 0; numericValue < 6; numericValue++) {
-				let total = numericValue * math34 / 3 + numericValue2 * 2.5;
-				timeValue.moveTo(projectResult.x + math33(total) * product, projectResult.y + math32(total) * product);
-				timeValue.lineTo(projectResult.x + math33(total + .09) * (product + 8 * product3), projectResult.y + math32(total + .09) * (product + 8 * product3));
-				timeValue.lineTo(projectResult.x + math33(total + .2) * product, projectResult.y + math32(total + .2) * product);
+				let total = numericValue * PI / 3 + numericValue2 * 2.5;
+				timeValue.moveTo(projectResult.x + cos(total) * product, projectResult.y + sin(total) * product);
+				timeValue.lineTo(projectResult.x + cos(total + .09) * (product + 8 * pulseScale), projectResult.y + sin(total + .09) * (product + 8 * pulseScale));
+				timeValue.lineTo(projectResult.x + cos(total + .2) * product, projectResult.y + sin(total + .2) * product);
 				timeValue.arc(projectResult.x, projectResult.y, product, total + .2, total + .62);
 			}
 		} else {
-			let chosenValue = chosenValue2 === "support" ? 2.4 : 1.38, projectResult = entry.project(state.x, chosenValue, chosenValue2 === "support" ? 5 + difference * 6 : 0), vCoord = math36(42 * product3, math37(entry.project(state.x + 1.78, chosenValue, 0).x - projectResult2.x));
+			let chosenValue = chosenValue2 === "support" ? 2.4 : 1.38, projectResult = entry.project(state.x, chosenValue, chosenValue2 === "support" ? 5 + difference * 6 : 0), vCoord = max(42 * pulseScale, abs(entry.project(state.x + 1.78, chosenValue, 0).x - projectResult2.x));
 			for (let computedValue = -1; computedValue <= 1; computedValue += 2) {
-				let total = projectResult.x + computedValue * (vCoord + (1 - difference) * 24 * product3), yCoord = projectResult.y;
-				if (fallbackValue) timeValue.moveTo(total - computedValue * 10 * product3, yCoord - 24 * product3), timeValue.lineTo(total, yCoord - 17 * product3), timeValue.lineTo(total, yCoord + 12 * product3), timeValue.lineTo(total - computedValue * 9 * product3, yCoord + 20 * product3), timeValue.moveTo(total + computedValue * 7 * product3, yCoord - 9 * product3), timeValue.lineTo(total + computedValue * 7 * product3, yCoord + 6 * product3);
-				else if (chosenValue2 === "support") for (let numericValue = 0; numericValue < 3; numericValue++) helperFunction27(timeValue, total - computedValue * 16 * product3, yCoord + numericValue * 10 * product3, 11 * product3);
+				let total = projectResult.x + computedValue * (vCoord + (1 - difference) * 24 * pulseScale), yCoord = projectResult.y;
+				if (fallbackValue) timeValue.moveTo(total - computedValue * 10 * pulseScale, yCoord - 24 * pulseScale), timeValue.lineTo(total, yCoord - 17 * pulseScale), timeValue.lineTo(total, yCoord + 12 * pulseScale), timeValue.lineTo(total - computedValue * 9 * pulseScale, yCoord + 20 * pulseScale), timeValue.moveTo(total + computedValue * 7 * pulseScale, yCoord - 9 * pulseScale), timeValue.lineTo(total + computedValue * 7 * pulseScale, yCoord + 6 * pulseScale);
+				else if (chosenValue2 === "support") for (let numericValue = 0; numericValue < 3; numericValue++) helperFunction27(timeValue, total - computedValue * 16 * pulseScale, yCoord + numericValue * 10 * pulseScale, 11 * pulseScale);
 				else if (chosenValue2 === "life") {
-					let difference = yCoord - numericValue2 * 29 * product3;
-					timeValue.moveTo(total - 9 * product3, difference);
-					timeValue.lineTo(total + 9 * product3, difference);
-					timeValue.moveTo(total, difference - 9 * product3);
-					timeValue.lineTo(total, difference + 9 * product3);
+					let difference = yCoord - numericValue2 * 29 * pulseScale;
+					timeValue.moveTo(total - 9 * pulseScale, difference);
+					timeValue.lineTo(total + 9 * pulseScale, difference);
+					timeValue.moveTo(total, difference - 9 * pulseScale);
+					timeValue.lineTo(total, difference + 9 * pulseScale);
 				} else for (let numericValue = 0; numericValue < 3; numericValue++) {
-					let product = computedValue * (numericValue2 * 4.8 + numericValue * math34 * 2 / 3), product2 = 19 * product3;
-					timeValue.moveTo(total + math33(product) * product2, yCoord + math32(product) * product2);
+					let product = computedValue * (numericValue2 * 4.8 + numericValue * PI * 2 / 3), product2 = 19 * pulseScale;
+					timeValue.moveTo(total + cos(product) * product2, yCoord + sin(product) * product2);
 					timeValue.arc(total, yCoord, product2, product, product + 1.28);
 				}
 			}
 		}
-		helperFunction26(timeValue, radius, (chosenValue2 === "life" ? 6 : 4.2) * product3);
+		helperFunction26(timeValue, radius, (chosenValue2 === "life" ? 6 : 4.2) * pulseScale);
 	}
-	var { max: math38, min: math39, abs: math40, sin: math41, cos: math42, PI: math43 } = Math, handler25 = (timeValue) => timeValue.k === "loss" && timeValue.text.startsWith("−"), handler26 = (timeValue) => timeValue.k === "loot" && timeValue.text !== "击破奖励";
+	var { max: max, min: min, abs: abs, sin: sin, cos: cos, PI: PI } = Math, handler25 = (timeValue) => timeValue.k === "loss" && timeValue.text.startsWith("−"), handler26 = (timeValue) => timeValue.k === "loot" && timeValue.text !== "击破奖励";
 	function helperFunction30(timeValue, entry) {
 		if (handler25(timeValue)) return {
 			style: "hurt",
@@ -3117,7 +3117,7 @@
 			life: .81
 		};
 	}
-	var GameClass26 = class {
+	var FieldStats = class {
 		constructor(entry) {
 			this.strip = entry;
 			this.marks = [];
@@ -3166,7 +3166,7 @@
 			if (take.k === "hit" || take.k === "frag" || take.k === "crack") {
 				if (take.d < 1.7 || take.d > 29 || take.k === "frag" && take.n > 3) return;
 				let mark = this.marks[this.marks.length - 1];
-				if (take.k === "frag" && mark && clock - mark.start < .068 && math40(take.x - mark.x) < .3 && math40(take.d - mark.d) < .95) {
+				if (take.k === "frag" && mark && clock - mark.start < .068 && abs(take.x - mark.x) < .3 && abs(take.d - mark.d) < .95) {
 					mark.kill = true;
 					mark.heavy = take.n > 1.3;
 					return;
@@ -3199,8 +3199,8 @@
 			if (this.marks.length = drawConstantValue, !draw5 || !this.marks.length && !this.loot && clock >= this.shockUntil && clock >= this.promote && clock >= this.lineUntil) return false;
 			let drawFallbackValue = size.width || innerWidth, drawFallbackValue2 = size.height || innerHeight;
 			if (draw.save(), draw.lineCap = "round", draw.lineJoin = "round", clock < this.shockUntil) {
-				let drawRatio = (this.shockUntil - clock) / .31, drawProduct = math39(drawFallbackValue * .104, 83 * draw4) * (1.35 - .53 * drawRatio), drawChosenValue2 = this.shield ? "#70e7ff" : "#ff3d29";
-				draw.globalAlpha = math39(.94, draw5 * drawRatio);
+				let drawRatio = (this.shockUntil - clock) / .31, drawProduct = min(drawFallbackValue * .104, 83 * draw4) * (1.35 - .53 * drawRatio), drawChosenValue2 = this.shield ? "#70e7ff" : "#ff3d29";
+				draw.globalAlpha = min(.94, draw5 * drawRatio);
 				for (let drawItem of [-1, 1]) {
 					let drawChosenValue = drawItem < 0 ? drawFallbackValue : 0, createLinearGradientResult = draw.createLinearGradient(drawChosenValue, 0, drawChosenValue + drawProduct * drawItem, 0);
 					createLinearGradientResult.addColorStop(0, drawChosenValue2);
@@ -3218,20 +3218,20 @@
 				}
 			}
 			if (draw6) return clock < this.deferUntil && (this.lineUntil - clock > .87 && (this.lineUntil = clock + 1.05), this.promote - clock > .72 && (this.promote = clock + .9)), draw.restore(), clock < this.shockUntil;
-			let projectResult2 = size.project(draw2.x, draw2.mech ? 1.48 : 1.08, 0), drawProduct = clamp(math40(size.project(draw2.x + 1.04, 0, 0).x - projectResult2.x), 22, 100) * (draw2.mech ? 1.46 : 1.09), drawHandler = (draw, draw2) => math40(projectResult2.x - draw) < drawProduct * 1.24 && math40(projectResult2.y - draw2) < drawProduct * 1.75;
+			let projectResult2 = size.project(draw2.x, draw2.mech ? 1.48 : 1.08, 0), drawProduct = clamp(abs(size.project(draw2.x + 1.04, 0, 0).x - projectResult2.x), 22, 100) * (draw2.mech ? 1.46 : 1.09), drawHandler = (draw, draw2) => abs(projectResult2.x - draw) < drawProduct * 1.24 && abs(projectResult2.y - draw2) < drawProduct * 1.75;
 			for (let mark of this.marks) {
 				if (draw2.gate && mark.d > draw2.gate.d - 2.3) continue;
 				let drawRatio = (clock - mark.start) / .178, projectResult = size.project(mark.x, mark.y, mark.d);
 				if (projectResult.y < drawFallbackValue2 * .17 || projectResult.y > drawFallbackValue2 * .8 || drawHandler(projectResult.x, projectResult.y)) continue;
-				let drawProduct2 = draw4 * (mark.heavy ? 23 : mark.critical ? 19 : mark.kill ? 16 : 11) * (1.1 + math39(.32, drawRatio)), drawProduct = drawProduct2 * (mark.kill ? .18 : .42);
+				let drawProduct2 = draw4 * (mark.heavy ? 23 : mark.critical ? 19 : mark.kill ? 16 : 11) * (1.1 + min(.32, drawRatio)), drawProduct = drawProduct2 * (mark.kill ? .18 : .42);
 				draw.globalAlpha = clamp(draw5 * (1 - drawRatio * drawRatio), 0, 1);
 				draw.beginPath();
 				for (let drawItem2 of [-1, 1]) for (let drawItem of [-1, 1]) draw.moveTo(projectResult.x + drawItem2 * drawProduct, projectResult.y + drawItem * drawProduct), draw.lineTo(projectResult.x + drawItem2 * drawProduct2 * .78, projectResult.y + drawItem * drawProduct2 * .78);
 				if (draw.strokeStyle = "#061524", draw.lineWidth = draw4 * 5.6, draw.stroke(), draw.strokeStyle = mark.glass ? "#84faff" : mark.critical ? "#ffed66" : mark.kill ? "#ffbc4b" : "#fff", draw.lineWidth = draw4 * 2.78, draw.stroke(), mark.critical || mark.glass) {
 					draw.beginPath();
 					for (let drawNumericValue = 0; drawNumericValue < 4; drawNumericValue++) {
-						let drawTotal = drawNumericValue * math43 * .5 + .11 + drawRatio * .35, drawProduct = drawProduct2 * (.61 + drawRatio * .53);
-						draw.moveTo(projectResult.x + drawProduct * math42(drawTotal), projectResult.y + drawProduct * math41(drawTotal));
+						let drawTotal = drawNumericValue * PI * .5 + .11 + drawRatio * .35, drawProduct = drawProduct2 * (.61 + drawRatio * .53);
+						draw.moveTo(projectResult.x + drawProduct * cos(drawTotal), projectResult.y + drawProduct * sin(drawTotal));
 						draw.arc(projectResult.x, projectResult.y, drawProduct, drawTotal, drawTotal + .84);
 					}
 					draw.lineWidth = draw4 * 1.55;
@@ -3240,21 +3240,21 @@
 				mark.kill && (draw.fillStyle = "#fff5dd", draw.fillRect(projectResult.x - draw4 * 2.1, projectResult.y - draw4 * 2.1, draw4 * 4.2, draw4 * 4.2));
 			}
 			if (this.loot) {
-				let loot = this.loot, drawRatio = (clock - this.grabbedAt) / .54, projectResult = size.project(loot.x, math38(.7, loot.y), loot.d), drawChosenValue = projectResult.x < projectResult2.x ? -1 : 1, drawChosenValue2 = loot.d < 2 ? {
+				let loot = this.loot, drawRatio = (clock - this.grabbedAt) / .54, projectResult = size.project(loot.x, max(.7, loot.y), loot.d), drawChosenValue = projectResult.x < projectResult2.x ? -1 : 1, drawChosenValue2 = loot.d < 2 ? {
 					x: projectResult2.x + drawChosenValue * drawProduct * 2.38,
 					y: projectResult2.y - drawProduct * 1.82
 				} : projectResult, drawTotal2 = projectResult2.x + drawChosenValue * drawProduct * 1.31;
 				for (let drawNumericValue = 0; drawNumericValue < 3; drawNumericValue++) {
 					let clampedValue = clamp((drawRatio - .077 * drawNumericValue) * 1.22, 0, 1);
 					if (clampedValue <= 0 || clampedValue >= 1) continue;
-					let drawTotal = drawChosenValue2.x + (drawTotal2 - drawChosenValue2.x) * clampedValue + math41(clampedValue * math43) * (drawNumericValue - 1) * draw4 * 23, drawDifference = drawChosenValue2.y + (projectResult2.y - drawChosenValue2.y) * clampedValue - math41(math43 * clampedValue) * (35 + 12 * drawNumericValue) * draw4;
+					let drawTotal = drawChosenValue2.x + (drawTotal2 - drawChosenValue2.x) * clampedValue + sin(clampedValue * PI) * (drawNumericValue - 1) * draw4 * 23, drawDifference = drawChosenValue2.y + (projectResult2.y - drawChosenValue2.y) * clampedValue - sin(PI * clampedValue) * (35 + 12 * drawNumericValue) * draw4;
 					if (drawHandler(drawTotal, drawDifference)) continue;
 					let drawProduct2 = draw4 * (7 + drawNumericValue * 1.52);
-					draw.globalAlpha = math39(1, draw5 * 1.12);
+					draw.globalAlpha = min(1, draw5 * 1.12);
 					draw.beginPath();
 					for (let drawNumericValue = 0; drawNumericValue < 8; drawNumericValue++) {
-						let drawRatio = drawNumericValue * math43 / 4, drawProduct = drawProduct2 * (drawNumericValue % 2 ? .45 : 1.36);
-						draw.lineTo(drawTotal + math42(drawRatio) * drawProduct, drawDifference + math41(drawRatio) * drawProduct);
+						let drawRatio = drawNumericValue * PI / 4, drawProduct = drawProduct2 * (drawNumericValue % 2 ? .45 : 1.36);
+						draw.lineTo(drawTotal + cos(drawRatio) * drawProduct, drawDifference + sin(drawRatio) * drawProduct);
 					}
 					draw.closePath();
 					draw.fillStyle = "#fff7b7";
@@ -3267,7 +3267,7 @@
 			return this.lineUntil > clock && helperFunction28(draw, size, draw2, 1 - (this.lineUntil - clock) / 1.05, this.rise, draw4, draw5), this.promote > clock && draw2.pulseType !== "troop" && helperFunction29(draw, size, draw2, 1 - (this.promote - clock) / .9, this.tint, draw4, draw5), draw.restore(), true;
 		}
 	};
-	var { min: math44, max: math45, sin: math46, cos: math47, abs: absFn7 } = Math, handler27 = (timeValue, entry, state, ...items) => {
+	var { min: min, max: max, sin: sin, cos: cos, abs: abs } = Math, handler27 = (timeValue, entry, state, ...items) => {
 		let createLinearGradientResult = timeValue.createLinearGradient(0, entry, 0, state);
 		return items.forEach((item, index) => createLinearGradientResult.addColorStop(index / (items.length - 1), item)), createLinearGradientResult;
 	}, localValue7 = new Map(), strokePath = (strokePath2, strokePath3, strokePath4, strokePath5 = 0, strokePath6 = "#081731") => {
@@ -3297,9 +3297,9 @@
 		let product = clamp(radius, 0, 1) * (computedValue - 2);
 		if (product > .25) {
 			timeValue.fillStyle = alphaValue;
-			handler(computedValue2 + 1, computedValue3 + .6, product, 4.62, math44(1.62, product * .3));
+			handler(computedValue2 + 1, computedValue3 + .6, product, 4.62, min(1.62, product * .3));
 			timeValue.fillStyle = "#ffefb7b0";
-			handler(computedValue2 + 2, computedValue3 + .7, math45(0, product - 1), 1.43, .4);
+			handler(computedValue2 + 2, computedValue3 + .7, max(0, product - 1), 1.43, .4);
 			timeValue.fillStyle = "#53162887";
 			for (let numericValue = 1; numericValue < 5; numericValue++) computedValue * numericValue * .2 < product && timeValue.fillRect(computedValue2 + computedValue * numericValue * .2, computedValue3 + .45, 1, 4.5);
 		}
@@ -3344,13 +3344,13 @@
 		"M-15 -11L0 -5 15 -11 11 0 0 13 -11 0Z",
 		"M-14 -12H-6V12H-14ZM6 -12H14V12H6Z",
 		"M-15 -4L-4 -15V-8H11V0H-4V7ZM15 6L5 15V9H-7V3H5V-3Z"
-	], GameClass27 = class {
+	], HudRenderer = class {
 		constructor(entry, state) {
 			this.rig = entry;
 			this.profile = state;
 			this.c = (window.__ER_INK_CV = window.__erCanvas()).getContext("2d", { alpha: true });
 			this.lastHeal = -1;
-			this.feedback = new GameClass26(byId("fieldStats"));
+			this.feedback = new FieldStats(byId("fieldStats"));
 			this.scale = 1;
 			this.time = 0;
 			this.motion = 0;
@@ -3363,9 +3363,9 @@
 			this.inkDirty = false;
 			this.cleared = -1;
 			this.shields = -1;
-			this.lessons = new GameClass25();
-			this.contacts = new GameClass24();
-			this.raid = new GameClass19();
+			this.lessons = new DodgeLessons();
+			this.contacts = new FloatText();
+			this.raid = new RaidTracker();
 			this.danger = false;
 			this.hintUntil = 0;
 			this.word = "";
@@ -3522,36 +3522,36 @@
 				}), this.floats.length > 8 && this.floats.shift());
 			}
 		}
-		gear(gear3) {
-			let load = gear3.load, mastery = gear3.mastery, element = byId("pathDock"), gearHandler = (gear, gear2) => {
-				let buildSlotInfo2 = buildSlotInfo[gear], progressResult = mastery.progress(gear3.marks, gear), gearChosenValue = gear2 && gear3.round >= 3 && mastery.signature(gear) ? dataObject14[gear] : buildSlotInfo2.title;
+		gear(unit) {
+			let load = unit.load, mastery = unit.mastery, element = byId("pathDock"), gearHandler = (gear, gear2) => {
+				let buildSlotInfo2 = buildSlotInfo[gear], progressResult = mastery.progress(unit.marks, gear), gearChosenValue = gear2 && unit.round >= 3 && mastery.signature(gear) ? dataObject14[gear] : buildSlotInfo2.title;
 				return "<span style=\"--ink:" + buildSlotInfo2.color + ";--progress:" + Math.round(progressResult.ratio * 100) + "%\"><i class=\"pathMini badge-" + gear + "\"></i><strong>" + translate(gearChosenValue) + "</strong><b>+" + mastery.bonus[gear] + "%</b></span>";
-			}, gearConditionFlag = mastery.rank[mastery.main] > 0, gearChosenValue = gearConditionFlag ? gearHandler(mastery.main, true) + (mastery.sub && mastery.rank[mastery.sub] ? gearHandler(mastery.sub, false) : "") : "", active = gear3.purist.active;
+			}, gearConditionFlag = mastery.rank[mastery.main] > 0, gearChosenValue = gearConditionFlag ? gearHandler(mastery.main, true) + (mastery.sub && mastery.rank[mastery.sub] ? gearHandler(mastery.sub, false) : "") : "", active = unit.purist.active;
 			active && (gearChosenValue += "<span id=\"pureSkill\" style=\"--ink:" + (active === "gun" ? "#ffcd57" : "#76fcff") + ";--progress:0%\"><strong>✦ " + translate(dataObject9[active]) + "</strong></span>");
 			gearChosenValue !== this.discipline && (element.innerHTML = gearChosenValue, this.discipline = gearChosenValue);
-			setHidden("pathDock", (gearConditionFlag || !!active) && (!gear3.rail.on || gear3.rules === 790));
-			let gearTotal = Object.values(load).join() + gear3.rounds + Object.values(gear3.gearLevel).join(), element2 = byId("insight"), gearItems = [
+			setHidden("pathDock", (gearConditionFlag || !!active) && (!unit.rail.on || unit.rules === 790));
+			let gearTotal = Object.values(load).join() + unit.rounds + Object.values(unit.gearLevel).join(), element2 = byId("insight"), gearItems = [
 				"heat",
 				"volt",
 				"frost",
 				"swarm"
-			].filter((gearItem) => gear3.synergies[gearItem] >= 2).map((gearItem) => "<b style=\"--tone:" + tagInfo[gearItem][1] + "\">" + tagInfo[gearItem][0] + " ×" + gear3.synergies[gearItem] + "</b>"), gearItem = buildSlots.filter((buildSlot) => gear3.levels[buildSlot] >= 3).sort((leftItem, rightItem) => gear3.marks[rightItem] - gear3.marks[leftItem])[0], gearChosenValue2 = gearItem ? chosenHelper11(gear3.levels, gear3.forms, gearItem) || buildSlotInfo[gearItem].title : "";
+			].filter((gearItem) => unit.synergies[gearItem] >= 2).map((gearItem) => "<b style=\"--tone:" + tagInfo[gearItem][1] + "\">" + tagInfo[gearItem][0] + " ×" + unit.synergies[gearItem] + "</b>"), gearItem = buildSlots.filter((buildSlot) => unit.levels[buildSlot] >= 3).sort((leftItem, rightItem) => unit.marks[rightItem] - unit.marks[leftItem])[0], gearChosenValue2 = gearItem ? chosenHelper11(unit.levels, unit.forms, gearItem) || buildSlotInfo[gearItem].title : "";
 			gearItem && gearItems.unshift("<b style=\"--tone:" + buildSlotInfo[gearItem].color + "\">" + gearChosenValue2 + "</b>");
-			this.feedback.setStats(translate("威力 " + gear3.force + "%　射速 " + gear3.rate + "% · " + (1 / gear3.reload).toFixed(1) + "/s　射程 " + gear3.engagement + "m" + (gear3.effect ? "　弹射 " + gear3.effect : "")), gearChosenValue2);
-			this.lastSpeed = gear3.reload;
-			this.lastDistance = gear3.engagement;
+			this.feedback.setStats(translate("威力 " + unit.force + "%　射速 " + unit.rate + "% · " + (1 / unit.reload).toFixed(1) + "/s　射程 " + unit.engagement + "m" + (unit.effect ? "　弹射 " + unit.effect : "")), gearChosenValue2);
+			this.lastSpeed = unit.reload;
+			this.lastDistance = unit.engagement;
 			let joinedText = gearItems.join("");
 			if (this.prevInsight !== joinedText && (this.prevInsight = joinedText, element2.innerHTML = joinedText, translateTree(element2)), setHidden("insight", gearItems.length > 0), this.prevGear === gearTotal) return;
 			this.prevGear = gearTotal;
 			setImage("gunArt", load.gun);
 			setText("gun", moduleById[load.gun].name);
-			setText("bullets", gear3.modules.length ? "融合 ×" + gear3.modules.length : gear3.ammoLights.length > 1 ? "弹效 ×" + gear3.ammoLights.length : load.ammo ? moduleById[load.ammo].name : "标准弹");
-			setText("rounds", "×" + gear3.rounds);
-			let gearTotal2 = "#" + gear3.gun.tint.toString(16).padStart(6, "0");
+			setText("bullets", unit.modules.length ? "融合 ×" + unit.modules.length : unit.ammoLights.length > 1 ? "弹效 ×" + unit.ammoLights.length : load.ammo ? moduleById[load.ammo].name : "标准弹");
+			setText("rounds", "×" + unit.rounds);
+			let gearTotal2 = "#" + unit.gun.tint.toString(16).padStart(6, "0");
 			byId("weapon").style.setProperty("--paint", gearTotal2);
 			byId("gun").style.color = load.gun === "glacier" ? "#9bbdff" : gearTotal2;
-			setHidden("gunLv", gear3.gearLevel.gun > 1);
-			setText("gunLv", gear3.gearLevel.gun + " 阶");
+			setHidden("gunLv", unit.gearLevel.gun > 1);
+			setText("gunLv", unit.gearLevel.gun + " 阶");
 			for (let gearItem of [
 				"troop",
 				"ammo",
@@ -3559,10 +3559,10 @@
 				"suit",
 				"pet"
 			]) {
-				let moduleById2 = moduleById[load[gearItem]], gearLevel = gear3.gearLevel[gearItem], element = byId("gear-" + gearItem);
+				let moduleById2 = moduleById[load[gearItem]], gearLevel = unit.gearLevel[gearItem], element = byId("gear-" + gearItem);
 				if (element.hidden = !moduleById2, !moduleById2) continue;
-				let localValue = gear3.lineup(gearItem).length;
-				element.classList.toggle("paired", gear3.synergies[moduleById2.tag] >= 2);
+				let localValue = unit.lineup(gearItem).length;
+				element.classList.toggle("paired", unit.synergies[moduleById2.tag] >= 2);
 				element.style.setProperty("--slot", tagInfo[moduleById2.tag][1]);
 				setImage("gear-art-" + gearItem, moduleById2.id);
 				setText("gear-title-" + gearItem, localValue > 1 ? {
@@ -3595,7 +3595,7 @@
 			};
 			for (let displayFrontNumericValue = 0; displayFrontNumericValue < 2; displayFrontNumericValue++) {
 				let displayFrontItem = defense[displayFrontNumericValue], displayFrontTotal = displayFrontItem.name + "路 ";
-				displayFrontItem.active ? displayFrontHandler(displayFrontNumericValue, displayFrontTotal + (Math.ceil((displayFrontItem.until - displayFront.t) * 10) * .1).toFixed(1) + "s", math45(Math.floor(displayFrontItem.hold / numericValue7 * 25) / 25, displayFrontItem.defeated / numericValue8), "urgent") : displayFrontItem.flashUntil > displayFront.t ? displayFrontHandler(displayFrontNumericValue, displayFrontTotal + displayFrontItem.message, displayFrontItem.pressure / defense2, displayFrontItem.message === "守住" ? "safe" : "urgent") : displayFrontHandler(displayFrontNumericValue, displayFrontTotal + displayFrontItem.pressure + "/" + defense2, displayFrontItem.pressure / defense2, displayFrontItem.streak ? "risk" : displayFrontItem.pressure / defense2 >= .6 ? "high" : "");
+				displayFrontItem.active ? displayFrontHandler(displayFrontNumericValue, displayFrontTotal + (Math.ceil((displayFrontItem.until - displayFront.t) * 10) * .1).toFixed(1) + "s", max(Math.floor(displayFrontItem.hold / numericValue7 * 25) / 25, displayFrontItem.defeated / numericValue8), "urgent") : displayFrontItem.flashUntil > displayFront.t ? displayFrontHandler(displayFrontNumericValue, displayFrontTotal + displayFrontItem.message, displayFrontItem.pressure / defense2, displayFrontItem.message === "守住" ? "safe" : "urgent") : displayFrontHandler(displayFrontNumericValue, displayFrontTotal + displayFrontItem.pressure + "/" + defense2, displayFrontItem.pressure / defense2, displayFrontItem.streak ? "risk" : displayFrontItem.pressure / defense2 >= .6 ? "high" : "");
 			}
 			defense5 > displayFront.t ? displayFrontHandler(2, "超频 +1积分", 1, "boost") : displayFrontHandler(2, "击破 " + defense3 + "/" + defense4, defense3 / defense4, "reward");
 		}
@@ -3610,7 +3610,7 @@
 						"rate",
 						"force",
 						"squadPower"
-					].includes(field) ? "%" : "", adviceChosenValue2 = forecastResult3 ? "　晋阶 +" + forecastResult3 : "", adviceChosenValue3 = field === "reach" ? advice.engagement + " → " + math44(handler7(advice), advice.engagement + forecastResult2 - forecastResult) : forecastResult + " → " + forecastResult2 + adviceChosenValue;
+					].includes(field) ? "%" : "", adviceChosenValue2 = forecastResult3 ? "　晋阶 +" + forecastResult3 : "", adviceChosenValue3 = field === "reach" ? advice.engagement + " → " + min(handler7(advice), advice.engagement + forecastResult2 - forecastResult) : forecastResult + " → " + forecastResult2 + adviceChosenValue;
 					adviceTextValue = (field === "men" && forecastResult === forecastResult2 && forecastResult4 ? "满编 · 训练 +" + forecastResult4 : fieldNames[field] + "　" + adviceChosenValue3) + adviceChosenValue2;
 					adviceTextValue2 = isPenaltyEffect(chooseResult) ? "warn" : adviceConditionFlag ? "perfect" : "aim";
 				} else {
@@ -3633,41 +3633,41 @@
 			if (incident && incident.kind < 7 && !adviceChosenValue2 && !gate && !advice.warning) {
 				let adviceTotal = (Math.ceil((incident.end - advice.t) * 10) / 10).toFixed(1) + "s", kind = incident.kind, adviceItem = items31[kind];
 				if (kind < 3) {
-					let foundItem = advice.enemies.find((enemy) => enemy.officer && enemy.hp > 0 && enemy.mark < numericValue2), adviceChosenValue = foundItem && absFn7(advice.x - foundItem.x) > 1.76 ? advice.x < foundItem.x ? "右移破盾 →" : "← 左移破盾" : foundItem ? "保持瞄准" : "集中火力";
+					let foundItem = advice.enemies.find((enemy) => enemy.officer && enemy.hp > 0 && enemy.mark < numericValue2), adviceChosenValue = foundItem && abs(advice.x - foundItem.x) > 1.76 ? advice.x < foundItem.x ? "右移破盾 →" : "← 左移破盾" : foundItem ? "保持瞄准" : "集中火力";
 					adviceTextValue = adviceItem + "　" + adviceTotal + "　" + adviceChosenValue;
 				} else if (kind === 3 || kind === 6) {
 					let adviceChosenValue = advice.round >= 32 ? 3 : 2, adviceChosenValue2 = kind === 6 ? " " + (adviceChosenValue - (incident.left || 0)) + "/" + adviceChosenValue : "";
-					adviceTextValue = adviceItem + adviceChosenValue2 + "　" + adviceTotal + "　" + (absFn7(advice.x - incident.x) < numericValue3 ? "保持站位" : advice.x < incident.x ? "向右接取 →" : "← 向左接取");
+					adviceTextValue = adviceItem + adviceChosenValue2 + "　" + adviceTotal + "　" + (abs(advice.x - incident.x) < numericValue3 ? "保持站位" : advice.x < incident.x ? "向右接取 →" : "← 向左接取");
 				} else adviceTextValue = adviceItem + (kind === 4 ? "　优先击破重装" : "　横移迎击两翼");
 				adviceTextValue2 = kind === 3 || kind === 6 ? "perfect" : "aim";
 			}
 			if (incident && incident.kind >= 11 && !advice.warning && !gate) {
-				let sector = advice.sector, adviceChosenValue = absFn7(advice.x - sector.target) < sector.radius ? "" : advice.x < sector.target ? " →" : " ←", fork = sector.fork;
+				let sector = advice.sector, adviceChosenValue = abs(advice.x - sector.target) < sector.radius ? "" : advice.x < sector.target ? " →" : " ←", fork = sector.fork;
 				adviceTextValue = incident.kind === constantValue2 ? fork.task < 0 ? fork.tip : fork.tip + " " + Math.floor(fork.progress * 100) + "%" + adviceChosenValue : sector.title + " " + Math.floor(sector.progress * 100) + "% · " + items17[incident.kind - 11][1] + adviceChosenValue;
 				adviceTextValue2 = "perfect";
 			} else if (!adviceChosenValue2 && !gate && !advice.warning && incident && incident.kind >= 7) {
-				let distance = incident, late = advice.late, adviceTotal = (Math.ceil((distance.end - advice.t) * 10) / 10).toFixed(1) + "s", adviceChosenValue = absFn7(advice.x - late.goal) < 1.35 ? "保持" : advice.x < late.goal ? "向右 →" : "← 向左", adviceChosenValue2 = distance.kind === 7 ? "← 超频支援　回血补甲 →" : distance.kind === 8 ? "跟随光点 " + Math.floor(late.progress * 100) + "%" : adviceChosenValue + " " + (late.count + 1) + "/" + (distance.kind === 9 ? 3 : 4);
+				let distance = incident, late = advice.late, adviceTotal = (Math.ceil((distance.end - advice.t) * 10) / 10).toFixed(1) + "s", adviceChosenValue = abs(advice.x - late.goal) < 1.35 ? "保持" : advice.x < late.goal ? "向右 →" : "← 向左", adviceChosenValue2 = distance.kind === 7 ? "← 超频支援　回血补甲 →" : distance.kind === 8 ? "跟随光点 " + Math.floor(late.progress * 100) + "%" : adviceChosenValue + " " + (late.count + 1) + "/" + (distance.kind === 9 ? 3 : 4);
 				adviceTextValue = items29[distance.kind - 7] + "　" + adviceTotal + "　" + adviceChosenValue2;
 				adviceTextValue2 = "perfect";
 			} else if (advice.boss && advice.duel.active && !advice.warning) {
-				let duel = advice.duel, adviceChosenValue = absFn7(advice.x - duel.target) < 1.39 ? "稳住 " + Math.round(duel.progress * 100) + "%" : advice.x < duel.target ? "右移 →" : "← 左移";
+				let duel = advice.duel, adviceChosenValue = abs(advice.x - duel.target) < 1.39 ? "稳住 " + Math.round(duel.progress * 100) + "%" : advice.x < duel.target ? "右移 →" : "← 左移";
 				adviceTextValue = "反制 " + (duel.index + 1) + "/" + duel.profile.seals.length + "　" + adviceChosenValue + "　" + (Math.ceil(duel.left * 10) / 10).toFixed(1) + "s";
 				adviceTextValue2 = "perfect";
 			} else if (advice.boss && advice.duel.exposed && !advice.warning) adviceTextValue = "破甲 · 集火首领", adviceTextValue2 = "perfect";
 			else if (advice.boss && advice.late.tier && !advice.warning) {
 				let adviceFallbackValue = !advice.physical && advice.half && advice.enemies.find((enemy) => enemy.hp > 0 && enemy.officer >= 4);
-				adviceFallbackValue ? adviceTextValue = "残影蓄力 " + (Math.ceil(math45(0, adviceFallbackValue.nextPulse) * 10) / 10).toFixed(1) + "s　" + (absFn7(advice.x - adviceFallbackValue.x) < 1.42 ? "集中火力" : adviceFallbackValue.x < advice.x ? "← 集火左侧" : "集火右侧 →") : advice.late.weak && (adviceTextValue = "对准弱点 " + Math.floor(advice.late.lock / .47 * 100) + "%　" + (absFn7(advice.x - advice.late.markX) < 1.42 ? "保持站位" : advice.late.markX < advice.x ? "← 向左" : "向右 →"));
+				adviceFallbackValue ? adviceTextValue = "残影蓄力 " + (Math.ceil(max(0, adviceFallbackValue.nextPulse) * 10) / 10).toFixed(1) + "s　" + (abs(advice.x - adviceFallbackValue.x) < 1.42 ? "集中火力" : adviceFallbackValue.x < advice.x ? "← 集火左侧" : "集火右侧 →") : advice.late.weak && (adviceTextValue = "对准弱点 " + Math.floor(advice.late.lock / .47 * 100) + "%　" + (abs(advice.x - advice.late.markX) < 1.42 ? "保持站位" : advice.late.markX < advice.x ? "← 向左" : "向右 →"));
 			}
 			let first = this.avoid.first, warning = advice.warning;
 			if (warning?.weapon) adviceTextValue = totalHelper7(warning.weapon, advice.x), adviceTextValue2 = adviceTextValue.includes("已避开") ? "aim" : warning.weapon.fired ? "warn" : "aim";
 			else if (warning?.style !== undefined && (!first || first.kind === "zone")) {
-				let adviceTotal = (Math.ceil(warning.ttl * 10) / 10).toFixed(1) + "s", someResult = warning.spots.some((spot) => absFn7(spot - advice.x) < warning.radius), adviceChosenValue = (warning.safe ?? 0) > advice.x ? warning.hold ? "右移蓄盾 →" : "向右躲 →" : warning.hold ? "← 左移蓄盾" : "← 向左躲", adviceChosenValue2 = warning.total && warning.total > 1 ? " " + warning.step + "/" + warning.total : "", adviceChosenValue3 = warning.hold ? (warning.charge || 0) >= warning.hold ? "盾已满 · 保持" : "蓄盾 " + Math.floor((warning.charge || 0) / warning.hold * 100) + "%" : "", starCollectibleResult = starCollectible(warning), adviceFallbackValue = warning.star !== undefined && !warning.touched && !starCollectibleResult, adviceChosenValue4 = warning.wind && warning.ttl > warning.time * .63 ? warning.wind > 0 ? "横风向右 →" : "← 横风向左" : starCollectibleResult ? warning.star < advice.x ? "← 先碰金星" : "先碰金星 →" : warning.tracking ? "先引开，等锁定" : someResult ? adviceChosenValue : adviceFallbackValue ? "留意追击" : adviceChosenValue3 || "已避开", adviceChosenValue5 = warning.pursuit ? "" : adviceFallbackValue ? "漏接金星" : warning.touched ? "已接星" : warning.label || getBoss(advice.round).skill;
+				let adviceTotal = (Math.ceil(warning.ttl * 10) / 10).toFixed(1) + "s", someResult = warning.spots.some((spot) => abs(spot - advice.x) < warning.radius), adviceChosenValue = (warning.safe ?? 0) > advice.x ? warning.hold ? "右移蓄盾 →" : "向右躲 →" : warning.hold ? "← 左移蓄盾" : "← 向左躲", adviceChosenValue2 = warning.total && warning.total > 1 ? " " + warning.step + "/" + warning.total : "", adviceChosenValue3 = warning.hold ? (warning.charge || 0) >= warning.hold ? "盾已满 · 保持" : "蓄盾 " + Math.floor((warning.charge || 0) / warning.hold * 100) + "%" : "", starCollectibleResult = starCollectible(warning), adviceFallbackValue = warning.star !== undefined && !warning.touched && !starCollectibleResult, adviceChosenValue4 = warning.wind && warning.ttl > warning.time * .63 ? warning.wind > 0 ? "横风向右 →" : "← 横风向左" : starCollectibleResult ? warning.star < advice.x ? "← 先碰金星" : "先碰金星 →" : warning.tracking ? "先引开，等锁定" : someResult ? adviceChosenValue : adviceFallbackValue ? "留意追击" : adviceChosenValue3 || "已避开", adviceChosenValue5 = warning.pursuit ? "" : adviceFallbackValue ? "漏接金星" : warning.touched ? "已接星" : warning.label || getBoss(advice.round).skill;
 				adviceTextValue = (warning.fatal ? warning.tracking === 0 ? "必杀锁定" : "必杀" : adviceChosenValue5) + adviceChosenValue2 + "　" + adviceTotal + "　" + adviceChosenValue4;
 				adviceTextValue2 = warning.tracking || starCollectibleResult ? "perfect" : someResult ? "warn" : "aim";
 				warning.art && (adviceTextValue = adviceTotal + "　" + chosenHelper42(warning, warning.art, advice.x), warning.art.open && !someResult && (adviceTextValue2 = "perfect"));
 			} else if (first) {
 				let adviceDifference = this.avoid.target - advice.x, adviceChosenValue = adviceDifference < -.02 ? "← 向左躲" : adviceDifference > .02 ? "向右躲 →" : advice.energy === 100 && !advice.surgeCD ? "呼叫支援" : "注意走位", adviceItem = {
-					zone: advice.warning?.flank || advice.warning?.label || (advice.warning?.heavy ? "破甲重击" : advice.raidCost > 2 && advice.armor ? "重击 −" + math44(advice.armor, advice.raidCost) + "盾" : "红区"),
+					zone: advice.warning?.flank || advice.warning?.label || (advice.warning?.heavy ? "破甲重击" : advice.raidCost > 2 && advice.armor ? "重击 −" + min(advice.armor, advice.raidCost) + "盾" : "红区"),
 					shot: "来弹",
 					block: "路障",
 					bot: "冲撞"
@@ -3803,7 +3803,7 @@
 					let foundItem = railUI.enemies.find((enemy) => enemy.trait === 24 && enemy.hp > 0);
 					if (foundItem) {
 						let railUIDifference = foundItem.base - railUI.x;
-						railUITextValue2 = absFn7(railUIDifference) < 1.95 ? "守住位置 · 击破窃能者" : railUIDifference > 0 ? "右移保护电芯 →" : "← 左移保护电芯";
+						railUITextValue2 = abs(railUIDifference) < 1.95 ? "守住位置 · 击破窃能者" : railUIDifference > 0 ? "右移保护电芯 →" : "← 左移保护电芯";
 						railUINumericValue = 1 - foundItem.mark;
 						railUITextValue3 = "red";
 					} else railUINumericValue = rail.cells / 6, railUITextValue2 = railUI.boss ? "击退车顶首领" : rail.cells >= constantValue5 ? "多守一枚 · 撞击更强" : "守住 4 枚 · 提防跳帮";
@@ -3820,10 +3820,10 @@
 			if (incident && !railUIFallbackValue && !railUI.boss && !railUI.gate && !railUIFallbackValue3 && incident.kind < 7 && !rail.guard) if (railUITextValue = items31[incident.kind], railUITextValue3 = "blue", railUINumericValue = clamp((incident.end - railUITimeValue) / (incident.end - incident.time), 0, 1), incident.kind === 3 || incident.kind === 6) {
 				railUITextValue3 = "gold";
 				let railUIChosenValue = incident.x > railUI.x ? "向右接取 →" : "← 向左接取";
-				railUITextValue2 = (absFn7(railUI.x - incident.x) < numericValue3 ? "保持站位" : railUIChosenValue) + " " + Math.max(0, incident.end - railUITimeValue).toFixed(1) + "s";
+				railUITextValue2 = (abs(railUI.x - incident.x) < numericValue3 ? "保持站位" : railUIChosenValue) + " " + Math.max(0, incident.end - railUITimeValue).toFixed(1) + "s";
 			} else if (incident.kind < 3) {
 				let foundItem = railUI.enemies.find((enemy) => enemy.officer && enemy.hp > 0 && enemy.mark < numericValue2);
-				railUITextValue2 = foundItem ? absFn7(railUI.x - foundItem.x) < 1.76 ? "保持瞄准 · 破盾" : railUI.x < foundItem.x ? "右移破盾 →" : "← 左移破盾" : "集火击破 · 获得超频";
+				railUITextValue2 = foundItem ? abs(railUI.x - foundItem.x) < 1.76 ? "保持瞄准 · 破盾" : railUI.x < foundItem.x ? "右移破盾 →" : "← 左移破盾" : "集火击破 · 获得超频";
 			} else railUITextValue2 = incident.kind === 4 ? "优先击破重装" : "横移迎击两翼";
 			setHidden("job", !railUIFallbackValue3 && (!railUIFallbackValue2 || railUIFallbackValue));
 			let element = byId("job");
@@ -3910,7 +3910,7 @@
 			}
 		}
 		targetMark(targetMark, targetMark2) {
-			let colorValue = this.c, radius = this.rig, projectResult = radius.project(targetMark.x, .05, 0), absFn7Result = absFn7(radius.project(targetMark.x + 1, .05, 0).x - projectResult.x), options = math45(6, absFn7Result * enemyRadius), first = this.avoid.first, targetMarkChosenValue = waveClear(targetMark) || first && (first.eta >= targetMark.invincible || first.kind === "zone" && targetMark.warning?.fatal) ? "#ff7241" : "#ffdb36", projectResult2 = radius.project(targetMark.x, targetMark.mech ? 3.13 : 2.68, 0), clampedValue = clamp(targetMark2, .72, 1.69);
+			let colorValue = this.c, radius = this.rig, projectResult = radius.project(targetMark.x, .05, 0), absFn7Result = abs(radius.project(targetMark.x + 1, .05, 0).x - projectResult.x), options = max(6, absFn7Result * enemyRadius), first = this.avoid.first, targetMarkChosenValue = waveClear(targetMark) || first && (first.eta >= targetMark.invincible || first.kind === "zone" && targetMark.warning?.fatal) ? "#ff7241" : "#ffdb36", projectResult2 = radius.project(targetMark.x, targetMark.mech ? 3.13 : 2.68, 0), clampedValue = clamp(targetMark2, .72, 1.69);
 			if (colorValue.save(), colorValue.lineJoin = "round", colorValue.lineCap = "round", colorValue.save(), colorValue.translate(projectResult.x, projectResult.y), colorValue.lineWidth = 6 * clampedValue, colorValue.strokeStyle = "#091628", colorValue.beginPath(), colorValue.arc(0, 0, options, 0, Math.PI * 2), colorValue.stroke(), colorValue.lineWidth = 3.2 * clampedValue, colorValue.strokeStyle = targetMarkChosenValue, colorValue.stroke(), colorValue.fillStyle = "#ffcf203d", colorValue.fill(), colorValue.beginPath(), colorValue.arc(0, 0, 4.8 * clampedValue, 0, Math.PI * 2), colorValue.fillStyle = "white", colorValue.fill(), colorValue.strokeStyle = "#15203b", colorValue.lineWidth = 2.4 * clampedValue, colorValue.stroke(), colorValue.restore(), targetMark.warning?.weapon || targetMark.hazards.length) {
 				colorValue.restore();
 				return;
@@ -3933,8 +3933,8 @@
 			colorValue.globalAlpha = clamp((1 - messageRatio) * 4, 0, 1);
 			let messageTotal = .96 + .138 * Math.sin(Math.min(Math.PI, 16 * message.t));
 			colorValue.scale(messageTotal, messageTotal);
-			let messageChosenValue = message5 ? allModules.find((allModule) => messageEntry.text.startsWith(allModule.name)) : undefined, messageChosenValue2 = messageEntry.color ? "#" + messageEntry.color.toString(16).padStart(6, "0") : "#ffd157", uCoord = math44(this.rig.width * .88, (messageEntry.text.length + (messageChosenValue ? 4.16 : 2.7)) * message3);
-			if (message3 = math44(message3, (uCoord - 1.48 * message3) / (messageEntry.text.length * .955)), messageChosenValue) colorValue.save(), colorValue.scale(uCoord / 400, message3 / 30), strokePath(colorValue, "M-200 0 L-170 -37H200L169 37H-200Z", handler27(colorValue, -40, 32, "#142c49ef", "#081628f8"), 3, messageChosenValue2), colorValue.restore(), imageBank[messageChosenValue.id]?.naturalWidth && colorValue.drawImage(imageBank[messageChosenValue.id], -uCoord * .439, -message3 * 1.33, message3 * 3.11, message3 * 2.31), drawLabel(colorValue, messageEntry.text, message3 * 1.23, -message3 * .38, message3, "#ffffff", 4), drawLabel(colorValue, messageChosenValue.note, message3 * 1.23, message3 * .562, message3 * .54, messageChosenValue2, 2);
+			let messageChosenValue = message5 ? allModules.find((allModule) => messageEntry.text.startsWith(allModule.name)) : undefined, messageChosenValue2 = messageEntry.color ? "#" + messageEntry.color.toString(16).padStart(6, "0") : "#ffd157", uCoord = min(this.rig.width * .88, (messageEntry.text.length + (messageChosenValue ? 4.16 : 2.7)) * message3);
+			if (message3 = min(message3, (uCoord - 1.48 * message3) / (messageEntry.text.length * .955)), messageChosenValue) colorValue.save(), colorValue.scale(uCoord / 400, message3 / 30), strokePath(colorValue, "M-200 0 L-170 -37H200L169 37H-200Z", handler27(colorValue, -40, 32, "#142c49ef", "#081628f8"), 3, messageChosenValue2), colorValue.restore(), imageBank[messageChosenValue.id]?.naturalWidth && colorValue.drawImage(imageBank[messageChosenValue.id], -uCoord * .439, -message3 * 1.33, message3 * 3.11, message3 * 2.31), drawLabel(colorValue, messageEntry.text, message3 * 1.23, -message3 * .38, message3, "#ffffff", 4), drawLabel(colorValue, messageChosenValue.note, message3 * 1.23, message3 * .562, message3 * .54, messageChosenValue2, 2);
 			else if (messageEntry.k === "boss" || messageEntry.k === "alarm" || messageEntry.k === "rank") {
 				let messageConditionFlag = messageEntry.k === "boss", messageFallbackValue = messageConditionFlag || messageEntry.k === "alarm", messageProduct = uCoord * .5, messageChosenValue = messageFallbackValue ? "#ff7948" : messageChosenValue2;
 				colorValue.save();
@@ -3977,7 +3977,7 @@
 			}
 			if (incident && incident.kind >= 11) {
 				this.inkDirty = true;
-				let sector = objective.sector, projectResult = radius.project(sector.target, .16, 4.35), projectResult2 = radius.project(sector.target + sector.radius, .16, 4.35), absFn7Result = absFn7(projectResult.x - projectResult2.x), objectiveChosenValue = sector.hot ? "#6affed" : "#ffc44e";
+				let sector = objective.sector, projectResult = radius.project(sector.target, .16, 4.35), projectResult2 = radius.project(sector.target + sector.radius, .16, 4.35), absFn7Result = abs(projectResult.x - projectResult2.x), objectiveChosenValue = sector.hot ? "#6affed" : "#ffc44e";
 				colorValue.save();
 				colorValue.translate(projectResult.x, projectResult.y);
 				colorValue.beginPath();
@@ -3997,8 +3997,8 @@
 			}
 			if (objective.boss && objective.duel.active) {
 				this.inkDirty = true;
-				let duel = objective.duel, projectResult = radius.project(duel.target, .17, 8.2), absFn7Result = absFn7(radius.project(duel.target + 1.39, .17, 8.2).x - projectResult.x), clampedValue = clamp(objective2, .72, 1.54);
-				if (absFn7(duel.target - objective.x) < 1.4) {
+				let duel = objective.duel, projectResult = radius.project(duel.target, .17, 8.2), absFn7Result = abs(radius.project(duel.target + 1.39, .17, 8.2).x - projectResult.x), clampedValue = clamp(objective2, .72, 1.54);
+				if (abs(duel.target - objective.x) < 1.4) {
 					colorValue.save();
 					colorValue.strokeStyle = "#95ffeb";
 					colorValue.lineWidth = 2.3 * clampedValue;
@@ -4036,7 +4036,7 @@
 			if (!late.tier) return;
 			if (objective.boss && late.weak && late.weak.hp > 0) {
 				this.inkDirty = true;
-				let weak = late.weak, projectResult = radius.project(late.markX, weak.y, weak.d), clampedValue = clamp(absFn7(radius.project(late.markX + .94, weak.y, weak.d).x - projectResult.x), 13 * objective2, 33 * objective2);
+				let weak = late.weak, projectResult = radius.project(late.markX, weak.y, weak.d), clampedValue = clamp(abs(radius.project(late.markX + .94, weak.y, weak.d).x - projectResult.x), 13 * objective2, 33 * objective2);
 				colorValue.save();
 				colorValue.translate(projectResult.x, projectResult.y);
 				colorValue.lineWidth = 2.2 * objective2;
@@ -4066,7 +4066,7 @@
 			this.inkDirty = true;
 			let objectiveConditionFlag2 = incident.kind === 7, objectiveChosenValue = objectiveConditionFlag2 ? 2 : 1, clampedValue = clamp(objective2, .72, 1.48);
 			for (let objectiveConstantValue = 0; objectiveConstantValue < objectiveChosenValue; objectiveConstantValue++) {
-				let objectiveChosenValue = objectiveConditionFlag2 ? objectiveConstantValue ? 3.22 : -3.22 : late.goal, projectResult = radius.project(objectiveChosenValue, .12, 8.25), objectiveConditionFlag = absFn7(objective.x - objectiveChosenValue) < 1.45, objectiveChosenValue2 = objectiveConditionFlag2 ? objectiveConstantValue ? "#74fbbc" : "#ffca52" : incident.kind === 8 ? "#5df5ff" : incident.kind === 9 ? "#ffda60" : "#f5a2ff", objectiveChosenValue3 = objectiveConditionFlag2 ? late.count === Math.sign(objectiveChosenValue) ? late.progress : 0 : incident.kind === 10 ? late.count / 4 : late.progress;
+				let objectiveChosenValue = objectiveConditionFlag2 ? objectiveConstantValue ? 3.22 : -3.22 : late.goal, projectResult = radius.project(objectiveChosenValue, .12, 8.25), objectiveConditionFlag = abs(objective.x - objectiveChosenValue) < 1.45, objectiveChosenValue2 = objectiveConditionFlag2 ? objectiveConstantValue ? "#74fbbc" : "#ffca52" : incident.kind === 8 ? "#5df5ff" : incident.kind === 9 ? "#ffda60" : "#f5a2ff", objectiveChosenValue3 = objectiveConditionFlag2 ? late.count === Math.sign(objectiveChosenValue) ? late.progress : 0 : incident.kind === 10 ? late.count / 4 : late.progress;
 				colorValue.save();
 				colorValue.translate(projectResult.x, projectResult.y);
 				colorValue.scale(clampedValue, clampedValue);
@@ -4111,7 +4111,7 @@
 				colorValue.translate(projectResult.x, projectResult.y);
 				colorValue.scale(telegraph2, telegraph2);
 				colorValue.beginPath();
-				colorValue.arc(0, 0, 21 + 2 * math46(telegraph.t * 9), 0, Math.PI * 2);
+				colorValue.arc(0, 0, 21 + 2 * sin(telegraph.t * 9), 0, Math.PI * 2);
 				colorValue.strokeStyle = "#ffe379";
 				colorValue.lineWidth = 2;
 				colorValue.stroke();
@@ -4131,16 +4131,16 @@
 				warning.hold && (strokePath(colorValue, "M0 -12L11 -8 9 5 0 13 -9 5 -11 -8Z", "#1c6c68", 2, "#8dffe1"), colorValue.fillStyle = "#092137", colorValue.fillRect(-23, 17, 46, 8), colorValue.fillStyle = "#7bffe1", colorValue.fillRect(-21, 19, 42 * (warning.charge || 0) / warning.hold, 4));
 			}
 			if (colorValue.restore(), colorValue.save(), warning.art && helperFunction18(colorValue, radius, warning, warning.art, telegraph2), warning.style !== undefined) {
-				let getBossResult = getBoss(telegraph.round), bossPalette2 = bossPalette[warning.style], projectResult3 = radius.project(telegraph.x, .05, 0), projectResult4 = radius.project(telegraph.x, telegraph.mech ? 3.13 : 2.68, 0), uCoord = math45(24 * telegraph2, absFn7(radius.project(telegraph.x + .83, .05, 0).x - projectResult3.x));
+				let getBossResult = getBoss(telegraph.round), bossPalette2 = bossPalette[warning.style], projectResult3 = radius.project(telegraph.x, .05, 0), projectResult4 = radius.project(telegraph.x, telegraph.mech ? 3.13 : 2.68, 0), uCoord = max(24 * telegraph2, abs(radius.project(telegraph.x + .83, .05, 0).x - projectResult3.x));
 				if (!fallbackHelper4(warning)) for (let spot of warning.spots) {
-					let projectResult = radius.project(spot, .1, 1.45), projectResult2 = radius.project(spot, warning.style === 0 ? 11 * (1 - telegraphDifference3 * telegraphDifference3) : warning.style === 8 ? 9 * (1 - telegraphDifference3) : 1.18, warning.style === 6 ? -5 + 6 * telegraphDifference3 : 1.45 + (warning.style === 0 || warning.style === 8 ? 0 : 17 * (1 - telegraphDifference3))), keyIndex = math45(absFn7(projectResult2.x - projectResult3.x) - uCoord, projectResult4.y - projectResult2.y - 32 * telegraph2, projectResult2.y - projectResult3.y - uCoord);
+					let projectResult = radius.project(spot, .1, 1.45), projectResult2 = radius.project(spot, warning.style === 0 ? 11 * (1 - telegraphDifference3 * telegraphDifference3) : warning.style === 8 ? 9 * (1 - telegraphDifference3) : 1.18, warning.style === 6 ? -5 + 6 * telegraphDifference3 : 1.45 + (warning.style === 0 || warning.style === 8 ? 0 : 17 * (1 - telegraphDifference3))), keyIndex = max(abs(projectResult2.x - projectResult3.x) - uCoord, projectResult4.y - projectResult2.y - 32 * telegraph2, projectResult2.y - projectResult3.y - uCoord);
 					if (keyIndex <= 0) continue;
 					let telegraphDifference = projectResult2.x - projectResult.x, telegraphDifference2 = projectResult2.y - projectResult.y;
 					colorValue.save();
 					colorValue.translate(projectResult2.x, projectResult2.y);
 					colorValue.rotate(Math.atan2(-telegraphDifference, telegraphDifference2));
 					colorValue.scale(telegraph2, telegraph2);
-					colorValue.globalAlpha = .92 * math44(1, keyIndex / (15 * telegraph2));
+					colorValue.globalAlpha = .92 * min(1, keyIndex / (15 * telegraph2));
 					warning.style === 0 ? (strokePath(colorValue, "M-9 0L-13 20 -5 13 0 49 8 19 12 26 9 0Z", "#ff5b1b", 2, "#c23517"), strokePath(colorValue, "M-10 0L-5 -9 5 -10 11 1 6 9 0 24 -6 8Z", "#ffcf44", 2, "#ff8021"), strokePath(colorValue, "M-6 0 L-1 -6 6 -2 1 9Z", "#fff4c0")) : warning.style === 1 || warning.style === 6 ? strokePath(colorValue, "M-6 -9L-2 -14H2L6 -9V8L3 13H-3L-6 8Z", bossPalette2, 2, "#52142a") : (strokePath(colorValue, items53[warning.style], bossPalette2, 3, "#122040"), strokePath(colorValue, "M0 -6L3 0 0 6 -3 0Z", "#fff"));
 					colorValue.restore();
 				}
@@ -4154,13 +4154,13 @@
 			colorValue.restore();
 		}
 		draw(draw, draw2) {
-			let width = this.rig.width, height = this.rig.height, colorValue = this.c, clampedValue = clamp(math44(height / 800, width / 708), .61, 1.74), drawConditionFlag = width < height;
+			let width = this.rig.width, height = this.rig.height, colorValue = this.c, clampedValue = clamp(min(height / 800, width / 708), .61, 1.74), drawConditionFlag = width < height;
 			this.time += draw2;
 			this.inkDirty && colorValue.clearRect(0, 0, width, height);
 			this.inkDirty = this.feedback.draw(colorValue, this.rig, draw, draw2, clampedValue, this.motionOK ? this.profile.fx : 0, !!(this.avoid.first || draw.warning || draw.hazards.length));
 			this.motionOK && flagHelper2(colorValue, this.rig, draw, clampedValue, this.profile.fx * (byId("scene").dataset.renderer === "canvas2d" ? 1 : .47)) && (this.inkDirty = true);
 			draw.warning && (this.inkDirty = true);
-			let drawChosenValue = this.motionOK && !draw.warning && !this.avoid.first ? clamp(this.motion + absFn7(draw.steer.bank) * .21 + +(draw.overdrive > 0) * .1, 0, 1) * this.profile.fx : 0;
+			let drawChosenValue = this.motionOK && !draw.warning && !this.avoid.first ? clamp(this.motion + abs(draw.steer.bank) * .21 + +(draw.overdrive > 0) * .1, 0, 1) * this.profile.fx : 0;
 			if (drawChosenValue > .04) {
 				this.inkDirty = true;
 				colorValue.save();
@@ -4174,7 +4174,7 @@
 					colorValue.lineWidth = clampedValue * (.78 + drawNumericValue % 3 * .815);
 					colorValue.beginPath();
 					for (let drawValue = drawNumericValue; drawValue < 48; drawValue += 8) {
-						let drawProduct = drawValue * 1.71, drawProduct2 = math47(drawProduct) * width, drawProduct3 = math46(drawProduct) * height;
+						let drawProduct = drawValue * 1.71, drawProduct2 = cos(drawProduct) * width, drawProduct3 = sin(drawProduct) * height;
 						colorValue.moveTo(drawProduct2 * drawTotal, drawProduct3 * drawTotal);
 						colorValue.lineTo(drawProduct2 * (drawTotal + drawTotal2), drawProduct3 * (drawTotal + drawTotal2));
 					}
@@ -4182,18 +4182,18 @@
 				}
 				colorValue.restore();
 			}
-			if (this.motion = math45(0, this.motion - draw2 * 1.85), draw.chest && draw.chest.age > .38 && draw.chest.d > 3) {
+			if (this.motion = max(0, this.motion - draw2 * 1.85), draw.chest && draw.chest.age > .38 && draw.chest.d > 3) {
 				this.inkDirty = true;
 				let chest = draw.chest, projectResult = this.rig.project(chest.x, chest.y + 2.79, chest.d);
 				projectResult && drawLabel(colorValue, "首领宝箱", clamp(projectResult.x, 54 * clampedValue, this.rig.width - 54 * clampedValue), projectResult.y, 21 * clampedValue, "#ffe998", 4);
 			}
 			if (draw.coreDrop > 0 && draw.live) {
 				this.inkDirty = true;
-				let coreX = draw.coreX, drawProduct = 8.64 * draw.coreDrop, projectResult = this.rig.project(coreX, .81 + .14 * math46(draw.t * 8), drawProduct), drawProduct3 = clampedValue * (drawConditionFlag ? 16 : 23) * (1.24 - .156 * draw.coreDrop);
-				if (!(absFn7(draw.x - coreX) < 1.58 && drawProduct < 4)) {
+				let coreX = draw.coreX, drawProduct = 8.64 * draw.coreDrop, projectResult = this.rig.project(coreX, .81 + .14 * sin(draw.t * 8), drawProduct), drawProduct3 = clampedValue * (drawConditionFlag ? 16 : 23) * (1.24 - .156 * draw.coreDrop);
+				if (!(abs(draw.x - coreX) < 1.58 && drawProduct < 4)) {
 					colorValue.save();
 					colorValue.translate(projectResult.x, projectResult.y);
-					colorValue.rotate(math46(draw.t * 4) * .15);
+					colorValue.rotate(sin(draw.t * 4) * .15);
 					colorValue.globalAlpha = draw.warning || this.avoid.first ? .6 : 1;
 					colorValue.fillStyle = "#492305";
 					colorValue.strokeStyle = "#ffcf39";
@@ -4208,7 +4208,7 @@
 					colorValue.beginPath();
 					for (let drawNumericValue = 0; drawNumericValue < 10; drawNumericValue++) {
 						let drawProduct = (drawNumericValue * .2 - .5) * Math.PI, drawProduct2 = drawProduct3 * (drawNumericValue % 2 ? .4 : .89);
-						colorValue.lineTo(math47(drawProduct) * drawProduct2, math46(drawProduct) * drawProduct2);
+						colorValue.lineTo(cos(drawProduct) * drawProduct2, sin(drawProduct) * drawProduct2);
 					}
 					colorValue.closePath();
 					colorValue.fill();
@@ -4225,14 +4225,14 @@
 			let incident = draw.incident;
 			if ((incident?.kind === 3 || incident?.kind === 6) && !draw.warning && !this.avoid.first) {
 				this.inkDirty = true;
-				let projectResult = this.rig.project(incident.x, .12, 3.6), projectResult2 = this.rig.project(incident.x + numericValue3, .12, 3.6), absFn7Result = absFn7(projectResult.x - projectResult2.x);
+				let projectResult = this.rig.project(incident.x, .12, 3.6), projectResult2 = this.rig.project(incident.x + numericValue3, .12, 3.6), absFn7Result = abs(projectResult.x - projectResult2.x);
 				colorValue.save();
 				colorValue.strokeStyle = "#ffe486";
 				colorValue.lineWidth = 3 * clampedValue;
 				colorValue.beginPath();
 				colorValue.ellipse(projectResult.x, projectResult.y, absFn7Result, absFn7Result * .46, 0, 0, Math.PI * 2);
 				colorValue.stroke();
-				absFn7(incident.x - draw.x) > numericValue3 && drawLabel(colorValue, "补给", projectResult.x, projectResult.y, 19 * clampedValue, "#ffe580", 3);
+				abs(incident.x - draw.x) > numericValue3 && drawLabel(colorValue, "补给", projectResult.x, projectResult.y, 19 * clampedValue, "#ffe580", 3);
 				colorValue.restore();
 			}
 			let drawConstantValue = 0;
@@ -4240,7 +4240,7 @@
 				if (enemy.d < -.08 || enemy.d > 30 || enemy.hp <= 0 || !enemy.trait && !enemy.elite && enemy.kind !== "cache" && enemy.kind !== "block" && enemy.kind !== "node" || enemy.trait >= 21 || enemy.trait && (enemy.d < 4.8 || enemy.trait >= 8 && enemy.trait <= 10) || draw.gate && enemy.d > draw.gate.d + .45) continue;
 				if (enemy.officer && !draw.warning) {
 					this.inkDirty = true;
-					let projectResult = this.rig.project(enemy.x, 3.92, enemy.d), drawValue = math45(clampedValue, .72), projectResultXCoord = projectResult.x, projectResultYCoord = projectResult.y, drawConditionFlag = enemy.mark < numericValue2, drawChosenValue = enemy.officer >= 4 ? "#f5a8ff" : drawConditionFlag ? "#ffce39" : "#5bffde";
+					let projectResult = this.rig.project(enemy.x, 3.92, enemy.d), drawValue = max(clampedValue, .72), projectResultXCoord = projectResult.x, projectResultYCoord = projectResult.y, drawConditionFlag = enemy.mark < numericValue2, drawChosenValue = enemy.officer >= 4 ? "#f5a8ff" : drawConditionFlag ? "#ffce39" : "#5bffde";
 					colorValue.save();
 					colorValue.translate(projectResultXCoord, projectResultYCoord);
 					colorValue.scale(drawValue, drawValue);
@@ -4270,7 +4270,7 @@
 				this.inkDirty = true;
 				let projectResult = this.rig.project(float.e.x, 2.24, float.e.d);
 				colorValue.globalAlpha = clamp(2.7 * (1 - float.t / float.life), 0, 1);
-				let drawChosenValue = float.e.k === "perfect" ? "#fff34e" : "#ffdc6d", projectResult2 = this.rig.project(draw.x, draw.mech ? 3.65 : 3.29, 0), drawValue = math44(projectResult.y - (36 + float.t * 76) * clampedValue, projectResult2.y - 42 * clampedValue);
+				let drawChosenValue = float.e.k === "perfect" ? "#fff34e" : "#ffdc6d", projectResult2 = this.rig.project(draw.x, draw.mech ? 3.65 : 3.29, 0), drawValue = min(projectResult.y - (36 + float.t * 76) * clampedValue, projectResult2.y - 42 * clampedValue);
 				draw.gate && drawValue < height * .43 || drawLabel(colorValue, float.e.text, clamp(projectResult.x, 52, width - 52), drawValue, clampedValue * 21, drawChosenValue, 4.4);
 				float.t += draw2;
 			}

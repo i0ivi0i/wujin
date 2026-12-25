@@ -81,7 +81,7 @@ var AudioLayer = (() => {
   var INSTRUMENT_COMP = 1 / 0.6; // 乐器烘焙缩放补偿
   var THEME_BAKED_GAIN = 0.084 * 4; // theme 烘焙增益 x 放大倍数
 
-  var state = {
+  var audioState = {
     ctx: null, baseUrl: 'audio/', manifest: null, manifestPromise: null,
     buffers: new Map(), pending: new Map(), loadArrayBuffer: null,
     panMode: 'merger', maxVoices: 48, voices: new Set(), gainPool: [], seq: 0,
@@ -101,25 +101,25 @@ var AudioLayer = (() => {
     return keys;
   }
   function keyToFile(keyToFile2) {
-    var entry = state.manifest && state.manifest.clips && state.manifest.clips[keyToFile2];
+    var entry = audioState.manifest && audioState.manifest.clips && audioState.manifest.clips[keyToFile2];
     if (entry && entry.file) return entry.file;
     return keyToFile2.replace(/\//g, '-') + '.mp3'; // 命名约定与烘焙脚本一致
   }
   function fetchArrayBuffer(fetchArrayBuffer2) {
-    if (state.loadArrayBuffer) return state.loadArrayBuffer(fetchArrayBuffer2);
+    if (audioState.loadArrayBuffer) return audioState.loadArrayBuffer(fetchArrayBuffer2);
     return fetch(fetchArrayBuffer2).then((resolvedValue) => {
       if (!resolvedValue.ok) throw new Error('audio fetch ' + resolvedValue.status + ' ' + fetchArrayBuffer2);
       return resolvedValue.arrayBuffer();
     });
   }
   function loadManifest() {
-    if (state.manifest) return Promise.resolve(state.manifest);
-    if (!state.manifestPromise) {
-      state.manifestPromise = fetchArrayBuffer(state.baseUrl + 'manifest.json')
-        .then((resolvedValue) => { state.manifest = JSON.parse(new TextDecoder().decode(resolvedValue)); return state.manifest; })
-        .catch(() => { state.manifest = { clips: {} }; return state.manifest; }); // 清单缺失走命名约定
+    if (audioState.manifest) return Promise.resolve(audioState.manifest);
+    if (!audioState.manifestPromise) {
+      audioState.manifestPromise = fetchArrayBuffer(audioState.baseUrl + 'manifest.json')
+        .then((resolvedValue) => { audioState.manifest = JSON.parse(new TextDecoder().decode(resolvedValue)); return audioState.manifest; })
+        .catch(() => { audioState.manifest = { clips: {} }; return audioState.manifest; }); // 清单缺失走命名约定
     }
-    return state.manifestPromise;
+    return audioState.manifestPromise;
   }
   function decode(decode2) {
     return new Promise((resolve, reject) => {
@@ -127,26 +127,26 @@ var AudioLayer = (() => {
       var decodeHandler = (decode2) => { if (!done) { done = true; resolve(decode2); } };
       var decodeHandler2 = (decode2) => { if (!done) { done = true; reject(decode2); } };
       try {
-        var decodeAudioDataResult = state.ctx.decodeAudioData(decode2.slice(0), decodeHandler, decodeHandler2); // 兼容回调式与 Promise 式
+        var decodeAudioDataResult = audioState.ctx.decodeAudioData(decode2.slice(0), decodeHandler, decodeHandler2); // 兼容回调式与 Promise 式
         if (decodeAudioDataResult && decodeAudioDataResult.then) decodeAudioDataResult.then(decodeHandler, decodeHandler2);
       } catch (decodeEntry) { decodeHandler2(decodeEntry); }
     });
   }
   function ensure(ensure2) {
-    if (state.buffers.has(ensure2)) return Promise.resolve(state.buffers.get(ensure2));
-    if (state.pending.has(ensure2)) return state.pending.get(ensure2);
-    if (!state.ctx) return Promise.reject(new Error('AudioLayer.init(ctx) not called'));
+    if (audioState.buffers.has(ensure2)) return Promise.resolve(audioState.buffers.get(ensure2));
+    if (audioState.pending.has(ensure2)) return audioState.pending.get(ensure2);
+    if (!audioState.ctx) return Promise.reject(new Error('AudioLayer.init(ctx) not called'));
     var catchResult = loadManifest()
-      .then(() => fetchArrayBuffer(state.baseUrl + keyToFile(ensure2)))
+      .then(() => fetchArrayBuffer(audioState.baseUrl + keyToFile(ensure2)))
       .then(decode)
-      .then((resolvedValue) => { state.buffers.set(ensure2, resolvedValue); state.pending.delete(ensure2); return resolvedValue; })
-      .catch((error) => { state.pending.delete(ensure2); throw error; });
-    state.pending.set(ensure2, catchResult);
+      .then((resolvedValue) => { audioState.buffers.set(ensure2, resolvedValue); audioState.pending.delete(ensure2); return resolvedValue; })
+      .catch((error) => { audioState.pending.delete(ensure2); throw error; });
+    audioState.pending.set(ensure2, catchResult);
     return catchResult;
   }
   function bufferFor(bufferFor2) { // 同步取缓冲; 未就绪触发异步加载并返回 null (本次静音)
-    var bufferForValue = state.buffers.get(bufferFor2);
-    if (!bufferForValue && state.ctx) ensure(bufferFor2).catch(() => {});
+    var bufferForValue = audioState.buffers.get(bufferFor2);
+    if (!bufferForValue && audioState.ctx) ensure(bufferFor2).catch(() => {});
     return bufferForValue || null;
   }
   function preload(categories) {
@@ -172,13 +172,13 @@ var AudioLayer = (() => {
   }
   function init(init2, opts) {
     opts = opts || {};
-    state.ctx = init2;
-    if (opts.baseUrl) state.baseUrl = opts.baseUrl;
-    if (opts.loadArrayBuffer) state.loadArrayBuffer = opts.loadArrayBuffer;
-    if (opts.panMode) state.panMode = opts.panMode;
-    if (opts.maxVoices) state.maxVoices = opts.maxVoices;
-    if (opts.encoderDelay != null) state.encoderDelay = opts.encoderDelay;
-    if (opts.manifest) state.manifest = opts.manifest;
+    audioState.ctx = init2;
+    if (opts.baseUrl) audioState.baseUrl = opts.baseUrl;
+    if (opts.loadArrayBuffer) audioState.loadArrayBuffer = opts.loadArrayBuffer;
+    if (opts.panMode) audioState.panMode = opts.panMode;
+    if (opts.maxVoices) audioState.maxVoices = opts.maxVoices;
+    if (opts.encoderDelay != null) audioState.encoderDelay = opts.encoderDelay;
+    if (opts.manifest) audioState.manifest = opts.manifest;
     return opts.preload ? preload(opts.preload === true ? undefined : opts.preload) : Promise.resolve(null);
   }
 
@@ -215,19 +215,19 @@ var AudioLayer = (() => {
 
   // ---- 池化播放: BufferSource 本身一次性不可复用, 池化的是 Gain 节点与声部槽位 ----
   function acquireGain() {
-    var acquireGainFallbackValue = state.gainPool.pop() || state.ctx.createGain();
-    window.__erParam(acquireGainFallbackValue.gain).cancelScheduledValues(state.ctx.currentTime);
+    var acquireGainFallbackValue = audioState.gainPool.pop() || audioState.ctx.createGain();
+    window.__erParam(acquireGainFallbackValue.gain).cancelScheduledValues(audioState.ctx.currentTime);
     window.__erParam(acquireGainFallbackValue.gain).value = 1;
     return acquireGainFallbackValue;
   }
   function releaseGain(releaseGain2) {
     try { releaseGain2.disconnect(); } catch (releaseGainEntry) {}
-    if (state.gainPool.length < 96) state.gainPool.push(releaseGain2);
+    if (audioState.gainPool.length < 96) audioState.gainPool.push(releaseGain2);
   }
   function stealIfNeeded(priority) {
-    if (state.voices.size < state.maxVoices) return;
+    if (audioState.voices.size < audioState.maxVoices) return;
     var victim = null;
-    state.voices.forEach((voice) => {
+    audioState.voices.forEach((voice) => {
       if (voice.priority > priority) return;
       if (!victim || voice.priority < victim.priority || (voice.priority === victim.priority && voice.seq < victim.seq)) victim = voice;
     });
@@ -240,10 +240,10 @@ var AudioLayer = (() => {
   // opts: {dest,gain,pan,panEnd,panDur,when,rate,offset,duration,priority,
   //        fadeIn,holdUntil,fadeOutAt} 时间均为 ctx 时间轴秒
   function playBuffer(buffer, opts) {
-    if (!buffer || !state.ctx) return null;
+    if (!buffer || !audioState.ctx) return null;
     opts = opts || {};
-    var stateContext = state.ctx;
-    var when = Math.max(stateContext.currentTime, (opts.when != null ? opts.when : stateContext.currentTime) - state.encoderDelay);
+    var stateContext = audioState.ctx;
+    var when = Math.max(stateContext.currentTime, (opts.when != null ? opts.when : stateContext.currentTime) - audioState.encoderDelay);
     var priority = opts.priority || 0;
     stealIfNeeded(priority);
     var createBufferSourceResult = stateContext.createBufferSource();
@@ -264,7 +264,7 @@ var AudioLayer = (() => {
     createBufferSourceResult.connect(main);
     var nodes = [main];
     var playBufferFallbackValue = opts.pan || 0, sweep = opts.panEnd != null && opts.panEnd !== playBufferFallbackValue;
-    if (state.panMode === 'merger' && (playBufferFallbackValue !== 0 || sweep) && stateContext.createChannelMerger) {
+    if (audioState.panMode === 'merger' && (playBufferFallbackValue !== 0 || sweep) && stateContext.createChannelMerger) {
       var merger = stateContext.createChannelMerger(2);
       var acquireGainResult = acquireGain(), acquireGainResult2 = acquireGain();
       nodes.push(acquireGainResult, acquireGainResult2);
@@ -295,7 +295,7 @@ var AudioLayer = (() => {
       main.connect(opts.dest);
     }
     var handle = {
-      seq: state.seq++, priority: priority, _onended: null, _stopped: false,
+      seq: audioState.seq++, priority: priority, _onended: null, _stopped: false,
       stop: function (stop) {
         if (handle._stopped) return;
         handle._stopped = true;
@@ -307,11 +307,11 @@ var AudioLayer = (() => {
       set: function (callback) { handle._onended = callback; },
     });
     createBufferSourceResult.onended = function () {
-      state.voices.delete(handle);
+      audioState.voices.delete(handle);
       nodes.forEach((node) => { if (node.gain) releaseGain(node); else { try { node.disconnect(); } catch (onendedEntry) {} } });
       if (handle._onended) handle._onended({ target: handle });
     };
-    state.voices.add(handle);
+    audioState.voices.add(handle);
     if (opts.duration) createBufferSourceResult.start(when, opts.offset || 0, opts.duration);
     else createBufferSourceResult.start(when, opts.offset || 0);
     if (opts.stopAt) { try { createBufferSourceResult.stop(opts.stopAt); } catch (playBufferEntry) {} }
@@ -483,7 +483,7 @@ var AudioLayer = (() => {
   }
   function warm() { return preload(['contact', 'ambience', 'stem']); }
   function playSfx(profile) { // 原 playSfx: 启动 Worker 预渲染; 现为预加载 MP3
-    if (!state.ctx || !profile) return false;
+    if (!audioState.ctx || !profile) return false;
     var cats = [];
     if (profile.music && profile.musicGain > 0) cats.push('instrument');
     if (profile.sfx) cats.push('stem', 'contact', 'ambience', 'captain', 'accent', 'theme');
@@ -491,7 +491,7 @@ var AudioLayer = (() => {
     preload(cats).catch(() => {});
     return true;
   }
-  function unlockAudio() { return state.buffers.size > 0; }
+  function unlockAudio() { return audioState.buffers.size > 0; }
 
   return {
     init: init, preload: preload, ensure: ensure, bufferFor: bufferFor,
@@ -504,8 +504,8 @@ var AudioLayer = (() => {
     INSTRUMENTS: INSTRUMENTS, AMBIENCE: AMBIENCE, CONTACT: CONTACT, ACCENTS: ACCENTS,
     AMMO: AMMO, GUN_PROFILES: GUN_PROFILES, CAPTAIN_REPS: CAPTAIN_REPS,
     INSTRUMENT_COMP: INSTRUMENT_COMP,
-    get readyCount() { return state.buffers.size; },
-    get activeVoices() { return state.voices.size; },
+    get readyCount() { return audioState.buffers.size; },
+    get activeVoices() { return audioState.voices.size; },
   };
 })();
 if (typeof globalThis !== 'undefined') globalThis.AudioLayer = AudioLayer;

@@ -29,7 +29,7 @@
 		if (Object.assign(bootState, index.profile), index.canvas) {
 			unitEntity.info = stageInfo(index.zone);
 			let timestamp2 = performance.now();
-			currentScript = new GameClass52(index.canvas, bootState, index.mobile); window.__ER_GPU = currentScript; /* douyin: overlay composite */
+			currentScript = new SceneRenderer(index.canvas, bootState, index.mobile); window.__ER_GPU = currentScript; /* douyin: overlay composite */
 			let chosenValue = index.art ? helperFunction47(index.art, currentScript.renderer) : Promise.resolve();
 			index.factor !== 1 && (currentScript.resolution = index.factor, currentScript.resize());
 			let timestamp3 = performance.now();
@@ -53,133 +53,133 @@
 			}));
 		} else currentScript && !workerState?.active && (quality !== bootState.quality || fallbackValue || currentScript.resolution !== index.factor) && (currentScript.resolution = index.factor, currentScript.resize(), computedValue2 !== -1 && (currentScript.camera.aspect = index.w / index.h, currentScript.camera.updateProjectionMatrix(), currentScript.draw(unitEntity, 0, 1, false, true)));
 	}
-	function helperFunction119(index) {
-		let entry = unitEntity, timeValue = index.box;
-		index.epoch !== computedValue2 && (currentScript.reset(), entry.fusion.cast = undefined, computedValue2 = index.epoch);
-		index.cast && (entry.fusion.cast = index.cast);
-		entry.info.level !== index.level && (entry.info = stageInfo(index.level));
-		let equipment = index.equipment;
-		entry.crownTime = index.crownTime;
-		entry.crownX = index.crownX;
-		entry.crownD = index.crownD;
-		equipment && (entry.marks = equipment.marks, entry.mastery.update(entry.marks), entry.skills.flankLine = equipment.flankLine, entry.rounds = equipment.rounds, entry.squadRounds = equipment.squadRounds, entry.squadPower = equipment.squadPower, entry.reach = equipment.reach, entry.effect = equipment.effect, entry.force = equipment.force, entry.forms = equipment.forms, entry.skills.clockwork = equipment.clockwork, entry.skills.oath = equipment.oath, entry.skills.trident = equipment.trident, entry.skills.polarity = equipment.dual, entry.levels = equipment.levels, entry.skills.nest = equipment.nest, entry.kit = equipment.kit, entry.ammoLights = equipment.ammoLights, entry.teams = equipment.teams, entry.gearLevel = equipment.gear, entry.companion = equipment.companion, entry.shell = equipment.shell, entry.mount = equipment.mount, entry.modules = equipment.modules, entry.load = equipment.load, entry.synergies = equipment.synergies, entry.petTeam = entry.lineup("pet").filter((item) => item !== entry.load.pet), index.revision < 795 && entry.petTeam.reverse(), entry.sideTeam = entry.lineup("side").filter((item) => item !== entry.load.side).reverse());
-		entry.pulseTime = index.pulseTime;
-		entry.pulseField = index.pulseField;
-		entry.pulseType = index.pulseType;
-		entry.pulseTint = index.pulseTint;
-		entry.pulseRise = index.pulseRise;
-		entry.pulseItem = index.pulseItem;
-		entry.formationPulse = index.pulse;
-		entry.armyRank = index.armyRank;
-		entry.mechFlash = index.mechFlash;
-		entry.guest = index.guest;
-		entry.guestTime = index.guestTime;
-		entry.wing = index.wing;
-		entry.wingTime = index.wingTime;
-		entry.late.tier = index.band;
-		entry.late.tone = index.accent;
-		entry.late.pulse = index.flash;
-		entry.round !== index.round && entry.duel.reset(index.round);
-		entry.duel.active = +(index.counter !== undefined);
-		entry.duel.target = index.counter ?? 0;
-		entry.duel.exposed = index.exposed;
-		entry.duel.progress = index.reply;
-		entry.revision !== index.revision && Object.assign(entry, { revision: index.revision });
-		entry.round = index.round;
-		entry.elapsed = index.elapsed;
-		entry.volley = index.volley;
-		entry.rate = index.rate;
-		entry.firedGap = index.firedGap;
-		entry.firedSlots = index.firedSlots;
-		entry.chest = index.chest;
-		entry.incident = index.incident;
-		entry.sector.fork.task = index.fork ?? -1;
-		entry.sector.target = index.targetX;
-		entry.sector.hot = index.targetLit;
-		index.rail && Object.assign(entry.rail, index.rail);
-		entry.rail.on && entry.round <= 8 && (entry.info.zone = 1);
-		entry.level = index.level;
-		entry.steer.x = index.x;
-		entry.steer.bank = index.bank;
-		entry.t = index.t;
-		entry.distance = index.distance;
-		entry.warning = index.warning;
-		entry.hazards = index.hazards;
-		entry.gate = index.gate;
-		entry.boss = index.boss;
-		entry.armor = index.armor;
-		entry.invincible = index.invincible;
-		entry.overdrive = index.overdrive;
-		entry.sideKick = index.sideKick;
-		entry.petKick = index.petKick;
-		entry.petCasts = index.petCasts;
-		entry.petAim = index.petAim;
-		entry.burstTimer = index.burstTimer;
-		entry.nodes = index.nodes;
-		entry.bossGuard = index.bossGuard;
-		let constantValue18 = 0;
-		entry.squads.length = index.men;
-		entry.enemies.length = index.foes;
-		entry.shots.length = index.visible;
-		for (let constantValue17 = 0; constantValue17 < index.men; constantValue17++) {
-			let item = entry.squads[constantValue17] = items140[constantValue17];
-			item.px = timeValue[constantValue18++];
-			item.x = timeValue[constantValue18++];
-			item.pz = timeValue[constantValue18++];
-			item.z = timeValue[constantValue18++];
-			item.seed = timeValue[constantValue18++];
-			item.yaw = timeValue[constantValue18++];
-			item.kick = timeValue[constantValue18++];
-			item.flash = timeValue[constantValue18++];
-			item.rise = timeValue[constantValue18++];
+	function applySnapshot(snapshot) {
+		let unit = unitEntity, timeValue = snapshot.box;
+		snapshot.epoch !== computedValue2 && (currentScript.reset(), unit.fusion.cast = undefined, computedValue2 = snapshot.epoch);
+		snapshot.cast && (unit.fusion.cast = snapshot.cast);
+		unit.info.level !== snapshot.level && (unit.info = stageInfo(snapshot.level));
+		let equipment = snapshot.equipment;
+		unit.crownTime = snapshot.crownTime;
+		unit.crownX = snapshot.crownX;
+		unit.crownD = snapshot.crownD;
+		equipment && (unit.marks = equipment.marks, unit.mastery.update(unit.marks), unit.skills.flankLine = equipment.flankLine, unit.rounds = equipment.rounds, unit.squadRounds = equipment.squadRounds, unit.squadPower = equipment.squadPower, unit.reach = equipment.reach, unit.effect = equipment.effect, unit.force = equipment.force, unit.forms = equipment.forms, unit.skills.clockwork = equipment.clockwork, unit.skills.oath = equipment.oath, unit.skills.trident = equipment.trident, unit.skills.polarity = equipment.dual, unit.levels = equipment.levels, unit.skills.nest = equipment.nest, unit.kit = equipment.kit, unit.ammoLights = equipment.ammoLights, unit.teams = equipment.teams, unit.gearLevel = equipment.gear, unit.companion = equipment.companion, unit.shell = equipment.shell, unit.mount = equipment.mount, unit.modules = equipment.modules, unit.load = equipment.load, unit.synergies = equipment.synergies, unit.petTeam = unit.lineup("pet").filter((item) => item !== unit.load.pet), snapshot.revision < 795 && unit.petTeam.reverse(), unit.sideTeam = unit.lineup("side").filter((item) => item !== unit.load.side).reverse());
+		unit.pulseTime = snapshot.pulseTime;
+		unit.pulseField = snapshot.pulseField;
+		unit.pulseType = snapshot.pulseType;
+		unit.pulseTint = snapshot.pulseTint;
+		unit.pulseRise = snapshot.pulseRise;
+		unit.pulseItem = snapshot.pulseItem;
+		unit.formationPulse = snapshot.pulse;
+		unit.armyRank = snapshot.armyRank;
+		unit.mechFlash = snapshot.mechFlash;
+		unit.guest = snapshot.guest;
+		unit.guestTime = snapshot.guestTime;
+		unit.wing = snapshot.wing;
+		unit.wingTime = snapshot.wingTime;
+		unit.late.tier = snapshot.band;
+		unit.late.tone = snapshot.accent;
+		unit.late.pulse = snapshot.flash;
+		unit.round !== snapshot.round && unit.duel.reset(snapshot.round);
+		unit.duel.active = +(snapshot.counter !== undefined);
+		unit.duel.target = snapshot.counter ?? 0;
+		unit.duel.exposed = snapshot.exposed;
+		unit.duel.progress = snapshot.reply;
+		unit.revision !== snapshot.revision && Object.assign(unit, { revision: snapshot.revision });
+		unit.round = snapshot.round;
+		unit.elapsed = snapshot.elapsed;
+		unit.volley = snapshot.volley;
+		unit.rate = snapshot.rate;
+		unit.firedGap = snapshot.firedGap;
+		unit.firedSlots = snapshot.firedSlots;
+		unit.chest = snapshot.chest;
+		unit.incident = snapshot.incident;
+		unit.sector.fork.task = snapshot.fork ?? -1;
+		unit.sector.target = snapshot.targetX;
+		unit.sector.hot = snapshot.targetLit;
+		snapshot.rail && Object.assign(unit.rail, snapshot.rail);
+		unit.rail.on && unit.round <= 8 && (unit.info.zone = 1);
+		unit.level = snapshot.level;
+		unit.steer.x = snapshot.x;
+		unit.steer.bank = snapshot.bank;
+		unit.t = snapshot.t;
+		unit.distance = snapshot.distance;
+		unit.warning = snapshot.warning;
+		unit.hazards = snapshot.hazards;
+		unit.gate = snapshot.gate;
+		unit.boss = snapshot.boss;
+		unit.armor = snapshot.armor;
+		unit.invincible = snapshot.invincible;
+		unit.overdrive = snapshot.overdrive;
+		unit.sideKick = snapshot.sideKick;
+		unit.petKick = snapshot.petKick;
+		unit.petCasts = snapshot.petCasts;
+		unit.petAim = snapshot.petAim;
+		unit.burstTimer = snapshot.burstTimer;
+		unit.nodes = snapshot.nodes;
+		unit.bossGuard = snapshot.bossGuard;
+		let readIndex = 0;
+		unit.squads.length = snapshot.men;
+		unit.enemies.length = snapshot.foes;
+		unit.shots.length = snapshot.visible;
+		for (let constantValue17 = 0; constantValue17 < snapshot.men; constantValue17++) {
+			let item = unit.squads[constantValue17] = items140[constantValue17];
+			item.px = timeValue[readIndex++];
+			item.x = timeValue[readIndex++];
+			item.pz = timeValue[readIndex++];
+			item.z = timeValue[readIndex++];
+			item.seed = timeValue[readIndex++];
+			item.yaw = timeValue[readIndex++];
+			item.kick = timeValue[readIndex++];
+			item.flash = timeValue[readIndex++];
+			item.rise = timeValue[readIndex++];
 		}
-		for (let constantValue17 = 0; constantValue17 < index.foes; constantValue17++) {
-			let fallbackValue = entry.enemies[constantValue17] = items141[constantValue17] ?? (items141[constantValue17] = {});
-			fallbackValue.kind = items138[timeValue[constantValue18++]];
-			fallbackValue.px = timeValue[constantValue18++];
-			fallbackValue.x = timeValue[constantValue18++];
-			fallbackValue.pd = timeValue[constantValue18++];
-			fallbackValue.d = timeValue[constantValue18++];
-			fallbackValue.y = timeValue[constantValue18++];
-			fallbackValue.phase = timeValue[constantValue18++];
-			fallbackValue.dx = timeValue[constantValue18++];
-			fallbackValue.hp = timeValue[constantValue18++];
-			fallbackValue.hit = timeValue[constantValue18++];
-			fallbackValue.burn = timeValue[constantValue18++];
-			fallbackValue.cold = timeValue[constantValue18++];
-			fallbackValue.age = timeValue[constantValue18++];
-			fallbackValue.speed = timeValue[constantValue18++];
-			fallbackValue.trait = timeValue[constantValue18++];
+		for (let constantValue17 = 0; constantValue17 < snapshot.foes; constantValue17++) {
+			let fallbackValue = unit.enemies[constantValue17] = items141[constantValue17] ?? (items141[constantValue17] = {});
+			fallbackValue.kind = items138[timeValue[readIndex++]];
+			fallbackValue.px = timeValue[readIndex++];
+			fallbackValue.x = timeValue[readIndex++];
+			fallbackValue.pd = timeValue[readIndex++];
+			fallbackValue.d = timeValue[readIndex++];
+			fallbackValue.y = timeValue[readIndex++];
+			fallbackValue.phase = timeValue[readIndex++];
+			fallbackValue.dx = timeValue[readIndex++];
+			fallbackValue.hp = timeValue[readIndex++];
+			fallbackValue.hit = timeValue[readIndex++];
+			fallbackValue.burn = timeValue[readIndex++];
+			fallbackValue.cold = timeValue[readIndex++];
+			fallbackValue.age = timeValue[readIndex++];
+			fallbackValue.speed = timeValue[readIndex++];
+			fallbackValue.trait = timeValue[readIndex++];
 			fallbackValue.r = enemyBodyRadii[fallbackValue.kind];
-			let item = timeValue[constantValue18++];
+			let item = timeValue[readIndex++];
 			fallbackValue.drop = item < 0;
 			fallbackValue.officer = item > 0 ? item : 0;
-			fallbackValue.mark = timeValue[constantValue18++];
+			fallbackValue.mark = timeValue[readIndex++];
 			fallbackValue.elite = fallbackValue.kind === "elite";
-			fallbackValue.base = timeValue[constantValue18++];
+			fallbackValue.base = timeValue[readIndex++];
 		}
-		for (let constantValue17 = 0; constantValue17 < index.visible; constantValue17++) {
-			let fallbackValue = entry.shots[constantValue17] = items142[constantValue17] ?? (items142[constantValue17] = {});
-			fallbackValue.x = timeValue[constantValue18++];
-			fallbackValue.d = timeValue[constantValue18++];
-			fallbackValue.y = timeValue[constantValue18++];
-			fallbackValue.py = timeValue[constantValue18++];
-			fallbackValue.vx = timeValue[constantValue18++];
-			fallbackValue.vy = timeValue[constantValue18++];
-			fallbackValue.vd = timeValue[constantValue18++];
-			fallbackValue.r = timeValue[constantValue18++];
-			fallbackValue.tint = timeValue[constantValue18++];
-			fallbackValue.style = timeValue[constantValue18++];
+		for (let constantValue17 = 0; constantValue17 < snapshot.visible; constantValue17++) {
+			let fallbackValue = unit.shots[constantValue17] = items142[constantValue17] ?? (items142[constantValue17] = {});
+			fallbackValue.x = timeValue[readIndex++];
+			fallbackValue.d = timeValue[readIndex++];
+			fallbackValue.y = timeValue[readIndex++];
+			fallbackValue.py = timeValue[readIndex++];
+			fallbackValue.vx = timeValue[readIndex++];
+			fallbackValue.vy = timeValue[readIndex++];
+			fallbackValue.vd = timeValue[readIndex++];
+			fallbackValue.r = timeValue[readIndex++];
+			fallbackValue.tint = timeValue[readIndex++];
+			fallbackValue.style = timeValue[readIndex++];
 			fallbackValue.gun = items71[fallbackValue.style];
-			let item = timeValue[constantValue18++];
+			let item = timeValue[readIndex++];
 			fallbackValue.special = !!(item & 8);
 			fallbackValue.src = item & 7;
 			fallbackValue.strand = item >> 4 & 3;
 			fallbackValue.coat = item >> 6 & 63;
 			fallbackValue.seq = item >> 12;
 		}
-		helperFunction116(timeValue, constantValue18, index.fieldCount, items143, entry.powers.fields);
-		let radius = currentScript.rig, camera = currentScript.camera, options = index.cam;
+		helperFunction116(timeValue, readIndex, snapshot.fieldCount, items143, unit.powers.fields);
+		let radius = currentScript.rig, camera = currentScript.camera, options = snapshot.cam;
 		camera.position.set(options[0], options[1], options[2]);
 		camera.rotation.set(options[3], options[4], options[5], "YXZ");
 		camera.fov = options[6];
@@ -189,10 +189,10 @@
 		radius.boss = options[10];
 		camera.updateProjectionMatrix();
 		camera.updateMatrixWorld(true);
-		for (let item of index.fx) currentScript.effect(item);
-		currentScript.fullCount = index.full;
-		currentScript.seconds = index.clock - index.dt;
-		currentScript.draw(entry, index.dt, index.mix, false, true);
+		for (let item of snapshot.fx) currentScript.effect(item);
+		currentScript.fullCount = snapshot.full;
+		currentScript.seconds = snapshot.clock - snapshot.dt;
+		currentScript.draw(unit, snapshot.dt, snapshot.mix, false, true);
 	}
 	function helperFunction120(index) {
 		try {
@@ -207,7 +207,7 @@
 					return;
 				}
 				try {
-					workerState || (workerState = new GameClass35(currentScript, (entry) => postToHost({
+					workerState || (workerState = new CrystalScene(currentScript, (entry) => postToHost({
 						type: "preview",
 						seq: entry,
 						ok: true
@@ -226,7 +226,7 @@
 				}
 			} else {
 				let timestamp2 = performance.now();
-				helperFunction119(index);
+				applySnapshot(index);
 				let render = currentScript.renderer.info.render, buffer = index.box.buffer, total2 = dataObject29.value + 2 * dataObject30.value + (items68[0].ready ? 4 : 0) + (items68[1].ready ? 8 : 0) + (items68[2].ready ? 16 : 0);
 				postToHost({
 					type: "done",

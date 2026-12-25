@@ -6,33 +6,33 @@
  * 主页/启动/弹窗（场景不出帧时）由本层 rAF 清屏后叠加。 */
 (function () {
   "use strict";
-  var t160Value = window.__T160;
-  if (!t160Value) return;
-  var byId = function (byId2) { return window.__erById ? window.__erById(byId2) : null; };
+  var three = window.__T160;
+  if (!three) return;
+  var byId = function (elementId) { return window.__erById ? window.__erById(elementId) : null; };
   var inkCv = window.__ER_INK_CV || byId("ink"), uiCv = window.__ER_UI_CV || byId("uicv");
   if (!uiCv) return;
 
-  var scene = new t160Value.Scene();
-  var orthographicCamera = new t160Value.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  var scene = new three.Scene();
+  var orthographicCamera = new three.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
   orthographicCamera.position.z = 1;
-  function canvasTexture(canvasTexture2) {
-    var canvasTexture3 = new t160Value.CanvasTexture(canvasTexture2);
-    canvasTexture3.colorSpace = t160Value.SRGBColorSpace;
-    canvasTexture3.generateMipmaps = false;
-    canvasTexture3.minFilter = t160Value.LinearFilter;
-    canvasTexture3.magFilter = t160Value.LinearFilter;
-    return canvasTexture3;
+  function canvasTexture(canvas) {
+    var layerTexture = new three.CanvasTexture(canvas);
+    layerTexture.colorSpace = three.SRGBColorSpace;
+    layerTexture.generateMipmaps = false;
+    layerTexture.minFilter = three.LinearFilter;
+    layerTexture.magFilter = three.LinearFilter;
+    return layerTexture;
   }
-  function layer(layer2, order) {
-    if (!layer2) return null;
-    var meshBasicMaterial = new t160Value.MeshBasicMaterial({
-      map: canvasTexture(layer2), transparent: true, depthTest: false, depthWrite: false
+  function layer(canvas, order) {
+    if (!canvas) return null;
+    var meshBasicMaterial = new three.MeshBasicMaterial({
+      map: canvasTexture(canvas), transparent: true, depthTest: false, depthWrite: false
     });
-    var mesh = new t160Value.Mesh(new t160Value.PlaneGeometry(2, 2), meshBasicMaterial);
+    var mesh = new three.Mesh(new three.PlaneGeometry(2, 2), meshBasicMaterial);
     mesh.frustumCulled = false;
     mesh.renderOrder = order;
     scene.add(mesh);
-    return { material: meshBasicMaterial, mesh: mesh, width: layer2.width, height: layer2.height };
+    return { material: meshBasicMaterial, mesh: mesh, width: canvas.width, height: canvas.height };
   }
   function updateTexture(slot, canvas, painted) {
     if (!slot || !canvas || !canvas.width || !canvas.height) return;
@@ -51,15 +51,15 @@
   var uiLayer = layer(uiCv, 2);
   var lastUiSeq = -1, lastDrawAt = 0;
 
-  function shown(shown2) { var element = byId(shown2); return !!element && !element.hidden; }
+  function shown(elementId) { var element = byId(elementId); return !!element && !element.hidden; }
 
   function draw(clear) {
-    var erGpuValue = window.__ER_GPU;
-    if (!erGpuValue || !erGpuValue.renderer) return false;
-    var renderer = erGpuValue.renderer;
-    var drawFallbackValue = window.__ER_UI_SEQ || 0;
-    updateTexture(uiLayer, uiCv, drawFallbackValue !== lastUiSeq);
-    lastUiSeq = drawFallbackValue;
+    var gpuState = window.__ER_GPU;
+    if (!gpuState || !gpuState.renderer) return false;
+    var renderer = gpuState.renderer;
+    var uiSeq = window.__ER_UI_SEQ || 0;
+    updateTexture(uiLayer, uiCv, uiSeq !== lastUiSeq);
+    lastUiSeq = uiSeq;
     /* ink 全屏纹理上传限 10fps, 防手机主线程被 texSubImage 占满; 非战斗不画ink层 */
     var timestamp = performance.now();
     if (inkLayer) inkLayer.mesh.visible = shown("match");
