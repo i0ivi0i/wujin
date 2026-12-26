@@ -1070,7 +1070,8 @@ function drawTools(inCombat) {
   if (shown("sound")) items.push({ id: "sound", icon: (byId("soundIcon") && byId("soundIcon").getAttribute("href") || "").indexOf("mute") >= 0 ? "mute" : "audio" });
   if (shown("settings")) items.push({ id: "settings", icon: "settings" });
   var totalW = items.reduce(function (accumulator, toolsItem) { return accumulator + (toolsItem.label ? toolsProduct * 2.1 : toolsProduct) + toolsProduct2; }, -toolsProduct2);
-  var toolsDifference = viewWidth - Math.max(safe.right + 6, portrait && !inCombat ? viewWidth * 0.031 : 3.18 * cssUnit) - totalW;
+  var toolsDifference = viewWidth - Math.max(safe.right + 6, scene === "feed" && portrait ? viewWidth * 0.17 + 6 : 0,
+    portrait && !inCombat ? viewWidth * 0.031 : 3.18 * cssUnit) - totalW;
   items.forEach(function (toolsItem) {
     var toolsChosenValue = toolsItem.label ? toolsProduct * 2.1 : toolsProduct;
     bezel({ x: toolsDifference, y: toolsComputedValue, w: toolsChosenValue, h: toolsProduct }, toolsItem.icon, toolsItem.label, function () {
@@ -1257,6 +1258,12 @@ function scaleXOf(scaleXOf2) {
 }
 function drawHUD() {
   var hudComputedValue = Math.max(safe.top + 6, 2.65 * cssUnit);
+  /* Feed 宿主框架（搜索栏/右侧互动列/底部作者区）占位：HUD 只在安全带内纵向排队，
+   * 右侧预留互动列宽，面板居中于可用宽，避免与框架及彼此重叠。web/detail 不受影响。 */
+  var feedHud = scene === "feed" && viewHeight > viewWidth;
+  var hudRightInset = feedHud ? Math.max(safe.right, viewWidth * 0.17) : safe.right;
+  var hudAvailW = viewWidth - safe.left - hudRightInset - 12;
+  var hudCenterX = function (width) { return safe.left + 6 + Math.max(0, (hudAvailW - width) / 2); };
   drawTools(true);
   /* 左上状态 */
   var hudComputedValue2 = Math.max(safe.left + 6, 3 * cssUnit), hudComputedValue3 = Math.min(viewWidth * 0.34, 30 * cssUnit), hudProduct = 6.5 * cssUnit;
@@ -1285,8 +1292,12 @@ function drawHUD() {
     textShadow(textOfId("troopRank"), hudComputedValue2 + hudComputedValue3 / 2, hudComputedValue + hudProduct + 2 * cssUnit, 1.9 * cssUnit, "#ffe259", "center", 900);
   /* 中上目标 */
   var portrait = viewHeight > viewWidth;
-  var hudChosenValue3 = portrait ? Math.min(viewWidth * 0.8, 54 * cssUnit) : Math.min(viewWidth * 0.52, 46 * cssUnit);
-  var hudRatio = (viewWidth - hudChosenValue3) / 2, hudChosenValue4 = portrait ? Math.max(safe.top + 68, viewHeight * 0.0947) : Math.max(safe.top + 4, 2.21 * cssUnit);
+  var hudChosenValue3 = portrait ? Math.min(viewWidth * 0.8, 54 * cssUnit, feedHud ? hudAvailW : viewWidth) : Math.min(viewWidth * 0.52, 46 * cssUnit);
+  var hudRatio = feedHud ? hudCenterX(hudChosenValue3) : (viewWidth - hudChosenValue3) / 2,
+    hudChosenValue4 = feedHud ? hudComputedValue + 12.6 * cssUnit
+      : portrait ? Math.max(safe.top + 68, viewHeight * 0.0947) : Math.max(safe.top + 4, 2.21 * cssUnit);
+  var hudStackBottom = hudChosenValue4 + Math.max(7.6, shown("job") ? 14 : 0,
+    shown("boss") ? (shown("job") ? 20.6 : 14.4) : 0) * cssUnit;
   anglePath(hudRatio, hudChosenValue4, hudChosenValue3, 7.6 * cssUnit, 11);
   uiCtx.fillStyle = grad(hudRatio, hudChosenValue4, hudChosenValue3, 7.6 * cssUnit, [[0, "rgba(16,44,74,.93)"], [1, "rgba(7,25,50,.93)"]], true); uiCtx.fill();
   text(textOfId("where"), hudRatio + 2.2 * cssUnit, hudChosenValue4 + 2.1 * cssUnit, 2.26 * cssUnit, "#fff", "left", 900, true);
@@ -1305,15 +1316,18 @@ function drawHUD() {
   var score = textOfId("score");
   font(2.6 * cssUnit, 900, true);
   var hudTotal2 = uiCtx.measureText(score).width + 9 * cssUnit;
-  var hudDifference2 = viewWidth - 17.21 * cssUnit - hudTotal2;
+  var hudDifference2 = feedHud ? viewWidth - hudRightInset - 6 - hudTotal2
+    : viewWidth - 17.21 * cssUnit - hudTotal2;
   if (!portrait && hudDifference2 < hudRatio + hudChosenValue3 + cssUnit) hudDifference2 = hudRatio + hudChosenValue3 + cssUnit;
-  anglePath(hudDifference2, hudComputedValue + 0.9 * cssUnit, hudTotal2, 4.8 * cssUnit, 10);
+  var scoreY = hudComputedValue + (feedHud ? 7.2 : 0.9) * cssUnit;
+  anglePath(hudDifference2, scoreY, hudTotal2, 4.8 * cssUnit, 10);
   uiCtx.fillStyle = "rgba(8,27,59,.88)"; uiCtx.fill();
-  star(hudDifference2 + 2.6 * cssUnit, hudComputedValue + 3.3 * cssUnit, 1.5 * cssUnit, palette.gold);
-  text(score, hudDifference2 + 4.8 * cssUnit, hudComputedValue + 3.3 * cssUnit, 2.6 * cssUnit, "#fff", "left", 900, true);
+  star(hudDifference2 + 2.6 * cssUnit, scoreY + 2.4 * cssUnit, 1.5 * cssUnit, palette.gold);
+  text(score, hudDifference2 + 4.8 * cssUnit, scoreY + 2.4 * cssUnit, 2.6 * cssUnit, "#fff", "left", 900, true);
   /* 任务条 job */
   if (shown("job")) {
-    var hudComputedValue4 = Math.min(viewWidth * 0.92, 64 * cssUnit), hudRatio2 = (viewWidth - hudComputedValue4) / 2, hudTotal3 = hudChosenValue4 + 8.6 * cssUnit;
+    var hudComputedValue4 = Math.min(viewWidth * 0.92, 64 * cssUnit, feedHud ? hudAvailW : viewWidth),
+      hudRatio2 = feedHud ? hudCenterX(hudComputedValue4) : (viewWidth - hudComputedValue4) / 2, hudTotal3 = hudChosenValue4 + 8.6 * cssUnit;
     panel(hudRatio2, hudTotal3, hudComputedValue4, 5.4 * cssUnit, 8, "rgba(6,25,41,.93)", "#33587c");
     text(textOfId("jobTitle"), hudRatio2 + 2 * cssUnit, hudTotal3 + 1.9 * cssUnit, 2 * cssUnit, "#ffdc51", "left", 900);
     text(textOfId("jobGoal"), hudRatio2 + hudComputedValue4 - 2 * cssUnit, hudTotal3 + 1.9 * cssUnit, fitSize(textOfId("jobGoal"), hudComputedValue4 * 0.55, 1.9 * cssUnit, 800), "#eaf6ff", "right", 800);
@@ -1322,7 +1336,8 @@ function drawHUD() {
   }
   /* Boss 条 */
   if (shown("boss")) {
-    var hudComputedValue5 = Math.min(viewWidth * 0.72, 58 * cssUnit), hudRatio3 = (viewWidth - hudComputedValue5) / 2, hudTotal4 = hudChosenValue4 + (shown("job") ? 15 : 8.8) * cssUnit;
+    var hudComputedValue5 = Math.min(viewWidth * 0.72, 58 * cssUnit, feedHud ? hudAvailW : viewWidth),
+      hudRatio3 = feedHud ? hudCenterX(hudComputedValue5) : (viewWidth - hudComputedValue5) / 2, hudTotal4 = hudChosenValue4 + (shown("job") ? 15 : 8.8) * cssUnit;
     anglePath(hudRatio3, hudTotal4, hudComputedValue5, 5.6 * cssUnit, 11);
     uiCtx.fillStyle = "rgba(45,17,37,.92)"; uiCtx.fill();
     drawImgContain(elImgSrc(byId("bossArt")), hudRatio3 + 1 * cssUnit, hudTotal4 + 0.4 * cssUnit, 5 * cssUnit, 4.8 * cssUnit);
@@ -1333,7 +1348,8 @@ function drawHUD() {
   }
   /* 连击 */
   if (shown("combo") && textOfId("chain")) {
-    var hudComputedValue6 = Math.max(safe.left + 6, 3.07 * cssUnit), hudTotal5 = (portrait ? viewHeight * 0.1462 : 13.84 * cssUnit) + safe.top;
+    var hudComputedValue6 = Math.max(safe.left + 6, 3.07 * cssUnit),
+      hudTotal5 = feedHud ? hudStackBottom + 13 * cssUnit : (portrait ? viewHeight * 0.1462 : 13.84 * cssUnit) + safe.top;
     uiCtx.save(); uiCtx.translate(hudComputedValue6, hudTotal5); uiCtx.transform(1, 0, -0.12, 1, 0, 0);
     textShadow(textOfId("chain"), 0, 0, 4.4 * cssUnit, "#ffe259", "left", 900);
     font(4.4 * cssUnit, 900, true);
@@ -1350,8 +1366,10 @@ function drawHUD() {
   if (textOfId("fieldStats")) {
     var fsTxt = textOfId("fieldStats").replace(/\s+/g, " ");
     font(1.85 * cssUnit, 800);
-    var hudComputedValue7 = Math.min(viewWidth * 0.77, uiCtx.measureText(fsTxt).width + 4 * cssUnit);
-    var hudDifference3 = viewWidth - Math.max(safe.right + 6, 3.2 * cssUnit) - hudComputedValue7, hudComputedValue8 = Math.max(safe.top + 10 * cssUnit, 13 * cssUnit);
+    var hudComputedValue7 = Math.min(viewWidth * 0.77, uiCtx.measureText(fsTxt).width + 4 * cssUnit, feedHud ? hudAvailW : viewWidth);
+    var hudDifference3 = feedHud ? hudCenterX(hudComputedValue7)
+        : viewWidth - Math.max(safe.right + 6, 3.2 * cssUnit) - hudComputedValue7,
+      hudComputedValue8 = feedHud ? hudStackBottom + 0.8 * cssUnit : Math.max(safe.top + 10 * cssUnit, 13 * cssUnit);
     anglePath(hudDifference3, hudComputedValue8, hudComputedValue7, 4.4 * cssUnit, 8); uiCtx.fillStyle = "rgba(6,28,52,.86)"; uiCtx.fill();
     text(fsTxt, hudDifference3 + hudComputedValue7 / 2, hudComputedValue8 + 2.2 * cssUnit, fitSize(fsTxt, hudComputedValue7 - 3 * cssUnit, 1.85 * cssUnit, 800), "#ecf7ff", "center", 800);
   }
@@ -1359,7 +1377,9 @@ function drawHUD() {
     var chTxt = textOfId("chase").replace(/\s+/g, " ");
     font(1.95 * cssUnit, 850);
     var chw2 = uiCtx.measureText(chTxt).width + 4 * cssUnit;
-    var hudDifference4 = viewWidth - Math.max(safe.right + 8, 3.2 * cssUnit) - chw2, hudTotal6 = 19 * cssUnit + safe.top;
+    var hudDifference4 = feedHud ? hudCenterX(Math.min(chw2, hudAvailW))
+        : viewWidth - Math.max(safe.right + 8, 3.2 * cssUnit) - chw2,
+      hudTotal6 = feedHud ? hudStackBottom + 6 * cssUnit : 19 * cssUnit + safe.top;
     panel(hudDifference4, hudTotal6, chw2, 4.6 * cssUnit, 6, "rgba(6,25,50,.92)", "#56dfff");
     text(chTxt, hudDifference4 + chw2 / 2, hudTotal6 + 2.3 * cssUnit, 1.95 * cssUnit, "#94f0ff", "center", 850);
   }
@@ -1429,10 +1449,12 @@ function drawHUD() {
   var hudNumericValue2 = 0;
   if (skillEl && skillEl.style && skillEl.style.getPropertyValue)
     hudNumericValue2 = clamp(parseFloat(skillEl.style.getPropertyValue("--pct")) / 100 || 0, 0, 1);
-  var hudProduct2 = 6.5 * cssUnit;
-  var hudDifference7 = viewWidth - Math.max(safe.right + 8, 4.05 * cssUnit) - hudProduct2;
+  var hudProduct2 = (feedHud ? 5.2 : 6.5) * cssUnit;
+  /* Feed 右侧互动列是整列避让区：火力支援贴其左侧、留在底部，绝不被 avoidAdjust 顶到头像列 */
+  var hudDifference7 = viewWidth - (feedHud ? hudRightInset + 6 : Math.max(safe.right + 8, 4.05 * cssUnit)) - hudProduct2;
   var hudDifference8 = viewHeight - Math.max(safe.bottom + 8, viewHeight * 0.0522) - hudProduct2;
-  var srect = avoidAdjust({ x: hudDifference7 - hudProduct2, y: hudDifference8 - hudProduct2, w: hudProduct2 * 2, h: hudProduct2 * 2 });
+  var srect = feedHud ? { x: hudDifference7 - hudProduct2, y: hudDifference8 - hudProduct2, w: hudProduct2 * 2, h: hudProduct2 * 2 }
+    : avoidAdjust({ x: hudDifference7 - hudProduct2, y: hudDifference8 - hudProduct2, w: hudProduct2 * 2, h: hudProduct2 * 2 });
   hudDifference7 = srect.x + hudProduct2; hudDifference8 = srect.y + hudProduct2;
   uiCtx.beginPath(); uiCtx.arc(hudDifference7, hudDifference8, hudProduct2, 0, 6.29);
   uiCtx.fillStyle = "rgba(13,36,66,.92)"; uiCtx.fill();
