@@ -1177,8 +1177,8 @@ void main(){
 			this.renderer = new WebGLRenderer({
 				canvas: entry,
 				alpha: false,
-				preserveDrawingBuffer: true, /* douyin: overlay pause redraw */
-				antialias: !count,
+				preserveDrawingBuffer: false, /* 原版false; true逼移动GPU每帧拷贝帧缓冲, 性能大坑 */
+				antialias: true, /* 移动端原关AA致锯齿粗糙; MSAA由像素预算+自适应兜底 */
 				powerPreference: "high-performance"
 			});
 			this.renderer.debug.onShaderError = (event, event2, event3, event4) => {

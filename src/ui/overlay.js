@@ -90,7 +90,7 @@
     var inMatch = shown("match") && !shown("curtain") && !shown("boot");
     if (inMatch) {
       if (performance.now() - lastDrawAt > 250 && (window.__ER_UI_SEQ || 0) !== lastSeqDrawn) {
-        if (draw(false)) lastSeqDrawn = window.__ER_UI_SEQ || 0;
+        if (draw(true)) lastSeqDrawn /* preserve=false后补画须清屏, 暂停弹窗以深色底衬 */ = window.__ER_UI_SEQ || 0;
       }
       return;
     }

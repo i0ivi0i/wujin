@@ -41,8 +41,8 @@ function maskName(rawName) {
 }
 function resize() {
   viewWidth = innerWidth || 720; viewHeight = innerHeight || 1560;
-  /* 全屏纹理上传是帧稳大头: UI画布总像素封顶1.1MP, 大屏自动降DPR保帧率 */
-  uiDpr = clamp(Math.min(devicePixelRatio || 1, Math.sqrt(1100000 / Math.max(1, viewWidth * viewHeight))), 1, 1.5);
+  /* 全屏纹理上传是帧稳大头: UI画布总像素封顶1.6MP/DPR2(原1.5放大2倍糊), 大屏自动降DPR保帧率 */
+  uiDpr = clamp(Math.min(devicePixelRatio || 1, Math.sqrt(1600000 / Math.max(1, viewWidth * viewHeight))), 1, 2);
   uiCanvas.width = Math.round(viewWidth * uiDpr); uiCanvas.height = Math.round(viewHeight * uiDpr);
   cssUnit = clamp(Math.min(viewHeight / 100, viewWidth * 0.0139), 6, 16);
   dirty = true;
@@ -102,6 +102,9 @@ function avoidAdjust(rect) {                  // 交互矩形避开 avoidAreas�
   }
   return rect;
 }
+function feedPortrait() { return scene === "feed" && viewHeight > viewWidth; }
+function feedRightInset() { return feedPortrait() ? Math.max(safe.right, viewWidth * 0.17) : safe.right; }
+function feedAvailW() { return viewWidth - safe.left - feedRightInset(); }
 function registerHit(rect, onTap, label) { hits.push({ x: rect.x, y: rect.y, w: rect.w, h: rect.h, fn: onTap, label: label || "" }); return rect; }
 function clickEl(element) { if (element && !(window.__erIsDisabled ? window.__erIsDisabled(element) : element.disabled)) { try { element.click(); } catch (clickElEntry) {} } dirty = true; }
 function clickId(elementId) { clickEl(byId(elementId)); }
@@ -354,7 +357,7 @@ function drawButton(button, label, kind, opts) {
     if (kind === "go") glyph("angle", button.x + button.w / 2 + textResult / 2 + 8, button.y + button.h / 2, buttonFallbackValue * 0.95, buttonChosenValue);
   }
   uiCtx.restore();
-  if (opts.onTap && !disabled) registerHit(avoidAdjust(button), opts.onTap, label);
+  if (opts.onTap && !disabled) registerHit(feedPortrait() ? button : avoidAdjust(button), opts.onTap, label);
   return button;
 }
 function bezel(rect, icon, label, onTap, active) {
@@ -370,7 +373,7 @@ function bezel(rect, icon, label, onTap, active) {
     uiCtx.beginPath(); uiCtx.moveTo(bezelTotal - bezelProduct, bezelTotal2); uiCtx.lineTo(bezelTotal + bezelProduct, bezelTotal2); uiCtx.stroke(); uiCtx.restore();
   } else if (icon) glyph(icon, label ? rect.x + rect.h * 0.52 : rect.x + rect.w / 2, rect.y + rect.h / 2, rect.h * 0.52, "#eaf6ff");
   if (label) text(label, rect.x + rect.h * 0.95, rect.y + rect.h / 2, fitSize(label, rect.w - rect.h, rect.h * 0.4, 900), "#eaf6ff", "left", 900);
-  if (onTap) registerHit(avoidAdjust(rect), onTap, label || icon);
+  if (onTap) registerHit(feedPortrait() ? rect : avoidAdjust(rect), onTap, label || icon);
 }
 
 /* ---------- 弹窗整页屏：通用节点布局 ---------- */
@@ -983,7 +986,8 @@ function drawPopup() {
   uiCtx.fillStyle = "rgba(3,12,30,.80)"; uiCtx.fillRect(0, 0, viewWidth, viewHeight);
   var pwCap = { board: 560, alias: 560, armory: 960, settings: 650, guide: 650, result: 680,
     pause: 480, base: 660, saves: 635, confirm: 406, draft: 970, paths: 890, book: 890 }[mode] || 890;
-  var popupComputedValue = Math.min(viewWidth * 0.94, pwCap), popupRatio = (viewWidth - popupComputedValue) / 2;
+  var popupComputedValue = Math.min(viewWidth * 0.94, pwCap, feedPortrait() ? feedAvailW() - 12 : viewWidth),
+    popupRatio = feedPortrait() ? safe.left + (feedAvailW() - popupComputedValue) / 2 : (viewWidth - popupComputedValue) / 2;
   var bodyHTML = byId("body") ? (byId("body").innerHTML || "") : "";
   var nodes = parseHTML(bodyHTML);
   var clampedValue = clamp(viewHeight * 0.03, 16, 34);
@@ -1084,6 +1088,10 @@ function drawTools(inCombat) {
 function drawHome() {
   drawCoverBg(0);
   var portrait = viewHeight > viewWidth;
+  /* Feed: 主页整排压进安全带(搜索/作者/互动列之间), 排行榜不再沉到作者区 */
+  var feedHome = feedPortrait();
+  var homeCenterX = feedHome ? safe.left + feedAvailW() / 2 : viewWidth / 2;
+  var homeBandTop = safe.top, homeBandH = viewHeight - safe.top - safe.bottom;
   var homeComputedValue = Math.max(safe.top + 6, portrait ? viewHeight * 0.0186 : 2.65 * cssUnit);
   /* 指挥官档案 */
   var callsign = textOfId("callsign"), stars = textOfId("stars");
@@ -1102,9 +1110,9 @@ function drawHome() {
   }, callsign);
   drawTools(false);
   /* Logo */
-  var logoY = portrait ? viewHeight * 0.525 : viewHeight * 0.30;
+  var logoY = feedHome ? homeBandTop + homeBandH * 0.34 : portrait ? viewHeight * 0.525 : viewHeight * 0.30;
   uiCtx.save();
-  uiCtx.translate(viewWidth / 2, logoY);
+  uiCtx.translate(homeCenterX, logoY);
   textShadow("E N D L E S S   R O A D", 0, -8.9 * cssUnit, 2.9 * cssUnit, "#eaf6ff", "center", 900);
   uiCtx.strokeStyle = palette.gold; uiCtx.lineWidth = 3;
   uiCtx.beginPath(); uiCtx.moveTo(-19 * cssUnit, -8.9 * cssUnit); uiCtx.lineTo(-13.5 * cssUnit, -8.9 * cssUnit);
@@ -1127,11 +1135,11 @@ function drawHome() {
   uiCtx.fillText("公路", -(width + width2) / 2 + width, 0);
   uiCtx.restore();
   /* 行动区 */
-  var deck = Math.min(viewWidth * 0.85, viewHeight * 0.46);
+  var deck = feedHome ? Math.min(feedAvailW() * 0.92, homeBandH * 0.62) : Math.min(viewWidth * 0.85, viewHeight * 0.46);
   var playW = portrait ? deck : Math.min(viewWidth * 0.44, 62 * cssUnit), playH = portrait ? deck * 0.17 : 10.5 * cssUnit;
-  var playX = (viewWidth - playW) / 2, playY = portrait ? viewHeight * 0.605 : viewHeight * 0.62;
+  var playX = homeCenterX - playW / 2, playY = feedHome ? homeBandTop + homeBandH * 0.47 : portrait ? viewHeight * 0.605 : viewHeight * 0.62;
   var tileGap = portrait ? deck * 0.033 : 2.2 * cssUnit, tileH = portrait ? deck * 0.126 : 12.1 * cssUnit;
-  if (portrait) {
+  if (portrait && !feedHome) {
     var actionH = playH + tileGap + tileH;
     for (var homeConstantValue = 0; homeConstantValue < avoid.length; homeConstantValue++) {
       var area = avoid[homeConstantValue];
@@ -1143,7 +1151,7 @@ function drawHome() {
   }
   var mission = textOfId("homeLocation") + (textOfId("homeStars") ? " · " + textOfId("homeStars") : "");
   var tagW = Math.max(24 * cssUnit, mission.length * 2.2 * cssUnit);
-  uiCtx.save(); uiCtx.translate(viewWidth / 2, playY - 1.6 * cssUnit);
+  uiCtx.save(); uiCtx.translate(homeCenterX, playY - 1.6 * cssUnit);
   uiCtx.beginPath(); uiCtx.moveTo(-tagW / 2 + 8, -2.1 * cssUnit); uiCtx.lineTo(tagW / 2, -2.1 * cssUnit);
   uiCtx.lineTo(tagW / 2 - 8, 2.1 * cssUnit); uiCtx.lineTo(-tagW / 2, 2.1 * cssUnit); uiCtx.closePath();
   uiCtx.fillStyle = "#102c4a"; uiCtx.fill(); uiCtx.strokeStyle = "#56c8ee"; uiCtx.lineWidth = 1.2; uiCtx.stroke();
@@ -1176,11 +1184,16 @@ function drawHome() {
   });
   var helpY = portrait ? tileY + tileH + deck * 0.045 : viewHeight - Math.max(safe.bottom + 10, 3.2 * cssUnit);
   font(2.15 * cssUnit, 800);
-  glyph("drag", viewWidth / 2 - uiCtx.measureText(textOfId("tutorial")).width / 2 - 1.2 * cssUnit, helpY, 2.6 * cssUnit, palette.gold);
-  textShadow(textOfId("tutorial"), viewWidth / 2 + 1.5 * cssUnit, helpY, 2.15 * cssUnit, "#eaf6ff", "center", 800);
+  glyph("drag", homeCenterX - uiCtx.measureText(textOfId("tutorial")).width / 2 - 1.2 * cssUnit, helpY, 2.6 * cssUnit, palette.gold);
+  textShadow(textOfId("tutorial"), homeCenterX + 1.5 * cssUnit, helpY, 2.15 * cssUnit, "#eaf6ff", "center", 800);
   if (portrait) {
-    var homeProduct = viewWidth * 0.94;
-    drawLeaderPanel((viewWidth - homeProduct) / 2, helpY + deck * 0.077, homeProduct, deck * 0.502);
+    if (feedHome) {
+      var leaderY = helpY + deck * 0.05;
+      drawLeaderPanel(safe.left + 6, leaderY, feedAvailW() - 12, viewHeight - safe.bottom - leaderY - 6);
+    } else {
+      var homeProduct = viewWidth * 0.94;
+      drawLeaderPanel((viewWidth - homeProduct) / 2, helpY + deck * 0.077, homeProduct, deck * 0.502);
+    }
     return;
   }
   var panelRight = viewWidth - Math.max(safe.right + 10, 3 * cssUnit);
@@ -1376,12 +1389,12 @@ function drawHUD() {
   if (shown("chase") && textOfId("chase")) {
     var chTxt = textOfId("chase").replace(/\s+/g, " ");
     font(1.95 * cssUnit, 850);
-    var chw2 = uiCtx.measureText(chTxt).width + 4 * cssUnit;
+    var chw2 = Math.min(uiCtx.measureText(chTxt).width + 4 * cssUnit, feedHud ? hudAvailW : viewWidth);
     var hudDifference4 = feedHud ? hudCenterX(Math.min(chw2, hudAvailW))
         : viewWidth - Math.max(safe.right + 8, 3.2 * cssUnit) - chw2,
       hudTotal6 = feedHud ? hudStackBottom + 6 * cssUnit : 19 * cssUnit + safe.top;
     panel(hudDifference4, hudTotal6, chw2, 4.6 * cssUnit, 6, "rgba(6,25,50,.92)", "#56dfff");
-    text(chTxt, hudDifference4 + chw2 / 2, hudTotal6 + 2.3 * cssUnit, 1.95 * cssUnit, "#94f0ff", "center", 850);
+    text(chTxt, hudDifference4 + chw2 / 2, hudTotal6 + 2.3 * cssUnit, fitSize(chTxt, chw2 - 3 * cssUnit, 1.95 * cssUnit, 850), "#94f0ff", "center", 850);
   }
   /* 左下武器 + 装备带 */
   var rigY = viewHeight - Math.max(safe.bottom + 8, 2.88 * cssUnit) - (viewHeight > viewWidth ? 18.2 * cssUnit : 8.5 * cssUnit);
@@ -1389,7 +1402,7 @@ function drawHUD() {
   if (shown("insight") && textOfId("insight")) {
     var replaceResult = textOfId("insight").replace(/\s+/g, " ");
     font(1.8 * cssUnit, 800);
-    var hudComputedValue9 = Math.min(viewWidth * 0.8, uiCtx.measureText(replaceResult).width + 4 * cssUnit);
+    var hudComputedValue9 = Math.min(viewWidth * 0.8, uiCtx.measureText(replaceResult).width + 4 * cssUnit, feedHud ? hudAvailW : viewWidth);
     panel(rigX, rigY - 5.6 * cssUnit, hudComputedValue9, 4.6 * cssUnit, 8, "rgba(6,25,50,.9)", "#33587c");
     text(replaceResult, rigX + 2 * cssUnit, rigY - 3.3 * cssUnit, fitSize(replaceResult, hudComputedValue9 - 3 * cssUnit, 1.8 * cssUnit, 800), "#eaf6ff", "left", 800);
   }
@@ -1424,12 +1437,14 @@ function drawHUD() {
   if (shown("pathDock") && textOfId("pathDock")) {
     var replaceResult2 = textOfId("pathDock").replace(/\s+/g, " ");
     font(1.85 * cssUnit, 850);
-    var hudComputedValue10 = Math.min(viewWidth * 0.7, uiCtx.measureText(replaceResult2).width + 4 * cssUnit);
+    var hudComputedValue10 = Math.min(viewWidth * 0.7, uiCtx.measureText(replaceResult2).width + 4 * cssUnit, feedHud ? hudAvailW : viewWidth);
     panel(rigX, rigY - 11.4 * cssUnit, hudComputedValue10, 4.6 * cssUnit, 8, "rgba(6,25,50,.9)", "#33587c");
     text(replaceResult2, rigX + 2 * cssUnit, rigY - 9.1 * cssUnit, fitSize(replaceResult2, hudComputedValue10 - 3 * cssUnit, 1.85 * cssUnit, 850), "#ffe2a8", "left", 850);
   }
   if (shown("railDock") && (textOfId("specTitle") || textOfId("tacticText"))) {
-    var hudComputedValue11 = Math.min(viewWidth * 0.78, 54 * cssUnit), hudRatio4 = (viewWidth - hudComputedValue11) / 2, hudDifference5 = viewHeight - Math.max(safe.bottom + 8, 1.7 * cssUnit) - 8.6 * cssUnit;
+    var hudComputedValue11 = Math.min(viewWidth * 0.78, 54 * cssUnit, feedHud ? hudAvailW : viewWidth),
+      hudRatio4 = feedHud ? hudCenterX(hudComputedValue11) : (viewWidth - hudComputedValue11) / 2,
+      hudDifference5 = feedHud ? rigY - 20 * cssUnit : viewHeight - Math.max(safe.bottom + 8, 1.7 * cssUnit) - 8.6 * cssUnit;
     panel(hudRatio4, hudDifference5, hudComputedValue11, 8.6 * cssUnit, 10, "rgba(6,25,50,.93)", "#56c8ee");
     text(textOfId("specTitle"), hudRatio4 + hudComputedValue11 / 2, hudDifference5 + 2.4 * cssUnit, 2.2 * cssUnit, "#ffe259", "center", 900);
     para(textOfId("tacticText"), hudRatio4 + 2 * cssUnit, hudDifference5 + 4.2 * cssUnit, hudComputedValue11 - 4 * cssUnit, 1.9 * cssUnit, "#eaf6ff", 2.6 * cssUnit, "center", 800);
@@ -1438,8 +1453,8 @@ function drawHUD() {
   if (shown("hint") && textOfId("hintCopy")) {
     var hintTxt = textOfId("hintCopy") + (textOfId("hintClock") ? "  " + textOfId("hintClock") : "");
     font(2.24 * cssUnit, 850);
-    var hudComputedValue12 = Math.min(viewWidth * 0.94, uiCtx.measureText(hintTxt).width + 7 * cssUnit);
-    var hudRatio5 = (viewWidth - hudComputedValue12) / 2, hudDifference6 = viewHeight - Math.max(safe.bottom + 10, viewHeight * 0.132) - 5.6 * cssUnit;
+    var hudComputedValue12 = Math.min(viewWidth * 0.94, uiCtx.measureText(hintTxt).width + 7 * cssUnit, feedHud ? hudAvailW : viewWidth);
+    var hudRatio5 = feedHud ? hudCenterX(hudComputedValue12) : (viewWidth - hudComputedValue12) / 2, hudDifference6 = viewHeight - Math.max(safe.bottom + 10, viewHeight * 0.132) - 5.6 * cssUnit;
     anglePath(hudRatio5, hudDifference6, hudComputedValue12, 5.6 * cssUnit, 10); uiCtx.fillStyle = "rgba(5,25,54,.88)"; uiCtx.fill();
     uiCtx.fillStyle = "#ffc629"; uiCtx.fillRect(hudRatio5, hudDifference6 + 6, 4, 5.6 * cssUnit - 12);
     text(hintTxt, hudRatio5 + hudComputedValue12 / 2, hudDifference6 + 2.8 * cssUnit, fitSize(hintTxt, hudComputedValue12 - 4 * cssUnit, 2.24 * cssUnit, 850), "#fff", "center", 850);
